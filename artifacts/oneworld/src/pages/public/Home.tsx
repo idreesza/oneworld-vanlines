@@ -8,6 +8,7 @@ import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import KineticGrid from "@/components/interactive-grid/KineticGrid";
 import ShaderButton from "../../../framer/shader-button";
+import BlindsTextReveal from "../../../framer/blinds-text-reveal";
 import "../../../framer/styles.css";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -364,7 +365,25 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <p className="text-sm font-medium uppercase tracking-widest text-secondary mb-3">Why One World Van Lines</p>
-              <h2 className="text-4xl font-serif font-bold mb-6">The Dallas Movers That Actually Show Up — Licensed, Bonded &amp; Insured</h2>
+              <BlindsTextReveal
+                tag="h2"
+                text="The Dallas Movers That Actually Show Up — Licensed, Bonded & Insured"
+                trigger="Scroll"
+                scrollTriggerPosition="center"
+                reverse
+                direction="left-to-right"
+                color="#FAF9F2"
+                blindsColor="#E0A82E"
+                staggerAmount={0.08}
+                font={{
+                  fontFamily: '"Playfair Display", ui-serif, Georgia, serif',
+                  fontWeight: "700",
+                  fontSize: 40,
+                  lineHeight: "1.15",
+                }}
+                className="mb-6"
+                style={{ width: "100%" }}
+              />
               <p className="text-primary-foreground/70 leading-relaxed mb-8">We're not a broker. We don't sell your move to the cheapest available crew. One World Van Lines is a licensed, bonded, and insured direct carrier — the same crew that gives your quote handles your move, with our trucks, on your timeline.</p>
               <div className="space-y-4">
                 {[

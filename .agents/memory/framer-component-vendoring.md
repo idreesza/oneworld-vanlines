@@ -27,3 +27,15 @@ A `framer.com/m/*.js` URL is just a re-export shim. It `export *` + `export { de
 - **Single-variant components can self-crash with `Assertion Error: nextVariant should be defined`.** If the Framer source had an on-appear interaction that calls `setVariant(CycleVariantState)` but the exported component has only one variant (`variantClassNames` has a single key), the 700ms appear cycle has no next variant and throws. Neutralize the `useOnVariantChange` / `onAppear...` cycle block in the generated `.js` (replace with `void`-references to keep the bindings). It's a hand-edit of a generated file, but regen is already disabled by the overrides above.
 
 - **Paper Shaders / `ShaderMount` components require WebGL.** They throw `WebGL not supported` in non-WebGL environments (notably the headless screenshot tool — so you can't visually verify the shader via screenshots). Add a WebGL-capability check and render a branded native fallback so real users without WebGL still get a usable CTA, instead of unframer's generic error-boundary placeholder.
+
+## A Framer module can import a SECOND remote CDN bundle (beyond `framer`)
+
+Some framerusercontent modules import not just bare `framer`/`react` but also a **remote https CDN URL** for a helper bundle (e.g. a self-contained gsap + SplitText + ScrollTrigger + useGSAP bundle, ~120KB, that `export`s `{ ScrollTrigger, SplitText, gsap, useGSAP }` and itself imports only `react`). Importing that URL directly in Vite fails the same way as `framer`.
+
+**How to apply:**
+- Vendor that CDN bundle locally too (its own `.js` in the `framer/` dir), then rewrite the component's import from the CDN URL to the local relative path (sed, alongside the `framer`→stub rewrite). Verify afterward that NO remote/bare-`framer` imports remain.
+- **Strip the trailing `//# sourceMappingURL=...` line** from every vendored bundle (`sed -i '/sourceMappingURL/d'`) — it points at a now-missing remote map. Be careful with sed patterns containing `//` (a naive `s#//#...#` truncated the file to 0 bytes once); the `/sourceMappingURL/d` delete form is safe.
+
+## `framer` stub may also need `RenderTarget`
+
+Beyond `addPropertyControls` + `ControlType`, animated components often gate behavior on `RenderTarget.current()` (they skip scroll/appear animation when rendering on the Framer editor canvas). Stub it so `current()` returns a non-canvas value: `export const RenderTarget = { canvas:"CANVAS", export:"EXPORT", thumbnail:"THUMBNAIL", preview:"PREVIEW", current:()=>"PREVIEW" }`. Returning a non-canvas target makes the runtime run the real animation path. **Verify scroll-triggered reveals with the Playwright testing subagent** (scroll into view + pause) — the static screenshot tool can't scroll, and a top-of-page shot won't show a below-the-fold scroll-triggered component.
