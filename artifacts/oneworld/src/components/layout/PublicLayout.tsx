@@ -1,8 +1,9 @@
 import { Link } from "wouter";
 import { UserButton, useUser } from "@clerk/react";
-import { MessageCircle, Menu, X, Phone, ArrowRight, Clock, Facebook } from "lucide-react";
+import { MessageCircle, Phone, ArrowRight, Clock, Facebook, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import NavigationLayers from "../../../framer/navigation-layers";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   const { isSignedIn } = useUser();
@@ -42,7 +43,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
 
       {/* Navigation */}
       <header className="sticky top-0 z-50 bg-background/97 backdrop-blur-md border-b border-border shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-20">
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <div className="h-14 w-14 rounded-full overflow-hidden shadow-sm shrink-0">
               <img src="/logo.jpg" alt="OneWorld Van Lines" className="h-full w-full object-cover scale-125 group-hover:opacity-90 transition-opacity" />
@@ -53,15 +54,31 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             </div>
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-7">
-            {navLinks.map(link => (
-              <Link key={link.href} href={link.href} className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors">
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          {/* Desktop: Framer Navigation Layers */}
+          <div className="hidden lg:block">
+            <style>{`.framer-113eapi { display: none !important; }`}</style>
+            <NavigationLayers
+              variant="jIJkA_PMU"
+              menuName="Services"
+              showMenu1={true}
+              showMenu2={true}
+              showMenu3={true}
+              title1="Residential Moving"
+              description1="Full-service home moves with professional packing and transport."
+              link1="/services/residential"
+              image1="/services/residential-moving.webp"
+              title2="Commercial Moving"
+              description2="Office relocations with minimal downtime and secure handling."
+              link2="/services/commercial"
+              image2="/services/commercial-moving.webp"
+              title3="Long Distance"
+              description3="Cross-state and nationwide moves with real-time tracking."
+              link3="/services/long-distance"
+              image3="/services/long-distance-moving.webp"
+            />
+          </div>
 
-          <div className="hidden xl:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <a href="tel:6606677770" className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
               <Phone className="w-4 h-4" /> (660) 667-7770
             </a>
@@ -71,13 +88,15 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             </Button>
           </div>
 
-          <button className="xl:hidden p-2 text-foreground" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Menu">
+          {/* Mobile hamburger */}
+          <button className="lg:hidden p-2 text-foreground" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Menu">
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
+        {/* Mobile menu */}
         {mobileMenuOpen && (
-          <div className="xl:hidden bg-background border-t border-border px-4 py-6 space-y-1">
+          <div className="lg:hidden bg-background border-t border-border px-4 py-6 space-y-1">
             {navLinks.map(link => (
               <Link key={link.href} href={link.href} className="block px-3 py-2.5 text-base font-medium text-foreground hover:bg-muted rounded-md" onClick={() => setMobileMenuOpen(false)}>
                 {link.label}

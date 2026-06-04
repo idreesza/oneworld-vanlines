@@ -39,3 +39,24 @@ Some framerusercontent modules import not just bare `framer`/`react` but also a 
 ## `framer` stub may also need `RenderTarget`
 
 Beyond `addPropertyControls` + `ControlType`, animated components often gate behavior on `RenderTarget.current()` (they skip scroll/appear animation when rendering on the Framer editor canvas). Stub it so `current()` returns a non-canvas value: `export const RenderTarget = { canvas:"CANVAS", export:"EXPORT", thumbnail:"THUMBNAIL", preview:"PREVIEW", current:()=>"PREVIEW" }`. Returning a non-canvas target makes the runtime run the real animation path. **Verify scroll-triggered reveals with the Playwright testing subagent** (scroll into view + pause) — the static screenshot tool can't scroll, and a top-of-page shot won't show a below-the-fold scroll-triggered component.
+
+## `unframer` CLI vs hand-stubbing in this repo
+
+This repo already uses the `unframer` package (`unframer@4.1.9`), so **don't hand-stub `framer`**. The `unframer` CLI (`npx unframer@latest <url>`) generates `.js` files where all bare imports (`framer` → `unframer`, `framer-motion` → `framer-motion`) are already rewritten. The generated code imports `framer-motion` directly for animations and `unframer` for runtime helpers (Link, property controls, etc.). No manual `framer` stub is needed.
+
+**How to apply:**
+- Run `npx unframer@latest <framer.com/m/URL>` → it outputs `framer/<componentName>/` with `.js` files, `.css`, and `.d.ts`.
+- The generated entry point exports `{ NavigationLayers }` as a named export (not default). The `.d.ts` needs to declare this as a named export, not default. The `unframer` generated `.d.ts` may be too loose — tighten it to a proper `React.FC<NavigationLayersProps>` interface.
+- Wrap the app in `<UnframerProvider navigate={...}>` so internal `unframer` Link components use the app's router (wouter `setLocation`). The `navigate` callback should strip the base path (e.g., `/api` prefix in dev) before routing.
+- The Framer component's **internal logo** is a hardcoded `framerusercontent` image with className `framer-113eapi` (from `data-framer-name="Logo"`). It must be hidden via CSS: inject a `<style>{`.framer-113eapi { display: none !important; }`}</style>` inside the component's container. This is a minified className that is stable across renders.
+
+## Link and button `href` prop names in minified Framer code
+
+Framer minifies prop names. In `unframer` generated code, the Link component's `href` prop is **not** `href` — it's a minified key (e.g., `ijfw2II5H`). If you need to hardcode links in the generated `.js`, find the prop that maps to `href` by looking at the `ButtonNavItem` or `ButtonFilled` sub-component usage and the `Link` component from `unframer`.
+
+- For `ButtonNavItem` (text nav items): `ijfw2II5H` → `href`
+- For `ButtonFilled` (CTA buttons): `exKbcv7ZV` → `href`
+- The `lL_LVDUyV` prop is the label text ("Home", "About Us")
+- The `R8_lcA8ci` prop is the CTA label text ("Lets Talk")
+
+**How to apply:** If the Framer component's internal links don't have the `ijfw2II5H` prop passed, they will be non-interactive (no click handler). After editing the generated `.js` to add these props, they route through the `UnframerProvider` to the app's router. **Why:** The minified prop names are not discoverable from Framer's UI — you must inspect the generated `.js` for the ButtonNavItem/Link prop mappings.
