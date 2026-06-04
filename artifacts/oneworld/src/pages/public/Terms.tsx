@@ -1,8 +1,14 @@
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 
 export default function Terms() {
   return (
     <PublicLayout>
+      <SeoHead
+        title="Terms & Conditions | One World Van Lines"
+        description="The terms and conditions governing One World Van Lines moving services."
+        canonical="/terms"
+      />
       <div className="max-w-3xl mx-auto px-4 py-20 prose prose-slate">
         <h1 className="text-4xl font-serif font-bold mb-4">Terms and Conditions</h1>
         <p className="text-muted-foreground">Last updated: January 1, 2026</p>

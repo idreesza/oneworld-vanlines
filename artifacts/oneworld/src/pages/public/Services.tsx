@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 import { ArrowRight } from "lucide-react";
 
 const services = [
@@ -70,6 +71,11 @@ const specialtyService = {
 export default function Services() {
   return (
     <PublicLayout>
+      <SeoHead
+        title="Moving Services in DFW & Austin | Residential, Commercial & Long-Distance | One World Van Lines"
+        description="Full-service moving from One World Van Lines: residential, apartment, commercial, long-distance, packing, storage, piano & labor-only moving across DFW and Greater Austin. Free estimate — (660) 667-7770."
+        canonical="/services"
+      />
       {/* Hero */}
       <div className="bg-primary text-primary-foreground py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">

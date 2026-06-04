@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useCreateLead } from "@workspace/api-client-react";
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -40,6 +41,11 @@ export default function Contact() {
 
   return (
     <PublicLayout>
+      <SeoHead
+        title="Contact One World Van Lines | Free Moving Quote | (660) 667-7770"
+        description="Contact One World Van Lines for a free, no-obligation moving quote. Call (660) 667-7770 or send a message — we respond within the hour. Serving DFW and Greater Austin."
+        canonical="/contact"
+      />
       <div className="max-w-6xl mx-auto px-4 py-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">Get in Touch</h1>

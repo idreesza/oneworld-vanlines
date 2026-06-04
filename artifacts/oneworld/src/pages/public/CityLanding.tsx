@@ -1,6 +1,7 @@
 import { useParams, Link } from "wouter";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
+import NotFound from "@/pages/not-found";
 import { MapPin, Phone, CheckCircle2, ArrowRight, Star, Truck, Shield, Award } from "lucide-react";
 import MoveDatePicker from "@/components/ui/MoveDatePicker";
 import { useCreateLead } from "@workspace/api-client-react";
@@ -470,6 +471,126 @@ const cityData: Record<string, CityData> = {
     nearbyAreas: ["Cedar Park", "Round Rock", "Georgetown", "Austin"],
     services: ["Local Leander moves", "DFW-to-Leander long-distance", "New construction move-ins", "Apartment moves"],
   },
+  euless: {
+    name: "Euless", state: "TX",
+    metaTitle: "Euless Movers | Moving Company Euless TX | One World Van Lines",
+    metaDesc: "Professional Euless movers — licensed, bonded & insured. One World Van Lines serves Euless and the HEB area near DFW Airport. Local & long-distance. (660) 667-7770.",
+    headline: "Euless TX Moving Company — HEB & DFW Airport Area Movers",
+    intro: "One World Van Lines serves Euless and the Hurst-Euless-Bedford (HEB) area, right next to DFW International Airport. We handle apartment, condo, and family moves throughout this busy mid-cities corridor.",
+    body: [
+      "Euless sits at the center of the Metroplex near DFW Airport, making it a hub for relocating professionals and families. Our crews know the apartment communities and neighborhoods throughout the HEB area.",
+      "From quick local moves to long-distance relocations, we're licensed, insured, and upfront about pricing — no hidden fees.",
+    ],
+    nearbyAreas: ["Hurst", "Bedford", "Grapevine", "Irving", "Colleyville", "North Richland Hills"],
+    services: ["Local Euless moves", "Apartment and condo moves", "DFW Airport area relocations", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
+    zipCodes: ["76039", "76040"],
+    faqs: [
+      { q: "How much do movers cost in Euless?", a: "Local Euless moves typically run $350–$700 for a 1–2 bedroom apartment and $700–$1,400 for a 3–4 bedroom home, with free itemized estimates and no hidden fees." },
+    ],
+  },
+  bedford: {
+    name: "Bedford", state: "TX",
+    metaTitle: "Bedford Movers | Moving Company Bedford TX | One World Van Lines",
+    metaDesc: "Reliable Bedford movers — licensed, bonded & insured. One World Van Lines serves Bedford and the HEB area. Local and long-distance moving. Free estimate. (660) 667-7770.",
+    headline: "Bedford TX Moving Company — HEB Area Movers",
+    intro: "One World Van Lines serves Bedford and the Hurst-Euless-Bedford area in the heart of the Mid-Cities. We handle family homes, apartments, and offices throughout this established Tarrant County community.",
+    body: [
+      "Bedford's central location between Dallas and Fort Worth makes it convenient for families and professionals across the Metroplex. Our crews cover every neighborhood in the HEB area.",
+      "Local move or long-distance relocation, we show up on time, protect your belongings, and quote transparent pricing with no hidden fees.",
+    ],
+    nearbyAreas: ["Hurst", "Euless", "Colleyville", "North Richland Hills", "Grapevine", "Arlington"],
+    services: ["Local Bedford moves", "Apartment and condo moves", "Office and commercial relocation", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
+    zipCodes: ["76021", "76022"],
+    faqs: [
+      { q: "How much does it cost to move in Bedford?", a: "Most local Bedford moves cost $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+    ],
+  },
+  mansfield: {
+    name: "Mansfield", state: "TX",
+    metaTitle: "Mansfield Movers | Moving Company Mansfield TX | One World Van Lines",
+    metaDesc: "Trusted Mansfield movers — licensed, bonded & insured. One World Van Lines serves Mansfield and south Tarrant County. Local & long-distance moving. (660) 667-7770.",
+    headline: "Mansfield TX Moving Company — South Metroplex Movers",
+    intro: "One World Van Lines serves Mansfield and the fast-growing southern edge of the Metroplex. From new master-planned neighborhoods to established family homes, our crews handle every move with care.",
+    body: [
+      "Mansfield has grown rapidly thanks to its top-rated schools and family-friendly neighborhoods. Our crews coordinate HOA move-in rules and gated community access ahead of time.",
+      "Whether you're moving within Mansfield, to another DFW city, or out of state, we're licensed, insured, and transparent on pricing.",
+    ],
+    nearbyAreas: ["Arlington", "Grand Prairie", "Cedar Hill", "Midlothian", "Burleson", "Fort Worth"],
+    services: ["Local Mansfield moves", "New construction and HOA move-ins", "Family and estate home moves", "Long-distance moves", "Full packing and unpacking", "Piano and specialty item moving"],
+    zipCodes: ["76063"],
+    faqs: [
+      { q: "How much do movers cost in Mansfield?", a: "Local Mansfield moves typically run $350–$700 for a 1–2 bedroom and $700–$1,500+ for a 3–4 bedroom home, with free itemized estimates and no hidden fees." },
+    ],
+  },
+  coppell: {
+    name: "Coppell", state: "TX",
+    metaTitle: "Coppell Movers | Moving Company Coppell TX | One World Van Lines",
+    metaDesc: "Professional Coppell movers — licensed, bonded & insured. One World Van Lines serves Coppell near DFW Airport. Local and long-distance moving. (660) 667-7770.",
+    headline: "Coppell TX Moving Company — DFW Airport Area Movers",
+    intro: "One World Van Lines serves Coppell, one of DFW's most desirable suburbs right beside DFW International Airport. From established family neighborhoods to executive homes, our crews handle high-value moves with white-glove care.",
+    body: [
+      "Coppell is known for its excellent schools, tree-lined neighborhoods, and quick airport access — a top choice for relocating executives and families. We coordinate HOA rules and gate access in advance.",
+      "Local move or long-distance relocation, our crews are licensed, insured, and transparent on pricing with no hidden fees.",
+    ],
+    nearbyAreas: ["Irving", "Carrollton", "Lewisville", "Grapevine", "Flower Mound", "Las Colinas"],
+    services: ["Local Coppell moves", "Executive and estate home moves", "White-glove furniture handling", "DFW Airport area relocations", "Long-distance moves", "Full packing and unpacking"],
+    zipCodes: ["75019"],
+    faqs: [
+      { q: "Do you serve executive relocations in Coppell?", a: "Yes. We handle corporate and executive relocations throughout Coppell with white-glove care, full packing services, and coordination of HOA and gated community access." },
+    ],
+  },
+  addison: {
+    name: "Addison", state: "TX",
+    metaTitle: "Addison Movers | Moving Company Addison TX | One World Van Lines",
+    metaDesc: "Top-rated Addison movers — licensed, bonded & insured. One World Van Lines serves Addison's apartments, condos & businesses in north Dallas. Free estimate. (660) 667-7770.",
+    headline: "Addison TX Moving Company — North Dallas Movers",
+    intro: "One World Van Lines serves Addison, the dense, vibrant town in north Dallas known for its restaurants, apartments, and corporate offices. Just minutes from our Carrollton HQ, Addison is one of our fastest-response areas.",
+    body: [
+      "Addison packs apartments, high-rise condos, and corporate campuses into a compact area, which means tight parking, elevator coordination, and busy move-in schedules. Our crews handle it all daily.",
+      "Whether it's an apartment move near Addison Circle, a condo, or an office relocation, we're licensed, insured, and transparent on pricing — and we respond fast.",
+    ],
+    nearbyAreas: ["Carrollton", "Farmers Branch", "Dallas", "Plano", "Richardson", "Coppell"],
+    services: ["Local Addison moves", "Apartment and high-rise condo moves (elevator/COI coordination)", "Office and commercial relocation", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
+    zipCodes: ["75001"],
+    faqs: [
+      { q: "Do you move apartments and high-rises in Addison?", a: "Yes — apartment and high-rise condo moves are a specialty in Addison. We handle elevator reservations, COI paperwork, and tight parking coordination as part of every move." },
+      { q: "How fast can you move me in Addison?", a: "Addison is minutes from our Carrollton headquarters, so we offer some of our fastest response times — often same-day or next-day depending on availability. Call (660) 667-7770." },
+    ],
+  },
+  "san-marcos": {
+    name: "San Marcos", state: "TX",
+    metaTitle: "San Marcos Movers | Moving Company San Marcos TX | One World Van Lines",
+    metaDesc: "Reliable San Marcos movers — licensed, bonded & insured. One World Van Lines serves San Marcos, Texas State University & Hays County. Local & long-distance. (660) 667-7770.",
+    headline: "San Marcos TX Moving Company — Hays County & University Movers",
+    intro: "One World Van Lines serves San Marcos, the fast-growing Hays County city halfway between Austin and San Antonio. Home to Texas State University, San Marcos sees constant student, family, and apartment moving demand.",
+    body: [
+      "San Marcos blends a busy university community with rapid residential growth along the I-35 corridor. Our crews handle student apartment turnovers, family moves, and long-distance relocations alike.",
+      "Whether you're moving near Texas State, into a new subdivision, or across state lines, we're licensed, insured, and transparent on pricing.",
+    ],
+    nearbyAreas: ["Kyle", "Buda", "New Braunfels", "Wimberley", "Austin", "Seguin"],
+    services: ["Local San Marcos moves", "Student and apartment moves", "Family home moves", "DFW-to-San Marcos long-distance", "Full packing and unpacking", "Labor-only moving"],
+    zipCodes: ["78666"],
+    faqs: [
+      { q: "Do you handle student moves near Texas State University?", a: "Yes. We regularly handle student apartment and dorm-area moves in San Marcos, including quick turnovers around the academic calendar. Call (660) 667-7770 to book your date." },
+    ],
+  },
+  "new-braunfels": {
+    name: "New Braunfels", state: "TX",
+    metaTitle: "New Braunfels Movers | Moving Company New Braunfels TX | One World Van Lines",
+    metaDesc: "Professional New Braunfels movers — licensed, bonded & insured. One World Van Lines serves New Braunfels and Comal County. Local and long-distance moving. (660) 667-7770.",
+    headline: "New Braunfels TX Moving Company — Comal County Movers",
+    intro: "One World Van Lines serves New Braunfels and Comal County, the historic, fast-growing city between Austin and San Antonio. From riverfront neighborhoods to new subdivisions, our crews handle every move with care.",
+    body: [
+      "New Braunfels is one of the fastest-growing cities in Texas, drawing families and retirees with its rivers, charm, and central location. Our crews cover neighborhoods throughout the I-35 corridor and out toward Canyon Lake.",
+      "Local move or long-distance relocation, we're licensed, insured, and transparent on pricing — no hidden fees.",
+    ],
+    nearbyAreas: ["San Marcos", "Seguin", "Canyon Lake", "Schertz", "San Antonio", "Kyle"],
+    services: ["Local New Braunfels moves", "Family and retiree relocations", "New subdivision move-ins", "DFW-to-New Braunfels long-distance", "Full packing and unpacking", "Apartment moves"],
+    zipCodes: ["78130", "78132"],
+    faqs: [
+      { q: "How much do movers cost in New Braunfels?", a: "Local New Braunfels moves typically run $350–$700 for a 1–2 bedroom and $700–$1,500+ for a 3–4 bedroom home, with free itemized estimates and no hidden fees." },
+    ],
+  },
 };
 
 const schema = z.object({
@@ -483,7 +604,7 @@ const schema = z.object({
 
 export default function CityLanding() {
   const { city: citySlug } = useParams<{ city: string }>();
-  const city = cityData[citySlug ?? ""] ?? cityData.carrollton;
+  const city = citySlug ? cityData[citySlug] : undefined;
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
   const createLead = useCreateLead();
@@ -494,11 +615,13 @@ export default function CityLanding() {
   });
 
   const onSubmit = (values: z.infer<typeof schema>) => {
-    createLead.mutate({ data: { ...values, moveFromAddress: city.name + ", TX", source: "website_form" } }, {
+    createLead.mutate({ data: { ...values, moveFromAddress: (city?.name ?? "") + ", TX", source: "website_form" } }, {
       onSuccess: () => { setSubmitted(true); toast({ title: "Request received!", description: "We'll call you within 1 hour." }); },
       onError: () => toast({ title: "Error", description: "Please call us at (660) 667-7770.", variant: "destructive" }),
     });
   };
+
+  if (!city) return <NotFound />;
 
   const structuredData = {
     "@context": "https://schema.org",

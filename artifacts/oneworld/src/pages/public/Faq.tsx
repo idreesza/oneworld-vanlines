@@ -1,5 +1,6 @@
 import { useListFaqs, getListFaqsQueryKey } from "@workspace/api-client-react";
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useState } from "react";
@@ -15,6 +16,11 @@ export default function Faq() {
 
   return (
     <PublicLayout>
+      <SeoHead
+        title="Moving FAQs | Pricing, Insurance & Moving Day | One World Van Lines"
+        description="Answers to common moving questions — pricing, insurance, packing, moving day, service areas and payment. One World Van Lines, licensed DFW & Austin movers. Call (660) 667-7770."
+        canonical="/faq"
+      />
       <div className="max-w-3xl mx-auto px-4 py-20">
         <div className="text-center mb-12">
           <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground mb-4">Get Answers</p>

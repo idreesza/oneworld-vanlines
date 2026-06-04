@@ -1,8 +1,14 @@
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 
 export default function Privacy() {
   return (
     <PublicLayout>
+      <SeoHead
+        title="Privacy Policy | One World Van Lines"
+        description="How One World Van Lines collects, uses and protects your personal information."
+        canonical="/privacy"
+      />
       <div className="max-w-3xl mx-auto px-4 py-20 prose prose-slate">
         <h1 className="text-4xl font-serif font-bold mb-4">Privacy Policy</h1>
         <p className="text-muted-foreground">Last updated: January 1, 2026</p>

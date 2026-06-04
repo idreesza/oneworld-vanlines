@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 import { MapPin, Star, ArrowRight } from "lucide-react";
 
 type City = { name: string; slug: string; isHQ?: boolean };
@@ -67,6 +68,11 @@ const featuredCities = [
 export default function Areas() {
   return (
     <PublicLayout>
+      <SeoHead
+        title="Service Areas | DFW & Greater Austin Movers | One World Van Lines"
+        description="One World Van Lines serves the entire DFW metroplex and Greater Austin — Dallas, Plano, Frisco, Fort Worth, Arlington, Round Rock, Cedar Park and more. Find your city and get a free moving quote."
+        canonical="/areas"
+      />
       <section className="bg-primary text-primary-foreground py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-sm font-medium uppercase tracking-widest text-secondary mb-4">Where We Operate</p>

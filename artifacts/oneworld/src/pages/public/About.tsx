@@ -2,6 +2,7 @@ import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 import { Shield, Clock, Award, Users, MapPin, Phone, Truck, Star, CheckCircle2 } from "lucide-react";
 
 function useCountUp(target: number, duration = 2000, start = false) {
@@ -77,6 +78,11 @@ const values = [
 export default function About() {
   return (
     <PublicLayout>
+      <SeoHead
+        title="About One World Van Lines | Licensed Dallas Movers Since 2013"
+        description="One World Van Lines is a licensed, bonded & insured moving company based in Carrollton, TX. Learn about our story, our crews, and why 5,430+ DFW and Austin families trust us with their moves."
+        canonical="/about"
+      />
       {/* Hero */}
       <section className="bg-primary text-primary-foreground py-20 px-4">
         <div className="max-w-5xl mx-auto">

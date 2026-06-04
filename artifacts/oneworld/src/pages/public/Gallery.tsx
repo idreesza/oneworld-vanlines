@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 
 const photos = [
   {
@@ -814,6 +815,11 @@ export default function Gallery() {
 
   return (
     <PublicLayout>
+      <SeoHead
+        title="Photo Gallery | Our Moves in DFW & Austin | One World Van Lines"
+        description="See One World Van Lines in action — photos of our crews, trucks and completed residential, commercial and long-distance moves across DFW and Greater Austin."
+        canonical="/gallery"
+      />
       {/* ── CINEMATIC HERO SLIDESHOW ── */}
       <div className="relative h-[52vh] min-h-[360px] overflow-hidden bg-primary">
         <AnimatePresence mode="sync">

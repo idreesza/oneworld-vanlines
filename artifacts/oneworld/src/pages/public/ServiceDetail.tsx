@@ -1,6 +1,7 @@
 import { useParams, Link } from "wouter";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
+import NotFound from "@/pages/not-found";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 const serviceData: Record<string, { title: string; description: string; features: string[]; faqs: Array<{q: string; a: string}> }> = {
@@ -91,9 +92,10 @@ const serviceMeta: Record<string, { title: string; desc: string }> = {
 
 export default function ServiceDetail() {
   const { type } = useParams<{ type: string }>();
-  const service = serviceData[type ?? ""] ?? serviceData.residential;
-  const meta = serviceMeta[type ?? ""] ?? serviceMeta.residential;
-  const canonical = `/services/${type ?? "residential"}`;
+  const service = type ? serviceData[type] : undefined;
+  const meta = type ? serviceMeta[type] : undefined;
+  if (!service || !meta) return <NotFound />;
+  const canonical = `/services/${type}`;
 
   const serviceSchema = {
     "@context": "https://schema.org",

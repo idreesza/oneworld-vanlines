@@ -5,6 +5,7 @@ import * as z from "zod";
 import { Link, useLocation } from "wouter";
 import { ArrowRight, CheckCircle2, Shield, Star, Award, MapPin, Phone, Clock, Truck, Package, ChevronRight, Users, TrendingUp, ThumbsUp } from "lucide-react";
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
@@ -92,6 +93,11 @@ export default function Home() {
 
   return (
     <PublicLayout>
+      <SeoHead
+        title="Dallas Movers | Moving Company in DFW & Austin TX | One World Van Lines"
+        description="Top-rated Dallas movers — One World Van Lines. Licensed, bonded & insured. Residential, apartment, commercial & long-distance moving across DFW and Greater Austin. 5,430+ moves. No hidden fees. Free estimate. Call (660) 667-7770."
+        canonical="/"
+      />
       {/* ─── HERO ─────────────────────────────────────────────── */}
       <section className="bg-background overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">

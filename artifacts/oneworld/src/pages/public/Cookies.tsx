@@ -1,8 +1,14 @@
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 
 export default function Cookies() {
   return (
     <PublicLayout>
+      <SeoHead
+        title="Cookie Policy | One World Van Lines"
+        description="How One World Van Lines uses cookies and similar technologies on our website."
+        canonical="/legal/cookies"
+      />
       <div className="max-w-3xl mx-auto px-4 py-20 prose prose-slate">
         <h1 className="text-4xl font-serif font-bold mb-4">Cookie Policy</h1>
         <p className="text-muted-foreground">Last updated: January 1, 2026</p>

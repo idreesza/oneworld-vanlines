@@ -1,5 +1,6 @@
 import { useState } from "react";
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 import { Link } from "wouter";
 import { CheckCircle2, Circle, Printer, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -113,6 +114,11 @@ export default function MovingChecklist() {
 
   return (
     <PublicLayout>
+      <SeoHead
+        title="Moving Checklist | Step-by-Step Moving Timeline | One World Van Lines"
+        description="A free, week-by-week moving checklist from One World Van Lines. Stay organized from 8 weeks out to moving day. Serving DFW and Greater Austin — (660) 667-7770."
+        canonical="/moving-checklist"
+      />
       <div className="max-w-4xl mx-auto px-4 py-20">
         <div className="text-center mb-12">
           <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground mb-4">Free Tool</p>

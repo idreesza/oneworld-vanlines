@@ -1,4 +1,5 @@
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 import { CheckCircle2, Shield } from "lucide-react";
 
 const methods = [
@@ -11,6 +12,11 @@ const methods = [
 export default function Payment() {
   return (
     <PublicLayout>
+      <SeoHead
+        title="Payment Methods & Options | One World Van Lines"
+        description="Accepted payment methods and deposit policy for One World Van Lines moving services. Transparent pricing, no hidden fees. Serving DFW and Greater Austin."
+        canonical="/payment"
+      />
       <div className="max-w-3xl mx-auto px-4 py-20">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-serif font-bold mb-4">Payment Methods</h1>

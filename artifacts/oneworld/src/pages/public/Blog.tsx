@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { useListBlogPosts, getListBlogPostsQueryKey, useListBlogCategories, getListBlogCategoriesQueryKey } from "@workspace/api-client-react";
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Star } from "lucide-react";
@@ -22,6 +23,11 @@ export default function Blog() {
 
   return (
     <PublicLayout>
+      <SeoHead
+        title="Moving Tips & Guides Blog | One World Van Lines"
+        description="Expert moving tips, city guides and packing advice from One World Van Lines — your DFW and Greater Austin moving company. Plan a smoother, stress-free move."
+        canonical="/blog"
+      />
       <div className="max-w-7xl mx-auto px-4 py-20">
         <div className="text-center mb-12">
           <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground mb-4">Moving Insights</p>

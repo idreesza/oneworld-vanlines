@@ -5,6 +5,7 @@ import * as z from "zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCreateEstimate, useCreateLead } from "@workspace/api-client-react";
 import PublicLayout from "@/components/layout/PublicLayout";
+import SeoHead from "@/components/SeoHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -960,6 +961,11 @@ export default function Calculator() {
 
   return (
     <PublicLayout>
+      <SeoHead
+        title="Moving Cost Calculator | Free Instant Estimate | One World Van Lines"
+        description="Get an instant moving cost estimate for your DFW or Austin move. Our free calculator factors in home size, distance, packing & add-ons — no hidden fees. Call (660) 667-7770 for a firm quote."
+        canonical="/calculator"
+      />
       {/* Page Header */}
       <div className="bg-primary text-primary-foreground py-16 px-4">
         <div className="max-w-4xl mx-auto text-center">
