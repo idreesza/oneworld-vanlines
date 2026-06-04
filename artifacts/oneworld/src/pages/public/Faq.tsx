@@ -5,7 +5,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Skeleton } from "@/components/ui/skeleton";
 import { useState } from "react";
 
-const CATEGORIES = ["All", "Pricing", "Moving Day", "Packing", "Insurance", "Payment"];
+const CATEGORIES = ["All", "Pricing", "Packing", "Moving Day", "Insurance", "Payment", "Service Areas", "Long-Distance", "Specialty"];
 
 export default function Faq() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -14,12 +14,26 @@ export default function Faq() {
     { query: { queryKey: getListFaqsQueryKey({ category: selectedCategory !== "All" ? selectedCategory : undefined }) } }
   );
 
+  // Always load the full set for FAQPage structured data (rich results / AI answers)
+  const { data: allFaqs } = useListFaqs({}, { query: { queryKey: getListFaqsQueryKey({}) } });
+
+  const faqSchema = allFaqs && allFaqs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": allFaqs.map(f => ({
+      "@type": "Question",
+      "name": f.question,
+      "acceptedAnswer": { "@type": "Answer", "text": f.answer },
+    })),
+  } : undefined;
+
   return (
     <PublicLayout>
       <SeoHead
         title="Moving FAQs | Pricing, Insurance & Moving Day | One World Van Lines"
         description="Answers to common moving questions — pricing, insurance, packing, moving day, service areas and payment. One World Van Lines, licensed DFW & Austin movers. Call (660) 667-7770."
         canonical="/faq"
+        schema={faqSchema}
       />
       <div className="max-w-3xl mx-auto px-4 py-20">
         <div className="text-center mb-12">
