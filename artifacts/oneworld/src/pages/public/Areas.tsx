@@ -35,6 +35,7 @@ const dfwCities: City[] = [
   { name: "DeSoto", slug: "desoto" },
   { name: "Cedar Hill", slug: "cedar-hill" },
   { name: "Duncanville", slug: "duncanville" },
+  { name: "Addison", slug: "addison" },
 ];
 
 const austinCities: City[] = [
