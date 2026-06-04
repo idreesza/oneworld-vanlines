@@ -7,6 +7,7 @@ import { ArrowRight, CheckCircle2, Shield, Star, Award, MapPin, Phone, Clock, Tr
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import KineticGrid from "@/components/interactive-grid/KineticGrid";
+import HeroCardDeck from "@/components/HeroCardDeck";
 import ShaderButton from "../../../framer/shader-button";
 import BlindsTextReveal from "../../../framer/blinds-text-reveal";
 import "../../../framer/styles.css";
@@ -238,7 +239,7 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* RIGHT — hero truck photo */}
+          {/* RIGHT — shuffling card deck */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -246,19 +247,9 @@ export default function Home() {
             className="order-1 lg:order-2 relative flex items-center justify-center"
           >
             <div className="relative w-full max-w-lg mx-auto">
-              <div className="rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-                <img
-                  src="/hero-truck.jpg"
-                  alt="One World Van Lines branded moving truck in front of Texas State Capitol"
-                  className="w-full h-auto object-cover"
-                  width={780}
-                  height={775}
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </div>
+              <HeroCardDeck />
               {/* Overlay badge */}
-              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 flex items-center gap-3 shadow-lg">
+              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 flex items-center gap-3 shadow-lg z-20">
                 <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center shrink-0">
                   <Truck className="w-5 h-5 text-primary-foreground" />
                 </div>
