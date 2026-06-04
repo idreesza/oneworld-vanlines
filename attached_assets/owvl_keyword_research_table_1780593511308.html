@@ -1,0 +1,121 @@
+
+<style>
+  .kw-wrap { padding: 1rem 0; font-size: 13px; }
+  .kw-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+  .kw-filters button { font-size: 12px; padding: 4px 12px; cursor: pointer; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); }
+  .kw-filters button.active { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  thead th { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-align: left; padding: 6px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); text-transform: uppercase; letter-spacing: 0.04em; }
+  tbody tr { border-bottom: 0.5px solid var(--color-border-tertiary); }
+  tbody tr:hover { background: var(--color-background-secondary); }
+  tbody td { padding: 8px 8px; vertical-align: top; color: var(--color-text-primary); line-height: 1.4; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 500; white-space: nowrap; }
+  .badge-info { background: var(--color-background-info); color: var(--color-text-info); }
+  .badge-success { background: var(--color-background-success); color: var(--color-text-success); }
+  .badge-warning { background: var(--color-background-warning); color: var(--color-text-warning); }
+  .badge-danger { background: var(--color-background-danger); color: var(--color-text-danger); }
+  .comp-bar { display: flex; align-items: center; gap: 6px; }
+  .bar-track { width: 48px; height: 5px; background: var(--color-border-tertiary); border-radius: 99px; flex-shrink: 0; }
+  .bar-fill { height: 5px; border-radius: 99px; }
+  col.c1 { width: 28%; }
+  col.c2 { width: 13%; }
+  col.c3 { width: 13%; }
+  col.c4 { width: 24%; }
+  col.c5 { width: 22%; }
+</style>
+<div class="kw-wrap">
+  <h2 style="sr-only">Keyword research table for One World Van Lines</h2>
+  <div class="kw-filters">
+    <button class="active" onclick="filterKW('all', this)">All (20)</button>
+    <button onclick="filterKW('Transactional', this)">Transactional</button>
+    <button onclick="filterKW('Commercial', this)">Commercial</button>
+    <button onclick="filterKW('Informational', this)">Informational</button>
+    <button onclick="filterKW('Local', this)">Local pack</button>
+  </div>
+  <div style="overflow-x: auto;">
+  <table id="kwTable">
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+    <thead>
+      <tr>
+        <th>Keyword</th>
+        <th>Intent</th>
+        <th>Competition</th>
+        <th>Why low-comp</th>
+        <th>User pain point</th>
+      </tr>
+    </thead>
+    <tbody id="kwBody"></tbody>
+  </table>
+  </div>
+</div>
+<script>
+const KW = [
+  { kw: "movers in addison tx", intent: "Transactional", comp: 28, why: "Hyper-local — few optimized pages target this suburb", pain: "Need trusted local movers fast", tag: "Local" },
+  { kw: "packing and unpacking services dallas", intent: "Transactional", comp: 31, why: "Most movers don't build a dedicated service page for packing", pain: "Dreads the packing process", tag: "Local" },
+  { kw: "long distance moving company texas", intent: "Commercial", comp: 38, why: "Aggregators rank but thin content; no clear local winner", pain: "Scared of hidden fees on long hauls", tag: "" },
+  { kw: "apartment movers dallas tx", intent: "Transactional", comp: 29, why: "Apartment-specific pages rarely exist; local 3-pack gap", pain: "Tight budget, needs elevator/narrow hallway experience", tag: "Local" },
+  { kw: "office movers dallas", intent: "Transactional", comp: 33, why: "Commercial moving content is thin — mostly generic pages", pain: "Minimize business downtime during move", tag: "Local" },
+  { kw: "moving companies in frisco tx", intent: "Transactional", comp: 25, why: "Fast-growing suburb; very few dedicated location pages", pain: "Finding a mover who knows Frisco neighborhoods", tag: "Local" },
+  { kw: "cheap movers austin tx", intent: "Commercial", comp: 35, why: "High intent but 'cheap' segment underserved by premium brands", pain: "Budget anxiety around moving costs", tag: "Local" },
+  { kw: "same day movers houston", intent: "Transactional", comp: 30, why: "Urgency keyword — aggregators slow; few movers target it", pain: "Last-minute or emergency relocation", tag: "Local" },
+  { kw: "how much does it cost to move in dallas", intent: "Informational", comp: 22, why: "Mostly forum/Reddit results on page 1; no authoritative guide", pain: "Fear of being overcharged", tag: "" },
+  { kw: "furniture movers dallas tx", intent: "Transactional", comp: 27, why: "Specific furniture focus rarely addressed in dedicated content", pain: "Worried about damage to expensive items", tag: "Local" },
+  { kw: "moving companies plano tx", intent: "Transactional", comp: 26, why: "Suburb with growing population and weak local page competition", pain: "Wants a local company vs. a national chain", tag: "Local" },
+  { kw: "residential moving services austin", intent: "Commercial", comp: 34, why: "Top results are directories — no single mover dominates", pain: "Overwhelming to vet moving companies alone", tag: "" },
+  { kw: "best movers in houston tx", intent: "Commercial", comp: 37, why: "Review aggregators rank here; a strong review-rich page can break in", pain: "Trust — avoiding scam movers", tag: "" },
+  { kw: "storage and moving company dallas", intent: "Commercial", comp: 29, why: "Combined storage + moving intent is barely targeted", pain: "Needs temporary storage during transition", tag: "Local" },
+  { kw: "moving tips for first time renters", intent: "Informational", comp: 18, why: "Content gap — few movers publish this; high share potential", pain: "Overwhelmed, never moved before", tag: "" },
+  { kw: "specialty item movers dallas piano", intent: "Transactional", comp: 20, why: "Very niche — almost no dedicated content exists", pain: "Terrified of damaging irreplaceable items", tag: "Local" },
+  { kw: "moving company mckinney tx", intent: "Transactional", comp: 24, why: "One of Texas's fastest growing cities; near-zero local pages", pain: "Can't find a mover that covers McKinney", tag: "Local" },
+  { kw: "how to choose a moving company checklist", intent: "Informational", comp: 21, why: "Blog gap — movers rarely publish decision-guide content", pain: "Paralyzed by too many options", tag: "" },
+  { kw: "commercial movers houston tx", intent: "Transactional", comp: 32, why: "B2B moving intent underserved; mostly residential-focused pages", pain: "Needs insured commercial-grade movers", tag: "" },
+  { kw: "moving company near me same week", intent: "Transactional", comp: 27, why: "Near-me urgency combo rarely targeted in title tags", pain: "Short notice move with tight timeline", tag: "" },
+];
+
+const intentColor = { Transactional: 'badge-danger', Commercial: 'badge-warning', Informational: 'badge-info' };
+
+function compColor(v) {
+  if (v <= 25) return '#3B9922';
+  if (v <= 33) return '#BA7517';
+  return '#E24B4A';
+}
+
+function compLabel(v) {
+  if (v <= 25) return 'Low';
+  if (v <= 33) return 'Medium';
+  return 'Moderate';
+}
+
+function renderRows(data) {
+  const tbody = document.getElementById('kwBody');
+  tbody.innerHTML = '';
+  data.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.dataset.intent = r.intent;
+    tr.dataset.tag = r.tag;
+    tr.innerHTML = `
+      <td style="font-weight:500;">${r.kw}${r.tag === 'Local' ? ' <span class="badge badge-success" style="margin-left:4px;font-size:10px;">local pack</span>' : ''}</td>
+      <td><span class="badge ${intentColor[r.intent]}">${r.intent}</span></td>
+      <td>
+        <div class="comp-bar">
+          <div class="bar-track"><div class="bar-fill" style="width:${r.comp}%;background:${compColor(r.comp)};"></div></div>
+          <span style="font-size:12px;color:var(--color-text-secondary);">${compLabel(r.comp)}</span>
+        </div>
+      </td>
+      <td style="color:var(--color-text-secondary);font-size:12px;">${r.why}</td>
+      <td style="color:var(--color-text-secondary);font-size:12px;">${r.pain}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function filterKW(type, btn) {
+  document.querySelectorAll('.kw-filters button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (type === 'all') { renderRows(KW); return; }
+  if (type === 'Local') { renderRows(KW.filter(r => r.tag === 'Local')); return; }
+  renderRows(KW.filter(r => r.intent === type));
+}
+
+renderRows(KW);
+</script>

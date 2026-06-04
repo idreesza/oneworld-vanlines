@@ -1,4 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { Link, useLocation } from "wouter";
@@ -21,6 +22,19 @@ const testimonials = [
   { name: "James R.", location: "McKinney, TX", rating: 5, text: "Moved my office from McKinney to downtown Dallas on a tight deadline. The team completed the job 2 hours faster than quoted. Zero downtime for our business." },
   { name: "Priya S.", location: "Austin, TX", rating: 5, text: "Last-minute move, called on a Wednesday, they were there Friday morning. Packed everything perfectly. The WhatsApp updates throughout the move were reassuring." },
   { name: "Carlos M.", location: "Arlington, TX", rating: 5, text: "Very transparent pricing — what they quoted is exactly what I paid. They moved a baby grand piano without a single issue. These guys know what they're doing." },
+];
+
+const moreTestimonials = [
+  { name: "Brian W.", location: "Addison, TX", rating: 5, text: "I needed trusted movers in Addison TX fast and they showed up the next morning. Local crew that knew the area, no runaround. Couldn't ask for more on short notice." },
+  { name: "Danielle H.", location: "Dallas, TX", rating: 5, text: "Booked their packing and unpacking services in Dallas and it was the best decision. They boxed up the whole kitchen, labeled everything, and unpacked at the new place. I didn't lift a finger." },
+  { name: "Kevin O.", location: "Dallas, TX", rating: 5, text: "As apartment movers in Dallas TX they handled a narrow third-floor walk-up and a tiny elevator like pros. Nothing got dinged and they stayed on budget the whole way." },
+  { name: "Sandra P.", location: "Dallas, TX", rating: 5, text: "We hired them as office movers in Dallas over a weekend so our business never missed a beat. Desks, servers, and files moved with zero downtime — back up and running Monday." },
+  { name: "Anthony G.", location: "Frisco, TX", rating: 5, text: "One of the few moving companies in Frisco TX that actually knew our neighborhood and HOA rules. Smooth, fast, and friendly. Felt like a local company, not a faceless chain." },
+  { name: "Megan F.", location: "Dallas, TX", rating: 5, text: "Their furniture movers in Dallas TX wrapped my antique dining set and a heavy sectional with so much care. I was worried about damage to expensive pieces, but everything arrived flawless." },
+  { name: "Robert L.", location: "Plano, TX", rating: 5, text: "Wanted a local mover over a national chain and these moving companies in Plano TX delivered. Honest crew, fair price, and they treated my home like their own." },
+  { name: "Tina C.", location: "Dallas, TX", rating: 5, text: "Needed a storage and moving company in Dallas because our closing dates didn't line up. They stored everything safely for three weeks and redelivered right on schedule." },
+  { name: "Greg N.", location: "Dallas, TX", rating: 5, text: "These are the specialty item movers in Dallas you call for a piano. They moved my upright down a flight of stairs without a scratch. True specialists — terrifying job done easy." },
+  { name: "Olivia B.", location: "McKinney, TX", rating: 5, text: "Finally a moving company in McKinney TX that actually covers our area. Quick to quote, on time, and careful with everything. So glad I found a mover who serves McKinney." },
 ];
 
 const howItWorks = [
@@ -59,6 +73,8 @@ const HERO_PHOTOS = [
 
 export default function Home() {
   const [, navigate] = useLocation();
+  const [showAllReviews, setShowAllReviews] = useState(false);
+  const visibleTestimonials = showAllReviews ? [...testimonials, ...moreTestimonials] : testimonials;
 
   const form = useForm<z.infer<typeof heroSchema>>({
     resolver: zodResolver(heroSchema),
@@ -366,7 +382,7 @@ export default function Home() {
             </div>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {testimonials.map((t, i) => (
+            {visibleTestimonials.map((t, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }} className="bg-muted/40 border border-border rounded-xl p-6 flex flex-col">
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(t.rating)].map((_, j) => <Star key={j} className="w-4 h-4 fill-amber-400 text-amber-400" />)}
@@ -382,6 +398,13 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
+          {!showAllReviews && (
+            <div className="text-center mt-12">
+              <Button size="lg" variant="outline" className="px-10 text-base" onClick={() => setShowAllReviews(true)}>
+                Load More Reviews <ChevronRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+          )}
         </div>
       </section>
 
