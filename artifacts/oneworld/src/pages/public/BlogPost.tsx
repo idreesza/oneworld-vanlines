@@ -26,6 +26,12 @@ export default function BlogPost() {
   if (!post) {
     return (
       <PublicLayout>
+        <SeoHead
+          title="Post Not Found | One World Van Lines Blog"
+          description="The blog post you're looking for doesn't exist or may have been moved."
+          canonical="/blog"
+          noIndex
+        />
         <div className="max-w-3xl mx-auto px-4 py-20 text-center">
           <h1 className="text-3xl font-serif font-bold mb-4">Post Not Found</h1>
           <Link href="/blog" className="text-primary hover:underline">Back to Blog</Link>
