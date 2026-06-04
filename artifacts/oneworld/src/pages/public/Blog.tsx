@@ -25,14 +25,14 @@ export default function Blog() {
     <PublicLayout>
       <SeoHead
         title="Moving Tips & Guides Blog | One World Van Lines"
-        description="Expert moving tips, city guides and packing advice from One World Van Lines — your DFW and Greater Austin moving company. Plan a smoother, stress-free move."
+        description="Expert moving tips, city guides and packing advice from One World Van Lines — your DFW, Greater Austin, and Houston moving company. Plan a smoother, stress-free move."
         canonical="/blog"
       />
       <div className="max-w-7xl mx-auto px-4 py-20">
         <div className="text-center mb-12">
           <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground mb-4">Moving Insights</p>
           <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">Moving Blog</h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Expert guides, local area insights, and practical tips for DFW and Austin moves.</p>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Expert guides, local area insights, and practical tips for DFW, Austin, and Houston moves.</p>
         </div>
 
         <div className="flex flex-wrap gap-2 justify-center mb-10">
