@@ -7,9 +7,21 @@ import { ArrowRight, CheckCircle2, Shield, Star, Award, MapPin, Phone, Clock, Tr
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import KineticGrid from "@/components/interactive-grid/KineticGrid";
+import ShaderButton from "../../../framer/shader-button";
+import "../../../framer/styles.css";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
+
+const supportsWebGL = (() => {
+  if (typeof document === "undefined") return false;
+  try {
+    const canvas = document.createElement("canvas");
+    return !!(canvas.getContext("webgl2") || canvas.getContext("webgl"));
+  } catch {
+    return false;
+  }
+})();
 
 const heroSchema = z.object({
   moveFromAddress: z.string().min(3, "Enter city or zip"),
@@ -189,9 +201,16 @@ export default function Home() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full h-13 py-3.5 bg-primary text-primary-foreground font-bold text-base rounded-lg hover:bg-primary/90 active:scale-[.98] transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
+                  aria-label="Get your quote"
+                  className="w-full flex justify-center appearance-none bg-transparent border-0 p-0 m-0 cursor-pointer active:scale-[.98] transition-transform rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  GET YOUR QUOTE <ArrowRight className="w-4 h-4" />
+                  {supportsWebGL ? (
+                    <ShaderButton label="GET YOUR QUOTE" />
+                  ) : (
+                    <span className="w-full inline-flex items-center justify-center gap-2 h-14 rounded-full bg-primary text-primary-foreground font-semibold text-base shadow-lg">
+                      GET YOUR QUOTE <ArrowRight className="w-4 h-4" />
+                    </span>
+                  )}
                 </button>
                 <p className="text-xs text-muted-foreground text-center">
                   No obligation · We respond within 1 hour · Or call{" "}

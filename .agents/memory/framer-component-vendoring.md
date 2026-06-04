@@ -15,3 +15,15 @@ A `framer.com/m/*.js` URL is just a re-export shim. It `export *` + `export { de
 - This repo's app tsconfig has `allowJs` off + `moduleResolution: bundler`. Add a hand-written sibling `<Name>.d.ts` declaring the default export as a typed `ComponentType<Props>`; TS uses the `.d.ts`, Vite loads the `.js`. Import without extension.
 - These components are client-only (window/canvas/ResizeObserver/rAF) but already gate on a `mounted` state set in useEffect, so they're SSR-safe-by-render and clean up listeners/rAF on unmount.
 - Watch default colors: many default to white (#FFFFFF) on transparent — invisible on light backgrounds. Place on a dark section or override color props. Canvas is `position:absolute` filling parent with `pointerEvents:none`, so the parent needs `relative` (+ `overflow-hidden`) and sibling content needs `relative z-10`.
+
+## Vendoring via the `unframer` CLI (alternative to hand-stubbing)
+
+`unframer` can generate the vendored `.js` + `styles.css` for you, but it has sharp edges:
+
+- **It poisons the dependency graph with zod@4.** unframer's CLI-only deps (`@goke/mcp`, `@modelcontextprotocol/sdk`) plus unframer's own `zod` pull `zod@4` into the workspace. pnpm can then pick that zod@4 as `@hookform/resolvers`' zod peer, which silently breaks `zodResolver` typing in any form that uses the zod@3 classic API (schema type vs expected type mismatch across every react-hook-form page).
+  - **Fix:** add pnpm `overrides` stripping the CLI-only sources with `"-"`: `unframer>@goke/mcp`, `unframer>@modelcontextprotocol/sdk`, `unframer>zod`. The unframer *runtime* entry (`dist/index.js` → `react.js`/`framer.js`/`css.js`) never imports zod or mcp (only `cli.js` + `plugin-mcp-dist/*` do), so the generated component still runs. **Why:** keeps a single zod@3 in the tree. **Tradeoff:** this disables the unframer CLI (regeneration). Acceptable once generation is done; document it.
+  - Don't try `@hookform/resolvers>zod: ^3` as the fix — it leaves zod@4 in the graph and is more fragile than removing the source.
+
+- **Single-variant components can self-crash with `Assertion Error: nextVariant should be defined`.** If the Framer source had an on-appear interaction that calls `setVariant(CycleVariantState)` but the exported component has only one variant (`variantClassNames` has a single key), the 700ms appear cycle has no next variant and throws. Neutralize the `useOnVariantChange` / `onAppear...` cycle block in the generated `.js` (replace with `void`-references to keep the bindings). It's a hand-edit of a generated file, but regen is already disabled by the overrides above.
+
+- **Paper Shaders / `ShaderMount` components require WebGL.** They throw `WebGL not supported` in non-WebGL environments (notably the headless screenshot tool — so you can't visually verify the shader via screenshots). Add a WebGL-capability check and render a branded native fallback so real users without WebGL still get a usable CTA, instead of unframer's generic error-boundary placeholder.

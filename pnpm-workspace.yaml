@@ -75,6 +75,14 @@ onlyBuiltDependencies:
   - unrs-resolver
 
 overrides:
+  # unframer is a build-time tool for vendoring Framer components. Its CLI-only deps
+  # (@goke/mcp, @modelcontextprotocol/sdk) and its own zod drag zod@4 into the graph,
+  # which then gets picked as @hookform/resolvers' zod peer and breaks the app's
+  # zod@3 form typing. The shader-button runtime (unframer/dist/index.js -> react/
+  # framer/css) never imports these, so strip them to keep a single zod@3 in the tree.
+  "unframer>@goke/mcp": "-"
+  "unframer>@modelcontextprotocol/sdk": "-"
+  "unframer>zod": "-"
   # replit uses linux-x64 only, we can exclude all other platforms
   "esbuild>@esbuild/darwin-arm64": "-"
   "esbuild>@esbuild/darwin-x64": "-"
