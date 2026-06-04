@@ -111,10 +111,6 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="text-muted-foreground text-base md:text-lg leading-relaxed mb-7 max-w-lg">
-              Premium residential &amp; commercial moving across the DFW Metroplex and Greater Austin. Precise planning, careful handling, zero hidden fees — backed by 5,430+ completed moves.
-            </p>
-
             {/* ─── QUOTE FORM ─── */}
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
                 <div className="grid sm:grid-cols-2 gap-3">
