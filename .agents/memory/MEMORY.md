@@ -2,3 +2,4 @@
 - [OneWorld content seeding](oneworld-content-seeding.md) — blog/FAQ content lives in Postgres (seed script is source of truth); prod needs separate seed run; FAQ category filter is hardcoded in Faq.tsx.
 - [OneWorld perf & images](oneworld-perf-images.md) — use ImageMagick (no sharp) to shrink public/ photos; code-split App.tsx routes (CSR SPA, Home eager + rest React.lazy) for mobile PageSpeed.
 - [SEO slug/data coupling](seo-slug-data-coupling.md) — city/service pages must have a data entry per sitemap URL; unknown slugs must 404+noindex, never fall back to a default (caused mass deindexing).
+- [Framer component vendoring](framer-component-vendoring.md) — framer.com/m URL re-exports a framerusercontent module; vendor it, stub the `framer` import (editor-only), add a .d.ts since allowJs is off.

@@ -1,0 +1,17 @@
+---
+name: Vendoring a Framer-hosted component into Vite/TS
+description: How to use a framer.com/m/*.js component in a plain React+Vite+TS app without duplicate React
+---
+
+# Using a Framer-hosted component (framer.com/m/<Name>-prod-XXXX.js)
+
+A `framer.com/m/*.js` URL is just a re-export shim. It `export *` + `export { default }` from the real minified module on `framerusercontent.com/modules/.../<Name>_prod.js`. Fetch the deeper framerusercontent URL — that's the actual source to vendor.
+
+**Why vendor instead of remote-import:** the module uses bare specifiers (`react`, `react/jsx-runtime`, `framer`) expecting a Framer import map. Importing the URL directly in Vite breaks resolution and/or pulls a second React → "invalid hook call". Vendoring locally makes it resolve `react` to the app's single React instance.
+
+**How to apply:**
+- Copy the real module into the app as a `.js` file. Change ONLY the import: `from"framer"` → a local no-op stub. Keep the `react`/`react/jsx-runtime` imports untouched. Do not retype the minified body (use sed).
+- The `framer` import is editor-only: just `addPropertyControls` (called once at module end to register Framer property controls — no-op at runtime) and `ControlType`. Stub: `export function addPropertyControls(){}` + `export const ControlType = new Proxy({}, { get: (_t,p) => String(p) })`. The Proxy lets the big `addPropertyControls(...)` schema call run harmlessly without editing it.
+- This repo's app tsconfig has `allowJs` off + `moduleResolution: bundler`. Add a hand-written sibling `<Name>.d.ts` declaring the default export as a typed `ComponentType<Props>`; TS uses the `.d.ts`, Vite loads the `.js`. Import without extension.
+- These components are client-only (window/canvas/ResizeObserver/rAF) but already gate on a `mounted` state set in useEffect, so they're SSR-safe-by-render and clean up listeners/rAF on unmount.
+- Watch default colors: many default to white (#FFFFFF) on transparent — invisible on light backgrounds. Place on a dark section or override color props. Canvas is `position:absolute` filling parent with `pointerEvents:none`, so the parent needs `relative` (+ `overflow-hidden`) and sibling content needs `relative z-10`.

@@ -6,6 +6,7 @@ import { Link, useLocation } from "wouter";
 import { ArrowRight, CheckCircle2, Shield, Star, Award, MapPin, Phone, Clock, Truck, Package, ChevronRight, Users, TrendingUp, ThumbsUp } from "lucide-react";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
+import KineticGrid from "@/components/interactive-grid/KineticGrid";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
@@ -333,8 +334,14 @@ export default function Home() {
       </section>
 
       {/* Why Choose Us */}
-      <section className="py-24 bg-primary text-primary-foreground">
-        <div className="max-w-7xl mx-auto px-4">
+      <section className="relative py-24 bg-primary text-primary-foreground overflow-hidden">
+        <KineticGrid
+          baseOpacity={0.12}
+          gridSize={56}
+          radius={260}
+          dotSize={1.6}
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <p className="text-sm font-medium uppercase tracking-widest text-secondary mb-3">Why One World Van Lines</p>
