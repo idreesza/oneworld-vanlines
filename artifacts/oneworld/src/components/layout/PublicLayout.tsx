@@ -56,7 +56,15 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
 
           {/* Desktop: Framer Navigation Layers */}
           <div className="hidden lg:block">
-            <style>{`.framer-113eapi { display: none !important; }`}</style>
+            <style>{`
+              .framer-113eapi { display: none !important; }
+              .framer-33jjdz-container { display: none !important; }
+              .framer-kwpljp-container { display: none !important; }
+              .framer-1sf4mau-container { display: none !important; }
+              .framer-w8icci { display: none !important; }
+              .framer-1ewowge { display: none !important; }
+              .framer-b9znN.framer-1kac7fk { width: auto !important; padding: 12px 0 !important; }
+            `}</style>
             <NavigationLayers
               variant="jIJkA_PMU"
               menuName="Services"
@@ -78,7 +86,14 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             />
           </div>
 
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-5 shrink-0">
+            <Link href="/" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</Link>
+            <Link href="/about" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About Us</Link>
+            <Link href="/areas" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Areas</Link>
+            <Link href="/gallery" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Gallery</Link>
+            <Link href="/calculator" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Calculator</Link>
+            <Link href="/blog" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Blog</Link>
+            <Link href="/contact" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</Link>
             <a href="tel:6606677770" className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
               <Phone className="w-4 h-4" /> (660) 667-7770
             </a>
