@@ -6,44 +6,44 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { queryClient } from "@/lib/queryClient";
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 
-// Public pages
+// Public pages — Home eager (landing); everything else lazy for code-splitting
 import Home from "@/pages/public/Home";
-import Calculator from "@/pages/public/Calculator";
-import Services from "@/pages/public/Services";
-import ServiceDetail from "@/pages/public/ServiceDetail";
-import About from "@/pages/public/About";
-import Contact from "@/pages/public/Contact";
-import Areas from "@/pages/public/Areas";
-import Gallery from "@/pages/public/Gallery";
-import Faq from "@/pages/public/Faq";
-import Blog from "@/pages/public/Blog";
-import BlogPost from "@/pages/public/BlogPost";
-import Payment from "@/pages/public/Payment";
-import Privacy from "@/pages/public/Privacy";
-import Terms from "@/pages/public/Terms";
-import Cookies from "@/pages/public/Cookies";
-import MovingChecklist from "@/pages/public/MovingChecklist";
-import CityLanding from "@/pages/public/CityLanding";
+const Calculator = lazy(() => import("@/pages/public/Calculator"));
+const Services = lazy(() => import("@/pages/public/Services"));
+const ServiceDetail = lazy(() => import("@/pages/public/ServiceDetail"));
+const About = lazy(() => import("@/pages/public/About"));
+const Contact = lazy(() => import("@/pages/public/Contact"));
+const Areas = lazy(() => import("@/pages/public/Areas"));
+const Gallery = lazy(() => import("@/pages/public/Gallery"));
+const Faq = lazy(() => import("@/pages/public/Faq"));
+const Blog = lazy(() => import("@/pages/public/Blog"));
+const BlogPost = lazy(() => import("@/pages/public/BlogPost"));
+const Payment = lazy(() => import("@/pages/public/Payment"));
+const Privacy = lazy(() => import("@/pages/public/Privacy"));
+const Terms = lazy(() => import("@/pages/public/Terms"));
+const Cookies = lazy(() => import("@/pages/public/Cookies"));
+const MovingChecklist = lazy(() => import("@/pages/public/MovingChecklist"));
+const CityLanding = lazy(() => import("@/pages/public/CityLanding"));
 
 // Auth pages
-import SignInPage from "@/pages/auth/SignIn";
-import SignUpPage from "@/pages/auth/SignUp";
+const SignInPage = lazy(() => import("@/pages/auth/SignIn"));
+const SignUpPage = lazy(() => import("@/pages/auth/SignUp"));
 
 // Admin pages
-import AdminDashboard from "@/pages/admin/Dashboard";
-import AdminLeads from "@/pages/admin/LeadsList";
-import AdminLeadDetail from "@/pages/admin/LeadDetail";
-import AdminWorkers from "@/pages/admin/WorkersList";
-import AdminJobs from "@/pages/admin/JobsList";
-import BlogManager from "@/pages/admin/BlogManager";
-import FaqManager from "@/pages/admin/FaqManager";
-import PricingRules from "@/pages/admin/PricingRules";
+const AdminDashboard = lazy(() => import("@/pages/admin/Dashboard"));
+const AdminLeads = lazy(() => import("@/pages/admin/LeadsList"));
+const AdminLeadDetail = lazy(() => import("@/pages/admin/LeadDetail"));
+const AdminWorkers = lazy(() => import("@/pages/admin/WorkersList"));
+const AdminJobs = lazy(() => import("@/pages/admin/JobsList"));
+const BlogManager = lazy(() => import("@/pages/admin/BlogManager"));
+const FaqManager = lazy(() => import("@/pages/admin/FaqManager"));
+const PricingRules = lazy(() => import("@/pages/admin/PricingRules"));
 
 // Worker portal
-import WorkerDashboard from "@/pages/worker/WorkerDashboard";
+const WorkerDashboard = lazy(() => import("@/pages/worker/WorkerDashboard"));
 
 const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 const clerkProxyUrl = import.meta.env.VITE_CLERK_PROXY_URL;
@@ -113,6 +113,7 @@ function AppRoutes() {
       <QueryClientProvider client={queryClient}>
         <ClerkQueryClientCacheInvalidator />
         <TooltipProvider>
+          <Suspense fallback={<div className="min-h-screen" />}>
           <Switch>
             {/* Public */}
             <Route path="/" component={Home} />
@@ -170,6 +171,7 @@ function AppRoutes() {
 
             <Route component={NotFound} />
           </Switch>
+          </Suspense>
           <Toaster />
         </TooltipProvider>
       </QueryClientProvider>

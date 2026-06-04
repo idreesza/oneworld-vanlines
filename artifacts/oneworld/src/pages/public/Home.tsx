@@ -230,7 +230,10 @@ export default function Home() {
                   src="/hero-truck.jpg"
                   alt="One World Van Lines branded moving truck in front of Texas State Capitol"
                   className="w-full h-auto object-cover"
+                  width={780}
+                  height={775}
                   loading="eager"
+                  fetchPriority="high"
                 />
               </div>
               {/* Overlay badge */}

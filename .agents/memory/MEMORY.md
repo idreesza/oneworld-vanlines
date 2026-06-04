@@ -1,2 +1,3 @@
 - [OneWorld API authorization](oneworld-api-authz.md) — API has no server-side requireAuth; admin/worker endpoints open by original design, user chose publish-as-is.
+- [OneWorld perf & images](oneworld-perf-images.md) — use ImageMagick (no sharp) to shrink public/ photos; code-split App.tsx routes (CSR SPA, Home eager + rest React.lazy) for mobile PageSpeed.
 - [SEO slug/data coupling](seo-slug-data-coupling.md) — city/service pages must have a data entry per sitemap URL; unknown slugs must 404+noindex, never fall back to a default (caused mass deindexing).
