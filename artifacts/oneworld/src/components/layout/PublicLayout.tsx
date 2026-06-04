@@ -3,7 +3,6 @@ import { UserButton, useUser } from "@clerk/react";
 import { MessageCircle, Phone, ArrowRight, Clock, Facebook, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import NavigationLayers from "../../../framer/navigation-layers";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   const { isSignedIn } = useUser();
@@ -54,46 +53,27 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             </div>
           </Link>
 
-          {/* Desktop: Framer Navigation Layers */}
-          <div className="hidden lg:block">
-            <style>{`
-              .framer-113eapi { display: none !important; }
-              .framer-33jjdz-container { display: none !important; }
-              .framer-kwpljp-container { display: none !important; }
-              .framer-1sf4mau-container { display: none !important; }
-              .framer-w8icci { display: none !important; }
-              .framer-1ewowge { display: none !important; }
-              .framer-b9znN.framer-1kac7fk { width: auto !important; padding: 12px 0 !important; }
-            `}</style>
-            <NavigationLayers
-              variant="jIJkA_PMU"
-              menuName="Services"
-              showMenu1={true}
-              showMenu2={true}
-              showMenu3={true}
-              title1="Residential Moving"
-              description1="Full-service home moves with professional packing and transport."
-              link1="/services/residential"
-              image1="/services/residential-moving.webp"
-              title2="Commercial Moving"
-              description2="Office relocations with minimal downtime and secure handling."
-              link2="/services/commercial"
-              image2="/services/commercial-moving.webp"
-              title3="Long Distance"
-              description3="Cross-state and nationwide moves with real-time tracking."
-              link3="/services/long-distance"
-              image3="/services/long-distance-moving.webp"
-            />
-          </div>
-
           <div className="hidden lg:flex items-center gap-5 shrink-0">
             <Link href="/" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</Link>
-            <Link href="/about" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About Us</Link>
-            <Link href="/areas" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Areas</Link>
-            <Link href="/gallery" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Gallery</Link>
             <Link href="/calculator" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Calculator</Link>
-            <Link href="/blog" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Blog</Link>
-            <Link href="/contact" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Contact</Link>
+
+            {/* More dropdown */}
+            <div className="relative group">
+              <button className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 py-2">
+                More <svg className="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                <div className="bg-white/95 backdrop-blur-lg border border-border rounded-xl shadow-xl p-2 min-w-[200px]">
+                  <Link href="/services" className="block px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors">Services</Link>
+                  <Link href="/about" className="block px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors">About Us</Link>
+                  <Link href="/areas" className="block px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors">Areas</Link>
+                  <Link href="/gallery" className="block px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors">Gallery</Link>
+                  <Link href="/blog" className="block px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors">Blog</Link>
+                  <Link href="/contact" className="block px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors">Contact</Link>
+                </div>
+              </div>
+            </div>
+
             <a href="tel:6606677770" className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
               <Phone className="w-4 h-4" /> (660) 667-7770
             </a>
