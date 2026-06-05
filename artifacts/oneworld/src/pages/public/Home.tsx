@@ -110,7 +110,7 @@ export default function Home() {
     <PublicLayout>
       <SeoHead
         title="Dallas Movers | Moving Company in DFW & Austin TX | One World Van Lines"
-        description="Top-rated Dallas movers — One World Van Lines. Licensed, bonded & insured. Residential, apartment, commercial & long-distance moving across DFW and Greater Austin. 5,430+ moves. No hidden fees. Free estimate. Call (660) 667-7770."
+        description="Top-rated Dallas movers — One World Van Lines. Licensed, bonded & insured. Residential, apartment, commercial & long-distance moving across DFW, Greater Austin, and Houston. No hidden fees. Free estimate. Call (660) 667-7770."
         canonical="/"
       />
       {/* ─── HERO ─────────────────────────────────────────────── */}
@@ -226,7 +226,7 @@ export default function Home() {
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                 ))}
-                <span className="text-sm font-semibold text-foreground ml-1">Based on 5,430+ reviews on</span>
+                <span className="text-sm font-semibold text-foreground ml-1">Based on 4.9★ reviews on</span>
               </div>
               <div className="flex items-center gap-4 flex-wrap">
                 <span className="font-bold text-[#4285F4] tracking-tight text-sm">
@@ -255,11 +255,11 @@ export default function Home() {
                 </div>
                 <div>
                   <p className="font-bold text-sm text-foreground">Licensed · Bonded · Insured</p>
-                  <p className="text-xs text-muted-foreground">USDOT 2388619 · MC 820945</p>
+                  <p className="text-xs text-muted-foreground">TX Licensed Moving Company</p>
                 </div>
                 <div className="ml-auto text-right">
                   <p className="font-bold text-primary text-sm">4.9 ★</p>
-                  <p className="text-xs text-muted-foreground">5,430+ moves</p>
+                  <p className="text-xs text-muted-foreground">15+ years experience</p>
                 </div>
               </div>
             </div>
@@ -273,10 +273,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              { number: "5,430+", label: "Moves Completed" },
+              { number: "15+", label: "Years in Business" },
               { number: "4.9 / 5", label: "Customer Rating" },
               { number: "< 1 hr", label: "Quote Response Time" },
-              { number: "15+", label: "Years in Business" },
+              { number: "48+", label: "States Served" },
             ].map(stat => (
               <div key={stat.label}>
                 <div className="text-3xl font-serif font-bold text-primary">{stat.number}</div>
@@ -402,7 +402,7 @@ export default function Home() {
               {[
                 { label: "Years in Business", value: "15+" },
                 { label: "Cities Covered", value: "40+" },
-                { label: "Moves Completed", value: "5,430+" },
+                { label: "States Served", value: "48+" },
                 { label: "Average Rating", value: "4.9/5" },
               ].map(item => (
                 <div key={item.label} className="bg-primary-foreground/5 border border-primary-foreground/10 rounded-xl p-6 text-center">
@@ -423,7 +423,7 @@ export default function Home() {
             <h2 className="text-4xl font-serif font-bold">What Our Customers Say</h2>
             <div className="flex items-center justify-center gap-1 mt-4">
               {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />)}
-              <span className="ml-2 text-muted-foreground font-medium">4.9 out of 5 from 5,430+ moves</span>
+              <span className="ml-2 text-muted-foreground font-medium">4.9 out of 5 from our customers</span>
             </div>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

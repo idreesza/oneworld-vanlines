@@ -71,7 +71,7 @@ function AnimatedStat({
 const values = [
   { icon: Shield, title: "Accountability", desc: "Every move has a dedicated coordinator. Every item tracked. Every promise kept — or we make it right." },
   { icon: Clock, title: "Punctuality", desc: "We show up on time, every time. Your schedule is not a suggestion — it's a commitment we take seriously." },
-  { icon: Award, title: "Quality", desc: "Premium materials, trained crews, careful handling. The standard doesn't drop on move 5,430 any more than it did on move 1." },
+  { icon: Award, title: "Quality", desc: "Premium materials, trained crews, careful handling. Our standard never drops — move 1 or move 1,000." },
   { icon: Users, title: "Community", desc: "We live here. Carrollton, DFW, Austin — these are our communities. We treat every customer like a neighbor." },
 ];
 
@@ -80,7 +80,7 @@ export default function About() {
     <PublicLayout>
       <SeoHead
         title="About One World Van Lines | Licensed Dallas Movers Since 2013"
-        description="One World Van Lines is a licensed, bonded & insured moving company based in Carrollton, TX. Learn about our story, our crews, and why 5,430+ DFW and Austin families trust us with their moves."
+        description="One World Van Lines is a licensed, bonded & insured moving company based in Carrollton, TX. Learn about our story, our crews, and why DFW and Austin families trust us with their moves."
         canonical="/about"
       />
       {/* Hero */}
@@ -102,7 +102,7 @@ export default function About() {
               <p>OneWorld Van Lines was founded in Carrollton, TX by a team that saw a clear problem in the moving industry: too many companies over-promised and under-delivered. Customers were getting bait-and-switch pricing, unreliable crews, and zero accountability.</p>
               <p>With over 45 years of combined experience in the moving and logistics industry, our leadership team decided to build something different — a direct carrier, not a broker, where every crew member is our employee, every truck is ours, and every move carries our name.</p>
               <p>We started with local moves across Carrollton, Plano, and the northern DFW suburbs over 15 years ago. Word spread quickly. We expanded throughout the entire DFW Metroplex, added a dedicated Austin service area, and began handling long-distance moves across Texas and neighboring states.</p>
-              <p>Today, over 5,430 families and businesses have trusted us with their most valuable possessions. That number still means something to us.</p>
+              <p>Today, thousands of families and businesses have trusted us with their most valuable possessions. That trust still means everything to us.</p>
             </div>
           </motion.div>
 

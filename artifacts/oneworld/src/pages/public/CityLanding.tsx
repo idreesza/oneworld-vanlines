@@ -100,7 +100,7 @@ const cityData: Record<string, CityData> = {
     ],
     zipCodes: ["75201","75202","75204","75205","75206","75207","75208","75209","75214","75215","75216","75218","75219","75220","75223","75224","75225","75226","75227","75228","75229","75230","75231","75232","75233","75235","75238","75240","75243","75244","75248","75251","75252"],
     faqs: [
-      { q: "Who are the best movers in Dallas TX?", a: "One World Van Lines is consistently rated 4.9/5 by Dallas customers with 5,430+ completed moves. We're licensed, bonded, and insured — a direct carrier with transparent pricing and no hidden fees." },
+      { q: "Who are the best movers in Dallas TX?", a: "One World Van Lines is consistently rated 4.9/5 by Dallas customers. We're licensed, bonded, and insured — a direct carrier with transparent pricing and no hidden fees." },
       { q: "How much does it cost to hire movers in Dallas?", a: "Local Dallas moves typically range from $350–$700 for a 1–2 bedroom apartment and $700–$1,500+ for a 3–4 bedroom home. Long-distance moves have binding estimates. We never charge hidden fees." },
       { q: "Do you move high-rise apartments in Uptown Dallas?", a: "Yes — Uptown, Victory Park, and Downtown high-rises are a specialty. We handle elevator reservations, COI documentation, and loading dock scheduling as part of every move." },
       { q: "Do you move pianos in Dallas?", a: "Yes. We move upright pianos, baby grands, and concert grands throughout DFW using trained specialists and proper equipment. Call (660) 667-7770 for a piano moving quote." },
@@ -906,7 +906,7 @@ export default function CityLanding() {
             </div>
             <div className="flex items-center gap-4">
               <div className="flex gap-0.5">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-secondary text-secondary" />)}</div>
-              <span className="text-sm text-primary-foreground/70">4.9/5 · 5,430+ moves completed</span>
+              <span className="text-sm text-primary-foreground/70">4.9/5 · 15+ years of moves</span>
             </div>
           </motion.div>
 
@@ -1061,7 +1061,7 @@ export default function CityLanding() {
                 {[
                   { icon: Shield, text: "Licensed, Bonded & Insured in TX" },
                   { icon: CheckCircle2, text: "No hidden fees — ever" },
-                  { icon: Award, text: "4.9★ · 5,430+ moves completed" },
+                  { icon: Award, text: "4.9★ · 15+ years of experience" },
                   { icon: Truck, text: "Direct carrier — not a broker" },
                   { icon: Phone, text: "1-hour response, 7am–8pm daily" },
                 ].map(({ icon: Icon, text }) => (
@@ -1090,7 +1090,7 @@ export default function CityLanding() {
                 {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-secondary text-secondary" />)}
               </div>
               <p className="font-semibold text-sm mb-1">4.9 / 5.0 Rating</p>
-              <p className="text-xs text-primary-foreground/70">Based on 5,430+ completed moves across DFW and Austin</p>
+              <p className="text-xs text-primary-foreground/70">Based on years of experience across DFW and Austin</p>
             </div>
           </div>
         </div>
