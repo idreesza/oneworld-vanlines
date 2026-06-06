@@ -138,7 +138,7 @@ export default function Home() {
             className="order-2 lg:order-1"
           >
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full mb-6 border border-white/15">
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full mt-8 mb-10 border border-white/15">
               <MapPin className="w-3.5 h-3.5 shrink-0" />
               Carrollton, TX · DFW &amp; Austin Since 2013
             </div>
