@@ -1151,58 +1151,6 @@ export default function Calculator() {
                   </div>
                   )}
 
-                  {/* Add-ons */}
-                  <div>
-                    <h3 className="text-lg font-serif font-bold mb-4">Add-on Services</h3>
-                    <div className="space-y-3">
-                      {/* Packing */}
-                      {[
-                        { id: "pack",   label: "Full Packing Service", sub: "We pack everything — $0.15–$0.21/lb (≈ $1.05–$1.47/cu ft)", value: hasPacking,   set: setHasPacking,
-                          costLo: quickDist === "long_distance" ? quickLdCalc.packLow   : quickHourlyCalc.packLow,
-                          costHi: quickDist === "long_distance" ? quickLdCalc.packHigh  : quickHourlyCalc.packHigh },
-                        { id: "unpack", label: "Unpacking Service",    sub: "We unpack & place items at your new home — $0.15–$0.21/lb (≈ $1.05–$1.47/cu ft)",  value: hasUnpacking, set: setHasUnpacking,
-                          costLo: quickDist === "long_distance" ? quickLdCalc.unpackLow  : quickHourlyCalc.unpackLow,
-                          costHi: quickDist === "long_distance" ? quickLdCalc.unpackHigh : quickHourlyCalc.unpackHigh },
-                      ].map(item => (
-                        <button key={item.id} type="button" onClick={() => item.set(v => !v)}
-                          className={`w-full flex items-center gap-4 p-4 rounded-xl border-2 text-left transition-all ${item.value ? "border-primary bg-primary/5" : "border-border hover:border-primary/30"}`}>
-                          <div className={`w-6 h-6 rounded border-2 flex items-center justify-center shrink-0 transition-colors ${item.value ? "bg-primary border-primary" : "border-muted-foreground"}`}>
-                            {item.value && <CheckCircle className="w-4 h-4 text-primary-foreground" />}
-                          </div>
-                          <div className="flex-1">
-                            <div className="font-medium">{item.label}</div>
-                            <div className="text-xs text-muted-foreground">{item.sub}</div>
-                          </div>
-                          {item.value && (
-                            <span className="text-sm font-bold text-primary text-right leading-tight">
-                              +${item.costLo.toLocaleString()}–${item.costHi.toLocaleString()}
-                            </span>
-                          )}
-                        </button>
-                      ))}
-
-                      {/* Stairs / Elevator / Long Carry */}
-                      <AccessCard
-                        accessType={quickAccessType} setAccessType={setQuickAccessType}
-                        accessQty={quickAccessQty} setAccessQty={setQuickAccessQty}
-                        elevatorDedicated={quickElevatorDedicated} setElevatorDedicated={setQuickElevatorDedicated}
-                        compact
-                      />
-
-                      {/* Peak Season Note */}
-                      <div className="p-4 rounded-xl border border-orange-200 bg-orange-50 text-sm text-orange-800">
-                        <span className="font-semibold">☀️ Peak Season Notice (June–August):</span> Summer is our busiest time. Rates may be higher during peak season — contact us for an exact summer quote.
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Materials Guide */}
-                  <div>
-                    <h3 className="text-lg font-serif font-bold mb-3">Packing Supplies Estimator</h3>
-                    <p className="text-sm text-muted-foreground mb-3">See roughly how many boxes and materials you'll need — and where to buy them near you.</p>
-                    <MaterialsGuide bedrooms={quickBR} />
-                  </div>
-
                   {/* Contact */}
                   <div>
                     <h3 className="text-lg font-serif font-bold mb-4">Your Contact Info</h3>
@@ -1236,6 +1184,22 @@ export default function Calculator() {
                         </div>
                       </>
                     )}
+                    {/* Add-on notes */}
+                    <div className="p-4 rounded-xl border border-border bg-muted/30 text-xs text-muted-foreground space-y-2">
+                      <p className="font-semibold text-foreground text-xs uppercase tracking-widest">Add-on Options</p>
+                      <div className="flex justify-between"><span>Full Packing</span><span>+$0.15–$0.21/lb</span></div>
+                      <div className="flex justify-between"><span>Unpacking</span><span>+$0.15–$0.21/lb</span></div>
+                      <div className="flex justify-between"><span>Stairs / Elevator</span><span>+$75/flight</span></div>
+                      <div className="pt-1 border-t border-border/40 text-[10px] text-orange-700">
+                        ☀️ Peak season (June–Aug): rates may be higher
+                      </div>
+                    </div>
+
+                    {/* Packing supplies note */}
+                    <div className="rounded-xl border border-border bg-muted/30 overflow-hidden">
+                      <MaterialsGuide bedrooms={quickBR} />
+                    </div>
+
                     <a href="tel:6606677770" className="flex items-center gap-2 p-4 bg-secondary/30 rounded-xl text-sm font-medium hover:bg-secondary/50 transition-colors">
                       <Phone className="w-4 h-4 text-primary" /> Prefer to call? (660) 667-7770
                     </a>
