@@ -1,0 +1,42 @@
+You are an SEO + technical web engineer. Audit and fix the One World Van Lines website (a moving / van lines / relocation company) so it crawls and indexes cleanly in Google and ranks for traditional SEO, AI search (AIO), and generative engines (GEO). Do a Semrush-style site audit mentally, then fix every issue. Ask me clarifying questions first if anything about the hosting, domain, or languages is unclear.
+
+=== STEP 0: FIND OUT WHERE THE LIVE SITE ACTUALLY SERVES FROM ===
+Before touching any host-level config, confirm which platform actually answers for the live domain (check deployment info + live response headers). Host-level issues (compression, caching, redirects, SSL) can ONLY be fixed on the platform that actually serves the domain — editing a dormant config file (e.g. netlify.toml) does nothing if the domain is served elsewhere. Tell me clearly which host is live and what I (the owner) must do at the DNS/host level vs. what you can fix in code.
+
+=== HOST / TECHNICAL ISSUES TO FIX ===
+1. Compression: ensure gzip/brotli is enabled for HTML, CSS, JS. (Replit static serves uncompressed — flag this if that's the host.)
+2. Caching: set proper cache-control headers for static assets (long cache for hashed assets, short for HTML).
+3. www vs non-www: pick one canonical (apex or www), 301-redirect the other, and make sure BOTH have valid SSL (no certificate error on www).
+4. HTTPS everywhere, no mixed content, no redirect chains/loops.
+5. Minify all CSS and JS files (flag any unminified files and minify in place).
+6. Custom 404 page returning a real 404 status.
+
+=== ON-PAGE SEO ISSUES TO FIX (check EVERY page) ===
+7. Unique, keyword-rich <title> (50–60 chars) and meta description (140–160 chars) on every page. No duplicates, no missing.
+8. Exactly one <h1> per page; logical h2/h3 structure.
+9. Canonical tag on every page pointing to the preferred URL.
+10. Fix non-descriptive anchor text (no "More", "Click here", "Read more", "Learn more" as the only text) — use descriptive labels that match the destination.
+11. Internal linking: NO page should have only one inbound internal link. Make sure key pages (services, city/route pages, quote/booking, fleet, reviews, gallery) are linked from the main nav, footer, and contextually from related pages.
+12. Low text-to-HTML ratio: any thin page (especially quote/contact/booking pages) needs real, useful written content — add an FAQ and service description with target keywords.
+13. Every image has descriptive alt text; images are compressed and use modern formats (WebP); width/height set to avoid layout shift.
+14. Mobile-friendly and good Core Web Vitals (LCP, CLS, INP).
+15. If the site is multilingual, add correct reciprocal hreflang tags and never break the language toggle when localizing links.
+
+=== MOVING-COMPANY SPECIFIC SEO ===
+16. Build/strengthen pages for: each service (local moving, long-distance/interstate, residential, commercial/office, packing, storage, auto transport), and for key origin→destination routes and cities served. Each needs unique content, not boilerplate.
+17. Add LocalBusiness / MovingCompany schema.org structured data (JSON-LD) with name, address, phone, hours, service area, and aggregateRating if you have reviews. Add FAQPage schema to FAQ sections and BreadcrumbList schema.
+18. Make NAP (Name, Address, Phone) consistent across the whole site and match the Google Business Profile.
+
+=== AIO / GEO (AI & generative search) ===
+19. Create/maintain an llms.txt file summarizing the company, services, and key pages for AI crawlers.
+20. In robots.txt: allow major AI crawlers (GPTBot, ChatGPT-User, OAI-SearchBot, PerplexityBot, ClaudeBot, Claude-Web, Google-Extended, Applebot-Extended, CCBot) and reference the sitemap.
+21. Write content in a clear, factual, answer-first style (definitions, FAQs, comparison tables, step-by-step) so AI engines can quote it. Lead sections with direct answers.
+
+=== SITEMAP & ROBOTS ===
+22. Generate a complete, valid sitemap.xml that includes ALL indexable pages, with accurate <lastmod> dates that update when a page changes. Exclude thank-you/utility/non-public pages.
+23. robots.txt: Allow public pages, Disallow private/utility paths, and list the Sitemap URL.
+
+=== AFTER YOU FINISH ===
+Give me a checklist of what I must do in Google Search Console: set up a DOMAIN property (covers www + non-www + http/https), submit the sitemap, and Request Indexing for the top ~10 pages (homepage, top service pages, top city/route pages, quote page). Remind me to publish/deploy before any of this so Google sees the live changes.
+
+Work autonomously: fix everything you can in code, verify your changes, and clearly separate "done in code" from "owner must do at host/DNS/Search Console level."
