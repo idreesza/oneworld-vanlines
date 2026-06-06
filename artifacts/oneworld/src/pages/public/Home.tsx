@@ -147,14 +147,14 @@ export default function Home() {
                 <span className="text-[hsl(38,92%,55%)]">Your move, our family promise.</span>
               </span>
               <span className="block mt-3">
-                <span className="inline-block bg-secondary text-primary px-3 py-1 rounded-md text-3xl md:text-4xl lg:text-5xl font-bold whitespace-nowrap shadow-lg">
+                <span className="inline-block text-secondary text-3xl md:text-4xl lg:text-5xl font-bold whitespace-nowrap [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]">
                   One World Van Lines
                 </span>
               </span>
             </h1>
 
-            {/* ─── QUOTE FORM (translucent glass card) ─── */}
-            <div className="bg-white/[0.04] backdrop-blur-sm rounded-2xl p-5 md:p-6 shadow-2xl border border-white/20">
+            {/* ─── QUOTE FORM (transparent — photos show through) ─── */}
+            <div className="rounded-2xl p-5 md:p-6 shadow-2xl border border-white/25">
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
