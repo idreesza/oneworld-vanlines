@@ -7,7 +7,7 @@ import { ArrowRight, CheckCircle2, Shield, Star, Award, MapPin, Phone, Clock, Tr
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import KineticGrid from "@/components/interactive-grid/KineticGrid";
-import HeroCardDeck from "@/components/HeroCardDeck";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import ShaderButton from "../../../framer/shader-button";
 import BlindsTextReveal from "../../../framer/blinds-text-reveal";
 import "../../../framer/styles.css";
@@ -114,8 +114,16 @@ export default function Home() {
         canonical="/"
       />
       {/* ─── HERO ─────────────────────────────────────────────── */}
-      <section className="bg-background overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <section className="relative bg-primary text-primary-foreground overflow-hidden">
+        {/* Cinematic gallery slideshow */}
+        <HeroBackdrop />
+        {/* Contrast overlays for readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-primary/20" />
+        {/* Mouse-reactive kinetic grid */}
+        <KineticGrid baseOpacity={0.1} gridSize={56} radius={240} dotSize={1.6} />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
           {/* LEFT — headline + form */}
           <motion.div
@@ -125,31 +133,32 @@ export default function Home() {
             className="order-2 lg:order-1"
           >
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-primary/8 text-primary text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full mb-6">
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full mb-6 border border-white/15">
               <MapPin className="w-3.5 h-3.5 shrink-0" />
               Carrollton, TX · DFW &amp; Austin Since 2013
             </div>
 
             {/* Headline */}
-            <h1 className="font-serif leading-tight mb-5">
-              <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-foreground">
+            <h1 className="font-serif leading-tight mb-6 drop-shadow-lg">
+              <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-white">
                 Texas family owned.
               </span>
               <span className="block text-4xl md:text-5xl lg:text-6xl font-bold mt-1">
-                <span className="text-[hsl(38,92%,50%)]">There's only one</span>
+                <span className="text-[hsl(38,92%,55%)]">There's only one</span>
               </span>
-              <span className="block mt-1">
-                <span className="inline-block bg-primary text-primary-foreground px-3 py-1 rounded-md text-3xl md:text-4xl lg:text-5xl font-bold whitespace-nowrap">
+              <span className="block mt-2">
+                <span className="inline-block bg-secondary text-primary px-3 py-1 rounded-md text-3xl md:text-4xl lg:text-5xl font-bold whitespace-nowrap shadow-lg">
                   One World Van Lines
                 </span>
               </span>
-              <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-1">
+              <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-white mt-2">
                 in DFW.
               </span>
             </h1>
 
-            {/* ─── QUOTE FORM ─── */}
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
+            {/* ─── QUOTE FORM (glass card) ─── */}
+            <div className="bg-white/92 backdrop-blur-lg rounded-2xl p-5 md:p-6 shadow-2xl border border-white/40">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 text-foreground">
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-sm font-medium text-foreground mb-1.5">
@@ -219,16 +228,17 @@ export default function Home() {
                   <a href="tel:6606677770" className="text-primary font-medium hover:underline">(660) 667-7770</a>
                 </p>
               </form>
+            </div>
 
             {/* Review Badges */}
-            <div className="mt-6 pt-6 border-t border-border flex flex-wrap items-center gap-x-5 gap-y-3">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
               <div className="flex items-center gap-1.5">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                 ))}
-                <span className="text-sm font-semibold text-foreground ml-1">Based on 4.9★ reviews on</span>
+                <span className="text-sm font-semibold text-white ml-1 drop-shadow">Based on 4.9★ reviews on</span>
               </div>
-              <div className="flex items-center gap-4 flex-wrap">
+              <div className="flex items-center gap-3 flex-wrap bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1.5 shadow">
                 <span className="font-bold text-[#4285F4] tracking-tight text-sm">
                   G<span className="text-[#EA4335]">o</span><span className="text-[#FBBC05]">o</span><span className="text-[#4285F4]">g</span><span className="text-[#34A853]">l</span><span className="text-[#EA4335]">e</span>
                 </span>
@@ -239,28 +249,24 @@ export default function Home() {
             </div>
           </motion.div>
 
-          {/* RIGHT — shuffling card deck */}
+          {/* RIGHT — floating trust badge over the cinematic image */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="order-1 lg:order-2 relative flex items-center justify-center"
+            className="order-1 lg:order-2 relative hidden lg:flex items-end justify-end min-h-[440px]"
           >
-            <div className="relative w-full max-w-lg mx-auto">
-              <HeroCardDeck />
-              {/* Overlay badge */}
-              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 flex items-center gap-3 shadow-lg z-20">
-                <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center shrink-0">
-                  <Truck className="w-5 h-5 text-primary-foreground" />
-                </div>
-                <div>
-                  <p className="font-bold text-sm text-foreground">Licensed · Bonded · Insured</p>
-                  <p className="text-xs text-muted-foreground">TX Licensed Moving Company</p>
-                </div>
-                <div className="ml-auto text-right">
-                  <p className="font-bold text-primary text-sm">4.9 ★</p>
-                  <p className="text-xs text-muted-foreground">15+ years experience</p>
-                </div>
+            <div className="bg-white/95 backdrop-blur-sm rounded-xl p-3 flex items-center gap-3 shadow-2xl w-full max-w-sm">
+              <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center shrink-0">
+                <Truck className="w-5 h-5 text-primary-foreground" />
+              </div>
+              <div>
+                <p className="font-bold text-sm text-foreground">Licensed · Bonded · Insured</p>
+                <p className="text-xs text-muted-foreground">TX Licensed Moving Company</p>
+              </div>
+              <div className="ml-auto text-right">
+                <p className="font-bold text-primary text-sm">4.9 ★</p>
+                <p className="text-xs text-muted-foreground">15+ years experience</p>
               </div>
             </div>
           </motion.div>
