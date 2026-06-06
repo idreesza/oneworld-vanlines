@@ -119,7 +119,7 @@ export default function Services() {
                     <h3 className="font-serif font-bold text-lg mb-2 group-hover:text-primary transition-colors">{service.title}</h3>
                     <p className="text-muted-foreground text-sm leading-relaxed flex-1">{service.desc}</p>
                     <div className="flex items-center gap-1 text-primary text-sm font-medium mt-4">
-                      Learn more <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      Explore Residential Moving <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
                 </div>
@@ -167,7 +167,7 @@ export default function Services() {
                   <h3 className="font-serif font-bold text-lg mb-2 group-hover:text-primary transition-colors">{specialtyService.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed flex-1">{specialtyService.desc}</p>
                   <div className="flex items-center gap-1 text-primary text-sm font-medium mt-4">
-                    Learn more <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    Explore Commercial Moving <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
               </div>
