@@ -141,23 +141,20 @@ export default function Home() {
             {/* Headline */}
             <h1 className="font-serif leading-tight mb-6 drop-shadow-lg">
               <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-white">
-                Texas family owned.
+                A Texas family tradition.
               </span>
-              <span className="block text-4xl md:text-5xl lg:text-6xl font-bold mt-1">
-                <span className="text-[hsl(38,92%,55%)]">There's only one</span>
+              <span className="block text-3xl md:text-4xl lg:text-5xl font-bold mt-2">
+                <span className="text-[hsl(38,92%,55%)]">Your move, our family promise.</span>
               </span>
-              <span className="block mt-2">
+              <span className="block mt-3">
                 <span className="inline-block bg-secondary text-primary px-3 py-1 rounded-md text-3xl md:text-4xl lg:text-5xl font-bold whitespace-nowrap shadow-lg">
                   One World Van Lines
                 </span>
               </span>
-              <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-white mt-2">
-                in DFW.
-              </span>
             </h1>
 
             {/* ─── QUOTE FORM (translucent glass card) ─── */}
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5 md:p-6 shadow-2xl border border-white/25">
+            <div className="bg-white/[0.04] backdrop-blur-sm rounded-2xl p-5 md:p-6 shadow-2xl border border-white/20">
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
