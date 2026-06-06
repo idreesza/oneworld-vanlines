@@ -114,7 +114,7 @@ export default function Home() {
         canonical="/"
       />
       {/* ─── HERO ─────────────────────────────────────────────── */}
-      <section className="relative bg-primary text-primary-foreground overflow-hidden">
+      <section className="relative -mt-28 min-h-[100dvh] bg-primary text-primary-foreground overflow-hidden">
         {/* Cinematic gallery slideshow */}
         <HeroBackdrop />
         {/* Contrast overlays for readability */}
