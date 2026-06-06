@@ -156,18 +156,18 @@ export default function Home() {
               </span>
             </h1>
 
-            {/* ─── QUOTE FORM (glass card) ─── */}
-            <div className="bg-white/92 backdrop-blur-lg rounded-2xl p-5 md:p-6 shadow-2xl border border-white/40">
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 text-foreground">
+            {/* ─── QUOTE FORM (translucent glass card) ─── */}
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5 md:p-6 shadow-2xl border border-white/25">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-1.5">
-                      Moving out address <span className="text-red-500">*</span>
+                    <label className="block text-sm font-medium text-white mb-1.5">
+                      Moving out address <span className="text-secondary">*</span>
                     </label>
                     <div className="relative">
-                      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70 pointer-events-none" />
                       <Input
-                        className="pl-9 h-12 border-border focus:border-primary"
+                        className="pl-9 h-12 bg-white/20 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:bg-white/25"
                         placeholder="City or zip code"
                         {...form.register("moveFromAddress")}
                       />
@@ -177,13 +177,13 @@ export default function Home() {
                     )}
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-1.5">
-                      Moving in address <span className="text-red-500">*</span>
+                    <label className="block text-sm font-medium text-white mb-1.5">
+                      Moving in address <span className="text-secondary">*</span>
                     </label>
                     <div className="relative">
-                      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70 pointer-events-none" />
                       <Input
-                        className="pl-9 h-12 border-border focus:border-primary"
+                        className="pl-9 h-12 bg-white/20 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:bg-white/25"
                         placeholder="City or zip code"
                         {...form.register("moveToAddress")}
                       />
@@ -194,13 +194,13 @@ export default function Home() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-1.5">
-                    Your phone number <span className="text-red-500">*</span>
+                  <label className="block text-sm font-medium text-white mb-1.5">
+                    Your phone number <span className="text-secondary">*</span>
                   </label>
                   <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70 pointer-events-none" />
                     <Input
-                      className="pl-9 h-12 border-border focus:border-primary"
+                      className="pl-9 h-12 bg-white/20 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:bg-white/25"
                       placeholder="(214) 555-0100"
                       type="tel"
                       {...form.register("phone")}
@@ -223,9 +223,9 @@ export default function Home() {
                     </span>
                   )}
                 </button>
-                <p className="text-xs text-muted-foreground text-center">
+                <p className="text-xs text-white/80 text-center">
                   No obligation · We respond within 1 hour · Or call{" "}
-                  <a href="tel:6606677770" className="text-primary font-medium hover:underline">(660) 667-7770</a>
+                  <a href="tel:6606677770" className="text-secondary font-medium hover:underline">(660) 667-7770</a>
                 </p>
               </form>
             </div>
