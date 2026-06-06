@@ -14,6 +14,7 @@ import "../../../framer/styles.css";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
+import { estimateDistance } from "@/lib/distance";
 
 const supportsWebGL = (() => {
   if (typeof document === "undefined") return false;
@@ -97,11 +98,15 @@ export default function Home() {
     defaultValues: { moveFromAddress: "", moveToAddress: "", phone: "" },
   });
 
+  const [distanceInfo, setDistanceInfo] = useState<{miles: number; category: string} | null>(null);
+
   function onSubmit(values: z.infer<typeof heroSchema>) {
+    const dist = estimateDistance(values.moveFromAddress, values.moveToAddress);
     const qs = new URLSearchParams({
       from: values.moveFromAddress,
       to: values.moveToAddress,
       phone: values.phone,
+      ...(dist ? { dist: dist.miles.toString(), zone: dist.category } : {}),
     }).toString();
     navigate(`/calculator?${qs}`);
   }
@@ -167,6 +172,14 @@ export default function Home() {
                         className="pl-9 h-12 bg-white/20 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:bg-white/25"
                         placeholder="City or zip code"
                         {...form.register("moveFromAddress")}
+                        onBlur={() => {
+                          const from = form.getValues("moveFromAddress");
+                          const to = form.getValues("moveToAddress");
+                          if (from && to) {
+                            const d = estimateDistance(from, to);
+                            setDistanceInfo(d);
+                          }
+                        }}
                       />
                     </div>
                     {form.formState.errors.moveFromAddress && (
@@ -183,6 +196,14 @@ export default function Home() {
                         className="pl-9 h-12 bg-white/20 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:bg-white/25"
                         placeholder="City or zip code"
                         {...form.register("moveToAddress")}
+                        onBlur={() => {
+                          const from = form.getValues("moveFromAddress");
+                          const to = form.getValues("moveToAddress");
+                          if (from && to) {
+                            const d = estimateDistance(from, to);
+                            setDistanceInfo(d);
+                          }
+                        }}
                       />
                     </div>
                     {form.formState.errors.moveToAddress && (
@@ -207,6 +228,16 @@ export default function Home() {
                     <p className="text-xs text-red-500 mt-1">{form.formState.errors.phone.message}</p>
                   )}
                 </div>
+
+                {/* Live distance estimate */}
+                <div className="min-h-[1.25rem]">
+                  {distanceInfo && (
+                    <p className="text-xs text-secondary text-center font-medium animate-pulse">
+                      Estimated distance: ~{distanceInfo.miles} miles ({distanceInfo.category.replace("_", " ")})
+                    </p>
+                  )}
+                </div>
+
                 <button
                   type="submit"
                   aria-label="Get your quote"
@@ -220,10 +251,12 @@ export default function Home() {
                     </span>
                   )}
                 </button>
-                <p className="text-xs text-white/80 text-center">
-                  No obligation · We respond within 1 hour · Or call{" "}
-                  <a href="tel:6606677770" className="text-secondary font-medium hover:underline">(660) 667-7770</a>
-                </p>
+                <div className="pt-2">
+                  <p className="text-xs text-white/80 text-center">
+                    No obligation · We respond within 1 hour · Or call{" "}
+                    <a href="tel:6606677770" className="text-secondary font-medium hover:underline">(660) 667-7770</a>
+                  </p>
+                </div>
               </form>
             </div>
 
@@ -244,16 +277,9 @@ export default function Home() {
                 <span className="font-bold text-[#FF6D2D] text-sm">Angi</span>
               </div>
             </div>
-          </motion.div>
 
-          {/* RIGHT — floating trust badge over the cinematic image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="order-1 lg:order-2 relative hidden lg:flex items-end justify-end min-h-[440px]"
-          >
-            <div className="bg-white/95 backdrop-blur-sm rounded-xl p-3 flex items-center gap-3 shadow-2xl w-full max-w-sm">
+            {/* Trust badge — moved under review badges */}
+            <div className="mt-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 flex items-center gap-3 shadow-2xl w-full max-w-sm">
               <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center shrink-0">
                 <Truck className="w-5 h-5 text-primary-foreground" />
               </div>
@@ -267,6 +293,9 @@ export default function Home() {
               </div>
             </div>
           </motion.div>
+
+          {/* RIGHT — empty spacer to keep grid balanced */}
+          <div className="order-1 lg:order-2 hidden lg:block" />
 
         </div>
       </section>

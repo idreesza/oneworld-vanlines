@@ -786,7 +786,11 @@ export default function Calculator() {
   // Quick mode state
   const [quickBR, setQuickBR] = useState(2);
   const [quickBoxes, setQuickBoxes] = useState(30);
-  const [quickDist, setQuickDist] = useState("local");
+  const [quickDist, setQuickDist] = useState(() => {
+    const zone = params.get("zone");
+    if (zone === "local" || zone === "mid_range" || zone === "long_distance") return zone;
+    return "local";
+  });
   const [quickCrew, setQuickCrew] = useState(2);
   const [quickLdBand, setQuickLdBand] = useState(LONG_DIST_BANDS[0].id);
   const [quickAccessType, setQuickAccessType] = useState<AccessType>("none");
@@ -796,7 +800,11 @@ export default function Calculator() {
   // Detailed mode state
   const [detailBR, setDetailBR] = useState(2);
   const [detailBoxes, setDetailBoxes] = useState(30);
-  const [detailDist, setDetailDist] = useState("local");
+  const [detailDist, setDetailDist] = useState(() => {
+    const zone = params.get("zone");
+    if (zone === "local" || zone === "mid_range" || zone === "long_distance") return zone;
+    return "local";
+  });
   const [detailLdBand, setDetailLdBand] = useState(LONG_DIST_BANDS[0].id);
   const [detailAccessType, setDetailAccessType] = useState<AccessType>("none");
   const [detailAccessQty, setDetailAccessQty] = useState(1);
@@ -1142,24 +1150,6 @@ export default function Calculator() {
                     <p className="text-xs text-muted-foreground mt-2">+15% fuel surcharge included in estimate above</p>
                   </div>
                   )}
-
-                  {/* Box count */}
-                  <div>
-                    <h3 className="text-lg font-serif font-bold mb-1">Estimated number of boxes</h3>
-                    <p className="text-sm text-muted-foreground mb-3">Auto-calculated from your bedroom count. Adjust if you know more or less.</p>
-                    <div className="flex items-center gap-4">
-                      <button type="button" onClick={() => setQuickBoxes(q => Math.max(0, q - 5))}
-                        className="w-10 h-10 rounded-full border-2 border-border flex items-center justify-center font-bold text-lg hover:bg-muted transition-colors">−</button>
-                      <div className="flex-1 text-center">
-                        <input type="number" min="0" max="500" value={quickBoxes}
-                          onChange={e => setQuickBoxes(Math.max(0, parseInt(e.target.value) || 0))}
-                          className="w-24 text-center text-3xl font-serif font-bold border-0 border-b-2 border-primary focus:outline-none bg-transparent" />
-                        <div className="text-xs text-muted-foreground mt-1">boxes (≈ {(quickBoxes * 1.5).toFixed(0)} cu ft)</div>
-                      </div>
-                      <button type="button" onClick={() => setQuickBoxes(q => q + 5)}
-                        className="w-10 h-10 rounded-full border-2 border-primary bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg hover:bg-primary/90 transition-colors">+</button>
-                    </div>
-                  </div>
 
                   {/* Add-ons */}
                   <div>
