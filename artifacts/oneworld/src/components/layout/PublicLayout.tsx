@@ -1,12 +1,28 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { UserButton, useUser } from "@clerk/react";
 import { MessageCircle, Phone, ArrowRight, Clock, Facebook, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   const { isSignedIn } = useUser();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+
+  // Transparent header only over the dark homepage hero; solid once scrolled
+  // or on any other (light-background) page so nav stays readable.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const transparent = location === "/" && !scrolled;
+  const navItemClass = transparent
+    ? "px-4 py-2 rounded-full text-sm font-medium text-white border border-white/30 hover:bg-white/15 transition-colors"
+    : "px-4 py-2 rounded-full text-sm font-medium text-muted-foreground border border-border hover:text-primary hover:bg-muted transition-colors";
 
   const navLinks = [
     { label: "Home", href: "/" },
@@ -41,29 +57,29 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       </div>
 
       {/* Navigation */}
-      <header className="sticky top-0 z-50 bg-background/97 backdrop-blur-md border-b border-border shadow-sm">
+      <header className={`sticky top-0 z-50 transition-colors duration-300 ${transparent ? "bg-transparent border-b border-white/10" : "bg-background border-b border-border shadow-sm"}`}>
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-20">
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <div className="h-14 w-14 rounded-full overflow-hidden shadow-sm shrink-0">
               <img src="/logo.jpg" alt="OneWorld Van Lines" className="h-full w-full object-cover scale-125 group-hover:opacity-90 transition-opacity" />
             </div>
-            <div className="flex flex-col leading-tight">
+            <div className={`flex flex-col leading-tight ${transparent ? "text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]" : ""}`}>
               <span className="font-serif font-bold text-xl tracking-tight">One World</span>
               <span className="font-serif font-bold text-xl tracking-tight">Van Lines</span>
             </div>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-5 shrink-0">
-            <Link href="/" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Home</Link>
-            <Link href="/calculator" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Calculator</Link>
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <Link href="/" className={navItemClass}>Home</Link>
+            <Link href="/calculator" className={navItemClass}>Calculator</Link>
 
             {/* More dropdown */}
             <div className="relative group">
-              <button className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 py-2">
+              <button className={`${navItemClass} inline-flex items-center gap-1`}>
                 More <svg className="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
               </button>
               <div className="absolute left-0 top-full pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <div className="bg-white/95 backdrop-blur-lg border border-border rounded-xl shadow-xl p-2 min-w-[200px]">
+                <div className="bg-white border border-border rounded-xl shadow-xl p-2 min-w-[200px]">
                   <Link href="/services" className="block px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors">Services</Link>
                   <Link href="/about" className="block px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors">About Us</Link>
                   <Link href="/areas" className="block px-3 py-2 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-muted/50 rounded-lg transition-colors">Areas</Link>
@@ -74,7 +90,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
               </div>
             </div>
 
-            <a href="tel:6606677770" className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+            <a href="tel:6606677770" className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${transparent ? "text-white hover:text-secondary" : "text-muted-foreground hover:text-primary"}`}>
               <Phone className="w-4 h-4" /> (660) 667-7770
             </a>
             {isSignedIn && <UserButton />}
@@ -84,7 +100,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           </div>
 
           {/* Mobile hamburger */}
-          <button className="lg:hidden p-2 text-foreground" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Menu">
+          <button className={`lg:hidden p-2 ${transparent ? "text-white" : "text-foreground"}`} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} aria-label="Menu">
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
