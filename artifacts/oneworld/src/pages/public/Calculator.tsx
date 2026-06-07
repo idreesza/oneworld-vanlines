@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -792,10 +792,29 @@ export default function Calculator() {
     return "local";
   });
   const [quickCrew, setQuickCrew] = useState(2);
-  const [quickLdBand, setQuickLdBand] = useState(LONG_DIST_BANDS[0].id);
+  const [quickLdBand, setQuickLdBand] = useState(() => {
+    const miles = parseInt(params.get("dist") ?? "0", 10);
+    if (params.get("zone") === "long_distance" && miles > 0) {
+      if (miles >= 1300) return "ld_1300plus";
+      if (miles >= 1000) return "ld_1000_1300";
+      if (miles >= 500) return "ld_500_1000";
+      return "ld_300_500";
+    }
+    return LONG_DIST_BANDS[0].id;
+  });
   const [quickAccessType, setQuickAccessType] = useState<AccessType>("none");
   const [quickAccessQty, setQuickAccessQty] = useState(1);
   const [quickElevatorDedicated, setQuickElevatorDedicated] = useState(true);
+
+  // Detect if zone came pre-selected from homepage
+  const zonePreselected = useMemo(() => {
+    const zone = params.get("zone");
+    return zone === "local" || zone === "mid_range" || zone === "long_distance";
+  }, [params]);
+
+  // Auto-scroll ref for contact section
+  const contactRef = useRef<HTMLDivElement>(null);
+  const hasAutoScrolled = useRef(false);
 
   // Detailed mode state
   const [detailBR, setDetailBR] = useState(2);
@@ -829,6 +848,17 @@ export default function Calculator() {
     const d = BEDROOM_DATA.find(b => b.bedrooms === detailBR);
     if (d) setDetailBoxes(d.avgBoxes);
   }, [detailBR]);
+
+  // Auto-scroll to contact when zone is pre-selected from homepage
+  useEffect(() => {
+    const zone = params.get("zone");
+    if (zone && contactRef.current && !hasAutoScrolled.current) {
+      hasAutoScrolled.current = true;
+      setTimeout(() => {
+        contactRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 400);
+    }
+  }, [params]);
 
   const quickStairs = quickAccessType === "none" ? 0
     : quickAccessType === "elevator" ? (quickElevatorDedicated ? 0 : 1)
@@ -1075,7 +1105,7 @@ export default function Calculator() {
                     <p className="text-sm text-muted-foreground mb-4">We'll show the average cubic footage for your home type.</p>
                     <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                       {BEDROOM_DATA.map(d => (
-                        <button key={d.bedrooms} type="button" onClick={() => setQuickBR(d.bedrooms)}
+                        <button key={d.bedrooms} type="button" onClick={() => { setQuickBR(d.bedrooms); setTimeout(() => contactRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 250); }}
                           className={`p-3 rounded-xl border-2 text-center transition-all ${quickBR === d.bedrooms ? "border-primary bg-primary/5 shadow-sm" : "border-border hover:border-primary/30"}`}>
                           <div className="text-xl mb-1">{d.emoji}</div>
                           <div className="text-xs font-bold leading-tight">{d.label}</div>
@@ -1087,14 +1117,16 @@ export default function Calculator() {
                     </div>
                   </div>
 
-                  {/* Distance */}
+                  {/* Distance — only show when not pre-selected from homepage */}
+                  {!zonePreselected && (
                   <div>
                     <h3 className="text-lg font-serif font-bold mb-4">How far are you moving?</h3>
                     <DistanceSelector value={quickDist} onChange={setQuickDist} />
                   </div>
+                  )}
 
-                  {/* Crew Selector — local/mid-range only */}
-                  {quickDist !== "long_distance" && (
+                  {/* Crew Selector — local/mid-range only (hidden when zone pre-selected) */}
+                  {quickDist !== "long_distance" && !zonePreselected && (
                   <div>
                     <h3 className="text-lg font-serif font-bold mb-1">Choose your crew size</h3>
                     <p className="text-sm text-muted-foreground mb-4">All crew sizes work the same estimated hours — more crew means more hands on the job. Choose based on your budget.</p>
@@ -1104,7 +1136,7 @@ export default function Calculator() {
                         const isSelected = quickCrew === crew.men;
                         const rateLabel = `$${crew.rate}/hr`;
                         return (
-                          <button key={crew.men} type="button" onClick={() => setQuickCrew(crew.men)}
+                          <button key={crew.men} type="button" onClick={() => { setQuickCrew(crew.men); setTimeout(() => contactRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 250); }}
                             className={`p-4 rounded-xl border-2 text-left transition-all ${isSelected ? "border-primary bg-primary/5 shadow-md" : "border-border hover:border-primary/40"}`}>
                             <div className="flex items-center gap-2 mb-2">
                               <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${isSelected ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
@@ -1127,8 +1159,8 @@ export default function Calculator() {
                   </div>
                   )}
 
-                  {/* Long Distance Band Selector */}
-                  {quickDist === "long_distance" && (
+                  {/* Long Distance Band Selector (hidden when zone pre-selected) */}
+                  {quickDist === "long_distance" && !zonePreselected && (
                   <div>
                     <h3 className="text-lg font-serif font-bold mb-1">How far are you moving?</h3>
                     <p className="text-sm text-muted-foreground mb-4">Select your distance range for accurate per-cubic-foot pricing.</p>
@@ -1137,7 +1169,7 @@ export default function Calculator() {
                         const bandCalc = calcLongDist(quickBRData.avgCuft + quickBoxes * BOX_CUFT, band, hasPacking, hasUnpacking, quickStairs);
                         const isSelected = quickLdBand === band.id;
                         return (
-                          <button key={band.id} type="button" onClick={() => setQuickLdBand(band.id)}
+                          <button key={band.id} type="button" onClick={() => { setQuickLdBand(band.id); setTimeout(() => contactRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 250); }}
                             className={`p-4 rounded-xl border-2 text-left transition-all ${isSelected ? "border-primary bg-primary/5 shadow-md" : "border-border hover:border-primary/40"}`}>
                             <div className="font-bold text-sm">{band.label}</div>
                             <div className="text-primary font-serif text-lg font-bold mt-1">${band.rateLo.toFixed(2)}–${band.rateHi.toFixed(2)}<span className="text-xs font-normal text-muted-foreground">/cu ft</span></div>
@@ -1152,7 +1184,7 @@ export default function Calculator() {
                   )}
 
                   {/* Contact */}
-                  <div>
+                  <div ref={contactRef}>
                     <h3 className="text-lg font-serif font-bold mb-4">Your Contact Info</h3>
                     <p className="text-sm text-muted-foreground mb-4">We'll send your full estimate and have a coordinator call you within 1 hour.</p>
                     <ContactStep onSubmit={v => handleSubmit(v, true)} isPending={createEstimate.isPending || createLead.isPending} defaults={{ phone: prefillPhone, moveFromZip: prefillFrom, moveToZip: prefillTo }} />
