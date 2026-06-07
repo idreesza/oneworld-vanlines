@@ -38,6 +38,19 @@ const dfwCities: City[] = [
   { name: "Addison", slug: "addison" },
 ];
 
+const houstonCities: City[] = [
+  { name: "Houston", slug: "houston" },
+  { name: "The Woodlands", slug: "the-woodlands" },
+  { name: "Katy", slug: "katy" },
+  { name: "Sugar Land", slug: "sugar-land" },
+  { name: "Cypress", slug: "cypress" },
+  { name: "Pearland", slug: "pearland" },
+  { name: "Spring", slug: "spring" },
+  { name: "Conroe", slug: "conroe" },
+  { name: "Tomball", slug: "tomball" },
+  { name: "League City", slug: "league-city" },
+];
+
 const austinCities: City[] = [
   { name: "Austin", slug: "austin" },
   { name: "Round Rock", slug: "round-rock" },
@@ -64,14 +77,20 @@ const featuredCities = [
   { name: "McKinney", slug: "mckinney", desc: "Trusted mover for McKinney's booming residential community since day one." },
   { name: "Irving", slug: "irving", desc: "Commercial and residential moves throughout Las Colinas and all of Irving." },
   { name: "Austin", slug: "austin", desc: "Full Greater Austin service — local and as a long-distance destination from DFW." },
+  { name: "Houston", slug: "houston", desc: "The Energy City — full Houston Metroplex coverage from downtown to The Woodlands and beyond." },
+  { name: "The Woodlands", slug: "the-woodlands", desc: "Master-planned community experts — we know every village and HOA requirement." },
+  { name: "Katy", slug: "katy", desc: "Cinco Ranch, Seven Meadows, and beyond — Katy families trust our crews." },
+  { name: "Sugar Land", slug: "sugar-land", desc: "First Colony to Riverstone — we move Sugar Land families with care." },
+  { name: "Cypress", slug: "cypress", desc: "Bridgeland, Towne Lake, and the whole northwest corridor — Cypress is our specialty." },
+  { name: "Pearland", slug: "pearland", desc: "From Shadow Creek Ranch to the Medical Center corridor — Pearland moves made easy." },
 ];
 
 export default function Areas() {
   return (
     <PublicLayout>
       <SeoHead
-        title="Service Areas | DFW & Greater Austin Movers | One World Van Lines"
-        description="One World Van Lines serves the entire DFW metroplex and Greater Austin — Dallas, Plano, Frisco, Fort Worth, Arlington, Round Rock, Cedar Park and more. Find your city and get a free moving quote."
+        title="Service Areas | DFW, Houston & Greater Austin Movers | One World Van Lines"
+        description="One World Van Lines serves the entire DFW metroplex, Houston Metroplex, and Greater Austin — Dallas, Houston, Plano, Frisco, Fort Worth, Arlington, The Woodlands, Katy, Round Rock, Cedar Park and more. Find your city and get a free moving quote."
         canonical="/areas"
       />
       <section className="bg-primary text-primary-foreground py-20 px-4">
@@ -79,7 +98,7 @@ export default function Areas() {
           <p className="text-sm font-medium uppercase tracking-widest text-secondary mb-4">Where We Operate</p>
           <h1 className="text-5xl font-serif font-bold mb-4">Service Areas</h1>
           <p className="text-primary-foreground/70 text-xl max-w-2xl mx-auto">
-            Headquartered in Carrollton, TX — serving every corner of the DFW Metroplex and Greater Austin with licensed, insured crews.
+            Headquartered in Carrollton, TX — serving every corner of the DFW Metroplex, Houston Metroplex, and Greater Austin with licensed, insured crews.
           </p>
         </div>
       </section>
@@ -95,7 +114,7 @@ export default function Areas() {
               <h2 className="text-2xl font-serif font-bold">Carrollton, TX — Our Home Base</h2>
               <span className="bg-primary text-primary-foreground text-xs font-bold px-2 py-0.5 rounded">HQ</span>
             </div>
-            <p className="text-muted-foreground">OneWorld Van Lines is based in Carrollton, TX 75006. Our office, trucks, and crew all operate from here. We know DFW and Greater Austin like home — because it is.</p>
+            <p className="text-muted-foreground">OneWorld Van Lines is based in Carrollton, TX 75006. Our office, trucks, and crew all operate from here. We know DFW, Houston, and Greater Austin like home — because it is.</p>
           </div>
           <Link href="/locations/carrollton" className="ml-auto shrink-0">
             <button className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground rounded font-semibold hover:bg-primary/90 transition-colors whitespace-nowrap">
@@ -130,6 +149,7 @@ export default function Areas() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
           {[
             { area: "Dallas / Fort Worth Metroplex", cities: dfwCities, color: "bg-blue-50 border-blue-100" },
+            { area: "Houston Metroplex", cities: houstonCities, color: "bg-emerald-50 border-emerald-100" },
             { area: "Greater Austin", cities: austinCities, color: "bg-amber-50 border-amber-100" },
           ].map(({ area, cities, color }) => (
             <div key={area} className={`rounded-xl border ${color} p-8`}>
