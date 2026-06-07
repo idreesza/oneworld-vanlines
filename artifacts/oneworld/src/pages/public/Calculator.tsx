@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import MoveDatePicker from "@/components/ui/MoveDatePicker";
 import { useSearch } from "wouter";
+import { estimateDistance } from "@/lib/distance";
 
 // ─── BEDROOM PRESETS ──────────────────────────────────────────────────────────
 const BEDROOM_DATA = [
@@ -1096,6 +1097,25 @@ export default function Calculator() {
                 <div className="w-2 h-2 bg-muted rounded-full" />
                 <span className="text-sm font-medium text-primary">Quick Estimate</span>
               </div>
+
+              {/* Distance display from homepage */}
+              {(() => {
+                const dist = estimateDistance(prefillFrom, prefillTo);
+                if (!dist) return null;
+                return (
+                  <div className="mb-6 bg-primary/5 border-2 border-primary/20 rounded-xl p-4 flex items-center gap-3">
+                    <MapPin className="w-5 h-5 text-primary shrink-0" />
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-foreground">
+                        {prefillFrom} <span className="text-muted-foreground mx-1">→</span> {prefillTo}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        Estimated distance: <span className="font-bold text-primary">~{dist.miles.toLocaleString()} miles</span> <span className="capitalize">({dist.category.replace("_", " ")})</span>
+                      </p>
+                    </div>
+                  </div>
+                );
+              })()}
 
               <div className="grid lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 space-y-8">

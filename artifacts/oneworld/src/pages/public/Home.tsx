@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { Link, useLocation } from "wouter";
@@ -100,6 +100,19 @@ export default function Home() {
 
   const [distanceInfo, setDistanceInfo] = useState<{miles: number; category: string} | null>(null);
 
+  // Auto-calculate distance whenever both fields have values
+  useEffect(() => {
+    const subscription = form.watch((values) => {
+      const from = values.moveFromAddress;
+      const to = values.moveToAddress;
+      if (from && to && from.length >= 3 && to.length >= 3) {
+        const d = estimateDistance(from, to);
+        setDistanceInfo(d);
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [form]);
+
   function onSubmit(values: z.infer<typeof heroSchema>) {
     const dist = estimateDistance(values.moveFromAddress, values.moveToAddress);
     const qs = new URLSearchParams({
@@ -172,14 +185,6 @@ export default function Home() {
                         className="pl-9 h-12 bg-white/20 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:bg-white/25"
                         placeholder="City or zip code"
                         {...form.register("moveFromAddress")}
-                        onBlur={() => {
-                          const from = form.getValues("moveFromAddress");
-                          const to = form.getValues("moveToAddress");
-                          if (from && to) {
-                            const d = estimateDistance(from, to);
-                            setDistanceInfo(d);
-                          }
-                        }}
                       />
                     </div>
                     {form.formState.errors.moveFromAddress && (
@@ -196,14 +201,6 @@ export default function Home() {
                         className="pl-9 h-12 bg-white/20 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:bg-white/25"
                         placeholder="City or zip code"
                         {...form.register("moveToAddress")}
-                        onBlur={() => {
-                          const from = form.getValues("moveFromAddress");
-                          const to = form.getValues("moveToAddress");
-                          if (from && to) {
-                            const d = estimateDistance(from, to);
-                            setDistanceInfo(d);
-                          }
-                        }}
                       />
                     </div>
                     {form.formState.errors.moveToAddress && (
@@ -230,11 +227,14 @@ export default function Home() {
                 </div>
 
                 {/* Live distance estimate */}
-                <div className="min-h-[1.25rem]">
+                <div className="min-h-[2.5rem]">
                   {distanceInfo && (
-                    <p className="text-xs text-secondary text-center font-medium animate-pulse">
-                      Estimated distance: ~{distanceInfo.miles} miles ({distanceInfo.category.replace("_", " ")})
-                    </p>
+                    <div className="bg-amber-500 border-2 border-amber-400 rounded-lg px-4 py-2 text-center animate-pulse">
+                      <p className="text-sm font-bold text-white">
+                        Estimated distance: ~{distanceInfo.miles.toLocaleString()} miles
+                        <span className="text-xs font-medium text-white ml-2 capitalize">({distanceInfo.category.replace("_", " ")})</span>
+                      </p>
+                    </div>
                   )}
                 </div>
 
