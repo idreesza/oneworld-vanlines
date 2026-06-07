@@ -792,6 +792,7 @@ export default function Calculator() {
     if (zone === "local" || zone === "mid_range" || zone === "long_distance") return zone;
     return "local";
   });
+
   const [quickCrew, setQuickCrew] = useState(2);
   const [quickLdBand, setQuickLdBand] = useState(() => {
     const miles = parseInt(params.get("dist") ?? "0", 10);
@@ -807,11 +808,23 @@ export default function Calculator() {
   const [quickAccessQty, setQuickAccessQty] = useState(1);
   const [quickElevatorDedicated, setQuickElevatorDedicated] = useState(true);
 
-  // Detect if zone came pre-selected from homepage
-  const zonePreselected = useMemo(() => {
+  // Auto-detect distance from prefill addresses if no zone param in URL
+  const detectedDist = useMemo(() => {
     const zone = params.get("zone");
-    return zone === "local" || zone === "mid_range" || zone === "long_distance";
-  }, [params]);
+    if (zone === "local" || zone === "mid_range" || zone === "long_distance") return zone;
+    const d = estimateDistance(prefillFrom, prefillTo);
+    if (d) return d.category;
+    return null;
+  }, [params, prefillFrom, prefillTo]);
+
+  const zonePreselected = useMemo(() => detectedDist !== null, [detectedDist]);
+
+  // Sync quickDist with auto-detected distance from prefill addresses
+  useEffect(() => {
+    if (detectedDist && detectedDist !== quickDist) {
+      setQuickDist(detectedDist);
+    }
+  }, [detectedDist]);
 
   // Auto-scroll ref for contact section
   const contactRef = useRef<HTMLDivElement>(null);
