@@ -1,0 +1,156 @@
+# Google Analytics 4 — Master Installation Prompt for Replit AI
+# Install GA4 tracking on all 4 websites in one session
+
+---
+
+# ============================================================
+# PROMPT START — PASTE EVERYTHING BELOW THIS LINE INTO REPLIT AI
+# ============================================================
+
+## YOUR TASK
+
+You are installing Google Analytics 4 tracking codes across 4 websites.
+For each website, find every HTML file and add the correct GA4 tracking
+snippet immediately after the opening <head> tag on every page.
+
+Do NOT add it more than once per page.
+Do NOT place it in the <body> — it must be in the <head>.
+Do NOT remove or modify any existing code — only add the GA4 snippet.
+
+---
+
+## THE 4 TRACKING CODES — ONE PER WEBSITE
+
+### WEBSITE 1: oneworldvanlines.net
+**Measurement ID:** G-YZEQ97R7V4
+**Add this snippet to every HTML page on oneworldvanlines.net:**
+
+```html
+<!-- Google Analytics 4 — One World Van Lines -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZEQ97R7V4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YZEQ97R7V4');
+</script>
+```
+
+---
+
+### WEBSITE 2: moving.art
+**Measurement ID:** [PASTE YOUR MOVING.ART G- CODE HERE]
+**Add this snippet to every HTML page on moving.art:**
+
+```html
+<!-- Google Analytics 4 — moving.art -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=PASTE-MOVING-ART-ID-HERE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'PASTE-MOVING-ART-ID-HERE');
+</script>
+```
+
+---
+
+### WEBSITE 3: titaniumgaragedoor.com
+**Measurement ID:** [PASTE YOUR TITANIUM GARAGE DOOR G- CODE HERE]
+**Add this snippet to every HTML page on titaniumgaragedoor.com:**
+
+```html
+<!-- Google Analytics 4 — Titanium Garage Door -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=PASTE-TITANIUM-ID-HERE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'PASTE-TITANIUM-ID-HERE');
+</script>
+```
+
+---
+
+### WEBSITE 4: purpleheartlimo.com
+**Measurement ID:** [PASTE YOUR PURPLE HEART LIMO G- CODE HERE]
+**Add this snippet to every HTML page on purpleheartlimo.com:**
+
+```html
+<!-- Google Analytics 4 — Purple Heart Limo -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=PASTE-PURPLE-HEART-ID-HERE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'PASTE-PURPLE-HEART-ID-HERE');
+</script>
+```
+
+---
+
+## INSTALLATION RULES
+
+1. If the site has a shared layout file, header component, or base template
+   (commonly named: layout.html, base.html, header.html, _layout.html,
+   template.html, index.html if used as a shell) — add the snippet ONCE
+   to that file only. It will automatically apply to every page.
+
+2. If there is NO shared layout file and each page is a standalone HTML
+   file — add the snippet to every individual HTML file's <head> section.
+
+3. The snippet must go immediately after the opening <head> tag — before
+   any other scripts, stylesheets, or meta tags. This ensures it loads first.
+
+4. After installing on each site, confirm by listing the files that were
+   modified so I can verify the installation is complete.
+
+5. Do NOT install a tracking code from one website onto a different website.
+   Each G- code is unique to its own domain.
+
+---
+
+## VERIFICATION STEP
+
+After installing on each site, output this confirmation for each one:
+
+```
+✓ SITE: [site name]
+  ID: [G- code]
+  Files updated: [list of files]
+  Location: immediately after <head> tag
+  Status: INSTALLED
+```
+
+---
+
+## BUILD COMMANDS — RUN IN THIS ORDER
+
+```
+"Install GA4 on oneworldvanlines.net"
+"Install GA4 on moving.art"
+"Install GA4 on titaniumgaragedoor.com"
+"Install GA4 on purpleheartlimo.com"
+"Confirm all 4 GA4 installations and list modified files"
+```
+
+# ============================================================
+# PROMPT END
+# ============================================================
+
+---
+
+## IMPORTANT — DO THIS FIRST
+
+Before running this prompt, go to analytics.google.com and create
+3 more GA4 properties (you already have the one for oneworldvanlines.net).
+
+For each new property follow the same steps:
+1. New property → enter site name and URL
+2. Business & Industrial (moving.art, One World) / Home & Garden (Titanium) / Autos & Vehicles (Purple Heart)
+3. Generate leads + Drive sales
+4. Web platform → enter URL → Create stream
+5. Copy the G-XXXXXXXXXX code
+6. Replace the placeholder text in this prompt with the real code
+
+Then paste the completed prompt into the correct Replit project for each site.
