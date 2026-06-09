@@ -75,6 +75,84 @@ export default function Services() {
         title="Moving Services in DFW & Austin | Residential, Commercial & Long-Distance | One World Van Lines"
         description="Full-service moving from One World Van Lines: residential, apartment, commercial, long-distance, packing, storage, piano & labor-only moving across DFW and Greater Austin. Free estimate — (660) 667-7770."
         canonical="/services"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "Service",
+              "name": "Residential Moving",
+              "description": "Full-service home moving across DFW and Austin. From studios to estates, we handle every detail with care and precision.",
+              "provider": {
+                "@type": "MovingCompany",
+                "name": "One World Van Lines",
+                "telephone": "+1-660-667-7770",
+                "url": "https://oneworldvanlines.net"
+              },
+              "areaServed": "Dallas, TX"
+            },
+            {
+              "@type": "Service",
+              "name": "Apartment Moving",
+              "description": "Expert apartment moves with elevator coordination, parking permits, and careful stairwell handling.",
+              "provider": {
+                "@type": "MovingCompany",
+                "name": "One World Van Lines",
+                "telephone": "+1-660-667-7770",
+                "url": "https://oneworldvanlines.net"
+              },
+              "areaServed": "Dallas, TX"
+            },
+            {
+              "@type": "Service",
+              "name": "Commercial Moving",
+              "description": "Office relocations and corporate moves with minimal downtime. After-hours options available.",
+              "provider": {
+                "@type": "MovingCompany",
+                "name": "One World Van Lines",
+                "telephone": "+1-660-667-7770",
+                "url": "https://oneworldvanlines.net"
+              },
+              "areaServed": "Dallas, TX"
+            },
+            {
+              "@type": "Service",
+              "name": "Long-Distance Moving",
+              "description": "Interstate and cross-country moves with full GPS tracking and dedicated trucks.",
+              "provider": {
+                "@type": "MovingCompany",
+                "name": "One World Van Lines",
+                "telephone": "+1-660-667-7770",
+                "url": "https://oneworldvanlines.net"
+              },
+              "areaServed": "Texas"
+            },
+            {
+              "@type": "Service",
+              "name": "Packing Services",
+              "description": "Professional packing and unpacking with premium materials. Full or partial service.",
+              "provider": {
+                "@type": "MovingCompany",
+                "name": "One World Van Lines",
+                "telephone": "+1-660-667-7770",
+                "url": "https://oneworldvanlines.net"
+              },
+              "areaServed": "Dallas, TX"
+            },
+            {
+              "@type": "Service",
+              "name": "Storage Solutions",
+              "description": "Secure, climate-controlled storage for short or long-term needs.",
+              "provider": {
+                "@type": "MovingCompany",
+                "name": "One World Van Lines",
+                "telephone": "+1-660-667-7770",
+                "url": "https://oneworldvanlines.net"
+              },
+              "areaServed": "Dallas, TX"
+            }
+          ]
+        }}
       />
       {/* Hero */}
       <div className="bg-primary text-primary-foreground py-20 px-4">

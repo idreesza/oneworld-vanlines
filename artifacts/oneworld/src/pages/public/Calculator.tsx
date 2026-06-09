@@ -1017,6 +1017,25 @@ export default function Calculator() {
         title="Moving Cost Calculator | Free Instant Estimate | One World Van Lines"
         description="Get an instant moving cost estimate for your DFW or Austin move. Our free calculator factors in home size, distance, packing & add-ons — no hidden fees. Call (660) 667-7770 for a firm quote."
         canonical="/calculator"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "One World Van Lines Moving Calculator",
+          "url": "https://oneworldvanlines.net/calculator",
+          "description": "Get an accurate moving cost estimate in 2 minutes using our free calculator. Based on your bedroom count, inventory, and distance with local and long-distance pricing.",
+          "applicationCategory": "UtilitiesApplication",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "provider": {
+            "@type": "MovingCompany",
+            "name": "One World Van Lines",
+            "telephone": "+1-660-667-7770",
+            "url": "https://oneworldvanlines.net"
+          }
+        }}
       />
       {/* Page Header */}
       <div className="bg-primary text-primary-foreground py-16 px-4">

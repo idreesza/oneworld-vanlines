@@ -130,6 +130,38 @@ export default function Home() {
         title="Dallas Movers | Moving Company in DFW & Austin TX | One World Van Lines"
         description="Top-rated Dallas movers — One World Van Lines. Licensed, bonded & insured. Residential, apartment, commercial & long-distance moving across DFW, Greater Austin, and Houston. No hidden fees. Free estimate. Call (660) 667-7770."
         canonical="/"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "MovingCompany",
+          "name": "One World Van Lines",
+          "url": "https://oneworldvanlines.net",
+          "logo": "https://oneworldvanlines.net/logo.jpg",
+          "description": "Professional moving company serving DFW, Austin, and statewide Texas. Local and long-distance residential and commercial moving with licensed crews, owned trucks, and transparent pricing.",
+          "telephone": "+1-660-667-7770",
+          "email": "info@oneworldvanlines.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Carrollton",
+            "addressRegion": "TX",
+            "postalCode": "75006",
+            "addressCountry": "US"
+          },
+          "areaServed": [
+            "Dallas, TX", "Fort Worth, TX", "Austin, TX",
+            "Plano, TX", "Frisco, TX", "McKinney, TX",
+            "Irving, TX", "Arlington, TX", "Houston, TX",
+            "The Woodlands, TX", "Katy, TX", "Sugar Land, TX",
+            "Cypress, TX", "Pearland, TX", "Spring, TX"
+          ],
+          "serviceType": [
+            "Local Moving", "Long Distance Moving",
+            "Commercial Moving", "Packing Services", "Storage"
+          ],
+          "openingHours": "Mo-Su 07:00-20:00",
+          "sameAs": [
+            "https://www.greatguysmove.com/companies/texas/addison/one-world-van-lines"
+          ]
+        }}
       />
       {/* ─── HERO ─────────────────────────────────────────────── */}
       <section className="relative -mt-28 min-h-[100dvh] bg-primary text-primary-foreground overflow-hidden">

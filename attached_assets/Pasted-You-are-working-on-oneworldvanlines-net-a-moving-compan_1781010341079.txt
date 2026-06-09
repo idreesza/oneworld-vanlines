@@ -1,0 +1,225 @@
+You are working on oneworldvanlines.net, a moving company website 
+built on Replit. This site has suffered a major deindexation event — 
+indexed pages dropped from 27 to just 2 between March and May 2026.
+Fix ALL issues below in priority order.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 1 — REDIRECT CHAIN FIXES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+The canonical domain must be: https://oneworldvanlines.net (no www)
+
+Add these redirect rules to your server config or _redirects file:
+
+# Collapse ALL www and http variants to canonical
+http://www.oneworldvanlines.net/*   → https://oneworldvanlines.net/:splat  301
+https://www.oneworldvanlines.net/*  → https://oneworldvanlines.net/:splat  301
+http://oneworldvanlines.net/*       → https://oneworldvanlines.net/:splat  301
+
+# 404 blog posts — redirect to closest matching content
+/blog/navigating-moving-regulations-in-texas--what-you-need-to-know
+  → /blog  301
+/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes
+  → /instant-moving-cost-estimates  301
+
+# www blog URLs found in index
+/blog/seasonal-moving-tips--what-to-know-before-you-go  (already exists, 
+  ensure www version redirects to non-www)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 2 — BLOCK DANGEROUS URLS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+These URLs must NOT be crawlable by Google. They are causing 
+crawl budget waste and indexing problems.
+
+Update robots.txt to block:
+
+User-agent: *
+Allow: /
+
+Disallow: /openapi.json
+Disallow: /unpublished
+Disallow: /blog?q=
+Disallow: /blog?q&p=
+Disallow: /our-gallery
+Disallow: /gallery-of-our-works
+
+Sitemap: https://oneworldvanlines.net/sitemap.xml
+
+ALSO: Add a route handler so that /unpublished returns 
+a 403 Forbidden response, not a 200.
+
+ALSO: Add a route handler so that /openapi.json returns 
+404 or is removed entirely from the public directory.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 3 — FIX SOFT 404 PAGES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+The following pages exist but have almost no content, 
+causing Google to treat them as empty (Soft 404):
+
+1. /gallery-of-our-works
+   → Either add real gallery content (min 300 words + images)
+   OR redirect to /our-gallery 301
+   OR return a proper 404 response
+
+2. /our-gallery  
+   → Add real content: minimum 10 images with alt text,
+   descriptive captions, and a 200-word intro paragraph
+   OR redirect to homepage 301 if gallery doesn't exist yet
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 4 — CANONICAL TAGS + NOINDEX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Every page needs a self-referencing canonical tag in <head>:
+<link rel="canonical" href="https://oneworldvanlines.net/PAGE-URL" />
+
+CRITICAL pages that must have correct canonicals:
+- / (homepage)
+- /about
+- /contact  
+- /services
+- /faq
+- /blog
+- /instant-moving-cost-estimates
+- Every blog post
+
+Add noindex to ALL blog pagination pages:
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://oneworldvanlines.net/blog" />
+
+Apply this to: /blog?q&p=1 through /blog?q&p=14 and beyond.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 5 — FIX CORE PAGES BEING DEINDEXED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+These pages were previously indexed but Google dropped them.
+They need content improvements to get re-indexed:
+
+1. /about
+   - Add minimum 400 words of unique content
+   - Include: company founding story, team, service area, 
+     why choose us, license/insurance info
+   - Add LocalBusiness schema markup
+
+2. /contact
+   - Add minimum 200 words around the contact form
+   - Include: phone, address, business hours, service areas
+   - Add LocalBusiness + ContactPage schema
+
+3. /services
+   - Add minimum 500 words
+   - Include: local moving, long-distance, commercial, 
+     packing, storage — each with its own paragraph
+   - Add Service schema for each service type
+
+4. /faq
+   - Add minimum 10 FAQ questions with detailed answers
+   - Add FAQPage schema markup
+   - Minimum 600 words total
+
+5. /instant-moving-cost-estimates
+   - Add minimum 300 words explaining the tool
+   - Include trust signals, how it works, accuracy info
+   - Add a FAQ section below the tool
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 6 — SITEMAP.XML CLEANUP
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+The current sitemap has 151 discovered pages — 
+but only 3 are actually indexed. The sitemap needs 
+a full cleanup.
+
+REMOVE from sitemap:
+- Any www. URLs
+- Any http:// URLs  
+- /unpublished
+- /openapi.json
+- /our-gallery (until real content exists)
+- /gallery-of-our-works
+- /blog?q&p= pagination URLs (all of them)
+
+KEEP in sitemap with correct priorities:
+- / → priority 1.0
+- /services → priority 0.9
+- /about → priority 0.8
+- /contact → priority 0.8
+- /faq → priority 0.8
+- /instant-moving-cost-estimates → priority 0.8
+- /blog → priority 0.7
+- All individual blog posts → priority 0.6
+
+Set <lastmod> to today's date for all pages you fix.
+Set <changefreq>monthly</changefreq> for all pages.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 7 — BLOG CONTENT TRIAGE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Google is rejecting ~40+ blog posts as not worth indexing.
+This is a content quality signal. For each blog post, 
+ensure the following minimum standards:
+
+Every blog post must have:
+- Minimum 800 words of unique, valuable content
+- A proper H1 tag matching the URL topic
+- Meta description between 120-155 characters
+- At least 2 internal links to service pages
+- At least 1 image with descriptive alt text
+- A self-referencing canonical tag
+- An Article schema markup block
+
+Posts to prioritize fixing first (highest commercial value):
+1. /blog/comparing-local-moving-companies-in-austin--what-sets-one-world-van-lines-apart
+2. /blog/long-distance-moving-across-the-usa--expert-advice-and-tips
+3. /blog/top-10-tips-for-moving-a-piano-safely-in-austin
+4. /blog/frisco-tx-moving-services--what-to-expect-and-how-to-choose
+5. /blog/the-ultimate-guide-to-long-distance-moving-from-texas
+6. /blog/seasonal-moving-tips--what-to-know-before-you-go
+7. /blog/packing-services-in-frisco--tx--what-to-expect-and-how-to-choose
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 8 — SCHEMA MARKUP (HOMEPAGE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Add this JSON-LD schema to the homepage <head>:
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovingCompany",
+  "name": "One World Van Lines",
+  "url": "https://oneworldvanlines.net",
+  "logo": "https://oneworldvanlines.net/logo.png",
+  "description": "Professional moving company serving DFW, Austin, and statewide Texas. Local and long-distance residential and commercial moving.",
+  "areaServed": [
+    "Dallas, TX", "Fort Worth, TX", "Austin, TX",
+    "Frisco, TX", "Plano, TX", "Texas"
+  ],
+  "serviceType": [
+    "Local Moving", "Long Distance Moving",
+    "Commercial Moving", "Packing Services", "Storage"
+  ],
+  "telephone": "[ADD PHONE NUMBER]",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Dallas",
+    "addressRegion": "TX",
+    "addressCountry": "US"
+  },
+  "sameAs": [
+    "https://www.greatguysmove.com/companies/texas/addison/one-world-van-lines"
+  ]
+}
+</script>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+AFTER ALL FIXES ARE DEPLOYED:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Submit updated sitemap.xml in GSC
+2. Use URL Inspection to manually request indexing for:
+   - https://oneworldvanlines.net/
+   - https://oneworldvanlines.net/services
+   - https://oneworldvanlines.net/about
+   - https://oneworldvanlines.net/contact
+   - https://oneworldvanlines.net/faq
+3. Monitor GSC Coverage weekly — indexed count should 
+   start recovering within 3-4 weeks
+4. Do NOT submit more than 10 URLs per day for manual indexing

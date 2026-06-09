@@ -82,6 +82,36 @@ export default function About() {
         title="About One World Van Lines | Licensed Dallas Movers Since 2013"
         description="One World Van Lines is a licensed, bonded & insured moving company based in Carrollton, TX. Learn about our story, our crews, and why DFW and Austin families trust us with their moves."
         canonical="/about"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "name": "One World Van Lines",
+          "url": "https://oneworldvanlines.net",
+          "telephone": "+1-660-667-7770",
+          "email": "info@oneworldvanlines.com",
+          "description": "Licensed, bonded & insured moving company based in Carrollton, TX. Serving DFW, Greater Austin, and Houston with residential, commercial, and long-distance moving.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Carrollton",
+            "addressRegion": "TX",
+            "postalCode": "75006",
+            "addressCountry": "US"
+          },
+          "areaServed": [
+            "Dallas, TX", "Fort Worth, TX", "Austin, TX",
+            "Plano, TX", "Frisco, TX", "McKinney, TX",
+            "Irving, TX", "Arlington, TX", "Houston, TX",
+            "The Woodlands, TX", "Katy, TX", "Sugar Land, TX"
+          ],
+          "serviceType": [
+            "Local Moving", "Long Distance Moving",
+            "Commercial Moving", "Packing Services", "Storage"
+          ],
+          "openingHours": "Mo-Su 07:00-20:00",
+          "sameAs": [
+            "https://www.greatguysmove.com/companies/texas/addison/one-world-van-lines"
+          ]
+        }}
       />
       {/* Hero */}
       <section className="bg-primary text-primary-foreground py-20 px-4">

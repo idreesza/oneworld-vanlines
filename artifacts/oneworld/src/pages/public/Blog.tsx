@@ -21,12 +21,15 @@ export default function Blog() {
   const total = postsData?.total ?? 0;
   const totalPages = Math.ceil(total / 9);
 
+  const isPaginated = page > 1;
+
   return (
     <PublicLayout>
       <SeoHead
         title="Moving Tips & Guides Blog | One World Van Lines"
         description="Expert moving tips, city guides and packing advice from One World Van Lines — your DFW, Greater Austin, and Houston moving company. Plan a smoother, stress-free move."
         canonical="/blog"
+        noIndex={isPaginated}
       />
       <div className="max-w-7xl mx-auto px-4 py-20">
         <div className="text-center mb-12">

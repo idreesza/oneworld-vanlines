@@ -138,8 +138,11 @@ function AppRoutes() {
 
             {/* Redirects — old URLs from previous site versions */}
             <Route path="/our-gallery"><Redirect to="/gallery" /></Route>
-            <Route path="/gallery-of-our-works"><Redirect to="/gallery" /></Route>
             <Route path="/instant-moving-cost-estimates"><Redirect to="/calculator" /></Route>
+
+            {/* Soft 404s — return 404 for pages removed from index */}
+            <Route path="/gallery-of-our-works" component={NotFound} />
+            <Route path="/unpublished" component={NotFound} />
 
             {/* Auth */}
             <Route path="/sign-in/*?" component={SignInPage} />

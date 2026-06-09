@@ -4,6 +4,12 @@ Disallow: /admin
 Disallow: /worker
 Disallow: /sign-in
 Disallow: /sign-up
+Disallow: /openapi.json
+Disallow: /unpublished
+Disallow: /blog?q=
+Disallow: /blog?q&p=
+Disallow: /our-gallery
+Disallow: /gallery-of-our-works
 
 # Allow AI crawlers explicitly for AIO/AI answer engine visibility
 User-agent: GPTBot

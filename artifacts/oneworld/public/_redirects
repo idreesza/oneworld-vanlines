@@ -1,7 +1,20 @@
+# Canonical redirects: collapse all www and http variants
+http://www.oneworldvanlines.net/*     https://oneworldvanlines.net/:splat  301
+https://www.oneworldvanlines.net/*    https://oneworldvanlines.net/:splat  301
+http://oneworldvanlines.net/*         https://oneworldvanlines.net/:splat  301
+
 # Redirect old live-site URLs to their new equivalents
-/our-gallery          /gallery              301
-/how-it-works         /about                301
-/resources            /blog                 301
+/our-gallery                        /gallery                    301
+/how-it-works                       /about                      301
+/resources                          /blog                       301
+
+# 404 blog posts — redirect to closest matching content
+/blog/navigating-moving-regulations-in-texas--what-you-need-to-know           /blog  301
+/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes            /calculator  301
+
+# Soft 404: return proper 404 for these pages
+/gallery-of-our-works               /404.html                   404
+/unpublished                        /404.html                   404
 
 # SPA fallback — all routes serve index.html
-/*                    /index.html           200
+/*                                  /index.html                 200

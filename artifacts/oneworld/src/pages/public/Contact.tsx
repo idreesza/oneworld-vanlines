@@ -45,6 +45,32 @@ export default function Contact() {
         title="Contact One World Van Lines | Free Moving Quote | (660) 667-7770"
         description="Contact One World Van Lines for a free, no-obligation moving quote. Call (660) 667-7770 or send a message — we respond within the hour. Serving DFW and Greater Austin."
         canonical="/contact"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          "name": "Contact One World Van Lines",
+          "url": "https://oneworldvanlines.net/contact",
+          "description": "Contact One World Van Lines for a free, no-obligation moving quote. Call (660) 667-7770 or send a message — we respond within the hour.",
+          "mainEntity": {
+            "@type": "LocalBusiness",
+            "name": "One World Van Lines",
+            "telephone": "+1-660-667-7770",
+            "email": "info@oneworldvanlines.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Carrollton",
+              "addressRegion": "TX",
+              "postalCode": "75006",
+              "addressCountry": "US"
+            },
+            "areaServed": [
+              "Dallas, TX", "Fort Worth, TX", "Austin, TX",
+              "Plano, TX", "Frisco, TX", "McKinney, TX",
+              "Houston, TX", "The Woodlands, TX", "Katy, TX"
+            ],
+            "openingHours": "Mo-Su 07:00-20:00"
+          }
+        }}
       />
       <div className="max-w-6xl mx-auto px-4 py-20">
         <div className="text-center mb-16">
