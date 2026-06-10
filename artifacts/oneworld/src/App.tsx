@@ -28,6 +28,7 @@ const Terms = lazy(() => import("@/pages/public/Terms"));
 const Cookies = lazy(() => import("@/pages/public/Cookies"));
 const MovingChecklist = lazy(() => import("@/pages/public/MovingChecklist"));
 const CityLanding = lazy(() => import("@/pages/public/CityLanding"));
+const Paperwork = lazy(() => import("@/pages/public/Paperwork"));
 
 // Auth pages
 const SignInPage = lazy(() => import("@/pages/auth/SignIn"));
@@ -135,6 +136,7 @@ function AppRoutes() {
             <Route path="/legal/cookies" component={Cookies} />
             <Route path="/moving-checklist" component={MovingChecklist} />
             <Route path="/locations/:city" component={CityLanding} />
+            <Route path="/paperwork" component={Paperwork} />
 
             {/* Redirects — old URLs from previous site versions */}
             <Route path="/our-gallery"><Redirect to="/gallery" /></Route>

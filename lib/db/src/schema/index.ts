@@ -7,3 +7,4 @@ export * from "./faqs";
 export * from "./documents";
 export * from "./pricing";
 export * from "./messages";
+export * from "./paperwork";

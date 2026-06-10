@@ -10,6 +10,7 @@ import documentsRouter from "./documents";
 import pricingRouter from "./pricing";
 import messagesRouter from "./messages";
 import dashboardRouter from "./dashboard";
+import paperworkRouter from "./paperwork";
 
 const router: IRouter = Router();
 
@@ -24,5 +25,6 @@ router.use(documentsRouter);
 router.use(pricingRouter);
 router.use(messagesRouter);
 router.use(dashboardRouter);
+router.use(paperworkRouter);
 
 export default router;

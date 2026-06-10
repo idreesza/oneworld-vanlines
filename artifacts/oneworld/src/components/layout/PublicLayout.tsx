@@ -228,7 +228,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           <div>
             <h4 className="font-serif font-semibold text-base mb-4 text-secondary">Company</h4>
             <ul className="space-y-2 text-sm text-primary-foreground/70">
-              {[["About Us", "/about"], ["Service Areas", "/areas"], ["Moving Calculator", "/calculator"], ["FAQ", "/faq"], ["Blog", "/blog"], ["Moving Checklist", "/moving-checklist"], ["Contact", "/contact"], ["Payment Methods", "/payment"]].map(([label, href]) => (
+              {[["About Us", "/about"], ["Service Areas", "/areas"], ["Moving Calculator", "/calculator"], ["Paperwork", "/paperwork"], ["FAQ", "/faq"], ["Blog", "/blog"], ["Moving Checklist", "/moving-checklist"], ["Contact", "/contact"], ["Payment Methods", "/payment"]].map(([label, href]) => (
                 <li key={href}><Link href={href} className="hover:text-white transition-colors">{label}</Link></li>
               ))}
             </ul>
