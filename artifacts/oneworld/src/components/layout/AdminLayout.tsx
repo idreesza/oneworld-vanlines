@@ -8,6 +8,7 @@ import {
   FileText, 
   Settings,
   HelpCircle,
+  ClipboardList,
   Menu,
   X
 } from "lucide-react";
@@ -22,6 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { href: "/admin/leads", label: "Leads (CRM)", icon: Users },
     { href: "/admin/jobs", label: "Jobs", icon: Briefcase },
     { href: "/admin/workers", label: "Workers", icon: Truck },
+    { href: "/admin/paperwork", label: "Paperwork", icon: ClipboardList },
     { href: "/admin/blog", label: "Blog", icon: FileText },
     { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
     { href: "/admin/pricing", label: "Pricing Rules", icon: Settings },

@@ -43,6 +43,7 @@ const AdminJobs = lazy(() => import("@/pages/admin/JobsList"));
 const BlogManager = lazy(() => import("@/pages/admin/BlogManager"));
 const FaqManager = lazy(() => import("@/pages/admin/FaqManager"));
 const PricingRules = lazy(() => import("@/pages/admin/PricingRules"));
+const PaperworkList = lazy(() => import("@/pages/admin/PaperworkList"));
 
 // Worker portal
 const WorkerDashboard = lazy(() => import("@/pages/worker/WorkerDashboard"));
@@ -179,6 +180,9 @@ function AppRoutes() {
             </Route>
             <Route path="/admin/pricing">
               <ProtectedRoute><PricingRules /></ProtectedRoute>
+            </Route>
+            <Route path="/admin/paperwork">
+              <ProtectedRoute><PaperworkList /></ProtectedRoute>
             </Route>
 
             <Route component={NotFound} />
