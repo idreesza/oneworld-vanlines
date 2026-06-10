@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "7yuDQr1JdB2WHYjVTCajL"
+uri = "file://qr-code-oneworld.png"
+type = "image"
+title = "QR Code — oneworldvanlines.net"
