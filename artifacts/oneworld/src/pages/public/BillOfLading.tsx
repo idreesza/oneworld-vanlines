@@ -79,8 +79,6 @@ export default function BillOfLading() {
 
   // Final payment
   const [bolFinalPayment, setBolFinalPayment] = useState({ amount: "", method: "", paid: false });
-  const [bolFinalPaymentCode, setBolFinalPaymentCode] = useState("");
-  const [bolFinalPaymentCodeError, setBolFinalPaymentCodeError] = useState("");
 
   // Customer agreement
   const [bolCustomerAgreementInitial, setBolCustomerAgreementInitial] = useState("");
@@ -108,7 +106,9 @@ export default function BillOfLading() {
   const bolGrandTotal = bolMainTotal + bolExtrasTotal;
   const bolDepositAmt = Number(bolDepositAmount) || 0;
   const bolPartialTotal = bolPartialPayments.reduce((sum, p) => sum + p, 0);
-  const bolBalanceDue = bolGrandTotal - bolDepositAmt - bolPartialTotal;
+  const bolFinalPaymentAmt = Number(bolFinalPayment.amount) || 0;
+  const bolBalanceDue = bolGrandTotal - bolDepositAmt - bolPartialTotal - (bolFinalPayment.paid ? bolFinalPaymentAmt : 0);
+  const balancePaidInFull = bolBalanceDue <= 0;
 
   const handleSubmit = async () => {
     if (!commonFields.customerName || !commonFields.customerEmail || !commonFields.customerPhone) {
@@ -536,9 +536,9 @@ export default function BillOfLading() {
                   <span className="text-muted-foreground">Partial Payments</span>
                   <span className="font-semibold text-red-600">-${bolPartialTotal.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between py-2 border-t font-bold text-base bg-red-50 rounded px-2 -mx-2 mt-1">
+                <div className={`flex justify-between py-2 border-t font-bold text-base rounded px-2 -mx-2 mt-1 ${balancePaidInFull ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
                   <span>Balance Due</span>
-                  <span className="text-red-700">${bolBalanceDue.toFixed(2)}</span>
+                  <span>${balancePaidInFull ? '0.00' : bolBalanceDue.toFixed(2)}</span>
                 </div>
               </div>
             </div>
@@ -621,17 +621,7 @@ export default function BillOfLading() {
                     variant={bolFinalPayment.paid ? "default" : "outline"}
                     size="sm"
                     onClick={() => {
-                      if (!bolFinalPayment.paid) {
-                        if (bolFinalPaymentCode !== "1513") {
-                          setBolFinalPaymentCodeError("Authorization code 1513 required");
-                          return;
-                        }
-                        setBolFinalPaymentCodeError("");
-                        setBolFinalPayment({ ...bolFinalPayment, paid: true });
-                      } else {
-                        setBolFinalPayment({ ...bolFinalPayment, paid: false });
-                        setBolFinalPaymentCodeError("");
-                      }
+                      setBolFinalPayment({ ...bolFinalPayment, paid: !bolFinalPayment.paid });
                     }}
                     className="w-full"
                   >
@@ -639,24 +629,6 @@ export default function BillOfLading() {
                   </Button>
                 </div>
               </div>
-              {!bolFinalPayment.paid && (
-                <div className="space-y-1">
-                  <Label className="text-xs">Authorization Code</Label>
-                  <Input
-                    type="text"
-                    value={bolFinalPaymentCode}
-                    onChange={(e) => {
-                      setBolFinalPaymentCode(e.target.value);
-                      setBolFinalPaymentCodeError("");
-                    }}
-                    placeholder="Enter code 1513 to authorize"
-                    className="text-sm"
-                  />
-                  {bolFinalPaymentCodeError && (
-                    <p className="text-xs text-red-600">{bolFinalPaymentCodeError}</p>
-                  )}
-                </div>
-              )}
               {bolFinalPayment.paid && (
                 <div className="text-sm text-green-700 bg-green-50 p-2 rounded">
                   Final payment of ${Number(bolFinalPayment.amount).toFixed(2)} received via {bolFinalPayment.method || "N/A"}
@@ -668,7 +640,11 @@ export default function BillOfLading() {
           {/* Customer Agreement */}
           <Section title="Customer Agreement">
             <div className="text-sm text-muted-foreground leading-relaxed space-y-3">
-              <p>1. FORM OF PAYMENT: Upon booking a 10% deposit is required to be paid in the form of credit card (Visa, Mastercard, Amex), cashier's check or money order. Prior to pickup 50-70% of the balance is due in the form of cashiers check, cash, postal money order. At delivery the balance is due prior to unloading in the form of Cash or Post Office Money Order Only. The Carrier reserves the right to collect up to 100% of balance due prior to the goods leaving the origin state. Payment in FULL of all charges is required before delivery and prior to unloading — Subject to the 110% law, if applicable. All charges are based on full tariff rates.</p>
+              <p>1. FORM OF PAYMENT: Upon booking a 10% deposit is required to be paid in the form of credit card (Visa, Mastercard, Amex), cashier's check or money order. Prior to pickup 50-70% of the balance is due in the form of cashiers check, cash, postal money order. At delivery the balance is due prior to unloading in the form of Cash or Post Office Money Order Only. The Carrier reserves the right to collect up to 100% of balance due prior to the goods leaving the origin state. <strong>Payment in FULL of all charges is required before delivery and prior to unloading</strong> — Subject to the 110% law, if applicable. All charges are based on full tariff rates.</p>
+            </div>
+            <div className="bg-primary/5 rounded-lg p-3 border border-primary/10">
+              <p className="text-sm font-semibold text-primary mb-2">TO BE SIGNED PRIOR TO SERVICES BEGINNING:</p>
+              <p className="text-sm text-muted-foreground">I acknowledge, have read, and agree to all the terms and conditions on both sides of this bill of lading contract and order for service. I have received the arbitration information and the booklet: <em>Your Rights and Responsibilities When You Move</em> and pamphlet <em>Ready To Move</em>. I agree to pay for the total charges for moving services. I approved the total estimated charges prior to the moving services beginning and give permission for the moving company to begin services.</p>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
@@ -703,20 +679,6 @@ export default function BillOfLading() {
               <p><strong>Agreed pickup/delivery periods:</strong> Pickup and delivery dates are not guaranteed unless the optional Premium Guaranteed Service (P.G.S.) is purchased. Standard Service (S.S.) period is up to a maximum of thirty business weekdays, not including storage time, beginning on the first date indicated as available for delivery (not the date of pickup). The date above indicated as "1st available for delivery" is the first date of the delivery window and not the promised delivery date. Estimated delivery period is up to thirty business days from date indicated as first available for delivery.</p>
               <p><strong>Filing of claims:</strong> Carrier shall not be liable for the loss or damage of any goods unless the claim is made in writing supported by proof of ownership, value, and weight. As a condition precedent, all outstanding monies due to the carrier must be paid in full before any claim can be made. Claims must be filed within 9 months of delivery or demand thereof is refused and must be limited to the destination descriptions of damages for each item on the inventory logs. All damages and missing items must be noted on the inventory logs. Damage indications must specify each item damaged at the time of delivery. Shipper or agent has full authority to order services and enter into agreement.</p>
               <p><strong>Special Services:</strong> Shipper will be notified of final charges prior to delivery and while in transit. On interstate moves an 18 wheeler may be used to deliver the property. If destination address does not have access for an 18 wheeler the shipper will be required to pay for shuttle service. Full re-handling/delivery fees are applied when the carrier must make a second attempt to deliver the property if for any reason the shipper did not accept delivery on the first attempt. For all estimates there may be additional charges for flights of stairs, elevators, extra drop-offs or pick-ups, re-delivery, long carriers, and shuttles for residences in restrictive areas.</p>
-            </div>
-            <div className="bg-primary/5 rounded-lg p-3 border border-primary/10">
-              <p className="text-sm font-semibold text-primary mb-2">TO BE SIGNED PRIOR TO SERVICES BEGINNING:</p>
-              <p className="text-sm text-muted-foreground">I acknowledge, have read, and agree to all the terms and conditions on both sides of this bill of lading contract and order for service. I have received the arbitration information and the booklet: <em>Your Rights and Responsibilities When You Move</em> and pamphlet <em>Ready To Move</em>. I agree to pay for the total charges for moving services. I approved the total estimated charges prior to the moving services beginning and give permission for the moving company to begin services.</p>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <Label className="text-xs font-medium">Customer Initials</Label>
-                <Input type="text" value={bolCustomerAgreementInitial} onChange={(e) => setBolCustomerAgreementInitial(e.target.value)} placeholder="Type initials" className="text-sm font-serif italic" />
-              </div>
-              <div className="space-y-1">
-                <Label className="text-xs font-medium">Date</Label>
-                <Input type="date" value={bolCustomerAgreementDate} onChange={(e) => setBolCustomerAgreementDate(e.target.value)} className="text-sm" />
-              </div>
             </div>
           </Section>
 
