@@ -24,8 +24,6 @@ const FORMS = [
     sections: [
       { name: "payment", label: "Payment & Terms", fields: [
         { name: "deposit_amount", label: "Deposit Amount", type: "number" },
-        { name: "balance_due", label: "Balance Due", type: "number" },
-        { name: "payment_method", label: "Payment Method", type: "text" },
         { name: "form_of_payment", label: "Form of Payment Notes", type: "textarea" },
       ]},
       { name: "services", label: "Special Services", fields: [
@@ -37,21 +35,6 @@ const FORMS = [
         { name: "piano", label: "Piano", type: "checkbox" },
         { name: "safe", label: "Safe", type: "checkbox" },
         { name: "other_bulky", label: "Other / Bulky Items", type: "text" },
-      ]},
-      { name: "charges", label: "Charges", fields: [
-        { name: "weight_charges_base", label: "Weight Charges (Base)", type: "number" },
-        { name: "weight_charges_additional", label: "Weight Charges (Additional)", type: "number" },
-        { name: "cubic_feet_charges", label: "Cubic Feet Charges", type: "number" },
-        { name: "hourly_charges", label: "Hourly Charges", type: "number" },
-        { name: "packing_labor", label: "Packing Materials & Labor", type: "number" },
-        { name: "fuel_surcharge", label: "Fuel Surcharge", type: "number" },
-        { name: "stairs_charges", label: "Stairs Charges", type: "number" },
-        { name: "long_carry_charges", label: "Long Carry Charges", type: "number" },
-        { name: "shuttle_charges", label: "Shuttle Charges", type: "number" },
-        { name: "misc_charges", label: "Misc. Charges", type: "number" },
-        { name: "grand_total", label: "Grand Total", type: "number" },
-        { name: "partial_payment", label: "Partial Payment", type: "number" },
-        { name: "balance_due_final", label: "Balance Due", type: "number" },
       ]},
       { name: "delivery", label: "Delivery Acknowledgment", fields: [
         { name: "delivery_condition", label: "Delivery Condition", type: "textarea" },
@@ -225,6 +208,21 @@ export default function Paperwork() {
   const [showSuccess, setShowSuccess] = useState(false);
   const { toast } = useToast();
 
+  // Bill of Lading charge type state
+  const [bolChargeType, setBolChargeType] = useState<"weight" | "cubic_feet" | "hourly" | "">("");
+  const [bolWeightBase, setBolWeightBase] = useState({ lbs: "", rate: "", total: 0 });
+  const [bolWeightAdd, setBolWeightAdd] = useState({ lbs: "", rate: "", total: 0 });
+  const [bolCubicBase, setBolCubicBase] = useState({ cuft: "", rate: "", total: 0 });
+  const [bolCubicAdd, setBolCubicAdd] = useState({ cuft: "", rate: "", total: 0 });
+  const [bolHourlyBase, setBolHourlyBase] = useState({ hours: "", rate: "", total: 0 });
+  const [bolHourlyAdd, setBolHourlyAdd] = useState({ hours: "", rate: "", total: 0 });
+  const [bolExtras, setBolExtras] = useState<Array<{ name: string; amount: number }>>([]);
+  const [bolExtraName, setBolExtraName] = useState("");
+  const [bolExtraAmount, setBolExtraAmount] = useState("");
+  const [bolPartialPayments, setBolPartialPayments] = useState<number[]>([]);
+  const [bolPartialInput, setBolPartialInput] = useState("");
+  const [bolFinalPayment, setBolFinalPayment] = useState({ amount: "", method: "", paid: false });
+
   const selectedFormData = FORMS.find((f) => f.id === selectedForm);
 
   const updateFormValue = (formId: string, field: string, value: unknown) => {
@@ -233,6 +231,19 @@ export default function Paperwork() {
       [formId]: { ...prev[formId], [field]: value },
     }));
   };
+
+  // Bill of Lading computed totals
+  const bolMainTotal = bolChargeType === "weight"
+    ? bolWeightBase.total + bolWeightAdd.total
+    : bolChargeType === "cubic_feet"
+    ? bolCubicBase.total + bolCubicAdd.total
+    : bolChargeType === "hourly"
+    ? bolHourlyBase.total + bolHourlyAdd.total
+    : 0;
+  const bolExtrasTotal = bolExtras.reduce((sum, e) => sum + e.amount, 0);
+  const bolGrandTotal = bolMainTotal + bolExtrasTotal + (Number(formValues.bill_of_lading?.packing_labor ?? 0) || 0);
+  const bolPartialTotal = bolPartialPayments.reduce((sum, p) => sum + p, 0);
+  const bolBalanceDue = bolGrandTotal - bolPartialTotal;
 
   const handleSubmit = async () => {
     if (!selectedFormData) return;
@@ -247,10 +258,33 @@ export default function Paperwork() {
 
     setIsSubmitting(true);
     try {
+      const baseFormData = formValues[selectedFormData.id] || {};
+      const bolCharges = selectedFormData.id === "bill_of_lading" ? {
+        charge_type: bolChargeType,
+        ...(bolChargeType === "weight" ? {
+          weight_base: bolWeightBase,
+          weight_additional: bolWeightAdd,
+        } : bolChargeType === "cubic_feet" ? {
+          cubic_base: bolCubicBase,
+          cubic_additional: bolCubicAdd,
+        } : bolChargeType === "hourly" ? {
+          hourly_base: bolHourlyBase,
+          hourly_additional: bolHourlyAdd,
+        } : {}),
+        extras: bolExtras,
+        extras_total: bolExtrasTotal,
+        main_total: bolMainTotal,
+        grand_total: bolGrandTotal,
+        partial_payments: bolPartialPayments,
+        partial_total: bolPartialTotal,
+        balance_due: bolBalanceDue,
+        final_payment: bolFinalPayment,
+      } : {};
+
       const payload = {
         formType: selectedFormData.id,
         ...commonFields,
-        formData: formValues[selectedFormData.id] || {},
+        formData: { ...baseFormData, ...bolCharges },
         shipperSignature,
         shipperSignatureType,
         shipperSignedAt: new Date().toISOString(),
@@ -298,6 +332,19 @@ export default function Paperwork() {
     setShipperSignature("");
     setCarrierSignature("");
     setShowSuccess(false);
+    setBolChargeType("");
+    setBolWeightBase({ lbs: "", rate: "", total: 0 });
+    setBolWeightAdd({ lbs: "", rate: "", total: 0 });
+    setBolCubicBase({ cuft: "", rate: "", total: 0 });
+    setBolCubicAdd({ cuft: "", rate: "", total: 0 });
+    setBolHourlyBase({ hours: "", rate: "", total: 0 });
+    setBolHourlyAdd({ hours: "", rate: "", total: 0 });
+    setBolExtras([]);
+    setBolExtraName("");
+    setBolExtraAmount("");
+    setBolPartialPayments([]);
+    setBolPartialInput("");
+    setBolFinalPayment({ amount: "", method: "", paid: false });
   };
 
   return (
@@ -511,6 +558,362 @@ export default function Paperwork() {
               </div>
             ))}
 
+            {/* Bill of Lading Custom Charges UI */}
+            {selectedFormData?.id === "bill_of_lading" && (
+              <div className="bg-muted/30 rounded-lg p-4 space-y-5">
+                <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">Charges</h3>
+
+                {/* Charge Type Selector */}
+                <div className="space-y-2">
+                  <Label className="text-sm font-medium">Select Charge Method</Label>
+                  <div className="grid grid-cols-3 gap-3">
+                    {(["weight", "cubic_feet", "hourly"] as const).map((type) => (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => setBolChargeType(type)}
+                        className={`px-4 py-3 rounded-lg border text-sm font-medium transition-colors ${
+                          bolChargeType === type
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "bg-white text-muted-foreground border-border hover:border-primary/50"
+                        }`}
+                      >
+                        {type === "weight" ? "By Weight" : type === "cubic_feet" ? "By Cubic Feet" : "Hourly"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Weight Charges */}
+                {bolChargeType === "weight" && (
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg border p-4 space-y-3">
+                      <h4 className="font-semibold text-sm">Base Weight Charge</h4>
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="space-y-1">
+                          <Label className="text-xs">Weight (lbs)</Label>
+                          <Input type="number" value={bolWeightBase.lbs} onChange={(e) => {
+                            const lbs = e.target.value;
+                            const rate = bolWeightBase.rate;
+                            setBolWeightBase({ lbs, rate, total: Number(lbs) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Rate per lb ($)</Label>
+                          <Input type="number" step="0.01" value={bolWeightBase.rate} onChange={(e) => {
+                            const rate = e.target.value;
+                            const lbs = bolWeightBase.lbs;
+                            setBolWeightBase({ lbs, rate, total: Number(lbs) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Total ($)</Label>
+                          <div className="h-9 flex items-center px-3 bg-muted rounded-md text-sm font-semibold">${bolWeightBase.total.toFixed(2)}</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-lg border p-4 space-y-3">
+                      <h4 className="font-semibold text-sm">Additional Weight Charge</h4>
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="space-y-1">
+                          <Label className="text-xs">Weight (lbs)</Label>
+                          <Input type="number" value={bolWeightAdd.lbs} onChange={(e) => {
+                            const lbs = e.target.value;
+                            const rate = bolWeightAdd.rate;
+                            setBolWeightAdd({ lbs, rate, total: Number(lbs) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Rate per lb ($)</Label>
+                          <Input type="number" step="0.01" value={bolWeightAdd.rate} onChange={(e) => {
+                            const rate = e.target.value;
+                            const lbs = bolWeightAdd.lbs;
+                            setBolWeightAdd({ lbs, rate, total: Number(lbs) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Total ($)</Label>
+                          <div className="h-9 flex items-center px-3 bg-muted rounded-md text-sm font-semibold">${bolWeightAdd.total.toFixed(2)}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Cubic Feet Charges */}
+                {bolChargeType === "cubic_feet" && (
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg border p-4 space-y-3">
+                      <h4 className="font-semibold text-sm">Base Cubic Feet Charge</h4>
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="space-y-1">
+                          <Label className="text-xs">Cubic Feet</Label>
+                          <Input type="number" value={bolCubicBase.cuft} onChange={(e) => {
+                            const cuft = e.target.value;
+                            const rate = bolCubicBase.rate;
+                            setBolCubicBase({ cuft, rate, total: Number(cuft) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Rate per cu.ft ($)</Label>
+                          <Input type="number" step="0.01" value={bolCubicBase.rate} onChange={(e) => {
+                            const rate = e.target.value;
+                            const cuft = bolCubicBase.cuft;
+                            setBolCubicBase({ cuft, rate, total: Number(cuft) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Total ($)</Label>
+                          <div className="h-9 flex items-center px-3 bg-muted rounded-md text-sm font-semibold">${bolCubicBase.total.toFixed(2)}</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-lg border p-4 space-y-3">
+                      <h4 className="font-semibold text-sm">Additional Cubic Feet Charge</h4>
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="space-y-1">
+                          <Label className="text-xs">Cubic Feet</Label>
+                          <Input type="number" value={bolCubicAdd.cuft} onChange={(e) => {
+                            const cuft = e.target.value;
+                            const rate = bolCubicAdd.rate;
+                            setBolCubicAdd({ cuft, rate, total: Number(cuft) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Rate per cu.ft ($)</Label>
+                          <Input type="number" step="0.01" value={bolCubicAdd.rate} onChange={(e) => {
+                            const rate = e.target.value;
+                            const cuft = bolCubicAdd.cuft;
+                            setBolCubicAdd({ cuft, rate, total: Number(cuft) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Total ($)</Label>
+                          <div className="h-9 flex items-center px-3 bg-muted rounded-md text-sm font-semibold">${bolCubicAdd.total.toFixed(2)}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Hourly Charges */}
+                {bolChargeType === "hourly" && (
+                  <div className="space-y-4">
+                    <div className="bg-white rounded-lg border p-4 space-y-3">
+                      <h4 className="font-semibold text-sm">Base Hourly Charge</h4>
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="space-y-1">
+                          <Label className="text-xs">Hours</Label>
+                          <Input type="number" step="0.5" value={bolHourlyBase.hours} onChange={(e) => {
+                            const hours = e.target.value;
+                            const rate = bolHourlyBase.rate;
+                            setBolHourlyBase({ hours, rate, total: Number(hours) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Rate per hour ($)</Label>
+                          <Input type="number" step="0.01" value={bolHourlyBase.rate} onChange={(e) => {
+                            const rate = e.target.value;
+                            const hours = bolHourlyBase.hours;
+                            setBolHourlyBase({ hours, rate, total: Number(hours) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Total ($)</Label>
+                          <div className="h-9 flex items-center px-3 bg-muted rounded-md text-sm font-semibold">${bolHourlyBase.total.toFixed(2)}</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="bg-white rounded-lg border p-4 space-y-3">
+                      <h4 className="font-semibold text-sm">Additional Hourly Charge</h4>
+                      <div className="grid grid-cols-3 gap-3">
+                        <div className="space-y-1">
+                          <Label className="text-xs">Hours</Label>
+                          <Input type="number" step="0.5" value={bolHourlyAdd.hours} onChange={(e) => {
+                            const hours = e.target.value;
+                            const rate = bolHourlyAdd.rate;
+                            setBolHourlyAdd({ hours, rate, total: Number(hours) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Rate per hour ($)</Label>
+                          <Input type="number" step="0.01" value={bolHourlyAdd.rate} onChange={(e) => {
+                            const rate = e.target.value;
+                            const hours = bolHourlyAdd.hours;
+                            setBolHourlyAdd({ hours, rate, total: Number(hours) * Number(rate) || 0 });
+                          }} className="text-sm" />
+                        </div>
+                        <div className="space-y-1">
+                          <Label className="text-xs">Total ($)</Label>
+                          <div className="h-9 flex items-center px-3 bg-muted rounded-md text-sm font-semibold">${bolHourlyAdd.total.toFixed(2)}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Extra Charges */}
+                <div className="bg-white rounded-lg border p-4 space-y-3">
+                  <h4 className="font-semibold text-sm">Extra Charges</h4>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="space-y-1">
+                      <Label className="text-xs">Charge Name</Label>
+                      <Input type="text" value={bolExtraName} onChange={(e) => setBolExtraName(e.target.value)} placeholder="e.g., Fuel Surcharge" className="text-sm" />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs">Amount ($)</Label>
+                      <Input type="number" step="0.01" value={bolExtraAmount} onChange={(e) => setBolExtraAmount(e.target.value)} className="text-sm" />
+                    </div>
+                    <div className="flex items-end">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          if (bolExtraName && bolExtraAmount) {
+                            setBolExtras([...bolExtras, { name: bolExtraName, amount: Number(bolExtraAmount) }]);
+                            setBolExtraName("");
+                            setBolExtraAmount("");
+                          }
+                        }}
+                        className="w-full"
+                      >
+                        Add Charge
+                      </Button>
+                    </div>
+                  </div>
+                  {bolExtras.length > 0 && (
+                    <div className="space-y-1">
+                      {bolExtras.map((extra, idx) => (
+                        <div key={idx} className="flex justify-between items-center py-1 px-2 bg-muted/30 rounded text-sm">
+                          <span>{extra.name}</span>
+                          <div className="flex items-center gap-3">
+                            <span className="font-semibold">${extra.amount.toFixed(2)}</span>
+                            <button
+                              type="button"
+                              onClick={() => setBolExtras(bolExtras.filter((_, i) => i !== idx))}
+                              className="text-red-500 hover:text-red-700 text-xs"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                      <div className="flex justify-between items-center py-2 px-2 border-t font-semibold text-sm">
+                        <span>Extras Total</span>
+                        <span>${bolExtrasTotal.toFixed(2)}</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Summary */}
+                <div className="bg-white rounded-lg border p-4 space-y-3">
+                  <h4 className="font-semibold text-sm">Summary</h4>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between py-1">
+                      <span className="text-muted-foreground">Main Charges</span>
+                      <span className="font-semibold">${bolMainTotal.toFixed(2)}</span>
+                    </div>
+                    {bolExtrasTotal > 0 && (
+                      <div className="flex justify-between py-1">
+                        <span className="text-muted-foreground">Extra Charges</span>
+                        <span className="font-semibold">${bolExtrasTotal.toFixed(2)}</span>
+                      </div>
+                    )}
+                    <div className="flex justify-between py-2 border-t font-bold text-base">
+                      <span>Grand Total</span>
+                      <span>${bolGrandTotal.toFixed(2)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Partial Payments */}
+                <div className="bg-white rounded-lg border p-4 space-y-3">
+                  <h4 className="font-semibold text-sm">Partial Payments</h4>
+                  <div className="flex gap-3">
+                    <div className="flex-1 space-y-1">
+                      <Label className="text-xs">Amount ($)</Label>
+                      <Input type="number" step="0.01" value={bolPartialInput} onChange={(e) => setBolPartialInput(e.target.value)} className="text-sm" />
+                    </div>
+                    <div className="flex items-end">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          if (bolPartialInput) {
+                            setBolPartialPayments([...bolPartialPayments, Number(bolPartialInput)]);
+                            setBolPartialInput("");
+                          }
+                        }}
+                      >
+                        Add Payment
+                      </Button>
+                    </div>
+                  </div>
+                  {bolPartialPayments.length > 0 && (
+                    <div className="space-y-1">
+                      {bolPartialPayments.map((p, idx) => (
+                        <div key={idx} className="flex justify-between items-center py-1 px-2 bg-muted/30 rounded text-sm">
+                          <span>Payment #{idx + 1}</span>
+                          <div className="flex items-center gap-3">
+                            <span className="font-semibold">${p.toFixed(2)}</span>
+                            <button
+                              type="button"
+                              onClick={() => setBolPartialPayments(bolPartialPayments.filter((_, i) => i !== idx))}
+                              className="text-red-500 hover:text-red-700 text-xs"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                      <div className="flex justify-between items-center py-2 px-2 border-t font-bold text-sm">
+                        <span>Total Paid</span>
+                        <span>${bolPartialTotal.toFixed(2)}</span>
+                      </div>
+                      <div className="flex justify-between items-center py-2 px-2 bg-red-50 rounded text-sm">
+                        <span className="font-semibold">Balance Due</span>
+                        <span className="font-bold text-red-700">${bolBalanceDue.toFixed(2)}</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Final Payment at Delivery */}
+                <div className="bg-white rounded-lg border p-4 space-y-3">
+                  <h4 className="font-semibold text-sm">Final Payment (at Delivery)</h4>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="space-y-1">
+                      <Label className="text-xs">Amount ($)</Label>
+                      <Input type="number" step="0.01" value={bolFinalPayment.amount} onChange={(e) => setBolFinalPayment({ ...bolFinalPayment, amount: e.target.value })} className="text-sm" />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs">Payment Method</Label>
+                      <Input type="text" value={bolFinalPayment.method} onChange={(e) => setBolFinalPayment({ ...bolFinalPayment, method: e.target.value })} placeholder="Cash, Check, etc." className="text-sm" />
+                    </div>
+                    <div className="flex items-end">
+                      <Button
+                        type="button"
+                        variant={bolFinalPayment.paid ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => setBolFinalPayment({ ...bolFinalPayment, paid: !bolFinalPayment.paid })}
+                        className="w-full"
+                      >
+                        {bolFinalPayment.paid ? "Paid ✓" : "Mark as Paid"}
+                      </Button>
+                    </div>
+                  </div>
+                  {bolFinalPayment.paid && (
+                    <div className="text-sm text-green-700 bg-green-50 p-2 rounded">
+                      Final payment of ${Number(bolFinalPayment.amount).toFixed(2)} received via {bolFinalPayment.method || "N/A"}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
             {/* Carrier Info (pre-filled) */}
             <div className="bg-muted/30 rounded-lg p-4 space-y-4">
               <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">Carrier Information (One World Van Lines)</h3>
@@ -518,8 +921,6 @@ export default function Paperwork() {
                 <div><span className="text-muted-foreground">Name:</span> One World Van Lines</div>
                 <div><span className="text-muted-foreground">Phone:</span> (660) 667-7770</div>
                 <div><span className="text-muted-foreground">Address:</span> 2305 Belt Line Rd #120B, Carrollton, TX 75006</div>
-                <div><span className="text-muted-foreground">DOT #:</span> 3980000</div>
-                <div><span className="text-muted-foreground">MC #:</span> 1500000</div>
               </div>
             </div>
 
