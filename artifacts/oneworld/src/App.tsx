@@ -29,6 +29,7 @@ const Cookies = lazy(() => import("@/pages/public/Cookies"));
 const MovingChecklist = lazy(() => import("@/pages/public/MovingChecklist"));
 const CityLanding = lazy(() => import("@/pages/public/CityLanding"));
 const Paperwork = lazy(() => import("@/pages/public/Paperwork"));
+const BillOfLading = lazy(() => import("@/pages/public/BillOfLading"));
 
 // Auth pages
 const SignInPage = lazy(() => import("@/pages/auth/SignIn"));
@@ -138,6 +139,7 @@ function AppRoutes() {
             <Route path="/moving-checklist" component={MovingChecklist} />
             <Route path="/locations/:city" component={CityLanding} />
             <Route path="/paperwork" component={Paperwork} />
+            <Route path="/paperwork/bill-of-lading" component={BillOfLading} />
 
             {/* Redirects — old URLs from previous site versions */}
             <Route path="/our-gallery"><Redirect to="/gallery" /></Route>

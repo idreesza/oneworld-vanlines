@@ -22,20 +22,6 @@ const FORMS = [
     icon: FileText,
     color: "bg-blue-50 text-blue-700",
     sections: [
-      { name: "payment", label: "Payment & Terms", fields: [
-        { name: "deposit_amount", label: "Deposit Amount", type: "number" },
-        { name: "form_of_payment", label: "Form of Payment Notes", type: "textarea" },
-      ]},
-      { name: "services", label: "Special Services", fields: [
-        { name: "storage", label: "Storage", type: "checkbox" },
-        { name: "shuttle", label: "Shuttle", type: "checkbox" },
-        { name: "stairs", label: "Stairs", type: "checkbox" },
-        { name: "motorcycle", label: "Motorcycle", type: "checkbox" },
-        { name: "long_carry", label: "Long Carry", type: "checkbox" },
-        { name: "piano", label: "Piano", type: "checkbox" },
-        { name: "safe", label: "Safe", type: "checkbox" },
-        { name: "other_bulky", label: "Other / Bulky Items", type: "text" },
-      ]},
       { name: "delivery", label: "Delivery Acknowledgment", fields: [
         { name: "delivery_condition", label: "Delivery Condition", type: "textarea" },
         { name: "delivery_notes", label: "Delivery Notes", type: "textarea" },
@@ -216,12 +202,29 @@ export default function Paperwork() {
   const [bolCubicAdd, setBolCubicAdd] = useState({ cuft: "", rate: "", total: 0 });
   const [bolHourlyBase, setBolHourlyBase] = useState({ hours: "", rate: "", total: 0 });
   const [bolHourlyAdd, setBolHourlyAdd] = useState({ hours: "", rate: "", total: 0 });
-  const [bolExtras, setBolExtras] = useState<Array<{ name: string; amount: number }>>([]);
-  const [bolExtraName, setBolExtraName] = useState("");
-  const [bolExtraAmount, setBolExtraAmount] = useState("");
+  // Extra charges with dropdown: type, rate, count
+  const [bolExtras, setBolExtras] = useState<Array<{ type: string; rate: number; count: number; total: number }>>([]);
+  const [bolExtraType, setBolExtraType] = useState("");
+  const [bolExtraRate, setBolExtraRate] = useState("");
+  const [bolExtraCount, setBolExtraCount] = useState("");
+  const [bolDepositAmount, setBolDepositAmount] = useState("");
+  const [bolDepositMethod, setBolDepositMethod] = useState("");
   const [bolPartialPayments, setBolPartialPayments] = useState<number[]>([]);
   const [bolPartialInput, setBolPartialInput] = useState("");
   const [bolFinalPayment, setBolFinalPayment] = useState({ amount: "", method: "", paid: false });
+  const [bolFinalPaymentCode, setBolFinalPaymentCode] = useState("");
+  const [bolFinalPaymentCodeError, setBolFinalPaymentCodeError] = useState("");
+  // Customer agreement initials
+  const [bolCustomerAgreementInitial, setBolCustomerAgreementInitial] = useState("");
+  const [bolCustomerAgreementDate, setBolCustomerAgreementDate] = useState("");
+  // Notice section
+  const [bolTotalEstimate, setBolTotalEstimate] = useState("");
+  const [bolSpaceReserved, setBolSpaceReserved] = useState("");
+  // Delivery acknowledgment
+  const [bolDeliveryAcknowledged, setBolDeliveryAcknowledged] = useState(false);
+  const [bolDeliverySignature, setBolDeliverySignature] = useState("");
+  const [bolDeliverySignatureType, setBolDeliverySignatureType] = useState<"drawn" | "typed">("drawn");
+  const [bolDeliveryDate, setBolDeliveryDate] = useState("");
 
   const selectedFormData = FORMS.find((f) => f.id === selectedForm);
 
@@ -240,10 +243,11 @@ export default function Paperwork() {
     : bolChargeType === "hourly"
     ? bolHourlyBase.total + bolHourlyAdd.total
     : 0;
-  const bolExtrasTotal = bolExtras.reduce((sum, e) => sum + e.amount, 0);
-  const bolGrandTotal = bolMainTotal + bolExtrasTotal + (Number(formValues.bill_of_lading?.packing_labor ?? 0) || 0);
+  const bolExtrasTotal = bolExtras.reduce((sum, e) => sum + e.total, 0);
+  const bolGrandTotal = bolMainTotal + bolExtrasTotal;
+  const bolDepositAmt = Number(bolDepositAmount) || 0;
   const bolPartialTotal = bolPartialPayments.reduce((sum, p) => sum + p, 0);
-  const bolBalanceDue = bolGrandTotal - bolPartialTotal;
+  const bolBalanceDue = bolGrandTotal - bolDepositAmt - bolPartialTotal;
 
   const handleSubmit = async () => {
     if (!selectedFormData) return;
@@ -253,6 +257,10 @@ export default function Paperwork() {
     }
     if (!shipperSignature) {
       toast({ title: "Signature required", description: "Please provide the shipper's signature.", variant: "destructive" });
+      return;
+    }
+    if (selectedFormData.id === "bill_of_lading" && bolDeliveryAcknowledged && !bolDeliverySignature) {
+      toast({ title: "Delivery signature required", description: "Please provide the delivery signature.", variant: "destructive" });
       return;
     }
 
@@ -275,10 +283,20 @@ export default function Paperwork() {
         extras_total: bolExtrasTotal,
         main_total: bolMainTotal,
         grand_total: bolGrandTotal,
+        deposit_amount: bolDepositAmt,
+        deposit_method: bolDepositMethod,
         partial_payments: bolPartialPayments,
         partial_total: bolPartialTotal,
         balance_due: bolBalanceDue,
         final_payment: bolFinalPayment,
+        customer_agreement_initial: bolCustomerAgreementInitial,
+        customer_agreement_date: bolCustomerAgreementDate,
+        total_estimate: bolTotalEstimate,
+        space_reserved: bolSpaceReserved,
+        delivery_acknowledged: bolDeliveryAcknowledged,
+        delivery_signature: bolDeliverySignature,
+        delivery_signature_type: bolDeliverySignatureType,
+        delivery_date: bolDeliveryDate,
       } : {};
 
       const payload = {
@@ -340,11 +358,23 @@ export default function Paperwork() {
     setBolHourlyBase({ hours: "", rate: "", total: 0 });
     setBolHourlyAdd({ hours: "", rate: "", total: 0 });
     setBolExtras([]);
-    setBolExtraName("");
-    setBolExtraAmount("");
+    setBolExtraType("");
+    setBolExtraRate("");
+    setBolExtraCount("");
+    setBolDepositAmount("");
+    setBolDepositMethod("");
     setBolPartialPayments([]);
     setBolPartialInput("");
     setBolFinalPayment({ amount: "", method: "", paid: false });
+    setBolFinalPaymentCode("");
+    setBolFinalPaymentCodeError("");
+    setBolCustomerAgreementInitial("");
+    setBolCustomerAgreementDate("");
+    setBolTotalEstimate("");
+    setBolSpaceReserved("");
+    setBolDeliveryAcknowledged(false);
+    setBolDeliverySignature("");
+    setBolDeliveryDate("");
   };
 
   return (
@@ -367,7 +397,13 @@ export default function Paperwork() {
           </p>
         </div>
 
-        {showSuccess ? (
+        <div className="mb-4">
+        <Link href="/paperwork/bill-of-lading" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
+          <FileText className="w-4 h-4" /> Go to Bill of Lading (full page) →
+        </Link>
+      </div>
+
+      {showSuccess ? (
           <Card className="max-w-lg mx-auto text-center py-12">
             <CardContent className="space-y-4">
               <CheckCircle className="w-16 h-16 text-green-500 mx-auto" />
@@ -752,17 +788,33 @@ export default function Paperwork() {
                   </div>
                 )}
 
-                {/* Extra Charges */}
+                {/* Extra Charges with Dropdown */}
                 <div className="bg-white rounded-lg border p-4 space-y-3">
                   <h4 className="font-semibold text-sm">Extra Charges</h4>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-4 gap-3">
                     <div className="space-y-1">
-                      <Label className="text-xs">Charge Name</Label>
-                      <Input type="text" value={bolExtraName} onChange={(e) => setBolExtraName(e.target.value)} placeholder="e.g., Fuel Surcharge" className="text-sm" />
+                      <Label className="text-xs">Charge Type</Label>
+                      <select
+                        value={bolExtraType}
+                        onChange={(e) => setBolExtraType(e.target.value)}
+                        className="w-full px-3 py-2 border rounded-md text-sm bg-white"
+                      >
+                        <option value="">Select...</option>
+                        <option value="Stairs">Stairs</option>
+                        <option value="Long Carry">Long Carry</option>
+                        <option value="Shuttle">Shuttle</option>
+                        <option value="Misc or Bulky Item">Misc or Bulky Item</option>
+                        <option value="Extra Stop">Extra Stop</option>
+                        <option value="Other">Other</option>
+                      </select>
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">Amount ($)</Label>
-                      <Input type="number" step="0.01" value={bolExtraAmount} onChange={(e) => setBolExtraAmount(e.target.value)} className="text-sm" />
+                      <Label className="text-xs">Rate ($)</Label>
+                      <Input type="number" step="0.01" value={bolExtraRate} onChange={(e) => setBolExtraRate(e.target.value)} className="text-sm" />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs">Count</Label>
+                      <Input type="number" value={bolExtraCount} onChange={(e) => setBolExtraCount(e.target.value)} className="text-sm" />
                     </div>
                     <div className="flex items-end">
                       <Button
@@ -770,15 +822,18 @@ export default function Paperwork() {
                         variant="outline"
                         size="sm"
                         onClick={() => {
-                          if (bolExtraName && bolExtraAmount) {
-                            setBolExtras([...bolExtras, { name: bolExtraName, amount: Number(bolExtraAmount) }]);
-                            setBolExtraName("");
-                            setBolExtraAmount("");
+                          if (bolExtraType && bolExtraRate && bolExtraCount) {
+                            const rate = Number(bolExtraRate);
+                            const count = Number(bolExtraCount);
+                            setBolExtras([...bolExtras, { type: bolExtraType, rate, count, total: rate * count }]);
+                            setBolExtraType("");
+                            setBolExtraRate("");
+                            setBolExtraCount("");
                           }
                         }}
                         className="w-full"
                       >
-                        Add Charge
+                        Add
                       </Button>
                     </div>
                   </div>
@@ -786,9 +841,10 @@ export default function Paperwork() {
                     <div className="space-y-1">
                       {bolExtras.map((extra, idx) => (
                         <div key={idx} className="flex justify-between items-center py-1 px-2 bg-muted/30 rounded text-sm">
-                          <span>{extra.name}</span>
+                          <span>{extra.type}</span>
+                          <span className="text-muted-foreground">{extra.count} x ${extra.rate.toFixed(2)}</span>
                           <div className="flex items-center gap-3">
-                            <span className="font-semibold">${extra.amount.toFixed(2)}</span>
+                            <span className="font-semibold">${extra.total.toFixed(2)}</span>
                             <button
                               type="button"
                               onClick={() => setBolExtras(bolExtras.filter((_, i) => i !== idx))}
@@ -812,18 +868,35 @@ export default function Paperwork() {
                   <h4 className="font-semibold text-sm">Summary</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between py-1">
-                      <span className="text-muted-foreground">Main Charges</span>
-                      <span className="font-semibold">${bolMainTotal.toFixed(2)}</span>
+                      <span className="text-muted-foreground">Main Charges / Grand Total</span>
+                      <span className="font-semibold">${bolGrandTotal.toFixed(2)}</span>
                     </div>
-                    {bolExtrasTotal > 0 && (
-                      <div className="flex justify-between py-1">
-                        <span className="text-muted-foreground">Extra Charges</span>
-                        <span className="font-semibold">${bolExtrasTotal.toFixed(2)}</span>
-                      </div>
-                    )}
-                    <div className="flex justify-between py-2 border-t font-bold text-base">
-                      <span>Grand Total</span>
-                      <span>${bolGrandTotal.toFixed(2)}</span>
+                    <div className="flex justify-between py-1">
+                      <span className="text-muted-foreground">Deposit Amount</span>
+                      <span className="font-semibold text-red-600">-${bolDepositAmt.toFixed(2)}</span>
+                    </div>
+                    <div className="flex justify-between py-1">
+                      <span className="text-muted-foreground">Partial Payments</span>
+                      <span className="font-semibold text-red-600">-${bolPartialTotal.toFixed(2)}</span>
+                    </div>
+                    <div className="flex justify-between py-2 border-t font-bold text-base bg-red-50 rounded px-2 -mx-2 mt-1">
+                      <span>Balance Due</span>
+                      <span className="text-red-700">${bolBalanceDue.toFixed(2)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Deposit Amount */}
+                <div className="bg-white rounded-lg border p-4 space-y-3">
+                  <h4 className="font-semibold text-sm">Deposit</h4>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-1">
+                      <Label className="text-xs">Deposit Amount ($)</Label>
+                      <Input type="number" step="0.01" value={bolDepositAmount} onChange={(e) => setBolDepositAmount(e.target.value)} className="text-sm" />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs">How Collected</Label>
+                      <Input type="text" value={bolDepositMethod} onChange={(e) => setBolDepositMethod(e.target.value)} placeholder="Cash, Check, Credit Card, etc." className="text-sm" />
                     </div>
                   </div>
                 </div>
@@ -869,21 +942,13 @@ export default function Paperwork() {
                           </div>
                         </div>
                       ))}
-                      <div className="flex justify-between items-center py-2 px-2 border-t font-bold text-sm">
-                        <span>Total Paid</span>
-                        <span>${bolPartialTotal.toFixed(2)}</span>
-                      </div>
-                      <div className="flex justify-between items-center py-2 px-2 bg-red-50 rounded text-sm">
-                        <span className="font-semibold">Balance Due</span>
-                        <span className="font-bold text-red-700">${bolBalanceDue.toFixed(2)}</span>
-                      </div>
                     </div>
                   )}
                 </div>
 
-                {/* Final Payment at Delivery */}
+                {/* Final Payment */}
                 <div className="bg-white rounded-lg border p-4 space-y-3">
-                  <h4 className="font-semibold text-sm">Final Payment (at Delivery)</h4>
+                  <h4 className="font-semibold text-sm">Final Payment</h4>
                   <div className="grid grid-cols-3 gap-3">
                     <div className="space-y-1">
                       <Label className="text-xs">Amount ($)</Label>
@@ -898,18 +963,115 @@ export default function Paperwork() {
                         type="button"
                         variant={bolFinalPayment.paid ? "default" : "outline"}
                         size="sm"
-                        onClick={() => setBolFinalPayment({ ...bolFinalPayment, paid: !bolFinalPayment.paid })}
+                        onClick={() => {
+                          if (!bolFinalPayment.paid) {
+                            if (bolFinalPaymentCode !== "1513") {
+                              setBolFinalPaymentCodeError("Authorization code 1513 required");
+                              return;
+                            }
+                            setBolFinalPaymentCodeError("");
+                            setBolFinalPayment({ ...bolFinalPayment, paid: true });
+                          } else {
+                            setBolFinalPayment({ ...bolFinalPayment, paid: false });
+                            setBolFinalPaymentCodeError("");
+                          }
+                        }}
                         className="w-full"
                       >
                         {bolFinalPayment.paid ? "Paid ✓" : "Mark as Paid"}
                       </Button>
                     </div>
                   </div>
+                  {!bolFinalPayment.paid && (
+                    <div className="space-y-1">
+                      <Label className="text-xs">Authorization Code</Label>
+                      <Input
+                        type="text"
+                        value={bolFinalPaymentCode}
+                        onChange={(e) => {
+                          setBolFinalPaymentCode(e.target.value);
+                          setBolFinalPaymentCodeError("");
+                        }}
+                        placeholder="Enter code 1513 to authorize"
+                        className="text-sm"
+                      />
+                      {bolFinalPaymentCodeError && (
+                        <p className="text-xs text-red-600">{bolFinalPaymentCodeError}</p>
+                      )}
+                    </div>
+                  )}
                   {bolFinalPayment.paid && (
                     <div className="text-sm text-green-700 bg-green-50 p-2 rounded">
                       Final payment of ${Number(bolFinalPayment.amount).toFixed(2)} received via {bolFinalPayment.method || "N/A"}
                     </div>
                   )}
+                </div>
+              </div>
+            )}
+
+            {/* Customer Agreement — Initials */}
+            {selectedFormData?.id === "bill_of_lading" && (
+              <div className="bg-white rounded-lg border p-4 space-y-4">
+                <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider border-b pb-2">Customer Agreement</h3>
+                <div className="text-sm text-muted-foreground leading-relaxed space-y-3">
+                  <p>1. FORM OF PAYMENT: Upon booking a 10% deposit is required to be paid in the form of credit card (Visa, Mastercard, Amex), cashier's check or money order. Prior to pickup 50-70% of the balance is due in the form of cashiers check, cash, postal money order. At delivery the balance is due prior to unloading in the form of Cash or Post Office Money Order Only. The Carrier reserves the right to collect up to 100% of balance due prior to the goods leaving the origin state. Payment in FULL of all charges is required before delivery and prior to unloading — Subject to the 110% law, if applicable. All charges are based on full tariff rates.</p>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <Label className="text-xs font-medium">Customer Initials</Label>
+                    <Input type="text" value={bolCustomerAgreementInitial} onChange={(e) => setBolCustomerAgreementInitial(e.target.value)} placeholder="Type initials" className="text-sm font-serif italic" />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs font-medium">Date</Label>
+                    <Input type="date" value={bolCustomerAgreementDate} onChange={(e) => setBolCustomerAgreementDate(e.target.value)} className="text-sm" />
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground">By providing initials, the customer agrees to all terms above.</p>
+              </div>
+            )}
+
+            {/* Notice — Estimate & Space + Agreement Text */}
+            {selectedFormData?.id === "bill_of_lading" && (
+              <div className="bg-white rounded-lg border p-4 space-y-4">
+                <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider border-b pb-2">Notice</h3>
+
+                {/* Worker fields: Total Estimate + Space/Weight Reserved */}
+                <div className="grid grid-cols-2 gap-3 bg-muted/30 p-3 rounded-lg">
+                  <div className="space-y-1">
+                    <Label className="text-xs font-medium">Total Estimated Charges</Label>
+                    <Input type="number" step="0.01" value={bolTotalEstimate} onChange={(e) => setBolTotalEstimate(e.target.value)} placeholder="$" className="text-sm" />
+                    <p className="text-xs text-muted-foreground">(estimates are not guaranteed)</p>
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs font-medium">Space / Weight Reserved</Label>
+                    <Input type="text" value={bolSpaceReserved} onChange={(e) => setBolSpaceReserved(e.target.value)} placeholder="Cu. Ft. or lbs" className="text-sm" />
+                    <p className="text-xs text-muted-foreground">(minimum charge calculation)</p>
+                  </div>
+                </div>
+
+                {/* Agreement text */}
+                <div className="text-sm text-muted-foreground leading-relaxed space-y-3">
+                  <p>2. NOTICE: By this reference the bill of lading and order for service and all their terms, conditions, and estimated charges are combined and incorporated by reference in accordance with 49 CFR §375.505(a). The total estimated charges for service is not a guarantee of the final total actual charges — which may increase or decrease based upon actual services performed, quantity of items shipped, accessorial services, destination services, and/or weight of shipment.</p>
+                  <p>3. DISCLOSURES: Packing materials/labor are not included and will be charged extra per items ordered on the packing materials list. The space reservation option, if selected by shipper, will be used to determine line haul charges. Bill of Lading is the controlling shipping contract. All charges including additional services will be charged based on the full tariff rates. See reverse side for important information including arbitration information.</p>
+                  <p><strong>Agreed pickup/delivery periods:</strong> Pickup and delivery dates are not guaranteed unless the optional Premium Guaranteed Service (P.G.S.) is purchased. Standard Service (S.S.) period is up to a maximum of thirty business weekdays, not including storage time, beginning on the first date indicated as available for delivery (not the date of pickup). The date above indicated as "1st available for delivery" is the first date of the delivery window and not the promised delivery date. Estimated delivery period is up to thirty business days from date indicated as first available for delivery.</p>
+                  <p><strong>Filing of claims:</strong> Carrier shall not be liable for the loss or damage of any goods unless the claim is made in writing supported by proof of ownership, value, and weight. As a condition precedent, all outstanding monies due to the carrier must be paid in full before any claim can be made. Claims must be filed within 9 months of delivery or demand thereof is refused and must be limited to the destination descriptions of damages for each item on the inventory logs. All damages and missing items must be noted on the inventory logs. Damage indications must specify each item damaged at the time of delivery. Shipper or agent has full authority to order services and enter into agreement.</p>
+                  <p><strong>Special Services:</strong> Shipper will be notified of final charges prior to delivery and while in transit. On interstate moves an 18 wheeler may be used to deliver the property. If destination address does not have access for an 18 wheeler the shipper will be required to pay for shuttle service. Full re-handling/delivery fees are applied when the carrier must make a second attempt to deliver the property if for any reason the shipper did not accept delivery on the first attempt. For all estimates there may be additional charges for flights of stairs, elevators, extra drop-offs or pick-ups, re-delivery, long carriers, and shuttles for residences in restrictive areas.</p>
+                </div>
+
+                <div className="bg-primary/5 rounded-lg p-3 border border-primary/10">
+                  <p className="text-sm font-semibold text-primary mb-2">TO BE SIGNED PRIOR TO SERVICES BEGINNING:</p>
+                  <p className="text-sm text-muted-foreground">I acknowledge, have read, and agree to all the terms and conditions on both sides of this bill of lading contract and order for service. I have received the arbitration information and the booklet: <em>Your Rights and Responsibilities When You Move</em> and pamphlet <em>Ready To Move</em>. I agree to pay for the total charges for moving services. I approved the total estimated charges prior to the moving services beginning and give permission for the moving company to begin services.</p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <Label className="text-xs font-medium">Customer Initials</Label>
+                    <Input type="text" value={bolCustomerAgreementInitial} onChange={(e) => setBolCustomerAgreementInitial(e.target.value)} placeholder="Type initials" className="text-sm font-serif italic" />
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-xs font-medium">Date</Label>
+                    <Input type="date" value={bolCustomerAgreementDate} onChange={(e) => setBolCustomerAgreementDate(e.target.value)} className="text-sm" />
+                  </div>
                 </div>
               </div>
             )}
@@ -939,6 +1101,41 @@ export default function Paperwork() {
                 signatureType={carrierSignatureType}
               />
             </div>
+
+            {/* Delivery Acknowledgment */}
+            {selectedFormData?.id === "bill_of_lading" && (
+              <div className="bg-white rounded-lg border p-4 space-y-4">
+                <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider border-b pb-2">Delivery Acknowledgment</h3>
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="delivery_ack"
+                    checked={bolDeliveryAcknowledged}
+                    onChange={(e) => setBolDeliveryAcknowledged(e.target.checked)}
+                    className="w-4 h-4 mt-1 rounded border-gray-300"
+                  />
+                  <div className="space-y-2 flex-1">
+                    <Label htmlFor="delivery_ack" className="text-sm font-normal">
+                      The shipper hereby acknowledges that the shipment was received in apparently good condition <strong>except</strong> as noted on the inventory list. Furthermore, the shipper acknowledges that all the services that were ordered have been performed, have been fully satisfied, and the truck was inspected and nothing was left behind. Shipper and/or agent has full authority to accept the shipment and enter into this agreement.
+                    </Label>
+                    {bolDeliveryAcknowledged && (
+                      <div className="space-y-3 pt-2">
+                        <SignatureCanvas
+                          label="Customer's Signature at Delivery *"
+                          onChange={(sig, type) => { setBolDeliverySignature(sig); setBolDeliverySignatureType(type); }}
+                          value={bolDeliverySignature}
+                          signatureType={bolDeliverySignatureType}
+                        />
+                        <div className="space-y-1">
+                          <Label className="text-xs font-medium">Date</Label>
+                          <Input type="date" value={bolDeliveryDate} onChange={(e) => setBolDeliveryDate(e.target.value)} className="text-sm" />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           <DialogFooter className="gap-3">
