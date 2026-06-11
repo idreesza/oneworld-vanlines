@@ -637,26 +637,36 @@ export default function BillOfLading() {
             </div>
           </Section>
 
-          {/* Customer Agreement */}
-          <Section title="Customer Agreement">
-            <div className="text-sm text-muted-foreground leading-relaxed space-y-3">
-              <p>1. FORM OF PAYMENT: Upon booking a 10% deposit is required to be paid in the form of credit card (Visa, Mastercard, Amex), cashier's check or money order. Prior to pickup 50-70% of the balance is due in the form of cashiers check, cash, postal money order. At delivery the balance is due prior to unloading in the form of Cash or Post Office Money Order Only. The Carrier reserves the right to collect up to 100% of balance due prior to the goods leaving the origin state. <strong>Payment in FULL of all charges is required before delivery and prior to unloading</strong> — Subject to the 110% law, if applicable. All charges are based on full tariff rates.</p>
-            </div>
-            <div className="bg-primary/5 rounded-lg p-3 border border-primary/10">
-              <p className="text-sm font-semibold text-primary mb-2">TO BE SIGNED PRIOR TO SERVICES BEGINNING:</p>
-              <p className="text-sm text-muted-foreground">I acknowledge, have read, and agree to all the terms and conditions on both sides of this bill of lading contract and order for service. I have received the arbitration information and the booklet: <em>Your Rights and Responsibilities When You Move</em> and pamphlet <em>Ready To Move</em>. I agree to pay for the total charges for moving services. I approved the total estimated charges prior to the moving services beginning and give permission for the moving company to begin services.</p>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <Label className="text-xs font-medium">Customer Initials</Label>
-                <Input type="text" value={bolCustomerAgreementInitial} onChange={(e) => setBolCustomerAgreementInitial(e.target.value)} placeholder="Type initials" className="text-sm font-serif italic" />
+          {/* Delivery Acknowledgment */}
+          <Section title="Delivery Acknowledgment">
+            <div className="flex items-start gap-3">
+              <input
+                type="checkbox"
+                id="delivery_ack"
+                checked={bolDeliveryAcknowledged}
+                onChange={(e) => setBolDeliveryAcknowledged(e.target.checked)}
+                className="w-4 h-4 mt-1 rounded border-gray-300"
+              />
+              <div className="space-y-2 flex-1">
+                <Label htmlFor="delivery_ack" className="text-sm font-normal">
+                  The shipper hereby acknowledges that the shipment was received in apparently good condition <strong>except</strong> as noted on the inventory list. Furthermore, the shipper acknowledges that all the services that were ordered have been performed, have been fully satisfied, and the truck was inspected and nothing was left behind. Shipper and/or agent has full authority to accept the shipment and enter into this agreement.
+                </Label>
+                {bolDeliveryAcknowledged && (
+                  <div className="space-y-3 pt-2">
+                    <SignatureCanvas
+                      label="Customer's Signature at Delivery *"
+                      onChange={(sig, type) => { setBolDeliverySignature(sig); setBolDeliverySignatureType(type); }}
+                      value={bolDeliverySignature}
+                      signatureType={bolDeliverySignatureType}
+                    />
+                    <div className="space-y-1">
+                      <Label className="text-xs font-medium">Date</Label>
+                      <Input type="date" value={bolDeliveryDate} onChange={(e) => setBolDeliveryDate(e.target.value)} className="text-sm" />
+                    </div>
+                  </div>
+                )}
               </div>
-              <div className="space-y-1">
-                <Label className="text-xs font-medium">Date</Label>
-                <Input type="date" value={bolCustomerAgreementDate} onChange={(e) => setBolCustomerAgreementDate(e.target.value)} className="text-sm" />
-              </div>
             </div>
-            <p className="text-xs text-muted-foreground">By providing initials, the customer agrees to all terms above.</p>
           </Section>
 
           {/* Notice */}
@@ -707,36 +717,26 @@ export default function BillOfLading() {
             />
           </div>
 
-          {/* Delivery Acknowledgment */}
-          <Section title="Delivery Acknowledgment">
-            <div className="flex items-start gap-3">
-              <input
-                type="checkbox"
-                id="delivery_ack"
-                checked={bolDeliveryAcknowledged}
-                onChange={(e) => setBolDeliveryAcknowledged(e.target.checked)}
-                className="w-4 h-4 mt-1 rounded border-gray-300"
-              />
-              <div className="space-y-2 flex-1">
-                <Label htmlFor="delivery_ack" className="text-sm font-normal">
-                  The shipper hereby acknowledges that the shipment was received in apparently good condition <strong>except</strong> as noted on the inventory list. Furthermore, the shipper acknowledges that all the services that were ordered have been performed, have been fully satisfied, and the truck was inspected and nothing was left behind. Shipper and/or agent has full authority to accept the shipment and enter into this agreement.
-                </Label>
-                {bolDeliveryAcknowledged && (
-                  <div className="space-y-3 pt-2">
-                    <SignatureCanvas
-                      label="Customer's Signature at Delivery *"
-                      onChange={(sig, type) => { setBolDeliverySignature(sig); setBolDeliverySignatureType(type); }}
-                      value={bolDeliverySignature}
-                      signatureType={bolDeliverySignatureType}
-                    />
-                    <div className="space-y-1">
-                      <Label className="text-xs font-medium">Date</Label>
-                      <Input type="date" value={bolDeliveryDate} onChange={(e) => setBolDeliveryDate(e.target.value)} className="text-sm" />
-                    </div>
-                  </div>
-                )}
+          {/* Customer Agreement */}
+          <Section title="Customer Agreement">
+            <div className="text-sm text-muted-foreground leading-relaxed space-y-3">
+              <p>1. FORM OF PAYMENT: Upon booking a 10% deposit is required to be paid in the form of credit card (Visa, Mastercard, Amex), cashier's check or money order. Prior to pickup 50-70% of the balance is due in the form of cashiers check, cash, postal money order. At delivery the balance is due prior to unloading in the form of Cash or Post Office Money Order Only. The Carrier reserves the right to collect up to 100% of balance due prior to the goods leaving the origin state. <strong>Payment in FULL of all charges is required before delivery and prior to unloading</strong> — Subject to the 110% law, if applicable. All charges are based on full tariff rates.</p>
+            </div>
+            <div className="bg-primary/5 rounded-lg p-3 border border-primary/10">
+              <p className="text-sm font-semibold text-primary mb-2">TO BE SIGNED PRIOR TO SERVICES BEGINNING:</p>
+              <p className="text-sm text-muted-foreground">I acknowledge, have read, and agree to all the terms and conditions on both sides of this bill of lading contract and order for service. I have received the arbitration information and the booklet: <em>Your Rights and Responsibilities When You Move</em> and pamphlet <em>Ready To Move</em>. I agree to pay for the total charges for moving services. I approved the total estimated charges prior to the moving services beginning and give permission for the moving company to begin services.</p>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1">
+                <Label className="text-xs font-medium">Customer Initials</Label>
+                <Input type="text" value={bolCustomerAgreementInitial} onChange={(e) => setBolCustomerAgreementInitial(e.target.value)} placeholder="Type initials" className="text-sm font-serif italic" />
+              </div>
+              <div className="space-y-1">
+                <Label className="text-xs font-medium">Date</Label>
+                <Input type="date" value={bolCustomerAgreementDate} onChange={(e) => setBolCustomerAgreementDate(e.target.value)} className="text-sm" />
               </div>
             </div>
+            <p className="text-xs text-muted-foreground">By providing initials, the customer agrees to all terms above.</p>
           </Section>
 
           {/* Submit */}
