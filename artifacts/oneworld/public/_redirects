@@ -9,7 +9,6 @@ http://oneworldvanlines.net/*         https://oneworldvanlines.net/:splat  301
 /resources                          /blog                       301
 
 # 404 blog posts — redirect to closest matching content
-/blog/navigating-moving-regulations-in-texas--what-you-need-to-know           /blog  301
 /blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes            /calculator  301
 
 # Soft 404: return proper 404 for these pages

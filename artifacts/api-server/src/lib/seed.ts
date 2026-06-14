@@ -4,22 +4,14 @@ import { logger } from "./logger";
 import blogPostsData from "../data/blog_posts.json";
 
 /**
- * Auto-seed blog posts on startup if table is empty.
- * This ensures production deployments have all blog content without
- * requiring manual database seeding.
+ * Sync blog posts from the bundled JSON on startup.
+ * The JSON file is the source of truth for blog content, so every post is
+ * upserted by slug on each startup. This guarantees new posts are inserted and
+ * edited posts (title, meta, content) are refreshed in both dev and production
+ * on the next deploy, without requiring a manual database seed.
  */
 export async function seedBlogPosts() {
   try {
-    const existing = await db
-      .select({ id: blogPostsTable.id })
-      .from(blogPostsTable)
-      .limit(1);
-
-    if (existing.length > 0) {
-      logger.info({ count: existing.length }, "Blog posts already seeded, skipping");
-      return;
-    }
-
     const posts = blogPostsData as Array<{
       slug: string;
       title: string;
@@ -34,9 +26,9 @@ export async function seedBlogPosts() {
       published_at: string | null;
     }>;
 
-    let inserted = 0;
+    let synced = 0;
     for (const p of posts) {
-      await db.insert(blogPostsTable).values({
+      const values = {
         slug: p.slug,
         title: p.title,
         excerpt: p.excerpt,
@@ -48,12 +40,27 @@ export async function seedBlogPosts() {
         metaTitle: p.meta_title,
         metaDescription: p.meta_description,
         publishedAt: p.published_at ? new Date(p.published_at) : null,
-      }).onConflictDoNothing({ target: blogPostsTable.slug });
-      inserted++;
+      };
+      await db.insert(blogPostsTable).values(values).onConflictDoUpdate({
+        target: blogPostsTable.slug,
+        set: {
+          title: values.title,
+          excerpt: values.excerpt,
+          content: values.content,
+          category: values.category,
+          tags: values.tags,
+          featuredImage: values.featuredImage,
+          isFeatured: values.isFeatured,
+          metaTitle: values.metaTitle,
+          metaDescription: values.metaDescription,
+          publishedAt: values.publishedAt,
+        },
+      });
+      synced++;
     }
 
-    logger.info({ inserted, total: posts.length }, "Auto-seeded blog posts");
+    logger.info({ synced, total: posts.length }, "Synced blog posts from JSON");
   } catch (err) {
-    logger.error({ err }, "Failed to auto-seed blog posts");
+    logger.error({ err }, "Failed to sync blog posts");
   }
 }

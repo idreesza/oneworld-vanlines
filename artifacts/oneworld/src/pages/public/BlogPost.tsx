@@ -30,6 +30,47 @@ function renderContentWithLinks(text: string) {
   });
 }
 
+function stripMarkup(text: string): string {
+  return text
+    .replace(/\[\[(.*?)\|.*?\]\]/g, "$1")
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/^- /, "")
+    .trim();
+}
+
+function extractFaqs(content: string): { q: string; a: string }[] {
+  const lines = content.split("\n");
+  const faqs: { q: string; a: string }[] = [];
+  let inFaq = false;
+  let currentQ: string | null = null;
+  let answerParts: string[] = [];
+  const flush = () => {
+    if (currentQ && answerParts.length) {
+      faqs.push({ q: currentQ, a: answerParts.join(" ").replace(/\s+/g, " ").trim() });
+    }
+    currentQ = null;
+    answerParts = [];
+  };
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (line.startsWith("## ")) {
+      flush();
+      inFaq = /frequently asked questions/i.test(line);
+      continue;
+    }
+    if (!inFaq) continue;
+    if (line.startsWith("### ")) {
+      flush();
+      currentQ = stripMarkup(line.slice(4));
+      continue;
+    }
+    if (line === "") continue;
+    if (currentQ) answerParts.push(stripMarkup(line));
+  }
+  flush();
+  return faqs;
+}
+
 function getRelatedPosts(currentSlug: string, category: string) {
   const related: { title: string; slug: string }[] = [];
   const suggestions: Record<string, { title: string; slug: string }[]> = {
@@ -155,13 +196,26 @@ export default function BlogPost() {
     ]
   };
 
+  const faqs = extractFaqs(post.content);
+  const faqSchema = faqs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a }
+    }))
+  } : null;
+
+  const schemas = faqSchema ? [articleSchema, breadcrumbSchema, faqSchema] : [articleSchema, breadcrumbSchema];
+
   return (
     <PublicLayout>
       <SeoHead
         title={`${post.title} | One World Van Lines Blog`}
         description={post.excerpt}
         canonical={`/blog/${slug}`}
-        schema={[articleSchema, breadcrumbSchema]}
+        schema={schemas}
       />
       <div className="max-w-3xl mx-auto px-4 py-20">
         <Link href="/blog" className="inline-flex items-center gap-2 text-muted-foreground text-sm hover:text-primary mb-8 transition-colors">
