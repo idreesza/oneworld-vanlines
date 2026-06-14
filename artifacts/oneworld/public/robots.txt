@@ -8,7 +8,6 @@ Disallow: /openapi.json
 Disallow: /unpublished
 Disallow: /blog?q=
 Disallow: /blog?q&p=
-Disallow: /gallery-of-our-works
 
 # Content usage signals: allow search indexing, disallow AI training & AI input
 Content-Signal: search=yes, ai-train=no, ai-input=no

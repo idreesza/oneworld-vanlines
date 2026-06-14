@@ -1,0 +1,86 @@
+// Generates the static-deploy URL rewrites for .replit-artifact/artifact.toml.
+//
+// Replit static serving only serves a rewrite/file when the request path matches
+// an existing file exactly; it does NOT auto-resolve <dir>/ -> <dir>/index.html,
+// rewrite wildcards (*) are valid only at the END of `from`/`to` (so no suffix
+// transform like /*.html), and there is no cascade (the first matching `from`
+// wins; a missing target 404s instead of falling through). Therefore every
+// prerendered clean URL needs its own explicit rewrite to its flat <route>.html
+// file, with the catch-all (/* -> /index.html) kept LAST as the SPA fallback.
+//
+// Run AFTER `pnpm --filter @workspace/oneworld run build` (it imports the built
+// dist/server/entry-server.js for routesToPrerender). It writes a temp toml that
+// must be installed via the artifacts skill's verifyAndReplaceArtifactToml.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(__dirname, "..");
+const tomlPath = path.join(root, ".replit-artifact", "artifact.toml");
+const tempPath = path.join(root, ".replit-artifact", "artifact.edit.toml");
+const blogJsonPath = path.resolve(
+  root,
+  "..",
+  "api-server",
+  "src",
+  "data",
+  "blog_posts.json",
+);
+
+const entryServerPath = path.join(root, "dist", "server", "entry-server.js");
+if (!fs.existsSync(entryServerPath)) {
+  throw new Error(
+    `gen-rewrites: ${entryServerPath} not found — run the oneworld build first`,
+  );
+}
+
+const { routesToPrerender } = await import(entryServerPath);
+
+const blogRoutes = JSON.parse(fs.readFileSync(blogJsonPath, "utf-8"))
+  .filter((p) => p.published_at)
+  .map((p) => `/blog/${p.slug}`);
+
+const routes = [
+  ...routesToPrerender.filter((r) => r !== "/"),
+  ...blogRoutes,
+];
+
+// A route is a "parent page" when another prerendered route nests beneath it
+// (e.g. /blog has /blog/:slug). Such a route owns both a flat <route>.html file
+// AND a <route>/ directory of children, so Replit may 301 /route -> /route/;
+// emit a trailing-slash variant so the post-301 form still serves the page.
+const isParent = (r) => routes.some((o) => o !== r && o.startsWith(`${r}/`));
+
+const block = (from, to) =>
+  `[[services.production.rewrites]]\nfrom = "${from}"\nto = "${to}"\n\n`;
+
+let rewrites = "";
+for (const r of routes) {
+  rewrites += block(r, `${r}.html`);
+  if (isParent(r)) rewrites += block(`${r}/`, `${r}.html`);
+}
+// Old removed URL: serve the live gallery page so it consolidates instead of
+// reporting as a soft 404 (the SPA also client-redirects it to /gallery).
+rewrites += block("/gallery-of-our-works", "/gallery.html");
+// SPA fallback for every non-prerendered route (admin, worker, auth, blog
+// redirects, unknown URLs). MUST be the last rewrite.
+rewrites += block("/*", "/index.html");
+
+const text = fs.readFileSync(tomlPath, "utf-8");
+const startMarker = "[[services.production.rewrites]]";
+const tailMarker = "[services.env]";
+const startIdx = text.indexOf(startMarker);
+const tailIdx = text.indexOf(tailMarker);
+if (startIdx === -1 || tailIdx === -1 || tailIdx < startIdx) {
+  throw new Error(
+    "gen-rewrites: could not locate the rewrites region in artifact.toml",
+  );
+}
+const head = text.slice(0, startIdx);
+const tail = text.slice(tailIdx);
+
+fs.writeFileSync(tempPath, head + rewrites + tail, "utf-8");
+console.log(
+  `gen-rewrites: wrote ${tempPath} with ${routes.length} route rewrites (+ gallery alias + catch-all)`,
+);

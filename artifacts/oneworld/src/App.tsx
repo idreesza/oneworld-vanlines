@@ -183,8 +183,8 @@ function AppRoutes() {
             <Route path="/our-gallery"><Redirect to="/gallery" /></Route>
             <Route path="/instant-moving-cost-estimates"><Redirect to="/calculator" /></Route>
 
-            {/* Soft 404s — return 404 for pages removed from index */}
-            <Route path="/gallery-of-our-works" component={NotFound} />
+            {/* Old removed URLs — redirect to the closest live page */}
+            <Route path="/gallery-of-our-works"><Redirect to="/gallery" /></Route>
             <Route path="/unpublished" component={NotFound} />
 
             {/* Auth */}

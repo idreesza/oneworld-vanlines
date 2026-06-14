@@ -5,8 +5,28 @@ description: How the oneworld SPA serves crawlable per-route static HTML at buil
 
 # OneWorld build-time prerender (SSG)
 
-The static deploy prerenders public routes to `<route>/index.html` so crawlers get
-real content + per-route `<head>` instead of an empty `#root` with homepage-only head.
+The static deploy prerenders public routes to FLAT `<route>.html` files (root stays
+`index.html`) so crawlers get real content + per-route `<head>` instead of an empty
+`#root` with homepage-only head.
+
+## CRITICAL: clean URLs need explicit rewrites — directory index does NOT work
+**Why:** Replit static serving serves a file only when the request path matches a
+real file exactly; it does NOT auto-resolve `<dir>/` → `<dir>/index.html`. Rewrite
+wildcards (`*`) are valid ONLY at the END of `from`/`to` (no suffix transforms like
+`/*.html` or `/*/index.html`), and there is NO cascade (first matching `from` wins;
+a missing target 404s, never falls through). Existing files take precedence over
+rewrites. So a single greedy `from="/*" to="/index.html"` hijacks every clean URL
+(`/about`, `/locations/x`, `/blog/x`) and serves the homepage → Google sees every
+page as a homepage duplicate (mass Discovered/Crawled-not-indexed).
+**How to apply:** prerender writes flat `<route>.html`; `scripts/gen-rewrites.mjs`
+emits one explicit `from="/route" to="/route.html"` per prerendered route (plus
+trailing-slash variants for parent pages that also own a child dir — `/blog`,
+`/services`, `/paperwork`), with the catch-all `/* → /index.html` kept LAST as the
+SPA fallback. **Drift trap:** these rewrites live in committed `artifact.toml` and
+are read at deploy time BEFORE the build runs, so a build alone never refreshes them
+— after any blog/route change you MUST re-run the build then `gen-rewrites.mjs`, install
+the temp toml via the artifacts skill's `verifyAndReplaceArtifactToml`, and republish,
+or new clean URLs silently fall through the catch-all to the homepage again.
 
 ## How it works
 - A separate SSR build (`PRERENDER_SSR=true`) bundles `src/entry-server.tsx`, which has its
