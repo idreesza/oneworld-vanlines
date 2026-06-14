@@ -37,7 +37,7 @@ type CityData = {
   faqs?: { q: string; a: string }[];
 };
 
-const cityData: Record<string, CityData> = {
+export const cityData: Record<string, CityData> = {
   carrollton: {
     name: "Carrollton", state: "TX", isHQ: true,
     metaTitle: "Carrollton TX Movers | One World Van Lines | (660) 667-7770",
@@ -1115,6 +1115,8 @@ const schema = z.object({
   bedroomCount: z.coerce.number().min(0).max(10),
   moveType: z.string().min(1, "Type required"),
 });
+
+export const citySlugs = Object.keys(cityData);
 
 export default function CityLanding() {
   const { city: citySlug } = useParams<{ city: string }>();

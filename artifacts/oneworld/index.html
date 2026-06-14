@@ -13,11 +13,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
 
     <!-- Primary Meta — geo keyword FIRST for Google ranking -->
-    <title>Dallas Movers | Moving Company in DFW & Austin TX | One World Van Lines</title>
-    <meta name="description" content="Top-rated Dallas movers — One World Van Lines. Licensed, bonded & insured. Residential, apartment, commercial & long-distance moving across DFW, Greater Austin, and Houston. No hidden fees. Free estimate. Call (660) 667-7770." />
+    <!-- Per-route title/description/robots/canonical/og/twitter + page JSON-LD
+         are injected here at build time by scripts/prerender.mjs, and kept in
+         sync at runtime by react-helmet-async. The "/" home page fills this in
+         the shipped index.html, which also serves as the SPA fallback. -->
+    <!--SSR_HEAD-->
     <meta name="keywords" content="dallas movers, moving company dallas tx, movers dallas tx, dallas moving company, DFW movers, moving company near me, licensed bonded insured movers dallas, residential movers dallas, apartment movers dallas, commercial movers dallas, long distance movers dallas, piano movers dallas, high-rise movers dallas, flat rate movers dallas, labor only movers dallas, same day movers dallas, carrollton movers, plano movers, frisco movers, mckinney movers, arlington movers, fort worth movers, irving movers, austin movers texas, one world van lines" />
     <meta name="author" content="One World Van Lines" />
-    <meta name="robots" content="index, follow" />
 
     <!-- Geo meta for local SEO -->
     <meta name="geo.region" content="US-TX" />
@@ -25,19 +27,10 @@
     <meta name="geo.position" content="32.9537;-96.8903" />
     <meta name="ICBM" content="32.9537, -96.8903" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Dallas Movers | One World Van Lines | DFW & Austin TX" />
-    <meta property="og:description" content="Licensed, bonded & insured moving company in Carrollton, TX. White-glove residential, commercial & long-distance moving across DFW, Greater Austin, and Houston. No hidden fees. Get a free estimate." />
-    <meta property="og:image" content="https://oneworldvanlines.net/opengraph.jpg" />
-    <meta property="og:site_name" content="One World Van Lines" />
+    <!-- Open Graph / Facebook — per-route og:* are injected by the prerender step above -->
     <meta property="og:locale" content="en_US" />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Dallas Movers | One World Van Lines | DFW & Austin TX" />
-    <meta name="twitter:description" content="Licensed, bonded & insured movers in Carrollton, TX. Serving all DFW, Greater Austin, and Houston. Transparent pricing, no hidden fees." />
-    <meta name="twitter:image" content="https://oneworldvanlines.net/opengraph.jpg" />
+    <!-- Twitter Card — per-route twitter:* are injected by the prerender step above -->
 
     <!-- Schema.org JSON-LD: MovingCompany -->
     <script type="application/ld+json">

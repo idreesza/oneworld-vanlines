@@ -208,7 +208,7 @@ export default function BillOfLading() {
       <SeoHead
         title="Bill of Lading | OneWorld Van Lines"
         description="Complete and submit your Bill of Lading electronically. Primary contract document for all moves."
-        canonical="https://oneworldvanlines.net/paperwork/bill-of-lading"
+        canonical="/paperwork/bill-of-lading"
       />
 
       <div className="max-w-4xl mx-auto px-4 md:px-8 py-8">

@@ -382,7 +382,7 @@ export default function Paperwork() {
       <SeoHead
         title="Moving Paperwork | OneWorld Van Lines"
         description="Complete and submit your moving paperwork online: Bill of Lading, Inventory List, Packing Materials, Post Contract Services, Valuation Addendum, Revised Estimate, and Carrier Agreement."
-        canonical="https://oneworldvanlines.net/paperwork"
+        canonical="/paperwork"
       />
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12">

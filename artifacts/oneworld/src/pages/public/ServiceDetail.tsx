@@ -4,7 +4,7 @@ import SeoHead from "@/components/SeoHead";
 import NotFound from "@/pages/not-found";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
-const serviceData: Record<string, { title: string; description: string; features: string[]; faqs: Array<{q: string; a: string}> }> = {
+export const serviceData: Record<string, { title: string; description: string; features: string[]; faqs: Array<{q: string; a: string}> }> = {
   residential: {
     title: "Residential Moving",
     description: "Moving your home is one of life's most significant events. OneWorld Van Lines treats every residential move with the care, precision, and professionalism it deserves. Our trained crews handle everything from delicate heirlooms to heavy appliances — with full accountability at every step.",
@@ -89,6 +89,8 @@ const serviceMeta: Record<string, { title: string; desc: string }> = {
   storage: { title: "Moving & Storage Solutions DFW TX | One World Van Lines", desc: "Climate-controlled storage during your move in DFW and Austin. Short and long-term options, inventory tracking, seamless pickup and delivery. Call (660) 667-7770." },
   specialty: { title: "Piano & Specialty Item Movers DFW TX | One World Van Lines", desc: "Piano moving, safe relocation, pool table moving, and fine art handling in Dallas-Fort Worth and Austin. Trained specialists, custom crating. Call (660) 667-7770." },
 };
+
+export const serviceTypes = Object.keys(serviceData);
 
 export default function ServiceDetail() {
   const { type } = useParams<{ type: string }>();

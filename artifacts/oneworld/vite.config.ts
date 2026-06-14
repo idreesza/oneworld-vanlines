@@ -26,14 +26,23 @@ if (!basePath) {
   );
 }
 
+// Build-time prerender pass (see scripts/prerender.mjs). When set, Clerk is
+// swapped for a no-op stub so public pages render as a signed-out visitor and
+// dev-only plugins are skipped to keep the SSR bundle clean.
+const isPrerender = process.env.PRERENDER_SSR === "true";
+
 export default defineConfig({
   base: basePath,
+  ssr: {
+    noExternal: true,
+  },
   plugins: [
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
     ...(process.env.NODE_ENV !== "production" &&
-    process.env.REPL_ID !== undefined
+    process.env.REPL_ID !== undefined &&
+    !isPrerender
       ? [
           await import("@replit/vite-plugin-cartographer").then((m) =>
             m.cartographer({
@@ -50,6 +59,14 @@ export default defineConfig({
     alias: {
       "@": path.resolve(import.meta.dirname, "src"),
       "@assets": path.resolve(import.meta.dirname, "..", "..", "attached_assets"),
+      ...(isPrerender
+        ? {
+            "@clerk/react": path.resolve(
+              import.meta.dirname,
+              "src/prerender/clerk-stub.tsx",
+            ),
+          }
+        : {}),
     },
     dedupe: ["react", "react-dom"],
   },

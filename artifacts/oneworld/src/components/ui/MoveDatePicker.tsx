@@ -124,11 +124,13 @@ export default function MoveDatePicker({ value, onChange, error }: Props) {
     onChange("");
   };
 
+  const viewportWidth = typeof window !== "undefined" ? window.innerWidth : 1024;
+  const scrollX = typeof window !== "undefined" ? window.scrollX : 0;
   const rawWidth = Math.max(coords.width, 300);
-  const popoverWidth = Math.min(rawWidth, window.innerWidth - 16);
+  const popoverWidth = Math.min(rawWidth, viewportWidth - 16);
   const popoverLeft = Math.min(
-    coords.left + window.scrollX,
-    window.scrollX + window.innerWidth - popoverWidth - 8
+    coords.left + scrollX,
+    scrollX + viewportWidth - popoverWidth - 8
   );
 
   const popover = open

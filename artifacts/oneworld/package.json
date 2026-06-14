@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
-    "build": "vite build --config vite.config.ts",
+    "build": "vite build --config vite.config.ts && pnpm run build:server && node scripts/prerender.mjs",
+    "build:server": "PRERENDER_SSR=true vite build --config vite.config.ts --ssr src/entry-server.tsx --outDir dist/server --emptyOutDir",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

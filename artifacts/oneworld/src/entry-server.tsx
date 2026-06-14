@@ -1,0 +1,105 @@
+// Server entry used by the build-time prerender step (scripts/prerender.mjs).
+// It renders each public route to a static HTML string so search crawlers
+// receive fully-populated markup instead of an empty <div id="root">.
+//
+// NOTE: public page components are imported EAGERLY here (not via React.lazy as
+// in App.tsx). renderToString cannot resolve lazy/Suspense boundaries, so the
+// SSR route table is kept separate and deliberately mirrors the public routes
+// in src/App.tsx. Keep the two in sync when public routes change.
+import { renderToString } from "react-dom/server";
+import { Router as WouterRouter, Switch, Route } from "wouter";
+import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { TooltipProvider } from "@/components/ui/tooltip";
+
+import Home from "@/pages/public/Home";
+import Calculator from "@/pages/public/Calculator";
+import Services from "@/pages/public/Services";
+import ServiceDetail, { serviceTypes } from "@/pages/public/ServiceDetail";
+import About from "@/pages/public/About";
+import Contact from "@/pages/public/Contact";
+import Areas from "@/pages/public/Areas";
+import Gallery from "@/pages/public/Gallery";
+import Faq from "@/pages/public/Faq";
+import Blog from "@/pages/public/Blog";
+import Payment from "@/pages/public/Payment";
+import Privacy from "@/pages/public/Privacy";
+import Terms from "@/pages/public/Terms";
+import Cookies from "@/pages/public/Cookies";
+import MovingChecklist from "@/pages/public/MovingChecklist";
+import CityLanding, { citySlugs } from "@/pages/public/CityLanding";
+import Paperwork from "@/pages/public/Paperwork";
+import BillOfLading from "@/pages/public/BillOfLading";
+
+const basePath = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
+
+export const routesToPrerender: string[] = [
+  "/",
+  "/about",
+  "/services",
+  "/areas",
+  "/calculator",
+  "/contact",
+  "/faq",
+  "/blog",
+  "/gallery",
+  "/payment",
+  "/privacy",
+  "/terms",
+  "/legal/cookies",
+  "/moving-checklist",
+  "/paperwork",
+  "/paperwork/bill-of-lading",
+  ...serviceTypes.map((t) => `/services/${t}`),
+  ...citySlugs.map((c) => `/locations/${c}`),
+];
+
+export async function render(url: string): Promise<{ html: string; head: string }> {
+  const helmetContext: { helmet?: HelmetServerState } = {};
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } },
+  });
+
+  const html = renderToString(
+    <HelmetProvider context={helmetContext}>
+      <WouterRouter base={basePath} ssrPath={url}>
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <Switch>
+              <Route path="/" component={Home} />
+              <Route path="/calculator" component={Calculator} />
+              <Route path="/services" component={Services} />
+              <Route path="/services/:type" component={ServiceDetail} />
+              <Route path="/about" component={About} />
+              <Route path="/contact" component={Contact} />
+              <Route path="/areas" component={Areas} />
+              <Route path="/gallery" component={Gallery} />
+              <Route path="/faq" component={Faq} />
+              <Route path="/blog" component={Blog} />
+              <Route path="/payment" component={Payment} />
+              <Route path="/privacy" component={Privacy} />
+              <Route path="/terms" component={Terms} />
+              <Route path="/legal/cookies" component={Cookies} />
+              <Route path="/moving-checklist" component={MovingChecklist} />
+              <Route path="/locations/:city" component={CityLanding} />
+              <Route path="/paperwork" component={Paperwork} />
+              <Route path="/paperwork/bill-of-lading" component={BillOfLading} />
+            </Switch>
+          </TooltipProvider>
+        </QueryClientProvider>
+      </WouterRouter>
+    </HelmetProvider>,
+  );
+
+  const { helmet } = helmetContext;
+  const head = [
+    helmet?.title?.toString() ?? "",
+    helmet?.meta?.toString() ?? "",
+    helmet?.link?.toString() ?? "",
+    helmet?.script?.toString() ?? "",
+  ]
+    .filter(Boolean)
+    .join("\n    ");
+
+  return { html, head };
+}

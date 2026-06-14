@@ -1,0 +1,601 @@
+# oneworldvanlines.net — Historical Issues Audit & Fix Prompt
+# Based on: 3 GSC Coverage Drilldown exports dated June 13, 2026
+# Purpose: Check if past issues were fixed — fix any that weren't
+# Issues to audit: Crawled-not-indexed | 404s | Redirect problems | www leak
+
+---
+
+# ============================================================
+# PROMPT START — PASTE EVERYTHING BELOW THIS LINE INTO REPLIT AI
+# ============================================================
+
+## YOUR ROLE
+
+You are a senior SEO developer auditing oneworldvanlines.net for
+historical Google Search Console issues. Three categories of problems
+were identified in the past. Your job is:
+
+1. CHECK if each issue was fixed
+2. REPORT exactly what you find
+3. FIX anything that is still broken
+
+Work through every check in order. Read every relevant file before
+making any changes. Do not touch GA4, working page content,
+or anything unrelated to the specific issues below.
+
+---
+
+## ISSUE CATEGORY A — "CRAWLED - CURRENTLY NOT INDEXED" (43 pages)
+
+### Background:
+GSC shows 43 pages that Google has visited but REFUSED to index.
+This number peaked at 67 pages in late April and has been declining
+(good sign) but is still at 43 as of June 4. These pages are being
+crawled but Google considers them low quality or near-duplicate.
+
+### Pages still in this category as of June 2026:
+Key confirmed problem pages include:
+- /locations/addison (last crawled June 6)
+- /openapi.json (last crawled June 1)
+- /blog/packing-services-in-frisco--tx--what-to-expect-and-how-to-choose
+- /our-gallery (last crawled April 8)
+- /blog/top-tips-for-a-stress-free-holiday-season-move-in-frisco--tx
+- /blog/comparing-local-moving-companies-in-austin--what-sets-one-world-van-lines-apart
+- /blog/top-5-benefits-of-using-ai-for-your-next-move
+- /blog/long-distance-moving-across-the-usa--expert-advice-and-tips
+- /blog/moving-pianos-and-safes--specialized-services-explained
+- /blog/how-to-accurately-estimate-moving-costs-with-ai
+- /unpublished (should not exist publicly)
+- /faq (last crawled December 2025)
+- And 31 more pages
+
+### CHECK A1 — /unpublished page:
+Search the codebase for any route, page, or component named
+"unpublished" — this should NOT be a publicly accessible URL.
+
+If found:
+- Either add noindex meta tag to it
+- Or redirect it to / with a 301
+- Or remove the route entirely if it serves no purpose
+
+If NOT found: report "unpublished page route not found in codebase"
+
+### CHECK A2 — /openapi.json:
+Check if /openapi.json exists at the site root.
+This is an API specification file — it should NOT be indexed by Google.
+
+If it exists:
+Add to robots.txt:
+```
+Disallow: /openapi.json
+```
+Also add a noindex HTTP header for this file if possible.
+
+If it doesn't exist: report "openapi.json not found"
+
+### CHECK A3 — /faq page:
+Open the /faq page route and check:
+- Does it return HTTP 200?
+- Does it have unique, substantial content (300+ words)?
+- Does it have a proper title tag and meta description?
+- Does it have a canonical tag pointing to itself?
+- Does it NOT have a noindex meta tag?
+
+If the FAQ page has thin content (under 300 words), expand it with
+at least 10 Q&A pairs relevant to moving services in Texas:
+
+```
+Q: How much does it cost to move in Dallas TX?
+A: Local moves in Dallas typically range from $300-$1,200 for
+a 2-bedroom home depending on distance, time, and whether you
+need packing services. Long-distance moves from Dallas start
+at $1,500 and vary by destination. One World Van Lines provides
+free instant estimates — use our calculator at
+oneworldvanlines.net/calculator for an accurate quote.
+
+Q: How far in advance should I book a moving company in Texas?
+A: For local moves, 2-4 weeks advance booking is recommended.
+For long-distance moves, book 4-8 weeks ahead. Summer (June-August)
+is peak moving season in Texas — book 6-8 weeks in advance during
+these months as availability fills quickly.
+
+Q: Do you provide packing services?
+A: Yes. One World Van Lines offers full-service packing, partial
+packing, and unpacking services. Our team brings all materials
+including boxes, packing paper, bubble wrap, and wardrobe boxes.
+Packing services can be booked as a standalone service or added
+to any move.
+
+Q: Are you licensed to operate as a moving company in Texas?
+A: Yes. One World Van Lines is fully licensed with a valid USDOT
+number and registered with the Texas Department of Motor Vehicles
+(TxDMV) as required for all Texas moving companies. We carry
+full liability and cargo insurance.
+
+Q: Do you move pianos and safes?
+A: Yes. We specialize in moving specialty items including upright
+pianos, grand pianos, gun safes, wall safes, and heavy antiques.
+These items require special equipment and trained movers — call
+us for a specialty item moving quote.
+
+Q: What areas do you serve?
+A: One World Van Lines serves the entire DFW metroplex (Dallas,
+Fort Worth, Plano, Frisco, Allen, Carrollton, Irving, Arlington
+and all surrounding cities), the Austin metro (Cedar Park,
+Round Rock, Pflugerville, Georgetown), Houston area, and
+all Texas cities. We also provide nationwide long-distance moving.
+
+Q: How do I get a moving quote from One World Van Lines?
+A: Use our instant online calculator at oneworldvanlines.net/calculator
+for an immediate estimate. For a binding quote, call us directly
+or fill out the contact form and we'll respond within 1 hour.
+
+Q: Do you offer same-day moving services?
+A: Same-day moving is available subject to availability. Call us
+as early as possible for same-day service. We recommend booking
+at least 24-48 hours in advance when possible.
+
+Q: What payment methods do you accept?
+A: We accept all major credit cards, debit cards, Zelle, cash,
+and bank transfers. Payment details are confirmed at booking.
+
+Q: What is your cancellation policy?
+A: Cancellations made 48+ hours before the move date are free.
+Cancellations within 48 hours may incur a cancellation fee.
+Contact us as soon as possible if you need to change your
+move date.
+```
+
+Add FAQ schema to the /faq page:
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does it cost to move in Dallas TX?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Local moves in Dallas typically range from $300-$1,200 for a 2-bedroom home depending on distance, time, and whether you need packing services. Long-distance moves from Dallas start at $1,500 and vary by destination. One World Van Lines provides free instant estimates at oneworldvanlines.net/calculator."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How far in advance should I book a moving company in Texas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For local moves, 2-4 weeks advance booking is recommended. For long-distance moves, book 4-8 weeks ahead. Summer is peak moving season — book 6-8 weeks in advance during June-August."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are you licensed to operate as a moving company in Texas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. One World Van Lines is fully licensed with a valid USDOT number and registered with the Texas Department of Motor Vehicles (TxDMV). We carry full liability and cargo insurance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What areas do you serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One World Van Lines serves the entire DFW metroplex, the Austin metro, Houston area, and all Texas cities. We also provide nationwide long-distance moving."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you move pianos and safes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We specialize in moving specialty items including upright pianos, grand pianos, gun safes, wall safes, and heavy antiques using special equipment and trained movers."
+      }
+    }
+  ]
+}
+```
+
+### CHECK A4 — Blog pagination pages being crawled:
+Confirm these pagination URLs are either noindexed or returning 404:
+- /blog?q&p=1
+- /blog?q&p=2
+- /blog?q&p=5
+- /blog?q&p=14
+
+These appeared in the "crawled not indexed" list — Google found
+them but won't index them. They should have noindex tags.
+
+Search for the blog listing/pagination component and verify
+noindex is applied when the p parameter > 1 (or p=1 since
+the main /blog page should be the canonical version).
+
+Add if missing:
+```jsx
+// In blog listing page — add noindex for ALL paginated views
+const currentPage = parseInt(searchParams.get('p')) || 1
+// In <head>:
+{currentPage > 1 && <meta name="robots" content="noindex, follow" />}
+```
+
+### CHECK A5 — /our-gallery page thin content:
+Open /our-gallery page component.
+Check if it has meaningful text content or just image tags.
+
+If it's primarily images with no text (common gallery pages):
+Add a text section with at least 200 words:
+
+```
+H1: Our Moving Fleet & Team Gallery
+
+H2: One World Van Lines in Action
+
+One World Van Lines operates a modern fleet of moving trucks
+and vans serving Dallas-Fort Worth, Austin, Houston, and all
+of Texas. Our gallery showcases our professional equipment,
+trained moving teams, and completed moves across the state.
+
+Every vehicle in our fleet is GPS-tracked, climate-appropriate
+for Texas weather conditions, and maintained to the highest
+safety standards. Our moving trucks range from cargo vans for
+studio apartment moves to 26-foot moving trucks for large
+home relocations.
+
+H2: Professional Movers You Can Trust
+
+Our team members undergo background checks, moving technique
+training, and customer service training before their first move.
+We take pride in treating every customer's belongings with the
+same care we'd give our own.
+
+From piano moves to long-distance relocations across Texas and
+nationwide, One World Van Lines has the equipment, experience,
+and professionalism to handle any move.
+
+Contact us at [PHONE] or book online for a free moving quote.
+```
+
+---
+
+## ISSUE CATEGORY B — "NOT FOUND (404)" (3 pages)
+
+### Background:
+GSC confirmed 3 pages returning 404 errors. These started appearing
+May 22, 2026 and are still active as of June 4. These are pages
+that Google has in its index or has seen links to, but they no
+longer exist.
+
+### The 3 affected URLs:
+1. /blog/seasonal-moving-tips--what-to-know-before-you-go
+2. /blog/navigating-moving-regulations-in-texas--what-you-need-to-know
+3. /blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes
+
+### CHECK B1 — Verify current status of each URL:
+For each of the 3 URLs above, check:
+A) Does the page file/route exist in the codebase?
+B) Does it return HTTP 200 when accessed?
+
+### CHECK B2 — Fix each one:
+
+**For /blog/seasonal-moving-tips--what-to-know-before-you-go:**
+Check if this exact slug exists. The site has other seasonal
+moving posts with similar names. If the page was renamed or
+the slug changed, add a 301 redirect from the old URL to
+the current version:
+
+Look for similar existing pages:
+- /blog/seasonal-moving-tips--best-times-to-move-in-texas
+- /blog/seasonal-moving-tips--preparing-for-a-summer-move-in-fort-worth
+
+If the content was merged into another page, redirect:
+```
+/blog/seasonal-moving-tips--what-to-know-before-you-go
+→ 301 →
+/blog/seasonal-moving-tips--best-times-to-move-in-texas
+```
+
+If no similar page exists, CREATE the page with content:
+Title: "Seasonal Moving Tips in Texas — What to Know Before You Go"
+H1: Seasonal Moving Tips for Texas Residents — What You Need to Know
+Content: 600+ words covering Texas-specific seasonal moving advice
+(heat in summer, school year timing, holiday season moves, weather)
+
+**For /blog/navigating-moving-regulations-in-texas--what-you-need-to-know:**
+This is one of the highest-performing pages (111 impressions,
+position 9.77 in GSC) — it MUST exist.
+
+If it's returning 404, this is critical to fix immediately.
+Check the exact slug — it may have a double dash or
+encoding issue.
+
+If the page exists but returns 404 due to routing:
+Fix the route registration in the app's router config.
+
+If the page truly doesn't exist:
+CREATE it with the content specified in the main SEO fix prompt
+(Task 3A) with 600+ words on Texas moving regulations, TDLR,
+USDOT requirements, and consumer rights.
+
+**For /blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes:**
+Same approach — check if slug exists, fix routing, or create.
+This page had 20 impressions at position 6.4 — valuable.
+
+If the content was moved to a different URL, add a 301 redirect:
+```
+/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes
+→ 301 →
+/blog/how-to-accurately-estimate-moving-costs-with-ai
+```
+(Only if the AI costs post covers the same topic.)
+
+### CHECK B3 — Verify redirects in _redirects or next.config.js:
+After fixing, confirm these URLs return either:
+- HTTP 200 with full content, OR
+- HTTP 301 redirecting to a relevant existing page
+
+They must NOT return 404.
+
+---
+
+## ISSUE CATEGORY C — "PAGE WITH REDIRECT" (4 pages — www leak)
+
+### Background:
+GSC shows 4 URLs in "Page with redirect" status — these are www
+and http versions that Google has been tracking. The www redirect
+was supposedly fixed but GSC shows it's still incomplete.
+
+### The 4 affected URLs:
+1. http://www.oneworldvanlines.net/ (crawled June 5, 2026)
+2. https://www.oneworldvanlines.net/ (crawled June 5, 2026)
+3. http://oneworldvanlines.net/ (crawled June 3, 2026)
+4. https://www.oneworldvanlines.net/blog/seasonal-moving-tips--what-to-know-before-you-go (crawled Dec 2025)
+
+### What "Page with redirect" means:
+Google is tracking these as "redirect" pages — meaning they do
+redirect. This is actually CORRECT behavior. The issue is whether
+they redirect properly (301) to the canonical https://non-www version.
+
+### CHECK C1 — Verify redirect chain for each URL:
+
+The correct behavior for each:
+1. http://www.oneworldvanlines.net/ → 301 → https://oneworldvanlines.net/
+2. https://www.oneworldvanlines.net/ → 301 → https://oneworldvanlines.net/
+3. http://oneworldvanlines.net/ → 301 → https://oneworldvanlines.net/
+4. https://www.oneworldvanlines.net/blog/[slug] → 301 → https://oneworldvanlines.net/blog/[slug]
+
+### CHECK C2 — Find the redirect configuration:
+Look for redirect rules in:
+- next.config.js (redirects array)
+- _redirects file
+- .htaccess
+- server middleware
+- vercel.json or netlify.toml
+
+### CHECK C3 — Verify the redirect rule covers all paths:
+
+The redirect MUST pass the full path through, not just redirect
+the root. Check that it uses a wildcard/splat:
+
+CORRECT (catches all paths):
+```
+https://www.oneworldvanlines.net/* → https://oneworldvanlines.net/:splat 301
+http://www.oneworldvanlines.net/* → https://oneworldvanlines.net/:splat 301
+http://oneworldvanlines.net/* → https://oneworldvanlines.net/:splat 301
+```
+
+WRONG (only catches root):
+```
+https://www.oneworldvanlines.net → https://oneworldvanlines.net 301
+```
+
+### CHECK C4 — Fix the redirect if incomplete:
+
+In Next.js (next.config.js):
+```javascript
+async redirects() {
+  return [
+    // http non-www → https non-www
+    {
+      source: '/:path*',
+      has: [{ type: 'host', value: 'oneworldvanlines.net' }],
+      destination: 'https://oneworldvanlines.net/:path*',
+      permanent: true,
+      // only triggers on http (not https)
+    },
+    // www → non-www (all protocols)
+    {
+      source: '/:path*',
+      has: [{ type: 'host', value: 'www.oneworldvanlines.net' }],
+      destination: 'https://oneworldvanlines.net/:path*',
+      permanent: true,
+    },
+  ]
+}
+```
+
+In Netlify _redirects:
+```
+http://www.oneworldvanlines.net/* https://oneworldvanlines.net/:splat 301!
+https://www.oneworldvanlines.net/* https://oneworldvanlines.net/:splat 301!
+http://oneworldvanlines.net/* https://oneworldvanlines.net/:splat 301!
+```
+
+In Apache .htaccess:
+```apache
+RewriteEngine On
+# http to https
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# www to non-www
+RewriteCond %{HTTP_HOST} ^www\.oneworldvanlines\.net [NC]
+RewriteRule ^(.*)$ https://oneworldvanlines.net/$1 [R=301,L]
+```
+
+### CHECK C5 — Confirm no redirect chains:
+A redirect chain is: A → B → C (two hops)
+This wastes Google's crawl budget and dilutes link equity.
+
+Each URL must redirect in ONE hop to the final destination:
+- http://www.oneworldvanlines.net/about → https://oneworldvanlines.net/about ✓
+- NOT: http://www → https://www → https://non-www (2 hops = bad)
+
+---
+
+## ADDITIONAL CHECKS — OTHER HISTORICAL ISSUES
+
+### CHECK D1 — /instant-moving-cost-estimates (old URL):
+GSC shows this URL being crawled as recently as December 2025.
+Check if it exists or if there's a redirect.
+
+If it doesn't exist and there's no redirect:
+Add a 301 redirect:
+```
+/instant-moving-cost-estimates → /calculator 301
+```
+
+### CHECK D2 — /blog?q&p=1 and paginated URLs:
+These appeared in the crawled-not-indexed list.
+Verify noindex is applied to all /blog?q&p= URLs.
+The main /blog page (no parameter) should remain indexable.
+
+### CHECK D3 — Stale www blog URLs:
+These www blog URLs were crawled in December 2025:
+- https://www.oneworldvanlines.net/blog/seasonal-moving-tips--best-times-to-move-in-texas
+- https://www.oneworldvanlines.net/about
+- https://www.oneworldvanlines.net/faq
+- https://www.oneworldvanlines.net/contact
+- https://www.oneworldvanlines.net/services
+
+Verify the www redirect catches these paths, not just the homepage.
+Test: www.oneworldvanlines.net/about should redirect to
+oneworldvanlines.net/about.
+
+---
+
+## FINAL AUDIT REPORT FORMAT
+
+After completing all checks, generate this report:
+
+```
+====================================================
+ONEWORLDVANLINES.NET — HISTORICAL ISSUES AUDIT REPORT
+Date: [date]
+====================================================
+
+ISSUE CATEGORY A — CRAWLED NOT INDEXED (43 pages):
+
+A1 — /unpublished page:
+Status: [FOUND and fixed / NOT FOUND in codebase]
+Action taken: [describe]
+
+A2 — /openapi.json:
+Status: [EXISTS / NOT FOUND]
+Action taken: [Disallow added to robots.txt / not needed]
+
+A3 — /faq page:
+Status before: [word count / had noindex / had canonical]
+Action taken: [Content expanded to X words / FAQ schema added]
+Status after: [HTTP 200, self-canonical, X words, FAQ schema ✓]
+
+A4 — Blog pagination noindex:
+Status: [noindex already present / missing — added now]
+Pages fixed: [list]
+
+A5 — /our-gallery thin content:
+Status before: [X words / image-only]
+Action taken: [Added X words of text content]
+Status after: [X words]
+
+ISSUE CATEGORY B — 404 ERRORS (3 pages):
+
+B1 — /blog/seasonal-moving-tips--what-to-know-before-you-go:
+Status: [Returns 200 / Returns 404]
+Action taken: [Created page / Added 301 redirect to X / Already fixed]
+Redirects to: [URL if redirect]
+
+B2 — /blog/navigating-moving-regulations-in-texas--what-you-need-to-know:
+Status: [Returns 200 / Returns 404]
+Action taken: [Fixed routing / Created page / Already working]
+
+B3 — /blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes:
+Status: [Returns 200 / Returns 404]
+Action taken: [Added 301 to AI costs page / Fixed routing]
+
+ISSUE CATEGORY C — REDIRECT ISSUES (www leak):
+
+C1 — http://www.oneworldvanlines.net/:
+Redirects correctly to https://oneworldvanlines.net/: [YES / NO — FIXED]
+
+C2 — https://www.oneworldvanlines.net/:
+Redirects correctly to https://oneworldvanlines.net/: [YES / NO — FIXED]
+
+C3 — http://oneworldvanlines.net/:
+Redirects correctly to https://oneworldvanlines.net/: [YES / NO — FIXED]
+
+C4 — www path redirect (e.g. /about, /blog/*):
+Passes full path through: [YES / NO — FIXED]
+
+C5 — No redirect chains (single hop only):
+Confirmed single-hop redirects: [YES / FIXED]
+
+ADDITIONAL CHECKS:
+
+D1 — /instant-moving-cost-estimates:
+Status: [Redirect to /calculator added / Already redirects / 404 fixed]
+
+D2 — Blog pagination noindex:
+All /blog?q&p= URLs have noindex: [YES / FIXED — X pages updated]
+
+D3 — Stale www blog paths:
+www redirect catches all paths including /about, /blog/*: [YES / FIXED]
+
+SUMMARY:
+Total issues found still broken: [N]
+Total issues confirmed already fixed: [N]
+Total fixes applied this session: [N]
+
+AFTER DEPLOYING — MANUAL STEPS:
+1. In GSC → URL Inspection → test these 3 URLs:
+   - oneworldvanlines.net/blog/navigating-moving-regulations-in-texas--what-you-need-to-know
+   - oneworldvanlines.net/faq
+   - oneworldvanlines.net/our-gallery
+   → If they render correctly, click "Request Indexing"
+
+2. In GSC → URL Inspection → test www redirect:
+   - Enter www.oneworldvanlines.net/about
+   → Confirm it shows as "URL is a redirect" pointing to non-www version
+
+3. Re-run GSC Coverage report in 14 days to verify:
+   - "Crawled not indexed" count drops below 20
+   - "Not found 404" count drops to 0
+   - "Page with redirect" count is stable or decreasing
+
+====================================================
+END OF REPORT
+====================================================
+```
+
+---
+
+## BUILD COMMANDS — RUN IN THIS ORDER
+
+```
+"Run Check A1 — find and handle the /unpublished route"
+"Run Check A2 — find /openapi.json and add to robots.txt Disallow"
+"Run Check A3 — audit /faq page content and expand if under 300 words, add FAQ schema"
+"Run Check A4 — verify blog pagination noindex on all /blog?q&p= URLs"
+"Run Check A5 — audit /our-gallery content and add text if thin"
+"Run Check B1 — verify /blog/seasonal-moving-tips--what-to-know-before-you-go returns 200 or fix it"
+"Run Check B2 — verify /blog/navigating-moving-regulations returns 200 or fix it"
+"Run Check B3 — verify /blog/how-to-use-a-moving-cost-estimation-tool returns 200 or add redirect"
+"Run Check C1 through C5 — verify all www and http redirects pass full paths correctly"
+"Run Check D1 — verify /instant-moving-cost-estimates redirects to /calculator"
+"Run Check D2 — confirm all blog pagination URLs have noindex"
+"Run Check D3 — confirm www redirect catches /about, /blog/*, and all paths"
+"Generate complete audit report"
+"Build and deploy"
+```
+
+# ============================================================
+# PROMPT END
+# ============================================================
