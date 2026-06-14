@@ -131,6 +131,10 @@ function AppRoutes() {
             <Route path="/gallery" component={Gallery} />
             <Route path="/faq" component={Faq} />
             <Route path="/blog" component={Blog} />
+            {/* Old blog slugs from previous site (fix GSC 404s) → closest current post */}
+            <Route path="/blog/seasonal-moving-tips--what-to-know-before-you-go"><Redirect to="/blog/seasonal-moving-tips-for-every-time-of-year" /></Route>
+            <Route path="/blog/navigating-moving-regulations-in-texas--what-you-need-to-know"><Redirect to="/faq" /></Route>
+            <Route path="/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes"><Redirect to="/blog/how-to-use-ai-accurate-moving-cost-estimation" /></Route>
             <Route path="/blog/:slug" component={BlogPost} />
             <Route path="/payment" component={Payment} />
             <Route path="/privacy" component={Privacy} />

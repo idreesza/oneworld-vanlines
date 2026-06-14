@@ -1,7 +1,16 @@
 ---
 name: SEO slug/data coupling (city & service pages)
-description: Dynamic location/service pages must have a data entry per sitemap URL; unknown slugs must 404+noindex, never fall back to a default entry.
+description: Dynamic location/service pages must have a data entry per sitemap URL; unknown slugs must 404+noindex, never fall back to a default entry. Also covers redirects for old/404 slugs.
 ---
+
+# Redirects for old / 404 URLs (GSC fixes)
+Old URLs (previous-site `--` double-dash blog slugs, renamed pages like `/our-gallery`,
+`/instant-moving-cost-estimates`) are redirected via client-side wouter `<Redirect>` in App.tsx —
+there is NO server for true 301s on this static SPA deploy, so these are soft client redirects.
+**Place specific `/blog/<old-slug>` redirects BEFORE the `/blog/:slug` catch-all in the Switch**
+or they get shadowed. Redirect routes are intentionally NOT prerendered. BlogPost returns
+`noIndex` for unknown slugs. www→non-www and http→https redirects are deployment/DNS-level
+(Replit domain settings), NOT fixable in app code — report them rather than attempting a code fix.
 
 # Dynamic slug pages must not fall back to default content
 
@@ -44,9 +53,7 @@ Pages listed in `sitemap.xml` must be indexable (don't `noIndex` a sitemap URL �
 "Submitted URL marked noindex" error). Legal pages (privacy/terms/cookies) are in the sitemap, so
 they get self-canonical, not noindex.
 
-# Remaining structural risk (not yet fixed)
-The frontend is a client-rendered Vite SPA with **no prerendering/SSR**. Public routes return
-the same `index.html` (200) and rely on JS + react-helmet-async for per-page title/meta/canonical.
-This is a standing contributor to "Crawled – currently not indexed" and soft-404s independent of
-the slug bug. A real fix is static prerendering/SSG of public routes — a larger architectural
-change that needs user sign-off before doing.
+# Prerendering — now implemented
+The "no prerendering/SSR" risk noted historically has been ADDRESSED: public routes are now
+prerendered to static HTML at build time. See `oneworld-prerender-ssg.md` for the architecture,
+constraints, and the one remaining gap (`/blog/:slug` not yet prerendered — needs build-time DB).
