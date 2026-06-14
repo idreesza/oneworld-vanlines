@@ -12,6 +12,46 @@ const root = path.resolve(__dirname, "..");
 const clientDir = path.join(root, "dist", "public");
 const templatePath = path.join(clientDir, "index.html");
 
+// Blog content lives in the database at runtime, but the bundled JSON in the
+// api-server artifact is its source of truth (the server upserts it on startup).
+// Reading that JSON here lets us enumerate every published post and prerender a
+// real /blog/:slug page at static build time without any live API/DB access, so
+// new posts get prerendered automatically on the next build.
+const blogJsonPath = path.resolve(
+  root,
+  "..",
+  "api-server",
+  "src",
+  "data",
+  "blog_posts.json",
+);
+
+function loadBlogPosts() {
+  if (!fs.existsSync(blogJsonPath)) {
+    console.warn(`prerender: blog source ${blogJsonPath} not found, skipping blog posts`);
+    return [];
+  }
+  const raw = JSON.parse(fs.readFileSync(blogJsonPath, "utf-8"));
+  return raw
+    .filter((p) => p.published_at)
+    .map((p, i) => ({
+      id: i + 1,
+      slug: p.slug,
+      title: p.title,
+      excerpt: p.excerpt,
+      content: p.content,
+      category: p.category,
+      tags: p.tags ?? [],
+      featuredImage: p.featured_image ?? null,
+      isFeatured: p.is_featured ?? false,
+      metaTitle: p.meta_title ?? null,
+      metaDescription: p.meta_description ?? null,
+      publishedAt: p.published_at ?? null,
+      createdAt: p.created_at ?? p.published_at,
+      updatedAt: p.updated_at ?? p.published_at,
+    }));
+}
+
 const template = fs.readFileSync(templatePath, "utf-8");
 
 if (!template.includes("<!--SSR_HEAD-->")) {
@@ -49,38 +89,54 @@ function extractHelmetTags(body) {
   return { headTags: tags.join("\n    "), body: stripped };
 }
 
+// Renders one route, relocates helmet head tags, asserts head invariants, and
+// writes <route>/index.html. `blogPost`, when provided, is passed to render so
+// the page renders from a seeded query cache instead of fetching at build time.
+function renderPage(url, blogPost) {
+  return render(url, blogPost).then(({ html, head: contextHead }) => {
+    const { headTags, body } = extractHelmetTags(html);
+    const head = contextHead.trim() ? contextHead : headTags;
+    if (!head.trim()) {
+      throw new Error(`prerender: no head tags produced for ${url}`);
+    }
+    const page = template
+      .replace("<!--SSR_HEAD-->", head)
+      .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+
+    // Guard the helmet relocation: the finished page must have exactly one
+    // <title> (in <head>, none leaked into <body>) and a per-route canonical.
+    // Fail the build loudly if either invariant breaks, instead of silently
+    // shipping pages with missing or duplicated head metadata.
+    const titleCount = (page.match(/<title[^>]*>/gi) ?? []).length;
+    if (titleCount !== 1) {
+      throw new Error(`prerender: expected exactly 1 <title> for ${url}, found ${titleCount}`);
+    }
+    if (!/<link[^>]+rel=["']canonical["']/i.test(page)) {
+      throw new Error(`prerender: missing canonical <link> for ${url}`);
+    }
+
+    const outPath =
+      url === "/"
+        ? path.join(clientDir, "index.html")
+        : path.join(clientDir, url.replace(/^\//, ""), "index.html");
+
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, page, "utf-8");
+  });
+}
+
 let count = 0;
 for (const url of routesToPrerender) {
-  const { html, head: contextHead } = await render(url);
-  const { headTags, body } = extractHelmetTags(html);
-  const head = contextHead.trim() ? contextHead : headTags;
-  if (!head.trim()) {
-    throw new Error(`prerender: no head tags produced for ${url}`);
-  }
-  const page = template
-    .replace("<!--SSR_HEAD-->", head)
-    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
-
-  // Guard the helmet relocation: the finished page must have exactly one
-  // <title> (in <head>, none leaked into <body>) and a per-route canonical.
-  // Fail the build loudly if either invariant breaks, instead of silently
-  // shipping pages with missing or duplicated head metadata.
-  const titleCount = (page.match(/<title[^>]*>/gi) ?? []).length;
-  if (titleCount !== 1) {
-    throw new Error(`prerender: expected exactly 1 <title> for ${url}, found ${titleCount}`);
-  }
-  if (!/<link[^>]+rel=["']canonical["']/i.test(page)) {
-    throw new Error(`prerender: missing canonical <link> for ${url}`);
-  }
-
-  const outPath =
-    url === "/"
-      ? path.join(clientDir, "index.html")
-      : path.join(clientDir, url.replace(/^\//, ""), "index.html");
-
-  fs.mkdirSync(path.dirname(outPath), { recursive: true });
-  fs.writeFileSync(outPath, page, "utf-8");
+  await renderPage(url);
   count++;
 }
 
-console.log(`prerender: wrote ${count} static HTML pages to dist/public`);
+const blogPosts = loadBlogPosts();
+for (const post of blogPosts) {
+  await renderPage(`/blog/${post.slug}`, post);
+  count++;
+}
+
+console.log(
+  `prerender: wrote ${count} static HTML pages to dist/public (${blogPosts.length} blog posts)`,
+);

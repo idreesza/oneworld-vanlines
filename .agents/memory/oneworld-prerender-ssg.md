@@ -31,6 +31,11 @@ real content + per-route `<head>` instead of an empty `#root` with homepage-only
 - **Drift risk:** the SSR route table is hand-mirrored from `App.tsx`; when adding/removing public
   routes, update `entry-server.tsx` too. The head assertion catches missing-head regressions but not
   a route that's simply absent from `routesToPrerender`.
-- **Blog posts (`/blog/:slug`) are NOT prerendered** — they fetch from the API/DB (`useGetBlogPost`),
-  which is unavailable at static build time. They fall back to the SPA shell. Prerendering them needs
-  build-time DB access (a follow-up).
+- **Blog posts (`/blog/:slug`) ARE prerendered** — but NOT via DB. The bundled JSON
+  `artifacts/api-server/src/data/blog_posts.json` is the blog source of truth (server upserts it on
+  startup), so `prerender.mjs` reads that file directly, maps snake_case→camelCase to the `BlogPost`
+  model, and passes each post to `render(url, post)`. `render` seeds the React Query cache via
+  `queryClient.setQueryData(getGetBlogPostQueryKey(slug), post)` so `useGetBlogPost` resolves
+  synchronously during `renderToString` — no live API/DB at build time. New posts in the JSON get
+  prerendered automatically on the next build. `routesToPrerender` still excludes blog routes;
+  they're appended in the prerender loop.

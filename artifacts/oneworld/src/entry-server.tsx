@@ -10,6 +10,7 @@ import { renderToString } from "react-dom/server";
 import { Router as WouterRouter, Switch, Route } from "wouter";
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { getGetBlogPostQueryKey, type BlogPost as BlogPostModel } from "@workspace/api-client-react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import Home from "@/pages/public/Home";
@@ -27,6 +28,7 @@ import Privacy from "@/pages/public/Privacy";
 import Terms from "@/pages/public/Terms";
 import Cookies from "@/pages/public/Cookies";
 import MovingChecklist from "@/pages/public/MovingChecklist";
+import BlogPost from "@/pages/public/BlogPost";
 import CityLanding, { citySlugs } from "@/pages/public/CityLanding";
 import Paperwork from "@/pages/public/Paperwork";
 import BillOfLading from "@/pages/public/BillOfLading";
@@ -54,11 +56,22 @@ export const routesToPrerender: string[] = [
   ...citySlugs.map((c) => `/locations/${c}`),
 ];
 
-export async function render(url: string): Promise<{ html: string; head: string }> {
+// `blogPost`, when supplied by the prerender step for a /blog/:slug route,
+// seeds the React Query cache so BlogPost.tsx (which fetches via useGetBlogPost
+// at runtime) renders synchronously from cache during renderToString — no live
+// API/DB access is needed at static build time.
+export async function render(
+  url: string,
+  blogPost?: BlogPostModel,
+): Promise<{ html: string; head: string }> {
   const helmetContext: { helmet?: HelmetServerState } = {};
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } },
   });
+
+  if (blogPost) {
+    queryClient.setQueryData(getGetBlogPostQueryKey(blogPost.slug), blogPost);
+  }
 
   const html = renderToString(
     <HelmetProvider context={helmetContext}>
@@ -76,6 +89,7 @@ export async function render(url: string): Promise<{ html: string; head: string 
               <Route path="/gallery" component={Gallery} />
               <Route path="/faq" component={Faq} />
               <Route path="/blog" component={Blog} />
+              <Route path="/blog/:slug" component={BlogPost} />
               <Route path="/payment" component={Payment} />
               <Route path="/privacy" component={Privacy} />
               <Route path="/terms" component={Terms} />
