@@ -102,6 +102,37 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   );
 }
 
+// Old blog slugs from previous site versions → closest current published post.
+// Fixes GSC "Crawled – currently not indexed" entries for URLs that no longer exist.
+// Every value MUST be a real published slug in artifacts/api-server/src/data/blog_posts.json.
+const BLOG_REDIRECTS: Record<string, string> = {
+  "seasonal-moving-tips--what-to-know-before-you-go": "seasonal-moving-tips-for-every-time-of-year",
+  "how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes": "how-to-use-ai-accurate-moving-cost-estimation",
+  "packing-services-in-frisco--tx--what-to-expect-and-how-to-choose": "packing-unpacking-services",
+  "top-tips-for-a-stress-free-holiday-season-move-in-frisco--tx": "best-time-of-year-to-move-in-texas-2026",
+  "comparing-local-moving-companies-in-austin--what-sets-one-world-van-lines-apart": "comparing-moving-companies-one-world",
+  "comparing-moving-companies-in-dallas--what-sets-one-world-van-lines-apart": "comparing-moving-companies-one-world",
+  "top-5-benefits-of-using-ai-for-your-next-move": "top-benefits-ai-moving",
+  "long-distance-moving-across-the-usa--expert-advice-and-tips": "long-distance-moving-from-texas-what-to-expect-2026",
+  "the-ultimate-guide-to-long-distance-moving-from-texas": "long-distance-moving-from-texas-what-to-expect-2026",
+  "moving-pianos-and-safes--specialized-services-explained": "moving-pianos-safes-specialized-services",
+  "top-10-tips-for-moving-a-piano-safely-in-austin": "moving-pianos-safes-specialized-services",
+  "expert-tips-for-safe-and-efficient-piano-moving": "moving-pianos-safes-specialized-services",
+  "how-to-decide-the-right-tip-for-your-movers": "tipping-movers-in-texas-etiquette-guide-2026",
+  "how-much-should-you-tip-your-movers": "tipping-movers-in-texas-etiquette-guide-2026",
+  "seasonal-moving-tips--preparing-for-a-summer-move-in-fort-worth": "seasonal-moving-tips-for-every-time-of-year",
+  "seasonal-moving-tips--best-times-to-move-in-texas": "best-time-of-year-to-move-in-texas-2026",
+  "your-essential-guide-to-moving-preparation": "ultimate-moving-checklist-8-week-timeline-2026",
+  "comprehensive-storage-solutions-in-frisco--texas--what-you-need-to-know": "comprehensive-storage-solutions-frisco-tx",
+  "storage-solutions-for-moving--what-to-consider-when-storing-your-belongings": "storage-and-moving-dallas-tx",
+  "why-choose-local-moving-companies-in-texas-over-brokers": "avoid-brokers-moving-company",
+  "leveraging-dynamic-maps-for-accurate-moving-quotes": "dynamic-maps-the-future-of-accurate-moving-quotes",
+  "frisco-tx-moving-services--what-to-expect-and-how-to-choose": "moving-companies-frisco-tx",
+  "using-ai-powered-moving-tools-for-a-stress-free-relocation": "top-benefits-ai-moving",
+  "lead-capture-strategies-for-moving-services--using-ai-for-better-results": "top-benefits-ai-moving",
+  "relocating-with-pets--tips-for-a-smooth-transition": "moving-with-pets-complete-guide-happy-furry-friends",
+};
+
 function AppRoutes() {
   const [, setLocation] = useLocation();
   return (
@@ -131,10 +162,13 @@ function AppRoutes() {
             <Route path="/gallery" component={Gallery} />
             <Route path="/faq" component={Faq} />
             <Route path="/blog" component={Blog} />
-            {/* Old blog slugs from previous site (fix GSC 404s) → closest current post */}
-            <Route path="/blog/seasonal-moving-tips--what-to-know-before-you-go"><Redirect to="/blog/seasonal-moving-tips-for-every-time-of-year" /></Route>
-            <Route path="/blog/navigating-moving-regulations-in-texas--what-you-need-to-know"><Redirect to="/faq" /></Route>
-            <Route path="/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes"><Redirect to="/blog/how-to-use-ai-accurate-moving-cost-estimation" /></Route>
+            {/* Old blog slugs from previous site (fix GSC "crawled - not indexed") → closest current post.
+                Must come BEFORE /blog/:slug or the catch-all shadows them. */}
+            {Object.entries(BLOG_REDIRECTS).map(([from, to]) => (
+              <Route key={from} path={`/blog/${from}`}>
+                <Redirect to={`/blog/${to}`} />
+              </Route>
+            ))}
             <Route path="/blog/:slug" component={BlogPost} />
             <Route path="/payment" component={Payment} />
             <Route path="/privacy" component={Privacy} />

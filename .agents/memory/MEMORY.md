@@ -3,4 +3,4 @@
 - [OneWorld perf & images](oneworld-perf-images.md) — use ImageMagick (no sharp) to shrink public/ photos; code-split App.tsx routes (CSR SPA, Home eager + rest React.lazy) for mobile PageSpeed.
 - [SEO slug/data coupling](seo-slug-data-coupling.md) — city/service pages must have a data entry per sitemap URL; unknown slugs must 404+noindex, never fall back to a default (caused mass deindexing).
 - [Framer component vendoring](framer-component-vendoring.md) — framer.com/m URL re-exports a framerusercontent module; vendor it, stub the `framer` import (editor-only), add a .d.ts since allowJs is off.
-- [OneWorld prerender/SSG](oneworld-prerender-ssg.md) — public routes prerendered to <route>/index.html via separate SSR build; helmet@3 fork leaks head into body (relocate it); SeoHead canonical is a path; blog/:slug not prerendered (needs DB).
+- [OneWorld prerender/SSG](oneworld-prerender-ssg.md) — public routes + blog/:slug prerendered to <route>/index.html via separate SSR build (blog from bundled JSON, no DB); helmet@3 fork leaks head into body (relocate it); SeoHead canonical is a path.
