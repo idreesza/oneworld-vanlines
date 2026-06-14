@@ -1,0 +1,1054 @@
+# oneworldvanlines.net — SEO Fix Prompt for Replit AI
+# Based on: Google Search Console data analysis June 13, 2026
+# Goal: Fix www leak, noindex blog pagination, expand highest-opportunity
+#       pages, strengthen location pages, add llms.txt
+# Current state: 12 clicks / 1,650 impressions / position 25.7 avg (3 months)
+
+---
+
+# ============================================================
+# PROMPT START — PASTE EVERYTHING BELOW THIS LINE INTO REPLIT AI
+# ============================================================
+
+## YOUR ROLE
+
+You are a senior SEO developer fixing specific ranking issues on
+oneworldvanlines.net — a moving company serving Dallas, Fort Worth,
+Austin, and Texas statewide.
+
+The site is getting impressions from Google but almost zero clicks
+because key pages are buried on page 5-8 of results. Your job is
+to fix the technical issues and expand the highest-opportunity
+content to push pages from page 5-8 up to page 1-2.
+
+Work through every task in order. Read every file before editing.
+Do NOT touch: GA4 tracking (G-YZEQ97R7V4), existing schema,
+booking flows, or any content that is already performing well.
+
+## BUSINESS IDENTITY
+
+Company: One World Van Lines
+Website: https://oneworldvanlines.net
+GA4: G-YZEQ97R7V4
+Services: Local moving, long-distance moving, packing/unpacking,
+  commercial moving, piano/safe moving, interstate moving
+Markets: Dallas, Fort Worth, Austin, Houston, and all Texas cities
+
+---
+
+## TASK 1 — FIX THE WWW REDIRECT LEAK
+
+### The problem:
+Google Search Console shows a www version URL being indexed:
+https://www.oneworldvanlines.net/blog/seasonal-moving-tips--what-to-know-before-you-go
+
+This means the www → non-www 301 redirect is NOT catching blog
+post URLs — only the homepage redirect is working.
+
+### Step 1 — Find the redirect configuration:
+Look for any of these files:
+- .htaccess (Apache)
+- _redirects (Netlify)
+- netlify.toml
+- vercel.json
+- next.config.js redirects section
+- server.js / app.js redirect middleware
+
+### Step 2 — Verify the current www redirect rule:
+The current rule probably only redirects www.oneworldvanlines.net/
+to oneworldvanlines.net/ but does NOT pass through the path.
+
+### Step 3 — Fix the redirect to catch ALL paths:
+
+If using .htaccess:
+```apache
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.oneworldvanlines\.net [NC]
+RewriteRule ^(.*)$ https://oneworldvanlines.net/$1 [R=301,L]
+```
+
+If using Netlify _redirects file:
+```
+https://www.oneworldvanlines.net/* https://oneworldvanlines.net/:splat 301!
+```
+
+If using Next.js next.config.js:
+```javascript
+async redirects() {
+  return [
+    {
+      source: '/:path*',
+      has: [{ type: 'host', value: 'www.oneworldvanlines.net' }],
+      destination: 'https://oneworldvanlines.net/:path*',
+      permanent: true,
+    },
+  ]
+}
+```
+
+### Step 4 — Test after deploying:
+The URL https://www.oneworldvanlines.net/blog/seasonal-moving-tips--what-to-know-before-you-go
+must redirect to the non-www version with a 301 status.
+
+---
+
+## TASK 2 — NOINDEX BLOG PAGINATION URLS
+
+### The problem:
+GSC shows paginated blog URLs being indexed and wasting crawl budget:
+- /blog?q&p=8 (23 impressions, position 3.26)
+- /blog?q&p=14 (9 impressions)
+- /blog?q&p=3 (8 impressions)
+
+These parameter-based pagination pages have no unique value and
+consume crawl budget that should go to real content pages.
+
+### Step 1 — Find the blog listing component:
+Look for: pages/blog.tsx, pages/blog/index.tsx, components/Blog.tsx,
+or similar blog index/listing page files.
+
+### Step 2 — Add noindex to all blog pagination pages:
+When the page is a paginated view (p parameter > 1), add:
+
+```html
+<meta name="robots" content="noindex, follow">
+```
+
+In React/Next.js:
+```jsx
+// In the blog listing page component
+import { useRouter } from 'next/router'
+
+const router = useRouter()
+const currentPage = parseInt(router.query.p) || 1
+
+// In the <Head> section:
+{currentPage > 1 && (
+  <meta name="robots" content="noindex, follow" />
+)}
+```
+
+If using a different framework, implement equivalent logic:
+- If URL contains ?p= or &p= parameter with value > 1
+- Add noindex meta tag to that page's <head>
+- The main /blog page (p=1 or no p param) should remain indexable
+
+### Step 3 — Also add canonical to paginated pages:
+For all paginated pages, add canonical pointing back to /blog:
+```html
+<link rel="canonical" href="https://oneworldvanlines.net/blog">
+```
+
+---
+
+## TASK 3 — EXPAND THE HIGHEST-OPPORTUNITY BLOG POST
+
+### The target:
+URL: /blog/navigating-moving-regulations-in-texas--what-you-need-to-know
+Current GSC stats: 111 impressions, position 9.77, 0 clicks
+Status: On the edge of page 1 — needs a push to get there
+
+Also: /blog/how-to-accurately-estimate-moving-costs-with-ai
+Current: 100 impressions, position 7.33, 0 clicks
+This one is position 7 — even closer to top results
+
+### For BOTH posts — add these improvements:
+
+**Step 1 — Add a strong intro paragraph (first 60 words matter most):**
+The very first paragraph should directly answer the most likely
+search query. Google AI Overviews pull from this section.
+
+For the regulations post, add this as the opening paragraph
+if not already present:
+"Texas towing and moving regulations require all professional
+moving companies to be registered with the Texas Department of
+Motor Vehicles (TxDMV) and carry a valid USDOT number. One World
+Van Lines is fully licensed (USDOT [NUMBER]) and compliant with
+all Texas moving regulations, including proper insurance, tariff
+filings, and consumer protection disclosures."
+
+For the AI moving costs post, add this opening:
+"You can accurately estimate moving costs in Texas using AI-powered
+calculators that factor in distance, home size, number of rooms,
+special items (pianos, safes), and seasonal demand. One World Van
+Lines offers an instant AI moving quote calculator at
+oneworldvanlines.net/calculator — get your estimate in under
+60 seconds."
+
+**Step 2 — Add an FAQ section to both posts:**
+Add an H2 "Frequently Asked Questions" section at the bottom
+of each post with these Q&A pairs:
+
+For the regulations post:
+```
+H2: Frequently Asked Questions About Texas Moving Regulations
+
+Q: Do I need a USDOT number to move in Texas?
+A: Yes. Any moving company operating in Texas that crosses state
+lines or moves goods commercially must have a USDOT number issued
+by the Federal Motor Carrier Safety Administration (FMCSA).
+Local moves within Texas require TxDMV registration. One World
+Van Lines holds all required licenses and registrations.
+
+Q: What is the Texas moving tariff?
+A: Texas moving companies are required to file a tariff with the
+TxDMV that lists all rates and charges. You have the right to
+receive a copy of the tariff before your move. This protects
+consumers from unexpected charges at delivery.
+
+Q: What should I do if a moving company holds my belongings hostage?
+A: This is illegal in Texas. If a moving company demands payment
+beyond the agreed amount before releasing your goods, contact
+the Texas Department of Motor Vehicles at 1-888-368-4689 and
+file a complaint with the FMCSA at protectyourmove.gov.
+```
+
+For the AI costs post:
+```
+H2: Frequently Asked Questions About Moving Cost Estimates
+
+Q: How accurate are AI moving estimates?
+A: AI-powered moving estimates are typically accurate within
+10-15% of the final cost when you provide accurate information
+about your home size, number of rooms, distance, and special
+items. One World Van Lines uses dynamic pricing that accounts
+for Texas-specific factors like seasonal demand, fuel costs,
+and city-specific labor rates.
+
+Q: What factors affect moving costs in Dallas, TX?
+A: The main factors are: home size (number of bedrooms),
+distance of the move, time of year (summer moves cost more),
+day of week (weekends are more expensive), number of specialty
+items (pianos, safes, art), and whether you need packing services.
+In Dallas, local moves average $400-$1,200 and long-distance
+moves average $2,000-$8,000 depending on distance.
+
+Q: How do I get an accurate moving quote from One World Van Lines?
+A: Use our AI-powered calculator at oneworldvanlines.net/calculator.
+Enter your origin and destination zip codes, home size, and move
+date. You'll receive an instant estimate. For a binding quote,
+call us at [PHONE NUMBER] or book a virtual walkthrough.
+```
+
+**Step 3 — Add FAQ schema to both posts:**
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "[Q1 text]",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "[A1 text]"
+      }
+    }
+  ]
+}
+```
+
+---
+
+## TASK 4 — EXPAND THE ADDISON PACKING POST (73 impressions, pos 9.5)
+
+### The target:
+URL: /blog/packing-unpacking-services-dallas-tx
+This post is ranking for "packing and unpacking services addison"
+with 73 impressions at position 9.5 — just outside page 1.
+Adding local Addison content could push it to page 1.
+
+### Add this content section to the post:
+
+Find a logical place in the post body (after the main content,
+before the conclusion/CTA) and insert:
+
+```
+H2: Packing and Unpacking Services in Addison, TX
+
+Addison, Texas — known for its Restaurant Row along Beltline Road
+and its exceptional concentration of dining and entertainment
+per capita — is one of the most active moving markets in north
+Dallas. One World Van Lines provides full-service packing and
+unpacking in Addison for both residential relocations and
+corporate relocations along the I-635/LBJ Freeway corridor.
+
+Our Addison packing services cover: Arapaho Road corridor,
+Spring Valley Road, Marsh Lane, Montfort Drive, Belt Line Road,
+and all Addison zip codes including 75001.
+
+Whether you're moving to or from an Addison apartment, townhome,
+or corporate office along the Dallas North Tollway, our packing
+teams arrive with all materials — boxes, packing paper, bubble
+wrap, wardrobe boxes, and mattress covers — and pack your entire
+home or office efficiently and safely.
+
+H3: What's Included in Our Addison Packing Service
+
+Full-service packing: we pack everything in every room.
+Partial packing: we pack only the rooms or items you specify.
+Unpacking service: we unpack, place items, and remove all boxes.
+Specialty packing: artwork, antiques, electronics, fragile items.
+Same-day packing available for urgent Addison moves.
+
+Call [PHONE NUMBER] to schedule packing services in Addison, TX.
+```
+
+Also update the post's title tag and meta description if they
+don't mention "Addison":
+
+Title: "Packing & Unpacking Services Dallas TX — Including Addison | One World Van Lines"
+Meta: "Professional packing and unpacking services in Dallas TX and Addison. Full-service, partial, and specialty packing. One World Van Lines. Call [PHONE]."
+
+---
+
+## TASK 5 — STRENGTHEN THE 5 MOST IMPORTANT LOCATION PAGES
+
+GSC shows location pages buried on page 6-8. Each needs unique
+local content to differentiate from competitors.
+
+### 5A — /locations/cedar-park (position 78, 77 impressions)
+
+Open this page and add after the existing intro content:
+
+```
+H2: Why Families Choose One World Van Lines for Cedar Park Moves
+
+Cedar Park is one of the fastest-growing cities in the Austin
+metro area, located in Williamson County along US-183A and
+the 183 Toll Road. As Cedar Park grows — with developments in
+the Twin Creeks, Buttercup Creek, Forest Oaks, and Anderson Mill
+areas — the demand for professional moving services has grown
+with it.
+
+One World Van Lines serves Cedar Park from our Austin-area
+dispatch, providing faster response times than Dallas-based
+movers that serve the area remotely. We cover all Cedar Park
+neighborhoods including: Whitestone Boulevard corridor,
+Lakeline Boulevard area, Crystal Falls Parkway,
+N FM 1431, and the Ronald W. Reagan Boulevard corridor.
+
+H3: Cedar Park Moving Services We Provide
+- Local moves within Cedar Park and Williamson County
+- Moves between Cedar Park and Austin (30-minute route via 183A)
+- Long-distance moves from Cedar Park to Dallas, Houston, and nationwide
+- Apartment moves at Cedar Park complexes along Whitestone Blvd
+- Packing and unpacking services in Cedar Park TX
+
+Average Cedar Park local move: 2-4 hours for a 2-bedroom apartment.
+Average Cedar Park to Austin move: 2-5 hours depending on traffic.
+Call [PHONE] for a free Cedar Park moving quote.
+```
+
+### 5B — /locations/grand-prairie (position 66, 69 impressions)
+
+Add after existing content:
+
+```
+H2: Moving Company in Grand Prairie TX — Local Experts
+
+Grand Prairie sits at the geographic heart of the DFW metroplex,
+bordered by Dallas, Arlington, Irving, and Mansfield. The city
+spans both Dallas County and Tarrant County, meaning our Grand
+Prairie moving team is positioned to serve moves anywhere in
+the mid-cities corridor.
+
+Key Grand Prairie neighborhoods and areas we serve:
+- Dalworth Park and the South Grand Prairie corridor along I-20
+- Epic Central entertainment district on S Hwy 161
+- Lynn Creek Park area near Joe Pool Lake
+- The neighborhoods along I-30 connecting Dallas and Fort Worth
+- Business parks along W I-20 Frontage Road
+
+H3: Grand Prairie Moving Services
+- Local moves within Grand Prairie, Dallas County, and Tarrant County
+- Moves to/from Grand Prairie to Dallas (20 min), Fort Worth (25 min),
+  Arlington (10 min), and Irving (15 min)
+- Apartment and condo moves in Grand Prairie TX
+- Office and commercial moving for Grand Prairie businesses
+- Long-distance moves from Grand Prairie to anywhere in the US
+
+Grand Prairie movers: Call [PHONE] for a free estimate.
+```
+
+### 5C — /locations/allen (position 67, 55 impressions)
+
+Add after existing content:
+
+```
+H2: Movers in Allen TX — Collin County Specialists
+
+Allen, Texas is one of the most desirable cities in Collin County,
+consistently ranked among the best places to live in America.
+Located along US-75 (Central Expressway) with access to SH-121
+(Sam Rayburn Tollway), Allen connects easily to Plano, Frisco,
+McKinney, and the greater DFW metroplex.
+
+One World Van Lines serves Allen's fastest-growing neighborhoods:
+- Watters Creek area along US-75
+- Twin Creeks neighborhood
+- Exchange Parkway corridor
+- Bethany Drive and McDermott Road areas
+- Allen Premium Outlets area
+- All Allen ISD school district neighborhoods (75002, 75013)
+
+H3: Allen TX Moving Services
+- Local moves within Allen and surrounding Collin County cities
+- Allen to Plano moves (10 minutes south on US-75)
+- Allen to Frisco moves (15 minutes west on SH-121)
+- Allen to McKinney moves (15 minutes north on US-75)
+- Long-distance moves from Allen TX to anywhere nationwide
+- Packing services for Allen area homes and apartments
+
+Allen movers — call [PHONE] or get an instant quote online.
+```
+
+### 5D — /locations/irving (position 65, 26 impressions)
+
+Add after existing content:
+
+```
+H2: Irving TX Moving Company — Las Colinas & DFW Airport Area
+
+Irving, Texas is home to Las Colinas — one of the most significant
+business and residential districts in North Texas — as well as
+DFW International Airport, making it a major hub for both
+corporate relocations and residential moves.
+
+One World Van Lines serves all Irving neighborhoods including:
+- Las Colinas urban center (MacArthur Blvd and Lake Carolyn area)
+- Valley Ranch (northeast Irving near SH-114)
+- North Irving along SH-183 (Airport Freeway)
+- South Irving near Loop 12 and Highway 356
+- The Entertainment District (Toyota Music Factory area)
+- All Irving zip codes: 75038, 75039, 75061, 75062, 75063
+
+H3: Why Irving Businesses Choose One World Van Lines
+Irving's corporate corridor along SH-114 and the Las Colinas
+Boulevard is home to dozens of Fortune 500 company offices.
+Our commercial moving team specializes in office relocations
+for Irving businesses — from small office suites to full floor
+corporate moves — with evening and weekend scheduling to minimize
+business disruption.
+
+Irving movers: Call [PHONE] for a free moving estimate.
+```
+
+### 5E — /locations/pflugerville (position 76, 39 impressions)
+
+Add after existing content:
+
+```
+H2: Pflugerville TX Movers — Northeast Austin Area
+
+Pflugerville is one of the fastest-growing cities in the Austin
+metro, located in Travis County just 20 minutes northeast of
+downtown Austin via TX-130 (the SH-45/TX-130 Toll Loop).
+With massive growth along Kelly Lane, Pecan Street, and the
+Pflugerville Pkwy corridor, the demand for professional moving
+services in Pflugerville has surged.
+
+Pflugerville neighborhoods and areas we serve:
+- Spring Trails neighborhood off Kelly Lane
+- Blackhawk neighborhood off FM 685
+- Falcon Pointe along Kelly Lane
+- Villages of Hidden Lake near TX-130
+- Stone Oak at Pflugerville
+- Pflugerville Town Center area
+
+H3: Pflugerville Moving Services
+- Local moves within Pflugerville and Travis County
+- Pflugerville to Austin moves (20-25 min via TX-130/SH-45)
+- Pflugerville to Round Rock moves (15 min via TX-130)
+- Pflugerville to Cedar Park moves (25 min via US-183A)
+- Apartment moves in Pflugerville TX apartment complexes
+- Long-distance moves from Pflugerville to Dallas, Houston, nationwide
+
+Pflugerville movers: Call [PHONE] or book online for a free quote.
+```
+
+---
+
+## TASK 6 — ADD CARROLLTON LOCATION PAGE (new page)
+
+GSC shows "movers in carrollton" (8 impressions, pos 38.5) and
+"moving company in carrollton" (8 impressions, pos 41) —
+but there is no /locations/carrollton page.
+Carrollton is also One World Van Lines' home city in DFW.
+
+Create: /locations/carrollton
+
+```
+Title: Movers in Carrollton TX — Local & Long Distance | One World Van Lines
+Meta: Professional moving company in Carrollton TX. Local moves,
+  long-distance, packing services. One World Van Lines is based
+  in Carrollton. Call [PHONE] for a free quote.
+H1: Moving Company in Carrollton, TX — Your Local Movers
+
+One World Van Lines is based in Carrollton, Texas — making us
+your true local movers, not a company dispatching from across
+Dallas. Our Carrollton base means faster response times,
+lower mileage fees for local moves, and a team that knows
+every neighborhood in the city.
+
+H2: Carrollton Neighborhoods We Serve
+
+North Carrollton: Old Town Carrollton (historic downtown area),
+Josey Ranch area, Hebron Pkwy corridor.
+South Carrollton: Valwood Industrial Park area, Sandy Lake Road,
+Belt Line Road corridor.
+East Carrollton: Frankford Road area, I-35E service roads.
+West Carrollton: Midway Road corridor, Trinity Mills area.
+
+All Carrollton zip codes: 75006, 75007, 75010.
+
+H2: Carrollton Moving Services
+
+Local moves within Carrollton and Dallas County.
+Carrollton to Plano moves (15 min via I-635 or Dallas Pkwy).
+Carrollton to Addison moves (10 min via Midway or Marsh Lane).
+Carrollton to Dallas moves (20-25 min via I-35E).
+Carrollton to Irving moves (20 min via I-635).
+Carrollton to Farmers Branch moves (5 min — neighboring city).
+Long-distance moves from Carrollton to anywhere in the US.
+Packing and unpacking services for Carrollton homes.
+Office and commercial moving for Carrollton businesses.
+
+H2: Why Carrollton Residents Choose One World Van Lines
+
+We are local. Our Carrollton dispatch means we're typically
+on-site within 30-60 minutes for local moves. We know the
+specific traffic patterns on Belt Line Road, Sandy Lake Road,
+and the I-35E/I-635 interchange that affect move timing.
+
+Transparent pricing: no hidden fees, written estimates before
+every move, and price matching for local Carrollton moves.
+
+H2: Frequently Asked Questions — Carrollton Movers
+
+Q: How much does it cost to move in Carrollton TX?
+A: Local Carrollton moves typically cost $300-$900 for a
+2-bedroom apartment, depending on hours and distance. We provide
+written estimates before every move. Call [PHONE] for a quote.
+
+Q: Do you offer same-day moving in Carrollton?
+A: Yes — subject to availability. Call [PHONE] as early as
+possible for same-day moving service in Carrollton TX.
+
+Q: Are you licensed to move in Carrollton Texas?
+A: Yes. One World Van Lines holds a valid USDOT number and is
+registered with the Texas Department of Motor Vehicles (TxDMV)
+as required for all Texas moving companies.
+
+[CTA button: Get a Free Carrollton Moving Quote]
+```
+
+Add LocalBusiness schema to this page:
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "MovingCompany",
+  "name": "One World Van Lines",
+  "description": "Professional moving company in Carrollton TX serving all of DFW",
+  "telephone": "[PHONE]",
+  "url": "https://oneworldvanlines.net/locations/carrollton",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Carrollton",
+    "addressRegion": "TX",
+    "addressCountry": "US"
+  },
+  "areaServed": {
+    "@type": "City",
+    "name": "Carrollton",
+    "containedIn": "Dallas County, TX"
+  }
+}
+```
+
+Add /locations/carrollton to sitemap.xml.
+
+---
+
+## TASK 7 — CREATE LLMS.TXT
+
+Create at project root so it's accessible at
+oneworldvanlines.net/llms.txt
+
+```markdown
+# One World Van Lines
+> Professional moving company serving Dallas, Fort Worth, Austin,
+> Houston, and all of Texas. Local and long-distance moving,
+> packing, unpacking, and specialty item transport.
+
+One World Van Lines is a licensed (USDOT registered) moving
+company based in Carrollton, Texas serving the Dallas-Fort Worth
+metroplex, Austin metro, Houston area, and nationwide long-distance
+moves. We provide instant AI-powered moving quotes, transparent
+flat-rate pricing, and full-service moving solutions.
+
+## Services
+
+- Local moving (DFW, Austin, Houston metro areas)
+- Long-distance moving (Texas and nationwide)
+- Packing and unpacking services
+- Commercial and office moving
+- Specialty item moving (pianos, safes, artwork, antiques)
+- Apartment moving
+- Same-day moving (subject to availability)
+- Moving cost calculator (instant quotes)
+
+## Service Areas — DFW
+
+Dallas, Fort Worth, Arlington, Carrollton, Plano, Frisco,
+Allen, McKinney, Irving, Grand Prairie, Garland, Mesquite,
+Richardson, Addison, Carrollton, Farmers Branch, Lewisville,
+Denton, Southlake, Grapevine, Euless, Bedford, Hurst,
+North Richland Hills, Mansfield
+
+## Service Areas — Austin
+
+Austin, Cedar Park, Round Rock, Pflugerville, Georgetown,
+Kyle, Buda, San Marcos, Lakeway, Bee Cave
+
+## Service Areas — Houston
+
+Houston, Sugar Land, The Woodlands, Pearland, League City,
+Cypress, Tomball, Katy, Humble, Conroe
+
+## Contact
+
+Phone: [PHONE NUMBER]
+Website: https://oneworldvanlines.net
+Instant Quote: https://oneworldvanlines.net/calculator
+
+## Key Pages
+
+- Homepage: https://oneworldvanlines.net/
+- Instant Quote Calculator: https://oneworldvanlines.net/calculator
+- Services: https://oneworldvanlines.net/services
+- Locations: https://oneworldvanlines.net/areas
+- Blog: https://oneworldvanlines.net/blog
+- Contact: https://oneworldvanlines.net/contact
+
+## Top Blog Posts
+
+- Texas Moving Regulations: https://oneworldvanlines.net/blog/navigating-moving-regulations-in-texas--what-you-need-to-know
+- AI Moving Cost Estimates: https://oneworldvanlines.net/blog/how-to-accurately-estimate-moving-costs-with-ai
+- Seasonal Moving Tips: https://oneworldvanlines.net/blog/seasonal-moving-tips--best-times-to-move-in-texas
+- Office Movers Dallas: https://oneworldvanlines.net/blog/office-movers-dallas-tx
+- Apartment Movers Dallas: https://oneworldvanlines.net/blog/apartment-movers-dallas-tx
+- Moving Dallas to Houston: https://oneworldvanlines.net/blog/moving-from-dallas-to-houston-tx
+```
+
+---
+
+## TASK 8 — UPDATE ROBOTS.TXT
+
+Open robots.txt. Add if not already present:
+
+```
+# AI Content Signals
+Content-Signal: ai-train=no
+Content-Signal: search=yes
+Content-Signal: ai-input=no
+
+# Allow AI search crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+```
+
+Sitemap line should already be present — verify:
+```
+Sitemap: https://oneworldvanlines.net/sitemap.xml
+```
+
+---
+
+## TASK 9 — FIX THE /GALLERY REDIRECT ERROR (urgent — started June 1)
+
+### The problem:
+GSC Coverage shows /gallery has been flagged with "Redirect error"
+since June 1, 2026 — 4 days in a row. Google is trying to crawl
+oneworldvanlines.net/gallery and hitting a broken redirect.
+
+### Step 1 — Find the gallery page/route:
+Search the codebase for:
+- pages/gallery.tsx or pages/gallery/index.tsx
+- A route definition for /gallery
+- Any redirect rule pointing to or from /gallery
+- Any .htaccess or _redirects rule mentioning /gallery
+
+### Step 2 — Diagnose the redirect:
+Check if any of these exist:
+A) /gallery redirects to /our-gallery (or vice versa)
+B) /gallery redirects to itself (redirect loop)
+C) /gallery redirects to an external URL that fails
+D) The gallery component has a useEffect that causes a redirect
+
+Note: GSC shows /our-gallery as a valid page (19 impressions,
+position 5.53) — so the gallery content likely lives at /our-gallery.
+The problem is /gallery may be redirecting incorrectly.
+
+### Step 3 — Fix options:
+
+If /gallery should redirect to /our-gallery:
+Make it a clean 301 permanent redirect:
+
+In Next.js next.config.js:
+```javascript
+async redirects() {
+  return [
+    {
+      source: '/gallery',
+      destination: '/our-gallery',
+      permanent: true, // 301
+    },
+  ]
+}
+```
+
+In _redirects (Netlify):
+```
+/gallery  /our-gallery  301
+```
+
+In .htaccess (Apache):
+```apache
+Redirect 301 /gallery https://oneworldvanlines.net/our-gallery
+```
+
+If /gallery should be its own page (not redirect):
+Remove any redirect and ensure the page component returns
+proper content with HTTP 200 status.
+
+### Step 4 — Verify fix:
+After deploying, the URL oneworldvanlines.net/gallery must either:
+A) Return HTTP 200 with full page content, OR
+B) Return HTTP 301 redirecting cleanly to /our-gallery (which returns 200)
+It must NOT return a redirect loop or a broken redirect chain.
+
+---
+
+## TASK 10 — FIX THE JS RENDERING PROBLEM (93 pages never crawled)
+
+### The problem — CRITICAL:
+GSC Coverage shows 93 pages with status "Discovered - currently
+not indexed" and last crawled date of 1969-12-31 (Unix epoch zero).
+
+This means Google has NEVER successfully crawled these pages.
+They include ALL location pages, ALL service pages, and many
+blog posts. This is why location pages rank at position 65-82
+— Google barely knows what's on them.
+
+The 1969 date is the definitive sign of a JavaScript rendering
+failure. Google's crawler visits the URL, the React JS hasn't
+finished executing when the crawler timeout hits, and Google
+sees a blank or near-empty page.
+
+The 93 unindexed pages include:
+- All /locations/* pages (carrollton, cedar-park, allen, etc.)
+- All /services/* pages
+- All /legal/* pages
+- Many /blog/* posts
+- /payment, /privacy, /terms
+
+### Step 1 — Diagnose the rendering approach:
+Check if the site uses:
+A) Client-Side Rendering (CSR) — React renders in browser only
+   → Google sees blank HTML shell → THIS IS THE PROBLEM
+B) Server-Side Rendering (SSR) — HTML rendered on server
+   → Google gets full content immediately → this would work
+C) Static Site Generation (SSG) — pages pre-built as HTML
+   → Google gets full static HTML → this would work
+
+Look at the framework setup:
+- If using Next.js: check if pages use getStaticProps,
+  getServerSideProps, or neither (neither = CSR = problem)
+- If using Vite/React Router: it's likely pure CSR = problem
+- Check for any prerendering configuration
+
+### Step 2 — Implement the fix based on what you find:
+
+**If Next.js — add getStaticProps to location and service pages:**
+
+For each location page (e.g., pages/locations/[city].tsx):
+```javascript
+export async function getStaticProps({ params }) {
+  const cityData = getCityData(params.city) // your data function
+  return {
+    props: { cityData },
+    revalidate: 86400 // revalidate daily
+  }
+}
+
+export async function getStaticPaths() {
+  const cities = getAllCities() // your cities array
+  return {
+    paths: cities.map(city => ({ params: { city } })),
+    fallback: false
+  }
+}
+```
+
+**If Vite/React Router (pure CSR) — add prerendering:**
+
+Install vite-plugin-prerender:
+```bash
+npm install vite-plugin-prerender --save-dev
+```
+
+In vite.config.js or vite.config.ts:
+```javascript
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import { createRequire } from 'module'
+
+const require = createRequire(import.meta.url)
+const PrerenderSPAPlugin = require('prerender-spa-plugin')
+
+export default defineConfig({
+  plugins: [
+    react(),
+    // Only in production build
+    process.env.NODE_ENV === 'production' && {
+      ...PrerenderSPAPlugin({
+        staticDir: './dist',
+        routes: [
+          '/',
+          '/about',
+          '/blog',
+          '/areas',
+          '/calculator',
+          '/contact',
+          '/services',
+          '/services/local',
+          '/services/long-distance',
+          '/services/packing',
+          '/services/commercial',
+          '/services/specialty',
+          '/services/storage',
+          '/services/apartment',
+          '/locations/dallas',
+          '/locations/fort-worth',
+          '/locations/austin',
+          '/locations/carrollton',
+          '/locations/plano',
+          '/locations/allen',
+          '/locations/cedar-park',
+          '/locations/grand-prairie',
+          '/locations/pflugerville',
+          '/locations/irving',
+          '/locations/frisco',
+          '/locations/mckinney',
+          '/locations/round-rock',
+          '/locations/arlington',
+          '/locations/garland',
+          '/locations/mesquite',
+          '/locations/richardson',
+          '/locations/buda',
+          '/locations/kyle',
+          '/locations/leander',
+          '/locations/georgetown',
+          '/locations/houston',
+          '/locations/pearland',
+          '/locations/league-city',
+          '/locations/tomball',
+          '/locations/cypress',
+          '/locations/the-woodlands',
+        ],
+      }),
+      apply: 'build'
+    }
+  ].filter(Boolean)
+})
+```
+
+**If the site already uses SSR/SSG but pages still aren't rendering:**
+
+Check if there's a robots.txt rule blocking Googlebot:
+```
+# WRONG — this blocks crawling:
+User-agent: Googlebot
+Disallow: /locations/
+Disallow: /services/
+```
+
+Remove any such rules — only /payment and /admin should
+be disallowed.
+
+Also check if pages have a noindex meta tag accidentally:
+Search codebase for: `<meta name="robots" content="noindex"`
+Make sure it only appears on /payment, /legal/cookies, /terms,
+NOT on location or service pages.
+
+### Step 3 — Priority page list for manual reindexing:
+After deploying the rendering fix, go to GSC URL Inspection
+and test these pages first to confirm they now render correctly.
+Then request reindexing:
+
+1. https://oneworldvanlines.net/locations/carrollton (new page)
+2. https://oneworldvanlines.net/locations/cedar-park
+3. https://oneworldvanlines.net/locations/allen
+4. https://oneworldvanlines.net/locations/grand-prairie
+5. https://oneworldvanlines.net/locations/pflugerville
+6. https://oneworldvanlines.net/locations/irving
+7. https://oneworldvanlines.net/services/local
+8. https://oneworldvanlines.net/services/long-distance
+9. https://oneworldvanlines.net/services/packing
+10. https://oneworldvanlines.net/services/commercial
+
+In GSC URL Inspection → enter URL → click "Test Live URL" →
+if it shows full page content, click "Request Indexing"
+If it shows blank/empty page → rendering is still broken
+
+### Step 4 — Add Google Search Console verification:
+Open public/index.html or the root HTML template.
+Confirm the GSC meta verification tag is present:
+```html
+<meta name="google-site-verification" content="[your-code]">
+```
+This should already exist — just verify it wasn't accidentally
+removed in any recent changes.
+
+---
+
+## VERIFICATION CHECKLIST
+
+```
+TASK 1 — WWW REDIRECT:
+[ ] Found redirect config in: [file name]
+[ ] Fix applied — catches all paths not just homepage
+[ ] Test: www.oneworldvanlines.net/blog/any-post → 301 → non-www ✓
+
+TASK 2 — BLOG PAGINATION NOINDEX:
+[ ] Found blog listing component at: [file name]
+[ ] Noindex added for p > 1 pages
+[ ] Canonical to /blog added for all paginated pages
+[ ] Main /blog page still indexable (no noindex on p=1)
+
+TASK 3 — TOP BLOG POSTS EXPANDED:
+[ ] /blog/navigating-moving-regulations — intro paragraph added
+[ ] /blog/navigating-moving-regulations — FAQ section added (3 Q&As)
+[ ] /blog/navigating-moving-regulations — FAQ schema added
+[ ] /blog/how-to-accurately-estimate-moving-costs — intro added
+[ ] /blog/how-to-accurately-estimate-moving-costs — FAQ added
+[ ] /blog/how-to-accurately-estimate-moving-costs — FAQ schema added
+
+TASK 4 — ADDISON PACKING POST:
+[ ] Addison-specific section added (H2 + body + H3)
+[ ] Title tag updated to include Addison
+[ ] Meta description updated to include Addison
+
+TASK 5 — LOCATION PAGES EXPANDED:
+[ ] /locations/cedar-park — unique local content added
+[ ] /locations/grand-prairie — unique local content added
+[ ] /locations/allen — unique local content added
+[ ] /locations/irving — unique local content added
+[ ] /locations/pflugerville — unique local content added
+
+TASK 6 — CARROLLTON PAGE CREATED:
+[ ] /locations/carrollton page exists
+[ ] Page has 600+ words of unique Carrollton content
+[ ] LocalBusiness schema added
+[ ] Added to sitemap.xml
+[ ] Title and meta description correct
+
+TASK 9 — GALLERY REDIRECT FIX:
+[ ] Found gallery route/redirect config at: [file name]
+[ ] Diagnosed issue: [redirect loop / broken redirect / missing page]
+[ ] Fix applied — /gallery returns 200 OR clean 301 to /our-gallery
+[ ] /our-gallery still returns HTTP 200 after fix
+
+TASK 10 — JS RENDERING FIX:
+[ ] Diagnosed rendering approach: [CSR / SSR / SSG]
+[ ] Fix applied: [prerendering / getStaticProps / SSR]
+[ ] robots.txt checked — no accidental Disallow on /locations or /services
+[ ] Checked for accidental noindex on location/service pages — none found
+[ ] Test in GSC URL Inspection: /locations/cedar-park renders correctly
+[ ] Test in GSC URL Inspection: /services/local renders correctly
+
+TASK 7 — LLMS.TXT:
+[ ] File created at root
+[ ] Contains all service areas
+[ ] Contains phone number placeholder
+[ ] Contains key page URLs
+
+TASK 8 — ROBOTS.TXT:
+[ ] Content-Signal lines added (ai-input=no — NOT yes)
+[ ] AI crawler Allow rules added
+[ ] Sitemap line present
+```
+
+---
+
+## AFTER DEPLOYING — MANUAL ACTIONS REQUIRED
+
+**Step 1 — Google Search Console URL Inspection (10/day limit):**
+Request reindexing for these pages in priority order:
+1. https://oneworldvanlines.net/blog/navigating-moving-regulations-in-texas--what-you-need-to-know
+2. https://oneworldvanlines.net/blog/how-to-accurately-estimate-moving-costs-with-ai
+3. https://oneworldvanlines.net/blog/packing-unpacking-services-dallas-tx
+4. https://oneworldvanlines.net/locations/carrollton (new page)
+5. https://oneworldvanlines.net/locations/cedar-park
+6. https://oneworldvanlines.net/locations/grand-prairie
+7. https://oneworldvanlines.net/locations/allen
+8. https://oneworldvanlines.net/locations/irving
+9. https://oneworldvanlines.net/locations/pflugerville
+10. https://oneworldvanlines.net/
+
+**Step 2 — Citation directories (moving-specific):**
+Submit to these free directories — each builds domain authority:
+- Moving.com/mover-reviews (free mover listing)
+- HireAHelper.com (moving labor marketplace — get reviews)
+- Citiesmovers.com (Texas-specific moving directory)
+- Movers.com (national moving directory)
+- Nextdoor Business (hyper-local, create a business page)
+- BBB.org (Better Business Bureau — accreditation builds trust)
+- Yelp.com/biz/add (critical for local moving company trust)
+- Google Business Profile (if not already — most important)
+
+**Step 3 — Check GSC in 21 days:**
+Target metrics after these fixes:
+- /blog/navigating-moving-regulations: position should move 9.77 → 5-7
+- /blog/how-to-accurately-estimate-moving-costs: 7.33 → 4-6
+- /blog/packing-unpacking-services (Addison): 9.5 → 5-8
+- Homepage: 12.6 → 8-10
+- Location pages: all should climb 10-15 positions
+
+---
+
+## BUILD COMMANDS — RUN IN THIS ORDER
+
+```
+"Run Task 9 — diagnose and fix the /gallery redirect error"
+"Run Task 10 — diagnose the JS rendering issue and implement prerendering or SSR for all location and service pages"
+"Run Task 1 — find redirect config and fix www → non-www to catch all paths"
+"Run Task 2 — add noindex and canonical to all blog pagination URLs"
+"Run Task 3A — expand /blog/navigating-moving-regulations post with intro, FAQ content, and FAQ schema"
+"Run Task 3B — expand /blog/how-to-accurately-estimate-moving-costs with intro, FAQ content, and FAQ schema"
+"Run Task 4 — add Addison section to packing post and update title/meta"
+"Run Task 5A — expand /locations/cedar-park with local content"
+"Run Task 5B — expand /locations/grand-prairie with local content"
+"Run Task 5C — expand /locations/allen with local content"
+"Run Task 5D — expand /locations/irving with local content"
+"Run Task 5E — expand /locations/pflugerville with local content"
+"Run Task 6 — create /locations/carrollton page with full content and schema"
+"Run Task 7 — create llms.txt at project root"
+"Run Task 8 — update robots.txt with Content Signals and AI crawler rules"
+"Run verification checklist and confirm all tasks completed"
+"Build and deploy the site"
+```
+
+# ============================================================
+# PROMPT END
+# ============================================================
