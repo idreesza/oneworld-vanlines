@@ -37,6 +37,32 @@ type CityData = {
   faqs?: { q: string; a: string }[];
 };
 
+function getServiceLink(service: string): string | null {
+  const s = service.toLowerCase();
+  if (s.includes("long-distance") || s.includes("long distance") || s.includes("interstate") || s.includes("cross-country") || s.includes("cross country")) return "/services/long-distance";
+  if (s.includes("apartment") || s.includes("high-rise") || s.includes("condo")) return "/services/apartment";
+  if (s.includes("commercial") || s.includes("office relocation") || s.includes("office and")) return "/services/commercial";
+  if (s.includes("packing") || s.includes("unpacking")) return "/services/packing";
+  if (s.includes("storage")) return "/services/storage";
+  if (s.includes("piano") || s.includes("specialty") || s.includes("safe") || s.includes("antique") || s.includes("fine art") || s.includes("pool table")) return "/services/specialty";
+  if (s.includes("local") || s.includes("residential")) return "/services/local";
+  return null;
+}
+
+const CITY_SLUGS = new Set([
+  "carrollton","dallas","plano","frisco","mckinney","allen","irving","arlington",
+  "richardson","garland","mesquite","denton","lewisville","grapevine","southlake",
+  "austin","pflugerville","georgetown","kyle","buda","leander","euless","bedford",
+  "mansfield","coppell","addison","colleyville","keller","hurst","desoto","duncanville",
+  "manor","bastrop","lakeway","wimberley","houston","katy","cypress","pearland",
+  "spring","conroe","tomball",
+]);
+
+function getAreaLink(area: string): string {
+  const slug = area.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+  return CITY_SLUGS.has(slug) ? `/locations/${slug}` : "/areas";
+}
+
 export const cityData: Record<string, CityData> = {
   carrollton: {
     name: "Carrollton", state: "TX", isHQ: true,
@@ -1309,12 +1335,19 @@ export default function CityLanding() {
 
             <h3 className="text-2xl font-serif font-bold mt-10 mb-4">Services We Provide in {city.name}</h3>
             <div className="space-y-2">
-              {city.services.map(service => (
-                <div key={service} className="flex items-start gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                  <span>{service}</span>
-                </div>
-              ))}
+              {city.services.map(service => {
+                const href = getServiceLink(service);
+                return (
+                  <div key={service} className="flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                    {href ? (
+                      <Link href={href} className="hover:text-primary hover:underline transition-colors">{service}</Link>
+                    ) : (
+                      <span>{service}</span>
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
             {city.zipCodes && city.zipCodes.length > 0 && (
@@ -1380,12 +1413,15 @@ export default function CityLanding() {
             <div className="border border-border rounded-xl p-6 mb-6">
               <h4 className="font-serif font-bold text-lg mb-3">Nearby Areas</h4>
               <div className="space-y-1">
-                {city.nearbyAreas.map(area => (
-                  <div key={area} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 shrink-0" />
-                    {area}
-                  </div>
-                ))}
+                {city.nearbyAreas.map(area => {
+                  const href = getAreaLink(area);
+                  return (
+                    <div key={area} className="flex items-center gap-2 text-sm">
+                      <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40 shrink-0" />
+                      <Link href={href} className="text-muted-foreground hover:text-primary hover:underline transition-colors">{area}</Link>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
