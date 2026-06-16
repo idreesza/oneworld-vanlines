@@ -8,10 +8,8 @@ import NotFound from "@/pages/not-found";
 import { queryClient } from "@/lib/queryClient";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
-import { UnframerProvider } from "unframer";
-
-// Public pages — Home eager (landing); everything else lazy for code-splitting
-import Home from "@/pages/public/Home";
+// Public pages — all lazy for code-splitting; Home no longer eager
+const Home = lazy(() => import("@/pages/public/Home"));
 const Calculator = lazy(() => import("@/pages/public/Calculator"));
 const Services = lazy(() => import("@/pages/public/Services"));
 const ServiceDetail = lazy(() => import("@/pages/public/ServiceDetail"));
@@ -149,7 +147,6 @@ function AppRoutes() {
         <ClerkQueryClientCacheInvalidator />
         <TooltipProvider>
           <Suspense fallback={<div className="min-h-screen" />}>
-          <UnframerProvider navigate={(href) => setLocation(stripBase(href))}>
           <Switch>
             {/* Public */}
             <Route path="/" component={Home} />
@@ -227,7 +224,6 @@ function AppRoutes() {
 
             <Route component={NotFound} />
           </Switch>
-          </UnframerProvider>
           </Suspense>
           <Toaster />
         </TooltipProvider>

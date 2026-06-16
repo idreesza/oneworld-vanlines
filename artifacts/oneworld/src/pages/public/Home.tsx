@@ -8,23 +8,11 @@ import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import KineticGrid from "@/components/interactive-grid/KineticGrid";
 import HeroBackdrop from "@/components/HeroBackdrop";
-import ShaderButton from "../../../framer/shader-button";
-import BlindsTextReveal from "../../../framer/blinds-text-reveal";
-import "../../../framer/styles.css";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
 import { estimateDistance } from "@/lib/distance";
 
-const supportsWebGL = (() => {
-  if (typeof document === "undefined") return false;
-  try {
-    const canvas = document.createElement("canvas");
-    return !!(canvas.getContext("webgl2") || canvas.getContext("webgl"));
-  } catch {
-    return false;
-  }
-})();
 
 const heroSchema = z.object({
   moveFromAddress: z.string().min(3, "Enter city or zip"),
@@ -275,13 +263,9 @@ export default function Home() {
                   aria-label="Get your quote"
                   className="w-full flex justify-center appearance-none bg-transparent border-0 p-0 m-0 cursor-pointer active:scale-[.98] transition-transform rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
-                  {supportsWebGL ? (
-                    <ShaderButton label="GET YOUR QUOTE" />
-                  ) : (
-                    <span className="w-full inline-flex items-center justify-center gap-2 h-14 rounded-full bg-primary text-primary-foreground font-semibold text-base shadow-lg">
-                      GET YOUR QUOTE <ArrowRight className="w-4 h-4" />
-                    </span>
-                  )}
+                  <span className="w-full inline-flex items-center justify-center gap-2 h-14 rounded-full bg-primary text-primary-foreground font-semibold text-base shadow-lg">
+                    GET YOUR QUOTE <ArrowRight className="w-4 h-4" />
+                  </span>
                 </button>
                 <div className="pt-2">
                   <p className="text-xs text-white/80 text-center">
@@ -420,25 +404,9 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
               <p className="text-sm font-medium uppercase tracking-widest text-secondary mb-3">Why One World Van Lines</p>
-              <BlindsTextReveal
-                tag="h2"
-                text="The Dallas Movers That Actually Show Up — Licensed, Bonded & Insured"
-                trigger="Scroll"
-                scrollTriggerPosition="center"
-                reverse
-                direction="left-to-right"
-                color="#FAF9F2"
-                blindsColor="#E0A82E"
-                staggerAmount={0.08}
-                font={{
-                  fontFamily: '"Playfair Display", ui-serif, Georgia, serif',
-                  fontWeight: "700",
-                  fontSize: 40,
-                  lineHeight: "1.15",
-                }}
-                className="mb-6"
-                style={{ width: "100%" }}
-              />
+              <h2 className="mb-6 font-serif font-bold text-[2.5rem] leading-[1.15] text-primary-foreground" style={{ width: "100%" }}>
+                The Dallas Movers That Actually Show Up — Licensed, Bonded &amp; Insured
+              </h2>
               <p className="text-primary-foreground/70 leading-relaxed mb-8">We're not a broker. We don't sell your move to the cheapest available crew. One World Van Lines is a licensed, bonded, and insured direct carrier — the same crew that gives your quote handles your move, with our trucks, on your timeline.</p>
               <div className="space-y-4">
                 {[
