@@ -129,6 +129,7 @@ const BLOG_REDIRECTS: Record<string, string> = {
   "using-ai-powered-moving-tools-for-a-stress-free-relocation": "top-benefits-ai-moving",
   "lead-capture-strategies-for-moving-services--using-ai-for-better-results": "top-benefits-ai-moving",
   "relocating-with-pets--tips-for-a-smooth-transition": "moving-with-pets-complete-guide-happy-furry-friends",
+  "how-much-does-it-cost-to-move-in-dallas-2025-guide": "how-much-does-it-cost-to-move-in-dallas-tx",
 };
 
 function AppRoutes() {

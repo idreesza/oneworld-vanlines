@@ -10,7 +10,14 @@ import { renderToString } from "react-dom/server";
 import { Router as WouterRouter, Switch, Route } from "wouter";
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { getGetBlogPostQueryKey, type BlogPost as BlogPostModel } from "@workspace/api-client-react";
+import {
+  getGetBlogPostQueryKey,
+  getListBlogPostsQueryKey,
+  getListBlogCategoriesQueryKey,
+  type BlogPost as BlogPostModel,
+  type BlogCategory,
+  type ListBlogPosts200,
+} from "@workspace/api-client-react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import Home from "@/pages/public/Home";
@@ -56,13 +63,23 @@ export const routesToPrerender: string[] = [
   ...citySlugs.map((c) => `/locations/${c}`),
 ];
 
+interface BlogArchive {
+  postsData: ListBlogPosts200;
+  categories: BlogCategory[];
+}
+
 // `blogPost`, when supplied by the prerender step for a /blog/:slug route,
 // seeds the React Query cache so BlogPost.tsx (which fetches via useGetBlogPost
 // at runtime) renders synchronously from cache during renderToString — no live
 // API/DB access is needed at static build time.
+//
+// `blogArchive`, when supplied for the /blog route, seeds the blog list and
+// category queries so the archive page renders real post cards and crawlable
+// links in the prerendered HTML instead of the loading skeleton.
 export async function render(
   url: string,
   blogPost?: BlogPostModel,
+  blogArchive?: BlogArchive,
 ): Promise<{ html: string; head: string }> {
   const helmetContext: { helmet?: HelmetServerState } = {};
   const queryClient = new QueryClient({
@@ -71,6 +88,19 @@ export async function render(
 
   if (blogPost) {
     queryClient.setQueryData(getGetBlogPostQueryKey(blogPost.slug), blogPost);
+  }
+
+  if (blogArchive) {
+    // Seed the first-page all-posts query (matches Blog.tsx initial state:
+    // no category filter, page 1, limit 9)
+    queryClient.setQueryData(
+      getListBlogPostsQueryKey({ page: 1, limit: 9 }),
+      blogArchive.postsData,
+    );
+    queryClient.setQueryData(
+      getListBlogCategoriesQueryKey(),
+      blogArchive.categories,
+    );
   }
 
   const html = renderToString(

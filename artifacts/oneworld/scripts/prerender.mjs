@@ -61,6 +61,37 @@ function loadBlogPosts() {
     }));
 }
 
+// Build the blog archive seed data that mirrors what the API returns at
+// GET /api/blog/posts?page=1&limit=9 with no category filter. The Blog.tsx
+// component seeds its initial query (page 1, no filter, limit 9) from this
+// data so the prerendered /blog page ships real article cards and crawlable
+// links in the static HTML instead of the loading skeleton.
+function buildBlogArchive(posts) {
+  const PAGE_SIZE = 9;
+  const firstPage = posts.slice(0, PAGE_SIZE);
+
+  // Derive categories from all published posts (same logic the API uses)
+  const catMap = new Map();
+  for (const p of posts) {
+    const cat = p.category;
+    if (!catMap.has(cat)) {
+      catMap.set(cat, { name: cat, slug: cat.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, ""), postCount: 0 });
+    }
+    catMap.get(cat).postCount++;
+  }
+  const categories = Array.from(catMap.values()).sort((a, b) => b.postCount - a.postCount);
+
+  return {
+    postsData: {
+      posts: firstPage,
+      total: posts.length,
+      page: 1,
+      limit: PAGE_SIZE,
+    },
+    categories,
+  };
+}
+
 const template = fs.readFileSync(templatePath, "utf-8");
 
 if (!template.includes("<!--SSR_HEAD-->")) {
@@ -101,8 +132,9 @@ function extractHelmetTags(body) {
 // Renders one route, relocates helmet head tags, asserts head invariants, and
 // writes <route>/index.html. `blogPost`, when provided, is passed to render so
 // the page renders from a seeded query cache instead of fetching at build time.
-function renderPage(url, blogPost) {
-  return render(url, blogPost).then(({ html, head: contextHead }) => {
+// `blogArchive`, when provided (for /blog), seeds the post list + categories.
+function renderPage(url, blogPost, blogArchive) {
+  return render(url, blogPost, blogArchive).then(({ html, head: contextHead }) => {
     const { headTags, body } = extractHelmetTags(html);
     const head = contextHead.trim() ? contextHead : headTags;
     if (!head.trim()) {
@@ -134,13 +166,21 @@ function renderPage(url, blogPost) {
   });
 }
 
+const blogPosts = loadBlogPosts();
+const blogArchive = buildBlogArchive(blogPosts);
+
 let count = 0;
 for (const url of routesToPrerender) {
-  await renderPage(url);
+  // For the /blog archive route, seed the post list so crawlers receive
+  // real article cards and links instead of the loading skeleton.
+  if (url === "/blog") {
+    await renderPage(url, undefined, blogArchive);
+  } else {
+    await renderPage(url);
+  }
   count++;
 }
 
-const blogPosts = loadBlogPosts();
 for (const post of blogPosts) {
   await renderPage(`/blog/${post.slug}`, post);
   count++;

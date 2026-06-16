@@ -72,7 +72,6 @@ function extractFaqs(content: string): { q: string; a: string }[] {
 }
 
 function getRelatedPosts(currentSlug: string, category: string) {
-  const related: { title: string; slug: string }[] = [];
   const suggestions: Record<string, { title: string; slug: string }[]> = {
     "DFW Moving Guides": [
       { title: "Moving to Austin, TX in 2026", slug: "moving-to-austin-tx-2026-relocation-guide" },
@@ -166,13 +165,18 @@ export default function BlogPost() {
     );
   }
 
+  const seoTitle = post.metaTitle ?? `${post.title} | One World Van Lines Blog`;
+  const seoDescription = post.metaDescription ?? post.excerpt;
+  const seoImage = post.featuredImage ?? undefined;
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post.title,
-    "description": post.excerpt,
+    "description": post.metaDescription ?? post.excerpt,
     "datePublished": post.publishedAt ?? undefined,
-    "dateModified": post.publishedAt ?? undefined,
+    "dateModified": post.updatedAt ?? post.publishedAt ?? undefined,
+    ...(post.featuredImage ? { "image": post.featuredImage.startsWith("http") ? post.featuredImage : `https://oneworldvanlines.net${post.featuredImage}` } : {}),
     "author": {
       "@type": "Organization",
       "name": "One World Van Lines",
@@ -212,9 +216,13 @@ export default function BlogPost() {
   return (
     <PublicLayout>
       <SeoHead
-        title={`${post.title} | One World Van Lines Blog`}
-        description={post.excerpt}
+        title={seoTitle}
+        description={seoDescription}
         canonical={`/blog/${slug}`}
+        ogImage={seoImage}
+        ogType="article"
+        articlePublishedTime={post.publishedAt ?? undefined}
+        articleModifiedTime={post.updatedAt}
         schema={schemas}
       />
       <div className="max-w-3xl mx-auto px-4 py-20">

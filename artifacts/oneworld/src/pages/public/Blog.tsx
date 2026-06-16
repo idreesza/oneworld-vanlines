@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "wouter";
+import { useMemo } from "react";
+import { Link, useSearch } from "wouter";
 import { useListBlogPosts, getListBlogPostsQueryKey, useListBlogCategories, getListBlogCategoriesQueryKey } from "@workspace/api-client-react";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
@@ -7,9 +7,19 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Star } from "lucide-react";
 
+function buildBlogUrl(category?: string, page?: number): string {
+  const q = new URLSearchParams();
+  if (category) q.set("category", category);
+  if (page && page > 1) q.set("page", String(page));
+  const qs = q.toString();
+  return `/blog${qs ? `?${qs}` : ""}`;
+}
+
 export default function Blog() {
-  const [selectedCategory, setSelectedCategory] = useState<string | undefined>(undefined);
-  const [page, setPage] = useState(1);
+  const search = useSearch();
+  const params = useMemo(() => new URLSearchParams(search), [search]);
+  const selectedCategory = params.get("category") ?? undefined;
+  const page = Math.max(1, parseInt(params.get("page") ?? "1", 10) || 1);
 
   const { data: postsData, isLoading } = useListBlogPosts(
     { category: selectedCategory, page, limit: 9 },
@@ -61,23 +71,23 @@ export default function Blog() {
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">Expert guides, local area insights, and practical tips for DFW, Austin, and Houston moves.</p>
         </div>
 
-        <div className="flex flex-wrap gap-2 justify-center mb-10">
-          <button
-            onClick={() => { setSelectedCategory(undefined); setPage(1); }}
+        <nav className="flex flex-wrap gap-2 justify-center mb-10" aria-label="Blog categories">
+          <Link
+            href={buildBlogUrl()}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${!selectedCategory ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-secondary/70"}`}
           >
             All Articles
-          </button>
+          </Link>
           {(categories ?? []).map(cat => (
-            <button
+            <Link
               key={cat.slug}
-              onClick={() => { setSelectedCategory(cat.name); setPage(1); }}
+              href={buildBlogUrl(cat.name)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${selectedCategory === cat.name ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-secondary/70"}`}
             >
               {cat.name} ({cat.postCount})
-            </button>
+            </Link>
           ))}
-        </div>
+        </nav>
 
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -111,13 +121,31 @@ export default function Blog() {
         )}
 
         {totalPages > 1 && (
-          <div className="flex justify-center gap-2 mt-12">
-            <button disabled={page === 1} onClick={() => setPage(p => p - 1)} className="px-4 py-2 rounded border border-border hover:bg-muted disabled:opacity-40 text-sm">Previous</button>
+          <nav className="flex justify-center gap-2 mt-12" aria-label="Blog pagination">
+            <Link
+              href={buildBlogUrl(selectedCategory, page - 1)}
+              aria-disabled={page === 1}
+              className={`px-4 py-2 rounded border border-border hover:bg-muted text-sm ${page === 1 ? "opacity-40 pointer-events-none" : ""}`}
+            >
+              Previous
+            </Link>
             {[...Array(totalPages)].map((_, i) => (
-              <button key={i} onClick={() => setPage(i + 1)} className={`px-4 py-2 rounded border text-sm ${page === i + 1 ? "bg-primary text-primary-foreground border-primary" : "border-border hover:bg-muted"}`}>{i + 1}</button>
+              <Link
+                key={i}
+                href={buildBlogUrl(selectedCategory, i + 1)}
+                className={`px-4 py-2 rounded border text-sm ${page === i + 1 ? "bg-primary text-primary-foreground border-primary" : "border-border hover:bg-muted"}`}
+              >
+                {i + 1}
+              </Link>
             ))}
-            <button disabled={page === totalPages} onClick={() => setPage(p => p + 1)} className="px-4 py-2 rounded border border-border hover:bg-muted disabled:opacity-40 text-sm">Next</button>
-          </div>
+            <Link
+              href={buildBlogUrl(selectedCategory, page + 1)}
+              aria-disabled={page === totalPages}
+              className={`px-4 py-2 rounded border border-border hover:bg-muted text-sm ${page === totalPages ? "opacity-40 pointer-events-none" : ""}`}
+            >
+              Next
+            </Link>
+          </nav>
         )}
       </div>
     </PublicLayout>
