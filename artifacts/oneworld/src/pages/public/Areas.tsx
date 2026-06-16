@@ -92,6 +92,37 @@ export default function Areas() {
         title="Service Areas | DFW, Houston & Greater Austin Movers | One World Van Lines"
         description="One World Van Lines serves the entire DFW metroplex, Houston Metroplex, and Greater Austin — Dallas, Houston, Plano, Frisco, Fort Worth, Arlington, The Woodlands, Katy, Round Rock, Cedar Park and more. Find your city and get a free moving quote."
         canonical="/areas"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "Service Areas — One World Van Lines",
+            "description": "One World Van Lines serves the entire DFW Metroplex, Houston Metroplex, and Greater Austin with licensed, insured moving crews.",
+            "url": "https://oneworldvanlines.net/areas",
+            "publisher": {
+              "@type": "Organization",
+              "name": "One World Van Lines",
+              "url": "https://oneworldvanlines.net"
+            },
+            "mainEntity": {
+              "@type": "ItemList",
+              "name": "Moving Service Area Cities",
+              "itemListElement": [
+                ...dfwCities.map((c, i) => ({ "@type": "ListItem", "position": i + 1, "name": `${c.name}, TX`, "url": `https://oneworldvanlines.net/locations/${c.slug}` })),
+                ...austinCities.map((c, i) => ({ "@type": "ListItem", "position": dfwCities.length + i + 1, "name": `${c.name}, TX`, "url": `https://oneworldvanlines.net/locations/${c.slug}` })),
+                ...houstonCities.map((c, i) => ({ "@type": "ListItem", "position": dfwCities.length + austinCities.length + i + 1, "name": `${c.name}, TX`, "url": `https://oneworldvanlines.net/locations/${c.slug}` })),
+              ]
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oneworldvanlines.net/" },
+              { "@type": "ListItem", "position": 2, "name": "Service Areas", "item": "https://oneworldvanlines.net/areas" }
+            ]
+          }
+        ]}
       />
       <section className="bg-primary text-primary-foreground py-20 px-4">
         <div className="max-w-4xl mx-auto text-center">

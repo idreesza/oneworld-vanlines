@@ -30,6 +30,29 @@ export default function Blog() {
         description="Expert moving tips, city guides and packing advice from One World Van Lines — your DFW, Greater Austin, and Houston moving company. Plan a smoother, stress-free move."
         canonical="/blog"
         noIndex={isPaginated}
+        schema={!isPaginated ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "name": "One World Van Lines Moving Blog",
+            "description": "Expert moving tips, city guides, and packing advice for DFW, Greater Austin, and Houston moves.",
+            "url": "https://oneworldvanlines.net/blog",
+            "publisher": {
+              "@type": "Organization",
+              "name": "One World Van Lines",
+              "url": "https://oneworldvanlines.net",
+              "logo": "https://oneworldvanlines.net/logo.jpg"
+            }
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oneworldvanlines.net/" },
+              { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://oneworldvanlines.net/blog" }
+            ]
+          }
+        ] : undefined}
       />
       <div className="max-w-7xl mx-auto px-4 py-20">
         <div className="text-center mb-12">

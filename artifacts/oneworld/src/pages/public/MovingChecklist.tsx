@@ -118,6 +118,31 @@ export default function MovingChecklist() {
         title="Moving Checklist | Step-by-Step Moving Timeline | One World Van Lines"
         description="A free, week-by-week moving checklist from One World Van Lines. Stay organized from 8 weeks out to moving day. Serving DFW and Greater Austin — (660) 667-7770."
         canonical="/moving-checklist"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            "name": "The Complete Moving Checklist",
+            "description": "A week-by-week moving checklist covering every task from 8 weeks before your move through the first week after you've unpacked.",
+            "url": "https://oneworldvanlines.net/moving-checklist",
+            "step": initialPhases.map(phase => ({
+              "@type": "HowToSection",
+              "name": phase.title,
+              "itemListElement": phase.items.map(item => ({
+                "@type": "HowToStep",
+                "text": item.text
+              }))
+            }))
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oneworldvanlines.net/" },
+              { "@type": "ListItem", "position": 2, "name": "Moving Checklist", "item": "https://oneworldvanlines.net/moving-checklist" }
+            ]
+          }
+        ]}
       />
       <div className="max-w-4xl mx-auto px-4 py-20">
         <div className="text-center mb-12">
