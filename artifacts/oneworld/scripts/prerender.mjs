@@ -9,10 +9,9 @@
 // route resolve to its own HTML. The catch-all (/* -> /index.html) remains the
 // LAST rewrite, serving the SPA shell for any non-prerendered route.
 //
-// IMPORTANT: when blog posts (or routesToPrerender) change, re-run
-// `node scripts/gen-rewrites.mjs` after the build to regenerate the rewrites in
-// .replit-artifact/artifact.toml, then republish — otherwise new clean URLs
-// fall through the catch-all and serve the homepage.
+// NOTE: gen-rewrites.mjs and gen-sitemap.mjs both run automatically after this
+// step as part of the build script, so the rewrite table and sitemap.xml are
+// always regenerated from the live route sources on every production build.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

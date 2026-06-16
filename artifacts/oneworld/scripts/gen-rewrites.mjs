@@ -1,4 +1,9 @@
-// Generates the static-deploy URL rewrites for .replit-artifact/artifact.toml.
+// Regenerates the [[services.production.rewrites]] block in
+// .replit-artifact/artifact.toml directly from the live route sources:
+// routesToPrerender (from the built entry-server.js) + published blog slugs
+// (from api-server/src/data/blog_posts.json). This runs as the last step of
+// the production build so the rewrite table is always in sync with the actual
+// published URL inventory and never needs a separate manual refresh.
 //
 // Replit static serving only serves a rewrite/file when the request path matches
 // an existing file exactly; it does NOT auto-resolve <dir>/ -> <dir>/index.html,
@@ -7,10 +12,6 @@
 // wins; a missing target 404s instead of falling through). Therefore every
 // prerendered clean URL needs its own explicit rewrite to its flat <route>.html
 // file, with the catch-all (/* -> /index.html) kept LAST as the SPA fallback.
-//
-// Run AFTER `pnpm --filter @workspace/oneworld run build` (it imports the built
-// dist/server/entry-server.js for routesToPrerender). It writes a temp toml that
-// must be installed via the artifacts skill's verifyAndReplaceArtifactToml.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +19,6 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const tomlPath = path.join(root, ".replit-artifact", "artifact.toml");
-const tempPath = path.join(root, ".replit-artifact", "artifact.edit.toml");
 const blogJsonPath = path.resolve(
   root,
   "..",
@@ -80,7 +80,7 @@ if (startIdx === -1 || tailIdx === -1 || tailIdx < startIdx) {
 const head = text.slice(0, startIdx);
 const tail = text.slice(tailIdx);
 
-fs.writeFileSync(tempPath, head + rewrites + tail, "utf-8");
+fs.writeFileSync(tomlPath, head + rewrites + tail, "utf-8");
 console.log(
-  `gen-rewrites: wrote ${tempPath} with ${routes.length} route rewrites (+ gallery alias + catch-all)`,
+  `gen-rewrites: updated ${tomlPath} with ${routes.length} route rewrites (+ gallery alias + catch-all)`,
 );
