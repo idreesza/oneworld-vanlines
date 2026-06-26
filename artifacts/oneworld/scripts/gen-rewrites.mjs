@@ -43,7 +43,7 @@ function categoryToSlug(name) {
 }
 
 const blogPosts = JSON.parse(fs.readFileSync(blogJsonPath, "utf-8")).filter(
-  (p) => p.published_at,
+  (p) => p.published_at && !p._redirect_to,
 );
 
 const blogSlugRoutes = blogPosts.map((p) => `/blog/${p.slug}`);

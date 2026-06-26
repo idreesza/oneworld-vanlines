@@ -42,7 +42,7 @@ function loadBlogPosts() {
   }
   const raw = JSON.parse(fs.readFileSync(blogJsonPath, "utf-8"));
   return raw
-    .filter((p) => p.published_at)
+    .filter((p) => p.published_at && !p._redirect_to)
     .map((p, i) => ({
       id: i + 1,
       slug: p.slug,

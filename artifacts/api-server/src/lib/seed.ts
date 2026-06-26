@@ -12,7 +12,7 @@ import blogPostsData from "../data/blog_posts.json";
  */
 export async function seedBlogPosts() {
   try {
-    const posts = blogPostsData as Array<{
+    const posts = (blogPostsData as Array<{
       slug: string;
       title: string;
       excerpt: string;
@@ -24,7 +24,9 @@ export async function seedBlogPosts() {
       meta_description: string;
       content: string;
       published_at: string | null;
-    }>;
+      _redirect_to?: string;
+      _retired?: boolean;
+    }>).filter((p) => !p._redirect_to && !p._retired);
 
     let synced = 0;
     for (const p of posts) {
