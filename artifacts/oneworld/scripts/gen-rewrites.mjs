@@ -1,9 +1,10 @@
 // Regenerates the [[services.production.rewrites]] block in
 // .replit-artifact/artifact.toml directly from the live route sources:
 // routesToPrerender (from the built entry-server.js) + published blog slugs
-// (from api-server/src/data/blog_posts.json). This runs as the last step of
-// the production build so the rewrite table is always in sync with the actual
-// published URL inventory and never needs a separate manual refresh.
+// (from api-server/src/data/blog_posts.json) + blog category and pagination
+// archive routes derived from the same blog JSON. This runs as the last step
+// of the production build so the rewrite table is always in sync with the
+// actual published URL inventory and never needs a separate manual refresh.
 //
 // Replit static serving only serves a rewrite/file when the request path matches
 // an existing file exactly; it does NOT auto-resolve <dir>/ -> <dir>/index.html,
@@ -37,13 +38,48 @@ if (!fs.existsSync(entryServerPath)) {
 
 const { routesToPrerender } = await import(entryServerPath);
 
-const blogRoutes = JSON.parse(fs.readFileSync(blogJsonPath, "utf-8"))
-  .filter((p) => p.published_at)
-  .map((p) => `/blog/${p.slug}`);
+function categoryToSlug(name) {
+  return name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+}
+
+const blogPosts = JSON.parse(fs.readFileSync(blogJsonPath, "utf-8")).filter(
+  (p) => p.published_at,
+);
+
+const blogSlugRoutes = blogPosts.map((p) => `/blog/${p.slug}`);
+
+// Derive category archive routes (/blog/category/:catSlug) and their paginated
+// variants (/blog/category/:catSlug/page/:n for categories with >9 posts).
+const catMap = new Map();
+for (const p of blogPosts) {
+  if (!catMap.has(p.category)) catMap.set(p.category, 0);
+  catMap.set(p.category, catMap.get(p.category) + 1);
+}
+const PAGE_SIZE = 9;
+const categoryRoutes = [];
+const categoryPageRoutes = [];
+for (const [name, count] of catMap.entries()) {
+  const slug = categoryToSlug(name);
+  categoryRoutes.push(`/blog/category/${slug}`);
+  const catPages = Math.ceil(count / PAGE_SIZE);
+  for (let p = 2; p <= catPages; p++) {
+    categoryPageRoutes.push(`/blog/category/${slug}/page/${p}`);
+  }
+}
+
+// Derive uncategorized pagination archive routes (/blog/page/2, /blog/page/3, ...)
+const totalPages = Math.ceil(blogPosts.length / PAGE_SIZE);
+const pageRoutes = [];
+for (let p = 2; p <= totalPages; p++) {
+  pageRoutes.push(`/blog/page/${p}`);
+}
 
 const routes = [
   ...routesToPrerender.filter((r) => r !== "/"),
-  ...blogRoutes,
+  ...blogSlugRoutes,
+  ...categoryRoutes,
+  ...categoryPageRoutes,
+  ...pageRoutes,
 ];
 
 // A route is a "parent page" when another prerendered route nests beneath it
@@ -82,5 +118,6 @@ const tail = text.slice(tailIdx);
 
 fs.writeFileSync(tomlPath, head + rewrites + tail, "utf-8");
 console.log(
-  `gen-rewrites: updated ${tomlPath} with ${routes.length} route rewrites (+ gallery alias + catch-all)`,
+  `gen-rewrites: updated ${tomlPath} with ${routes.length} route rewrites` +
+  ` (${categoryRoutes.length} category hubs, ${categoryPageRoutes.length} category pages, ${pageRoutes.length} uncategorized pages, + gallery alias + catch-all)`,
 );

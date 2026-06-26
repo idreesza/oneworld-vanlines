@@ -36,6 +36,21 @@ const blogPosts = JSON.parse(fs.readFileSync(blogJsonPath, "utf-8")).filter(
   (p) => p.published_at,
 );
 
+function categoryToSlug(name) {
+  return name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+}
+
+// Derive category archive routes — these are indexed SEO hubs so they belong
+// in the sitemap. Pagination pages (/blog/page/N) are noindex and excluded.
+const catMap = new Map();
+for (const p of blogPosts) {
+  if (!catMap.has(p.category)) catMap.set(p.category, 0);
+  catMap.set(p.category, catMap.get(p.category) + 1);
+}
+const categoryRoutes = Array.from(catMap.entries())
+  .sort((a, b) => b[1] - a[1])
+  .map(([name]) => `/blog/category/${categoryToSlug(name)}`);
+
 // Priority and changefreq rules applied in order; first match wins.
 const ROUTE_META = {
   "/": { priority: "1.0", changefreq: "monthly" },
@@ -95,6 +110,9 @@ function metaFor(route) {
         : "0.7";
     return { priority, changefreq: "monthly" };
   }
+  if (route.startsWith("/blog/category/")) {
+    return { priority: "0.6", changefreq: "weekly" };
+  }
   return { priority: "0.6", changefreq: "monthly" };
 }
 
@@ -147,6 +165,12 @@ for (const post of blogPosts) {
   xml += urlEntry(`/blog/${post.slug}`, lastmod, changefreq, priority);
 }
 
+xml += `\n  <!-- Blog Category Archives -->\n`;
+for (const r of categoryRoutes) {
+  const { priority, changefreq } = metaFor(r);
+  xml += urlEntry(r, today, changefreq, priority);
+}
+
 xml += `\n  <!-- Service Pages -->\n`;
 for (const r of serviceRoutes) {
   const { priority, changefreq } = metaFor(r);
@@ -179,5 +203,6 @@ if (fs.existsSync(path.dirname(distSitemap))) {
 }
 
 console.log(
-  `gen-sitemap: ${staticRoutes.length} static routes, ${blogPosts.length} blog posts, ${locationRoutes.length} location pages`,
+  `gen-sitemap: ${staticRoutes.length} static routes, ${blogPosts.length} blog posts,` +
+  ` ${categoryRoutes.length} category archives, ${locationRoutes.length} location pages`,
 );

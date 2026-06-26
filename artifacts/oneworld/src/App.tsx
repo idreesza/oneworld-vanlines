@@ -160,6 +160,12 @@ function AppRoutes() {
             <Route path="/gallery" component={Gallery} />
             <Route path="/faq" component={Faq} />
             <Route path="/blog" component={Blog} />
+            {/* Blog archive routes — path-based so each gets its own prerendered HTML.
+                Must come BEFORE /blog/:slug so "category" and "page" segments don't
+                match the post-slug pattern. More-specific routes first. */}
+            <Route path="/blog/category/:catSlug/page/:pageNum" component={Blog} />
+            <Route path="/blog/category/:catSlug" component={Blog} />
+            <Route path="/blog/page/:pageNum" component={Blog} />
             {/* Old blog slugs from previous site (fix GSC "crawled - not indexed") → closest current post.
                 Must come BEFORE /blog/:slug or the catch-all shadows them. */}
             {Object.entries(BLOG_REDIRECTS).map(([from, to]) => (

@@ -61,25 +61,34 @@ function loadBlogPosts() {
     }));
 }
 
-// Build the blog archive seed data that mirrors what the API returns at
-// GET /api/blog/posts?page=1&limit=9 with no category filter. The Blog.tsx
-// component seeds its initial query (page 1, no filter, limit 9) from this
-// data so the prerendered /blog page ships real article cards and crawlable
-// links in the static HTML instead of the loading skeleton.
-function buildBlogArchive(posts) {
-  const PAGE_SIZE = 9;
-  const firstPage = posts.slice(0, PAGE_SIZE);
+// Convert a category display name to its URL slug (same logic as Blog.tsx).
+function categoryToSlug(name) {
+  return name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+}
 
-  // Derive categories from all published posts (same logic the API uses)
+// Derive categories from all published posts (same logic the API uses).
+function buildCategories(posts) {
   const catMap = new Map();
   for (const p of posts) {
     const cat = p.category;
     if (!catMap.has(cat)) {
-      catMap.set(cat, { name: cat, slug: cat.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, ""), postCount: 0 });
+      catMap.set(cat, {
+        name: cat,
+        slug: categoryToSlug(cat),
+        postCount: 0,
+      });
     }
     catMap.get(cat).postCount++;
   }
-  const categories = Array.from(catMap.values()).sort((a, b) => b.postCount - a.postCount);
+  return Array.from(catMap.values()).sort((a, b) => b.postCount - a.postCount);
+}
+
+// Build the blog archive seed data for the base /blog route:
+// mirrors GET /api/blog/posts?page=1&limit=9 with no category filter.
+function buildBlogArchive(posts) {
+  const PAGE_SIZE = 9;
+  const firstPage = posts.slice(0, PAGE_SIZE);
+  const categories = buildCategories(posts);
 
   return {
     postsData: {
@@ -89,6 +98,63 @@ function buildBlogArchive(posts) {
       limit: PAGE_SIZE,
     },
     categories,
+  };
+}
+
+// Build archive seed data for a specific category (/blog/category/:catSlug).
+function buildCategoryArchive(posts, categoryName) {
+  const PAGE_SIZE = 9;
+  const filtered = posts.filter((p) => p.category === categoryName);
+  const categories = buildCategories(posts);
+
+  return {
+    postsData: {
+      posts: filtered.slice(0, PAGE_SIZE),
+      total: filtered.length,
+      page: 1,
+      limit: PAGE_SIZE,
+    },
+    categories,
+    categoryFilter: categoryName,
+    pageNum: 1,
+  };
+}
+
+// Build archive seed data for a paginated page (/blog/page/:num).
+function buildPageArchive(posts, pageNum) {
+  const PAGE_SIZE = 9;
+  const start = (pageNum - 1) * PAGE_SIZE;
+  const categories = buildCategories(posts);
+
+  return {
+    postsData: {
+      posts: posts.slice(start, start + PAGE_SIZE),
+      total: posts.length,
+      page: pageNum,
+      limit: PAGE_SIZE,
+    },
+    categories,
+    pageNum,
+  };
+}
+
+// Build archive seed data for a category page N (/blog/category/:catSlug/page/:num).
+function buildCategoryPageArchive(posts, categoryName, pageNum) {
+  const PAGE_SIZE = 9;
+  const filtered = posts.filter((p) => p.category === categoryName);
+  const start = (pageNum - 1) * PAGE_SIZE;
+  const categories = buildCategories(posts);
+
+  return {
+    postsData: {
+      posts: filtered.slice(start, start + PAGE_SIZE),
+      total: filtered.length,
+      page: pageNum,
+      limit: PAGE_SIZE,
+    },
+    categories,
+    categoryFilter: categoryName,
+    pageNum,
   };
 }
 
@@ -130,9 +196,9 @@ function extractHelmetTags(body) {
 }
 
 // Renders one route, relocates helmet head tags, asserts head invariants, and
-// writes <route>/index.html. `blogPost`, when provided, is passed to render so
+// writes the static HTML file. `blogPost`, when provided, is passed to render so
 // the page renders from a seeded query cache instead of fetching at build time.
-// `blogArchive`, when provided (for /blog), seeds the post list + categories.
+// `blogArchive`, when provided, seeds the post list + categories for archive routes.
 function renderPage(url, blogPost, blogArchive) {
   return render(url, blogPost, blogArchive).then(({ html, head: contextHead }) => {
     const { headTags, body } = extractHelmetTags(html);
@@ -168,8 +234,13 @@ function renderPage(url, blogPost, blogArchive) {
 
 const blogPosts = loadBlogPosts();
 const blogArchive = buildBlogArchive(blogPosts);
+const categories = buildCategories(blogPosts);
+const PAGE_SIZE = 9;
+const totalPages = Math.ceil(blogPosts.length / PAGE_SIZE);
 
 let count = 0;
+
+// Render static routes from routesToPrerender
 for (const url of routesToPrerender) {
   // For the /blog archive route, seed the post list so crawlers receive
   // real article cards and links instead of the loading skeleton.
@@ -181,11 +252,40 @@ for (const url of routesToPrerender) {
   count++;
 }
 
+// Render per-slug blog post pages
 for (const post of blogPosts) {
   await renderPage(`/blog/${post.slug}`, post);
   count++;
 }
 
+// Render blog category archive pages (/blog/category/:catSlug)
+// Each gets its own HTML with filtered post cards and unique metadata,
+// so category hub pages are distinctly crawlable SEO assets.
+// Also render paginated states for categories with >9 posts (noindex).
+for (const cat of categories) {
+  const archive = buildCategoryArchive(blogPosts, cat.name);
+  await renderPage(`/blog/category/${cat.slug}`, undefined, archive);
+  count++;
+
+  const catPosts = blogPosts.filter((p) => p.category === cat.name);
+  const catTotalPages = Math.ceil(catPosts.length / PAGE_SIZE);
+  for (let p = 2; p <= catTotalPages; p++) {
+    const pageArchive = buildCategoryPageArchive(blogPosts, cat.name, p);
+    await renderPage(`/blog/category/${cat.slug}/page/${p}`, undefined, pageArchive);
+    count++;
+  }
+}
+
+// Render paginated archive pages (/blog/page/2, /blog/page/3, ...)
+// Page 1 is already covered by /blog. Pages 2+ are rendered with noindex
+// so crawlers get distinct HTML per page but only /blog and category pages rank.
+for (let p = 2; p <= totalPages; p++) {
+  const archive = buildPageArchive(blogPosts, p);
+  await renderPage(`/blog/page/${p}`, undefined, archive);
+  count++;
+}
+
 console.log(
-  `prerender: wrote ${count} static HTML pages to dist/public (${blogPosts.length} blog posts)`,
+  `prerender: wrote ${count} static HTML pages to dist/public` +
+  ` (${blogPosts.length} blog posts, ${categories.length} categories, ${Math.max(0, totalPages - 1)} extra uncategorized pages)`,
 );

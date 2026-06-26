@@ -66,6 +66,10 @@ export const routesToPrerender: string[] = [
 interface BlogArchive {
   postsData: ListBlogPosts200;
   categories: BlogCategory[];
+  // When seeding a category-filtered archive, supply the category display name.
+  categoryFilter?: string;
+  // When seeding a paginated archive, supply the page number (default 1).
+  pageNum?: number;
 }
 
 // `blogPost`, when supplied by the prerender step for a /blog/:slug route,
@@ -73,9 +77,11 @@ interface BlogArchive {
 // at runtime) renders synchronously from cache during renderToString — no live
 // API/DB access is needed at static build time.
 //
-// `blogArchive`, when supplied for the /blog route, seeds the blog list and
+// `blogArchive`, when supplied for blog archive routes, seeds the blog list and
 // category queries so the archive page renders real post cards and crawlable
 // links in the prerendered HTML instead of the loading skeleton.
+// Supply `blogArchive.categoryFilter` for /blog/category/:catSlug routes and
+// `blogArchive.pageNum` for /blog/page/:num routes.
 export async function render(
   url: string,
   blogPost?: BlogPostModel,
@@ -91,15 +97,16 @@ export async function render(
   }
 
   if (blogArchive) {
-    // Seed the first-page all-posts query (matches Blog.tsx initial state:
-    // no category filter, page 1, limit 9)
+    const { categoryFilter, pageNum = 1, postsData, categories } = blogArchive;
+    // Seed the archive query that matches Blog.tsx's useListBlogPosts call:
+    // { category: selectedCategory|undefined, page, limit: 9 }
     queryClient.setQueryData(
-      getListBlogPostsQueryKey({ page: 1, limit: 9 }),
-      blogArchive.postsData,
+      getListBlogPostsQueryKey({ category: categoryFilter, page: pageNum, limit: 9 }),
+      postsData,
     );
     queryClient.setQueryData(
       getListBlogCategoriesQueryKey(),
-      blogArchive.categories,
+      categories,
     );
   }
 
@@ -119,6 +126,11 @@ export async function render(
               <Route path="/gallery" component={Gallery} />
               <Route path="/faq" component={Faq} />
               <Route path="/blog" component={Blog} />
+              {/* Blog archive routes — must come before /blog/:slug.
+                  More-specific combined route first. */}
+              <Route path="/blog/category/:catSlug/page/:pageNum" component={Blog} />
+              <Route path="/blog/category/:catSlug" component={Blog} />
+              <Route path="/blog/page/:pageNum" component={Blog} />
               <Route path="/blog/:slug" component={BlogPost} />
               <Route path="/payment" component={Payment} />
               <Route path="/privacy" component={Privacy} />
