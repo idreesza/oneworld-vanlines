@@ -1,17 +1,17 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { Link, useLocation } from "wouter";
 import { ArrowRight, CheckCircle2, Shield, Star, Award, MapPin, Phone, Clock, Truck, Package, ChevronRight, Users, TrendingUp, ThumbsUp } from "lucide-react";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
-import KineticGrid from "@/components/interactive-grid/KineticGrid";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { motion } from "framer-motion";
 import { estimateDistance } from "@/lib/distance";
+
+const KineticGrid = lazy(() => import("@/components/interactive-grid/KineticGrid"));
 
 
 const heroSchema = z.object({
@@ -158,18 +158,15 @@ export default function Home() {
         {/* Contrast overlays for readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-primary/20" />
-        {/* Mouse-reactive kinetic grid */}
-        <KineticGrid baseOpacity={0.1} gridSize={56} radius={240} dotSize={1.6} />
+        {/* Mouse-reactive kinetic grid — loaded async so it never blocks the main chunk */}
+        <Suspense fallback={null}>
+          <KineticGrid baseOpacity={0.1} gridSize={56} radius={240} dotSize={1.6} />
+        </Suspense>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
           {/* LEFT — headline + form */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="order-2 lg:order-1"
-          >
+          <div className="order-2 lg:order-1 animate-in fade-in slide-in-from-bottom-6 duration-700">
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full mt-8 mb-10 border border-white/15">
               <MapPin className="w-3.5 h-3.5 shrink-0" />
@@ -308,7 +305,7 @@ export default function Home() {
                 <p className="text-xs text-muted-foreground">15+ years experience</p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* RIGHT — empty spacer to keep grid balanced */}
           <div className="order-1 lg:order-2 hidden lg:block" />
@@ -344,14 +341,14 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-3 gap-8 relative">
             <div className="hidden md:block absolute top-12 left-1/3 right-1/3 h-0.5 bg-border" />
-            {howItWorks.map((step, i) => (
-              <motion.div key={step.step} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }} className="text-center">
+            {howItWorks.map((step) => (
+              <div key={step.step} className="text-center">
                 <div className="w-24 h-24 rounded-full bg-primary text-primary-foreground flex items-center justify-center mx-auto mb-6 font-serif text-3xl font-bold relative z-10">
                   {step.step}
                 </div>
                 <h3 className="text-xl font-serif font-bold mb-3">{step.title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{step.desc}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -366,10 +363,10 @@ export default function Home() {
             <p className="text-muted-foreground text-lg mt-4 max-w-2xl mx-auto">Every service is backed by our trained crews, premium materials, and full accountability — from Carrollton to anywhere in Texas.</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {serviceCards.map((service, i) => {
+            {serviceCards.map((service) => {
               const Icon = service.icon;
               return (
-                <motion.div key={service.slug} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
+                <div key={service.slug}>
                   <Link href={`/services/${service.slug}`}>
                     <div className="group bg-background border border-border rounded-xl p-6 hover:border-primary hover:shadow-lg transition-all cursor-pointer h-full flex flex-col">
                       <div className="w-12 h-12 bg-secondary/60 rounded-lg flex items-center justify-center mb-4">
@@ -382,7 +379,7 @@ export default function Home() {
                       </div>
                     </div>
                   </Link>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -394,12 +391,14 @@ export default function Home() {
 
       {/* Why Choose Us */}
       <section className="relative py-24 bg-primary text-primary-foreground overflow-hidden">
-        <KineticGrid
-          baseOpacity={0.12}
-          gridSize={56}
-          radius={260}
-          dotSize={1.6}
-        />
+        <Suspense fallback={null}>
+          <KineticGrid
+            baseOpacity={0.12}
+            gridSize={56}
+            radius={260}
+            dotSize={1.6}
+          />
+        </Suspense>
         <div className="relative z-10 max-w-7xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
@@ -460,7 +459,7 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleTestimonials.map((t, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }} className="bg-muted/40 border border-border rounded-xl p-6 flex flex-col">
+              <div key={i} className="bg-muted/40 border border-border rounded-xl p-6 flex flex-col">
                 <div className="flex items-center gap-1 mb-4">
                   {[...Array(t.rating)].map((_, j) => <Star key={j} className="w-4 h-4 fill-amber-400 text-amber-400" />)}
                 </div>
@@ -472,7 +471,7 @@ export default function Home() {
                     <div className="text-xs text-muted-foreground">{t.location}</div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
           {!showAllReviews && (

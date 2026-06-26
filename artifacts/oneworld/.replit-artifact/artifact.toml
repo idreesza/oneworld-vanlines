@@ -643,16 +643,96 @@ from = "/blog/moving-to-frisco-tx-2026-relocation-guide"
 to = "/blog/moving-to-frisco-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
-from = "/blog/how-much-does-it-cost-to-move-in-dallas-2025-guide"
-to = "/blog/how-much-does-it-cost-to-move-in-dallas-2025-guide.html"
-
-[[services.production.rewrites]]
 from = "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know"
 to = "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know.html"
 
 [[services.production.rewrites]]
 from = "/blog/how-to-accurately-estimate-moving-costs-with-ai"
 to = "/blog/how-to-accurately-estimate-moving-costs-with-ai.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/moving-tips"
+to = "/blog/category/moving-tips.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/moving-tips/"
+to = "/blog/category/moving-tips.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/specialty-moving"
+to = "/blog/category/specialty-moving.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/houston-moving-guides"
+to = "/blog/category/houston-moving-guides.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/austin-moving-guides"
+to = "/blog/category/austin-moving-guides.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/dfw-moving-guides"
+to = "/blog/category/dfw-moving-guides.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/dfw-moving-guides/"
+to = "/blog/category/dfw-moving-guides.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/commercial-moving"
+to = "/blog/category/commercial-moving.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/long-distance-moving"
+to = "/blog/category/long-distance-moving.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/packing--prep"
+to = "/blog/category/packing--prep.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/moving-tips/page/2"
+to = "/blog/category/moving-tips/page/2.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/moving-tips/page/3"
+to = "/blog/category/moving-tips/page/3.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/dfw-moving-guides/page/2"
+to = "/blog/category/dfw-moving-guides/page/2.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/2"
+to = "/blog/page/2.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/3"
+to = "/blog/page/3.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/4"
+to = "/blog/page/4.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/5"
+to = "/blog/page/5.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/6"
+to = "/blog/page/6.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/7"
+to = "/blog/page/7.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/8"
+to = "/blog/page/8.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/9"
+to = "/blog/page/9.html"
 
 [[services.production.rewrites]]
 from = "/gallery-of-our-works"
