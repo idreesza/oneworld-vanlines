@@ -1014,8 +1014,8 @@ export default function Calculator() {
   return (
     <PublicLayout>
       <SeoHead
-        title="Moving Cost Calculator | Free Instant Estimate | One World Van Lines"
-        description="Get an instant moving cost estimate for your DFW or Austin move. Our free calculator factors in home size, distance, packing & add-ons — no hidden fees. Call (660) 667-7770 for a firm quote."
+        title="Moving Cost Calculator | Free Quote in 2 Min"
+        description="Get a real moving cost estimate based on your inventory — not a generic quote that changes on move day. Free, fast, no obligation."
         canonical="/calculator"
         schema={{
           "@context": "https://schema.org",

@@ -80,14 +80,14 @@ export const serviceData: Record<string, { title: string; description: string; f
 };
 
 const serviceMeta: Record<string, { title: string; desc: string }> = {
-  residential: { title: "Residential Movers in DFW & Austin | One World Van Lines", desc: "Professional residential moving services across DFW and Greater Austin. Licensed, insured, no hidden fees. Full packing, furniture protection, GPS-tracked trucks. Call (660) 667-7770." },
+  residential: { title: "Residential Movers in DFW & Austin", desc: "Full-service home moves across Carrollton, Dallas, Plano & Greater Austin. Transparent pricing, no surprise fees on move day." },
   apartment: { title: "Apartment Movers Dallas TX | One World Van Lines", desc: "Expert apartment and high-rise moving in DFW and Austin. Elevator coordination, COI paperwork, narrow hallway experience. Licensed & insured. Call (660) 667-7770." },
-  commercial: { title: "Commercial & Office Movers Dallas TX | One World Van Lines", desc: "After-hours commercial moving with minimal downtime. Office relocations across DFW and Austin — IT equipment, furniture systems, phased moves. Call (660) 667-7770." },
+  commercial: { title: "Commercial & Office Movers DFW", desc: "Office relocations with minimal downtime across Carrollton, Addison & DFW. Licensed crews, flexible after-hours scheduling." },
   local: { title: "Local Movers Dallas & DFW TX | One World Van Lines", desc: "Local moving company in Dallas-Fort Worth and Austin. Same-day availability, hourly and flat-rate pricing, experienced crews. Licensed & insured. Call (660) 667-7770." },
   "long-distance": { title: "Long-Distance Movers Texas | One World Van Lines", desc: "Dedicated long-distance moving trucks from Texas. No shared loads, GPS tracking, binding estimates. DFW to Austin, nationwide. Licensed & insured. Call (660) 667-7770." },
   packing: { title: "Professional Packing Services DFW & Austin | One World Van Lines", desc: "Full and partial packing services in Dallas-Fort Worth and Austin. Premium materials, fragile item specialists, wardrobe boxes included. Call (660) 667-7770." },
-  storage: { title: "Moving & Storage Solutions DFW TX | One World Van Lines", desc: "Climate-controlled storage during your move in DFW and Austin. Short and long-term options, inventory tracking, seamless pickup and delivery. Call (660) 667-7770." },
-  specialty: { title: "Piano & Specialty Item Movers DFW TX | One World Van Lines", desc: "Piano moving, safe relocation, pool table moving, and fine art handling in Dallas-Fort Worth and Austin. Trained specialists, custom crating. Call (660) 667-7770." },
+  storage: { title: "Climate-Controlled Storage | DFW Movers", desc: "Short or long-term climate-controlled storage paired with your DFW move. No gaps in your timeline." },
+  specialty: { title: "Piano, Safe & Antique Movers DFW", desc: "Specialty-trained crews for pianos, safes, and antiques across DFW. Insured handling for items other movers won't take on." },
 };
 
 export const serviceTypes = Object.keys(serviceData);

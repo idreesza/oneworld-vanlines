@@ -115,8 +115,8 @@ export default function Home() {
   return (
     <PublicLayout>
       <SeoHead
-        title="Dallas Movers | Moving Company in DFW & Austin TX | One World Van Lines"
-        description="Top-rated Dallas movers — One World Van Lines. Licensed, bonded & insured. Residential, apartment, commercial & long-distance moving across DFW, Greater Austin, and Houston. No hidden fees. Free estimate. Call (660) 667-7770."
+        title="Carrollton & DFW Movers | One World Van Lines"
+        description="Family-run Carrollton, TX movers serving DFW & Austin. Real-time WhatsApp updates, no broker markups. Get a quote in 2 minutes."
         canonical="/"
         schema={{
           "@context": "https://schema.org",

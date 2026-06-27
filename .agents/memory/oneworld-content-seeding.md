@@ -3,12 +3,13 @@ name: OneWorld blog/FAQ content seeding
 description: How SEO blog posts and FAQs are stored and seeded; where the FAQ category filter is hardcoded
 ---
 
-# OneWorld content (blog posts + FAQs) lives in Postgres, not in code
+# OneWorld content (blog posts + FAQs) lives in Postgres, seeded from bundled JSON
 
-Blog posts and FAQs are database rows (`blog_posts`, `faqs`), not files. The durable source of truth for the SEO/GEO content is the seed script `scripts/src/seed-content.ts` (run via `pnpm --filter @workspace/scripts run seed:content`).
+Blog posts and FAQs are served from DB rows (`blog_posts`, `faqs`). The durable source of truth for blog content is `artifacts/api-server/src/data/blog_posts.json`.
 
-**Why:** dev and prod each have their own database. Seeding dev does NOT populate prod.
-**How to apply:** after deploying, the seed must be run again against the **production** DATABASE_URL for the content to appear live (see the `database` skill). The script is idempotent: blog upserts on `slug`, FAQs upsert by matching `question` text, and `publishedAt` is preserved on conflict so reruns never shift dates.
+**Blog auto-sync (no manual seed needed):** `seedBlogPosts()` in `artifacts/api-server/src/lib/seed.ts` runs on EVERY API-server startup and **upserts every non-retired post by `slug`** from `blog_posts.json` (title/meta/content/tags/publishedAt all refreshed on conflict). So adding/editing a post = edit JSON + restart the API workflow (dev) or redeploy (prod). Prod picks up changes automatically on the next deploy — you do NOT need a manual blog seed run. Prerender + gen-sitemap read the same JSON directly (filter `published_at && !_redirect_to`).
+**FAQs** still rely on the separate `scripts/src/seed-content.ts` (`pnpm --filter @workspace/scripts run seed:content`) and must be run against the **production** DATABASE_URL after deploy for FAQ changes to appear live; idempotent (FAQs upsert by `question` text, `publishedAt` preserved).
+**Why:** dev and prod each have their own database; blog is auto-handled at boot, FAQs are not.
 
 # FAQ category filter buttons are HARDCODED
 

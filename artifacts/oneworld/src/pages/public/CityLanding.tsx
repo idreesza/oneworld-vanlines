@@ -66,8 +66,8 @@ function getAreaLink(area: string): string {
 export const cityData: Record<string, CityData> = {
   carrollton: {
     name: "Carrollton", state: "TX", isHQ: true,
-    metaTitle: "Carrollton TX Movers | One World Van Lines | (660) 667-7770",
-    metaDesc: "One World Van Lines — Carrollton's hometown movers. Licensed, bonded & insured. Local and long-distance moving from our Carrollton HQ. No hidden fees. Call (660) 667-7770.",
+    metaTitle: "Carrollton TX Movers | Local & Licensed",
+    metaDesc: "Headquartered in Carrollton. Licensed, bonded, insured movers who know the area — not a branch office. Free quote, 1-hour response.",
     headline: "Carrollton's Most Trusted Moving Company",
     intro: "One World Van Lines is headquartered right here in Carrollton, TX. We know every neighborhood in this city — from Josey Ranch to Old Carrollton — and we handle more local moves here than anyone.",
     body: [
@@ -439,8 +439,8 @@ export const cityData: Record<string, CityData> = {
   },
   austin: {
     name: "Austin", state: "TX",
-    metaTitle: "Austin TX Movers | Moving Company Austin TX | One World Van Lines",
-    metaDesc: "Top-rated Austin movers & DFW-to-Austin long-distance specialists. One World Van Lines — licensed, bonded & insured. Domain, SoCo, Cedar Park & all of Austin. (660) 667-7770.",
+    metaTitle: "Austin TX Movers | DFW & Austin Moving Co",
+    metaDesc: "Licensed Austin movers backed by a 15-year Texas moving company. Local crews, transparent pricing, real reviews.",
     headline: "Austin Moving Company — Local & Long-Distance from DFW",
     intro: "One World Van Lines serves Greater Austin locally and handles the DFW-to-Austin corridor — one of the most common long-distance routes in Texas. Trusted by hundreds of Austin-area families.",
     body: [

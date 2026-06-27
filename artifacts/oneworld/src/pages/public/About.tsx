@@ -79,8 +79,8 @@ export default function About() {
   return (
     <PublicLayout>
       <SeoHead
-        title="About One World Van Lines | Licensed Dallas Movers Since 2013"
-        description="One World Van Lines is a licensed, bonded & insured moving company based in Carrollton, TX. Learn about our story, our crews, and why DFW and Austin families trust us with their moves."
+        title="About One World Van Lines | Carrollton TX"
+        description="Family-owned, licensed Texas movers — direct carrier, not a broker. Meet the team behind every move."
         canonical="/about"
         schema={{
           "@context": "https://schema.org",

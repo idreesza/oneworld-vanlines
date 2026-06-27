@@ -1215,6 +1215,30 @@ from = "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know/"
 to = "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know.html"
 
 [[services.production.rewrites]]
+from = "/blog/piano-safe-antique-movers-dfw"
+to = "/blog/piano-safe-antique-movers-dfw.html"
+
+[[services.production.rewrites]]
+from = "/blog/piano-safe-antique-movers-dfw/"
+to = "/blog/piano-safe-antique-movers-dfw.html"
+
+[[services.production.rewrites]]
+from = "/blog/carrollton-tx-local-movers-guide"
+to = "/blog/carrollton-tx-local-movers-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/carrollton-tx-local-movers-guide/"
+to = "/blog/carrollton-tx-local-movers-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/movers-who-show-up-dfw-reliability-guide"
+to = "/blog/movers-who-show-up-dfw-reliability-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/movers-who-show-up-dfw-reliability-guide/"
+to = "/blog/movers-who-show-up-dfw-reliability-guide.html"
+
+[[services.production.rewrites]]
 from = "/blog/category/moving-tips"
 to = "/blog/category/moving-tips.html"
 
@@ -1303,6 +1327,14 @@ from = "/blog/category/dfw-moving-guides/page/2/"
 to = "/blog/category/dfw-moving-guides/page/2.html"
 
 [[services.production.rewrites]]
+from = "/blog/category/dfw-moving-guides/page/3"
+to = "/blog/category/dfw-moving-guides/page/3.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/dfw-moving-guides/page/3/"
+to = "/blog/category/dfw-moving-guides/page/3.html"
+
+[[services.production.rewrites]]
 from = "/blog/page/2"
 to = "/blog/page/2.html"
 
@@ -1357,6 +1389,14 @@ to = "/blog/page/8.html"
 [[services.production.rewrites]]
 from = "/blog/page/8/"
 to = "/blog/page/8.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/9"
+to = "/blog/page/9.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/9/"
+to = "/blog/page/9.html"
 
 [[services.production.rewrites]]
 from = "/gallery-of-our-works"

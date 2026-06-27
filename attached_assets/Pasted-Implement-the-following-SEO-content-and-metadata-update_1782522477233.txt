@@ -1,0 +1,108 @@
+Implement the following SEO content and metadata updates for oneworldvanlines.net (Vite React SPA on Replit). 
+This is a content/metadata task, not a bug-fix task — the prior canonical-tag and trailing-slash fixes are 
+already done; do not touch that code.
+
+============================================
+PART 1 — Update meta tags (title + description) on these existing pages
+============================================
+For each page below, update the <title> and meta description to the exact text provided. Do not change 
+any other on-page content, headings, or copy unless specifically instructed in Part 2.
+
+/ 
+  Title: "Carrollton & DFW Movers | One World Van Lines"
+  Description: "Family-run Carrollton, TX movers serving DFW & Austin. Real-time WhatsApp updates, no broker markups. Get a quote in 2 minutes."
+
+/locations/carrollton
+  Title: "Carrollton TX Movers | Local & Licensed"
+  Description: "Headquartered in Carrollton. Licensed, bonded, insured movers who know the area — not a branch office. Free quote, 1-hour response."
+
+/services/specialty
+  Title: "Piano, Safe & Antique Movers DFW"
+  Description: "Specialty-trained crews for pianos, safes, and antiques across DFW. Insured handling for items other movers won't take on."
+
+/services/residential
+  Title: "Residential Movers in DFW & Austin"
+  Description: "Full-service home moves across Carrollton, Dallas, Plano & Greater Austin. Transparent pricing, no surprise fees on move day."
+
+/services/commercial
+  Title: "Commercial & Office Movers DFW"
+  Description: "Office relocations with minimal downtime across Carrollton, Addison & DFW. Licensed crews, flexible after-hours scheduling."
+
+/services/storage
+  Title: "Climate-Controlled Storage | DFW Movers"
+  Description: "Short or long-term climate-controlled storage paired with your DFW move. No gaps in your timeline."
+
+/calculator
+  Title: "Moving Cost Calculator | Free Quote in 2 Min"
+  Description: "Get a real moving cost estimate based on your inventory — not a generic quote that changes on move day. Free, fast, no obligation."
+
+/locations/austin
+  Title: "Austin TX Movers | DFW & Austin Moving Co"
+  Description: "Licensed Austin movers backed by a 15-year Texas moving company. Local crews, transparent pricing, real reviews."
+
+/about
+  Title: "About One World Van Lines | Carrollton TX"
+  Description: "Family-owned, licensed Texas movers — direct carrier, not a broker. Meet the team behind every move."
+  NOTE: Before publishing, check the actual founding year in the existing About page copy and confirm it 
+  matches the "15+ years" stat shown on the homepage. Flag if they conflict — do not guess or invent a date.
+
+/gallery
+  Title: "Moving Photos | DFW & Austin Moves"
+  Description: "See real moves across DFW and Austin — from Carrollton homes to high-rise apartments. Licensed, bonded, insured."
+
+============================================
+PART 2 — New blog content (3 posts)
+============================================
+Write 3 new blog posts using the data model and conventions already established in blog_posts.json 
+(same structure as existing consolidated posts). Each should be genuinely useful, specific content — 
+not templated filler. Follow these outlines exactly for structure, but write real, substantive copy:
+
+POST 1 — Slug: piano-safe-antique-movers-dfw
+H1: "Piano & Safe Movers DFW: Specialty Item Experts"
+Sections: why some movers won't take pianos/safes/antiques (liability + weight limits are industry-standard 
+reasons — do not name any competitor by name), what proper specialty handling requires (equipment, technique, 
+insurance), separate subsections for upright vs grand pianos, gun/home safes, and antiques/fine art, and a 
+closing section on what to ask any mover before booking a specialty item.
+Meta description: "Moving a piano, safe, or antique in DFW? Not every mover will take the job. Here's what 
+specialty handling actually requires — and how to vet a mover."
+Include a 3-question FAQ block (will movers move a grand piano / cost to move a safe / insurance for antiques).
+Target ~1,200-1,500 words.
+
+POST 2 — Slug: carrollton-tx-local-movers-guide
+H1: "Carrollton, TX Movers: Local, Family-Owned, Right Down the Street"
+IMPORTANT: This page needs genuinely unique local content, not a template. Pull from real company 
+knowledge — actual Carrollton neighborhoods, the Belt Line Rd corridor, anything specific to operating 
+out of 2305 Belt Line Rd. If specific local details aren't available in existing site content or company 
+data, leave clearly marked placeholders (e.g., [NEED: 2-3 specific Carrollton neighborhood names or 
+landmarks]) rather than inventing generic-sounding details.
+Meta description: "Headquartered in Carrollton, TX — not a national chain with a local phone number. 
+Real local movers who know Belt Line Rd, not just the ZIP code."
+Target ~1,000-1,200 words.
+
+POST 3 — Slug: movers-who-show-up-dfw-reliability-guide
+H1: "Movers Who Actually Show Up: What to Ask Before You Book in DFW"
+Sections: the last-minute-cancellation problem in the moving industry generally (do not name or reference 
+any specific competitor or their reviews), questions that reveal reliability before booking, how this 
+company guarantees crew arrival.
+Meta description: "Last-minute mover cancellations are common in DFW. Here's how to vet reliability before 
+you book — and what we do differently."
+Target ~900-1,100 words.
+
+For all 3 posts: ensure each gets a self-referencing canonical tag (per the existing SeoHead behavior), 
+gets added to the sitemap generator, and follows the existing internal-linking patterns (link to relevant 
+service pages where natural, don't force it).
+
+============================================
+PART 3 — Explicit constraint
+============================================
+Do NOT create any new /locations/[city] pages as part of this task. Do NOT add any new cities to the 
+sitemap or navigation. This task is about improving existing page metadata and adding 3 specific blog 
+posts only — geographic expansion is explicitly out of scope here.
+
+============================================
+REPORT BACK
+============================================
+- Confirm all 10 meta tag updates applied with before/after title+description
+- The 3 new post slugs, word counts, and confirmation each self-canonicalizes and appears in the sitemap
+- Any [NEED:] placeholders left in Post 2 that require real local input from the business owner
+- Flag if the About page founding-date conflict was found and what the existing copy says

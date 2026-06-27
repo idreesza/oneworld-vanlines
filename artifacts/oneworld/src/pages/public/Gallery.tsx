@@ -816,8 +816,8 @@ export default function Gallery() {
   return (
     <PublicLayout>
       <SeoHead
-        title="Photo Gallery | Our Moves in DFW & Austin | One World Van Lines"
-        description="See One World Van Lines in action — photos of our crews, trucks and completed residential, commercial and long-distance moves across DFW and Greater Austin."
+        title="Moving Photos | DFW & Austin Moves"
+        description="See real moves across DFW and Austin — from Carrollton homes to high-rise apartments. Licensed, bonded, insured."
         canonical="/gallery"
       />
       {/* ── CINEMATIC HERO SLIDESHOW ── */}
