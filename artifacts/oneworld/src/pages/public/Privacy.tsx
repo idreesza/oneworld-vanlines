@@ -32,10 +32,10 @@ export default function Privacy() {
         <p>We may use third-party services including cloud hosting, analytics, and communication platforms. These providers are bound by their own privacy policies and applicable law.</p>
 
         <h2>7. Your Rights</h2>
-        <p>You may request access to, correction of, or deletion of your personal data at any time. Contact us at info@oneworldvanlines.com to submit a data request.</p>
+        <p>You may request access to, correction of, or deletion of your personal data at any time. Contact us at Sales@oneworldvanlines.net to submit a data request.</p>
 
         <h2>8. Contact</h2>
-        <p>Questions about this policy? Reach us at info@oneworldvanlines.com or call (660) 667-7770.</p>
+        <p>Questions about this policy? Reach us at Sales@oneworldvanlines.net or call (660) 667-7770.</p>
       </div>
     </PublicLayout>
   );

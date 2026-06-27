@@ -55,7 +55,7 @@ export default function Contact() {
             "@type": "LocalBusiness",
             "name": "One World Van Lines",
             "telephone": "+1-660-667-7770",
-            "email": "info@oneworldvanlines.com",
+            "email": "Sales@oneworldvanlines.net",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Carrollton",
@@ -84,7 +84,7 @@ export default function Contact() {
               {[
                 { icon: Phone, label: "Call or Text", value: "(660) 667-7770", href: "tel:6606677770" },
                 { icon: MessageCircle, label: "WhatsApp", value: "Message us on WhatsApp", href: "https://wa.me/16606677770" },
-                { icon: Mail, label: "Email", value: "info@oneworldvanlines.com", href: "mailto:info@oneworldvanlines.com" },
+                { icon: Mail, label: "Email", value: "Sales@oneworldvanlines.net", href: "mailto:Sales@oneworldvanlines.net" },
                 { icon: MapPin, label: "Service Areas", value: "DFW Metroplex & Greater Austin, TX", href: "/areas" },
               ].map(contact => {
                 const Icon = contact.icon;

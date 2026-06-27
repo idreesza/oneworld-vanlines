@@ -88,7 +88,7 @@ export default function About() {
           "name": "One World Van Lines",
           "url": "https://oneworldvanlines.net",
           "telephone": "+1-660-667-7770",
-          "email": "info@oneworldvanlines.com",
+          "email": "Sales@oneworldvanlines.net",
           "description": "Licensed, bonded & insured moving company based in Carrollton, TX. Serving DFW, Greater Austin, and Houston with residential, commercial, and long-distance moving.",
           "address": {
             "@type": "PostalAddress",

@@ -126,7 +126,7 @@ export default function Home() {
           "logo": "https://oneworldvanlines.net/logo.jpg",
           "description": "Professional moving company serving DFW, Austin, and statewide Texas. Local and long-distance residential and commercial moving with licensed crews, owned trucks, and transparent pricing.",
           "telephone": "+1-660-667-7770",
-          "email": "info@oneworldvanlines.com",
+          "email": "Sales@oneworldvanlines.net",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Carrollton",

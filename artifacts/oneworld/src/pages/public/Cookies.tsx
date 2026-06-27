@@ -19,7 +19,7 @@ export default function Cookies() {
         <h2>Managing Cookies</h2>
         <p>You can control cookies through your browser settings. Disabling essential cookies may affect site functionality. For analytics cookies, you may opt out by adjusting your browser privacy settings.</p>
         <h2>Contact</h2>
-        <p>Questions? Email us at info@oneworldvanlines.com.</p>
+        <p>Questions? Email us at Sales@oneworldvanlines.net.</p>
       </div>
     </PublicLayout>
   );
