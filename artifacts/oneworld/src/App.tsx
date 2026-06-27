@@ -1,4 +1,5 @@
 import { Switch, Route, Router as WouterRouter, Redirect } from 'wouter';
+import BLOG_REDIRECTS_JSON from "@/data/blog-redirects.json";
 import { ClerkProvider, Show, useClerk } from '@clerk/react';
 import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
@@ -103,40 +104,9 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 // Old blog slugs from previous site versions → closest current published post.
 // Fixes GSC "Crawled – currently not indexed" entries for URLs that no longer exist.
 // Every value MUST be a real published slug in artifacts/api-server/src/data/blog_posts.json.
-const BLOG_REDIRECTS: Record<string, string> = {
-  "seasonal-moving-tips--what-to-know-before-you-go": "seasonal-moving-tips-for-every-time-of-year",
-  "how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes": "how-to-use-ai-accurate-moving-cost-estimation",
-  "packing-services-in-frisco--tx--what-to-expect-and-how-to-choose": "packing-unpacking-services",
-  "top-tips-for-a-stress-free-holiday-season-move-in-frisco--tx": "best-time-of-year-to-move-in-texas-2026",
-  "comparing-local-moving-companies-in-austin--what-sets-one-world-van-lines-apart": "comparing-moving-companies-one-world",
-  "comparing-moving-companies-in-dallas--what-sets-one-world-van-lines-apart": "comparing-moving-companies-one-world",
-  "top-5-benefits-of-using-ai-for-your-next-move": "how-to-use-ai-accurate-moving-cost-estimation",
-  "long-distance-moving-across-the-usa--expert-advice-and-tips": "long-distance-moving-from-texas-what-to-expect-2026",
-  "the-ultimate-guide-to-long-distance-moving-from-texas": "long-distance-moving-from-texas-what-to-expect-2026",
-  "moving-pianos-and-safes--specialized-services-explained": "moving-pianos-safes-specialized-services",
-  "top-10-tips-for-moving-a-piano-safely-in-austin": "moving-pianos-safes-specialized-services",
-  "expert-tips-for-safe-and-efficient-piano-moving": "moving-pianos-safes-specialized-services",
-  "how-to-decide-the-right-tip-for-your-movers": "tipping-movers-in-texas-etiquette-guide-2026",
-  "how-much-should-you-tip-your-movers": "tipping-movers-in-texas-etiquette-guide-2026",
-  "seasonal-moving-tips--preparing-for-a-summer-move-in-fort-worth": "seasonal-moving-tips-for-every-time-of-year",
-  "seasonal-moving-tips--best-times-to-move-in-texas": "seasonal-moving-tips-for-every-time-of-year",
-  "your-essential-guide-to-moving-preparation": "ultimate-moving-checklist-8-week-timeline-2026",
-  "comprehensive-storage-solutions-in-frisco--texas--what-you-need-to-know": "comprehensive-storage-solutions-frisco-tx",
-  "storage-solutions-for-moving--what-to-consider-when-storing-your-belongings": "storage-and-moving-dallas-tx",
-  "why-choose-local-moving-companies-in-texas-over-brokers": "avoid-brokers-moving-company",
-  "leveraging-dynamic-maps-for-accurate-moving-quotes": "how-to-use-ai-accurate-moving-cost-estimation",
-  "frisco-tx-moving-services--what-to-expect-and-how-to-choose": "moving-companies-frisco-tx",
-  "using-ai-powered-moving-tools-for-a-stress-free-relocation": "how-to-use-ai-accurate-moving-cost-estimation",
-  "lead-capture-strategies-for-moving-services--using-ai-for-better-results": "how-to-use-ai-accurate-moving-cost-estimation",
-  "relocating-with-pets--tips-for-a-smooth-transition": "moving-with-pets-complete-guide-happy-furry-friends",
-  "how-much-does-it-cost-to-move-in-dallas-2025-guide": "how-much-does-it-cost-to-move-in-dallas-tx",
-  // Duplicate-topic consolidation: retired posts → surviving canonical post.
-  "moving-pianos-safes-antiques-specialty-guide-2026": "moving-pianos-safes-specialized-services",
-  "how-to-accurately-estimate-moving-costs-with-ai": "how-to-use-ai-accurate-moving-cost-estimation",
-  "top-benefits-ai-moving": "how-to-use-ai-accurate-moving-cost-estimation",
-  "dynamic-maps-the-future-of-accurate-moving-quotes": "how-to-use-ai-accurate-moving-cost-estimation",
-  "benefits-multistep-moving-cost-calculator": "how-to-use-ai-accurate-moving-cost-estimation",
-};
+// Source of truth: artifacts/oneworld/src/data/blog-redirects.json (also consumed by
+// gen-rewrites.mjs to emit production-level server rewrites for these aliases).
+const BLOG_REDIRECTS: Record<string, string> = BLOG_REDIRECTS_JSON;
 
 function AppRoutes() {
   const [, setLocation] = useLocation();

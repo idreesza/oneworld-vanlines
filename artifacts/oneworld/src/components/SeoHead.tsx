@@ -34,7 +34,7 @@ export default function SeoHead({
     <Helmet>
       <title>{title}</title>
       <meta name="description" content={description} />
-      {noIndex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
+      {noIndex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow" />}
       {fullCanonical && <link rel="canonical" href={fullCanonical} />}
 
       <meta property="og:type" content={ogType} />

@@ -28,6 +28,7 @@ const blogJsonPath = path.resolve(
   "data",
   "blog_posts.json",
 );
+const blogRedirectsPath = path.join(root, "src", "data", "blog-redirects.json");
 
 const entryServerPath = path.join(root, "dist", "server", "entry-server.js");
 if (!fs.existsSync(entryServerPath)) {
@@ -45,6 +46,10 @@ function categoryToSlug(name) {
 const blogPosts = JSON.parse(fs.readFileSync(blogJsonPath, "utf-8")).filter(
   (p) => p.published_at && !p._redirect_to,
 );
+
+// Legacy blog alias map: old slug → current published slug.
+// Source of truth shared with App.tsx (src/data/blog-redirects.json).
+const blogRedirects = JSON.parse(fs.readFileSync(blogRedirectsPath, "utf-8"));
 
 const blogSlugRoutes = blogPosts.map((p) => `/blog/${p.slug}`);
 
@@ -99,6 +104,15 @@ for (const r of routes) {
   rewrites += block(r, `${r}.html`);
   rewrites += block(`${r}/`, `${r}.html`);
 }
+// Legacy blog aliases: serve the target article's prerendered HTML directly so
+// crawlers, social bots, and AI scrapers receive real content (+ a self-canonical
+// pointing at the live URL) before any JavaScript runs. Without these entries the
+// catch-all serves the generic SPA shell, a classic soft-404 pattern for Google.
+// Both the clean alias path and its trailing-slash variant are covered.
+for (const [alias, target] of Object.entries(blogRedirects)) {
+  rewrites += block(`/blog/${alias}`, `/blog/${target}.html`);
+  rewrites += block(`/blog/${alias}/`, `/blog/${target}.html`);
+}
 // Old removed URL: serve the live gallery page so it consolidates instead of
 // reporting as a soft 404 (the SPA also client-redirects it to /gallery).
 rewrites += block("/gallery-of-our-works", "/gallery.html");
@@ -127,7 +141,9 @@ const head = text.slice(0, startIdx);
 const tail = text.slice(tailIdx);
 
 fs.writeFileSync(tomlPath, head + rewrites + tail, "utf-8");
+const aliasCount = Object.keys(blogRedirects).length;
 console.log(
   `gen-rewrites: updated ${tomlPath} with ${routes.length} route rewrites` +
-  ` (${categoryRoutes.length} category hubs, ${categoryPageRoutes.length} category pages, ${pageRoutes.length} uncategorized pages, + gallery alias + catch-all)`,
+  ` (${categoryRoutes.length} category hubs, ${categoryPageRoutes.length} category pages, ${pageRoutes.length} uncategorized pages,` +
+  ` + ${aliasCount} legacy blog aliases + gallery alias + catch-all)`,
 );
