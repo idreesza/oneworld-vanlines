@@ -1180,13 +1180,7 @@ export default function CityLanding() {
       "addressCountry": "US"
     },
     "areaServed": `${city.name}, TX`,
-    "description": city.intro,
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "bestRating": "5",
-      "ratingCount": "5430"
-    }
+    "description": city.intro
   };
 
   const breadcrumbSchema = {
