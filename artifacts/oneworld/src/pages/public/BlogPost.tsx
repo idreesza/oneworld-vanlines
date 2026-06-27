@@ -65,6 +65,7 @@ function extractFaqs(content: string): { q: string; a: string }[] {
       continue;
     }
     if (line === "") continue;
+    if (line.startsWith("<!--")) continue;
     if (currentQ) answerParts.push(stripMarkup(line));
   }
   flush();
@@ -244,6 +245,7 @@ export default function BlogPost() {
             if (para.startsWith("### ")) return <h3 key={i} className="text-xl font-serif font-bold mt-6 mb-3">{para.slice(4)}</h3>;
             if (para.startsWith("- ")) return <li key={i} className="ml-4 text-muted-foreground">{renderContentWithLinks(para.slice(2))}</li>;
             if (para.trim() === "") return <br key={i} />;
+            if (para.trim().startsWith("<!--")) return null;
             return <p key={i} className="text-muted-foreground leading-relaxed mb-4">{renderContentWithLinks(para)}</p>;
           })}
         </div>
