@@ -1,0 +1,84 @@
+# SEO Audit Log — One World Van Lines (oneworldvanlines.net)
+Maintained by: Replit AI Agent. READ THIS FILE FIRST before any SEO-related task. APPEND a new dated
+entry at the end after completing any SEO-related task — never delete or rewrite prior entries.
+
+## Company Profile
+- Moving company, HQ: 2305 Belt Line Rd #120B, Carrollton, TX 75006
+- Founded 2013 (confirmed correct — do not use "15+ years," use computed years-since-2013)
+- Markets: DFW (primary), Greater Austin, Houston (all three confirmed as intentional, invested markets)
+- Direct carrier, not a broker — licensed/bonded/insured, owns trucks and crews
+- Real GBP review count: 12 (verified directly on Google Business Profile — do NOT use any other figure
+  for review counts/ratings anywhere, including schema, without explicit owner-provided updated data)
+
+## Fixed & Verified
+- Canonical tag bug (fell back to homepage on /gallery, /calculator, blog redirect destinations) — root
+  cause: public/gallery/ image folder collided with /gallery route. Fixed by renaming to /gallery-images/.
+- Sitewide trailing-slash bug — all /page/ URLs hit catch-all → homepage. Fixed by generating rewrite
+  rules for both /page and /page/ variants.
+- Blog consolidation Round 1 — merged 4 duplicate-topic clusters (piano/safe general overview, AI/cost-
+  estimation tools, seasonal tips, Frisco storage), 31 redirects, 0 chains, 76→71 posts.
+- 10 priority pages given optimized title tags + meta descriptions (homepage, /locations/carrollton,
+  /services/specialty, /services/residential, /services/commercial, /services/storage, /calculator,
+  /locations/austin, /about, /gallery).
+- 3 new blog posts created: piano-safe-antique-movers-dfw, carrollton-tx-local-movers-guide,
+  movers-who-show-up-dfw-reliability-guide.
+- Blog consolidation Round 2 — discovered piano-movers-dallas-tx and moving-a-safe-dallas-tx already
+  existed (pre-dated GSC audit, were already indexed) creating a 4-way overlap with the new general
+  post; resolve by merging only the true duplicate general-overview pair, keeping the two specific posts
+  (piano-specific, safe-specific) standalone with cross-links.
+- Carrollton post: removed a live [NEED:...] placeholder and fabricated pricing figures ($350-700/
+  $700-1400) that were invented without owner data. FAQ pricing answer now points to the calculator
+  instead of stating specific numbers. STILL NEEDED: real, owner-provided local-roots detail (founding
+  year significance, community tie) to fill the gap left by removing the placeholder.
+- Founding-date fix: corrected "15+ years" references to reflect actual 2013 founding.
+- DNS error incident (Apr 9 - May 23, 2026, ~23% of crawl requests) — confirmed fully resolved, zero
+  errors since May 24. Root cause likely Namecheap/registrar-level DNS issue. NOT an ongoing problem —
+  do not re-investigate unless new errors appear in GSC Crawl Stats.
+- Site deployment note: live site likely actually deploys via Replit's own Deployments feature (apex
+  domain resolves to a Google Cloud IP consistent with Replit's infra), NOT Netlify as originally assumed
+  in early project notes — confirm via Replit's Deployments tab when publishing, don't assume a separate
+  Netlify deploy step is what's live.
+
+## Decisions Made (by business owner, not to be re-litigated without asking)
+- Houston is a real, intentional 3rd market — invest in it, do not treat as accidental scope creep.
+- FMCSA (shows Austin address) and BBB (also shows Austin) NAP corrections are explicitly deprioritized
+  by the owner — access was lost to both accounts. Do not flag these as action items in future audits
+  unless the owner brings it up again.
+- GBP "Moving supply store" category intentionally not used as a primary offering (supplies sold to
+  existing customers on request only, not a retail business) — do not recommend populating this category.
+
+## Open Items (carry forward until resolved)
+- GBP hours conflict: GBP shows Mon-Sat 7AM-9PM/Sunday closed; website shows Mon-Sun 7am-8pm. Owner has
+  not yet confirmed which is correct — do not change either without explicit confirmation.
+- seasonal-moving-tips--best-times-to-move-in-texas redirects to best-time-of-year-to-move-in-texas-2026,
+  a post never reviewed against the seasonal-tips survivor cluster — possible 5th cannibalization merge,
+  unresolved.
+- 31 of 55 city/location pages are flagged as templated/thin content (genuinely unique: ~18 cities;
+  templated, needs real local detail: DFW group ~18 cities, Austin group ~10, Houston group ~3). Content
+  writer work, not a dev task.
+
+## Standing Rules
+- NEVER invent specific numbers (pricing, review counts, ratings, founding dates, statistics) anywhere
+  on the site, including schema markup, without explicit owner-provided data. If data is missing, leave
+  a clearly marked gap or omit the claim — do not estimate or guess.
+- Before creating new content on any topic, search existing blog posts for overlapping content first —
+  this project has a recurring problem with duplicate-topic content being created independently.
+- Any AggregateRating, Review, or rating-count schema must trace to real, findable review data in this
+  codebase or it must not be published.
+
+---
+[Replit agent: add new dated entries below this line after each future SEO task]
+
+## 2026-06-27 — Verified & closed the latest audit round (5 issues)
+Direct verification against source + a fresh production build (did not trust task-merge messages).
+
+**Checked / Found / Action:**
+1. **Blog redirects for 31 retired URLs (High)** — Source correct: `artifacts/oneworld/src/data/blog-redirects.json` (31 entries) + `scripts/gen-rewrites.mjs` emit real build-time server rewrites to the prerendered `.html` (e.g. `/blog/moving-company-scams-texas` → `/blog/moving-company-scams-texas.html`), so non-JS crawlers/AI bots get real content, not the SPA shell. BUT the committed `.replit-artifact/artifact.toml` was stale and missing all 31 aliases. **Action:** rebuilt (`pnpm build` regenerates the toml at deploy anyway) and committed the regenerated toml so the checked-in config matches deploy output.
+2. **Paginated archive robots directive (Medium)** — Already correct: `src/components/SeoHead.tsx` emits `noindex, follow` (no `nofollow`). No action.
+3. **FAQ prerendering (High)** — Source correct (Task seeded `api-server/src/data/faqs.json` into the build-time query cache via `prerender.mjs` + `entry-server.tsx`), but committed `dist/` was stale (still a skeleton, 0 schema). After rebuild, `dist/public/faq.html` ships real Q&A text + FAQPage JSON-LD, no skeleton (23 KB → 90 KB). **Bug origin:** PREDATES the recent FAQPage schema work — `/faq` had been prerendered since the original SPA-crawlability work but FAQ data was never seeded, so it always shipped a skeleton; this round is the first fix, not the regression.
+4. **Duplicate legal URLs in sitemap (Low)** — Already fixed: `/privacy`, `/terms`, `/legal/cookies`, `/payment` each appear exactly once (161 total `<loc>`, no dupes of any type). No action.
+5. **AggregateRating schema (Medium)** — REMOVED. No `aggregateRating`/`ratingValue`/`ratingCount` anywhere in `src/`. The old number was hardcoded `4.9` / `5430` in `CityLanding.tsx`, where `5430` was reused from the About page "Moves Completed" stat — NOT real review records. No invented replacement added. Correct vs real GBP count of 12.
+
+**Important deploy note:** Issues 1 and 3 are BUILD-TIME fixes (redirects + prerendered HTML). They only reach the live site on **Republish**, because the deploy runs `pnpm --filter @workspace/oneworld run build`, which regenerates `artifact.toml` and re-prerenders. Production was last published before these merged, so a republish is required.
+
+**Open Items updated:** Removed the "most recent audit round (in progress)" bullet — all 5 items in it are now verified/resolved (pending republish for #1 and #3). No new open items found.

@@ -1,3 +1,4 @@
+- [SEO audit log](../../docs/seo-audit-log.md) — READ FIRST before any SEO task & APPEND a dated entry after; company facts, owner decisions, open items, standing rules (e.g. never invent numbers; real GBP reviews=12). Non-public, repo-root docs/.
 - [OneWorld API authorization](oneworld-api-authz.md) — API has no server-side requireAuth; admin/worker endpoints open by original design, user chose publish-as-is.
 - [OneWorld content seeding](oneworld-content-seeding.md) — blog/FAQ in Postgres (seed is source of truth, prod needs own seed run); FAQ filter hardcoded in Faq.tsx; retiring a blog post needs BOTH _redirect_to in json AND BLOG_REDIRECTS in App.tsx (repoint to avoid chains).
 - [OneWorld perf & images](oneworld-perf-images.md) — use ImageMagick (no sharp) to shrink public/ photos; code-split App.tsx routes (CSR SPA, Home eager + rest React.lazy) for mobile PageSpeed.

@@ -1,0 +1,105 @@
+Create a persistent project log that you (Replit's AI agent) will read at the start of every future SEO-
+related task and append to at the end of every one — this is project memory, not a public-facing page.
+
+============================================
+SETUP
+============================================
+1. Check if a MEMORY.md or similar agent-memory file already exists in this project (referenced in past 
+   session work). If it does, don't duplicate it — add a new dedicated section or linked file specifically 
+   for SEO history, and cross-reference it from MEMORY.md so it's part of your existing memory-check habit.
+2. If no such file/system exists, create one at docs/seo-audit-log.md (or wherever project documentation 
+   conventions for this repo put non-public docs).
+3. CRITICAL: This file must NOT be part of the public site build. It should not get a route, should not 
+   appear in the sitemap, and should not be reachable at any public URL. Confirm this explicitly before 
+   finishing — verify it's excluded from prerendering/routing the same way other internal project files are.
+
+============================================
+SEED CONTENT — paste this in as the file's initial content
+============================================
+
+# SEO Audit Log — One World Van Lines (oneworldvanlines.net)
+Maintained by: Replit AI Agent. READ THIS FILE FIRST before any SEO-related task. APPEND a new dated 
+entry at the end after completing any SEO-related task — never delete or rewrite prior entries.
+
+## Company Profile
+- Moving company, HQ: 2305 Belt Line Rd #120B, Carrollton, TX 75006
+- Founded 2013 (confirmed correct — do not use "15+ years," use computed years-since-2013)
+- Markets: DFW (primary), Greater Austin, Houston (all three confirmed as intentional, invested markets)
+- Direct carrier, not a broker — licensed/bonded/insured, owns trucks and crews
+- Real GBP review count: 12 (verified directly on Google Business Profile — do NOT use any other figure 
+  for review counts/ratings anywhere, including schema, without explicit owner-provided updated data)
+
+## Fixed & Verified
+- Canonical tag bug (fell back to homepage on /gallery, /calculator, blog redirect destinations) — root 
+  cause: public/gallery/ image folder collided with /gallery route. Fixed by renaming to /gallery-images/.
+- Sitewide trailing-slash bug — all /page/ URLs hit catch-all → homepage. Fixed by generating rewrite 
+  rules for both /page and /page/ variants.
+- Blog consolidation Round 1 — merged 4 duplicate-topic clusters (piano/safe general overview, AI/cost-
+  estimation tools, seasonal tips, Frisco storage), 31 redirects, 0 chains, 76→71 posts.
+- 10 priority pages given optimized title tags + meta descriptions (homepage, /locations/carrollton, 
+  /services/specialty, /services/residential, /services/commercial, /services/storage, /calculator, 
+  /locations/austin, /about, /gallery).
+- 3 new blog posts created: piano-safe-antique-movers-dfw, carrollton-tx-local-movers-guide, 
+  movers-who-show-up-dfw-reliability-guide.
+- Blog consolidation Round 2 — discovered piano-movers-dallas-tx and moving-a-safe-dallas-tx already 
+  existed (pre-dated GSC audit, were already indexed) creating a 4-way overlap with the new general 
+  post; resolve by merging only the true duplicate general-overview pair, keeping the two specific posts 
+  (piano-specific, safe-specific) standalone with cross-links.
+- Carrollton post: removed a live [NEED:...] placeholder and fabricated pricing figures ($350-700/
+  $700-1400) that were invented without owner data. FAQ pricing answer now points to the calculator 
+  instead of stating specific numbers. STILL NEEDED: real, owner-provided local-roots detail (founding 
+  year significance, community tie) to fill the gap left by removing the placeholder.
+- Founding-date fix: corrected "15+ years" references to reflect actual 2013 founding.
+- DNS error incident (Apr 9 - May 23, 2026, ~23% of crawl requests) — confirmed fully resolved, zero 
+  errors since May 24. Root cause likely Namecheap/registrar-level DNS issue. NOT an ongoing problem — 
+  do not re-investigate unless new errors appear in GSC Crawl Stats.
+- Site deployment note: live site likely actually deploys via Replit's own Deployments feature (apex 
+  domain resolves to a Google Cloud IP consistent with Replit's infra), NOT Netlify as originally assumed 
+  in early project notes — confirm via Replit's Deployments tab when publishing, don't assume a separate 
+  Netlify deploy step is what's live.
+
+## Decisions Made (by business owner, not to be re-litigated without asking)
+- Houston is a real, intentional 3rd market — invest in it, do not treat as accidental scope creep.
+- FMCSA (shows Austin address) and BBB (also shows Austin) NAP corrections are explicitly deprioritized 
+  by the owner — access was lost to both accounts. Do not flag these as action items in future audits 
+  unless the owner brings it up again.
+- GBP "Moving supply store" category intentionally not used as a primary offering (supplies sold to 
+  existing customers on request only, not a retail business) — do not recommend populating this category.
+
+## Open Items (carry forward until resolved)
+- GBP hours conflict: GBP shows Mon-Sat 7AM-9PM/Sunday closed; website shows Mon-Sun 7am-8pm. Owner has 
+  not yet confirmed which is correct — do not change either without explicit confirmation.
+- seasonal-moving-tips--best-times-to-move-in-texas redirects to best-time-of-year-to-move-in-texas-2026, 
+  a post never reviewed against the seasonal-tips survivor cluster — possible 5th cannibalization merge, 
+  unresolved.
+- 31 of 55 city/location pages are flagged as templated/thin content (genuinely unique: ~18 cities; 
+  templated, needs real local detail: DFW group ~18 cities, Austin group ~10, Houston group ~3). Content 
+  writer work, not a dev task.
+- Most recent audit round (in progress as of this entry): blog category route validation allowing fake 
+  category URLs to render as duplicate indexable pages; client-side-only redirects for 31 retired blog 
+  URLs (non-JS crawlers, including AI bots explicitly allowed in robots.txt, likely can't follow these); 
+  noindex+nofollow on paginated blog archives killing link-following to older posts; duplicate legal URLs 
+  in sitemap.xml; AggregateRating schema on city pages showing a fabricated "5,430 ratings" figure with 
+  no supporting data — must be removed unless real review records are found, real count is 12.
+
+## Standing Rules
+- NEVER invent specific numbers (pricing, review counts, ratings, founding dates, statistics) anywhere 
+  on the site, including schema markup, without explicit owner-provided data. If data is missing, leave 
+  a clearly marked gap or omit the claim — do not estimate or guess.
+- Before creating new content on any topic, search existing blog posts for overlapping content first — 
+  this project has a recurring problem with duplicate-topic content being created independently.
+- Any AggregateRating, Review, or rating-count schema must trace to real, findable review data in this 
+  codebase or it must not be published.
+
+---
+[Replit agent: add new dated entries below this line after each future SEO task]
+
+============================================
+ONGOING BEHAVIOR TO ESTABLISH
+============================================
+From now on, for any SEO-related task: read this file first, and when finished, append a new entry 
+with today's date summarizing what was checked, what was found, what was changed, and update the "Open 
+Items" section (move resolved items out, add new ones found).
+
+REPORT BACK: file path created, confirmation it's excluded from public routes/sitemap, and confirmation 
+of how it relates to any pre-existing MEMORY.md system.
