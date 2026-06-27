@@ -951,14 +951,6 @@ from = "/blog/avoid-brokers-moving-company/"
 to = "/blog/avoid-brokers-moving-company.html"
 
 [[services.production.rewrites]]
-from = "/blog/benefits-multistep-moving-cost-calculator"
-to = "/blog/benefits-multistep-moving-cost-calculator.html"
-
-[[services.production.rewrites]]
-from = "/blog/benefits-multistep-moving-cost-calculator/"
-to = "/blog/benefits-multistep-moving-cost-calculator.html"
-
-[[services.production.rewrites]]
 from = "/blog/how-to-use-ai-accurate-moving-cost-estimation"
 to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
 
@@ -973,14 +965,6 @@ to = "/blog/comparing-moving-companies-one-world.html"
 [[services.production.rewrites]]
 from = "/blog/comparing-moving-companies-one-world/"
 to = "/blog/comparing-moving-companies-one-world.html"
-
-[[services.production.rewrites]]
-from = "/blog/top-benefits-ai-moving"
-to = "/blog/top-benefits-ai-moving.html"
-
-[[services.production.rewrites]]
-from = "/blog/top-benefits-ai-moving/"
-to = "/blog/top-benefits-ai-moving.html"
 
 [[services.production.rewrites]]
 from = "/blog/comprehensive-storage-solutions-frisco-tx"
@@ -1079,14 +1063,6 @@ from = "/blog/seasonal-moving-tips-for-every-time-of-year/"
 to = "/blog/seasonal-moving-tips-for-every-time-of-year.html"
 
 [[services.production.rewrites]]
-from = "/blog/dynamic-maps-the-future-of-accurate-moving-quotes"
-to = "/blog/dynamic-maps-the-future-of-accurate-moving-quotes.html"
-
-[[services.production.rewrites]]
-from = "/blog/dynamic-maps-the-future-of-accurate-moving-quotes/"
-to = "/blog/dynamic-maps-the-future-of-accurate-moving-quotes.html"
-
-[[services.production.rewrites]]
 from = "/blog/tipping-movers-in-texas-etiquette-guide-2026"
 to = "/blog/tipping-movers-in-texas-etiquette-guide-2026.html"
 
@@ -1101,14 +1077,6 @@ to = "/blog/moving-with-kids-and-pets-in-texas-2026.html"
 [[services.production.rewrites]]
 from = "/blog/moving-with-kids-and-pets-in-texas-2026/"
 to = "/blog/moving-with-kids-and-pets-in-texas-2026.html"
-
-[[services.production.rewrites]]
-from = "/blog/moving-pianos-safes-antiques-specialty-guide-2026"
-to = "/blog/moving-pianos-safes-antiques-specialty-guide-2026.html"
-
-[[services.production.rewrites]]
-from = "/blog/moving-pianos-safes-antiques-specialty-guide-2026/"
-to = "/blog/moving-pianos-safes-antiques-specialty-guide-2026.html"
 
 [[services.production.rewrites]]
 from = "/blog/office-and-commercial-moving-dfw-austin-guide-2026"
@@ -1245,14 +1213,6 @@ to = "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know.html"
 [[services.production.rewrites]]
 from = "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know/"
 to = "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know.html"
-
-[[services.production.rewrites]]
-from = "/blog/how-to-accurately-estimate-moving-costs-with-ai"
-to = "/blog/how-to-accurately-estimate-moving-costs-with-ai.html"
-
-[[services.production.rewrites]]
-from = "/blog/how-to-accurately-estimate-moving-costs-with-ai/"
-to = "/blog/how-to-accurately-estimate-moving-costs-with-ai.html"
 
 [[services.production.rewrites]]
 from = "/blog/category/moving-tips"
@@ -1397,14 +1357,6 @@ to = "/blog/page/8.html"
 [[services.production.rewrites]]
 from = "/blog/page/8/"
 to = "/blog/page/8.html"
-
-[[services.production.rewrites]]
-from = "/blog/page/9"
-to = "/blog/page/9.html"
-
-[[services.production.rewrites]]
-from = "/blog/page/9/"
-to = "/blog/page/9.html"
 
 [[services.production.rewrites]]
 from = "/gallery-of-our-works"

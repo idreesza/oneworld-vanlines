@@ -116,7 +116,7 @@ function getRelatedPosts(currentSlug: string, category: string) {
       { title: "Understanding Moving Estimates", slug: "understanding-your-moving-estimate-no-sticker-shock" },
     ],
     "Specialty Moving": [
-      { title: "Moving Pianos, Safes & Antiques", slug: "moving-pianos-safes-antiques-specialty-guide-2026" },
+      { title: "Moving Pianos, Safes & Heavy Items", slug: "moving-pianos-safes-specialized-services" },
       { title: "Moving with Pets", slug: "moving-with-pets-complete-guide-happy-furry-friends" },
       { title: "Moving Day Essentials Kit", slug: "moving-day-essentials-the-survival-kit-you-didnt-know-you-needed" },
     ],

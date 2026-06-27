@@ -1,0 +1,82 @@
+Pre-publish SEO/technical fix pass for oneworldvanlines.net (Next.js/React on Replit, deployed via Netlify). 
+NOTE: A prior pass already fixed the canonical-tag-defaulting-to-homepage bug on /gallery, /calculator, 
+and two blog pages. Do not redo that work — but if you encounter the SAME bug (canonical tag falling back 
+to "/") on any page below while doing this pass, fix it there too and report it.
+
+Work through these phases in order. Do not change anything not listed here.
+
+============================================
+PHASE 1 — Consolidate duplicate-topic blog content
+============================================
+The blog has multiple posts covering the same topic with only the angle/title 
+changed. For each cluster below: open all URLs in the cluster, compare actual 
+content, choose the single best/most complete post as the survivor, rewrite it if 
+needed to absorb any unique value from the others, then 301 redirect every other 
+URL in the cluster DIRECTLY to the survivor (no redirect chains — if a URL already 
+redirects somewhere, point it straight to the final survivor, not through 
+intermediate hops).
+
+Cluster 1 — Piano/safe moving (pick the strongest, redirect the rest):
+/blog/moving-pianos-safes-antiques-specialty-guide-2026
+/blog/moving-pianos-safes-specialized-services
+/blog/moving-pianos-and-safes--specialized-services-explained
+/blog/expert-tips-for-safe-and-efficient-piano-moving
+/blog/top-10-tips-for-moving-a-piano-safely-in-austin
+
+Cluster 2 — AI / cost-estimation / dynamic maps tools (pick the strongest, redirect 
+the rest — note two of these already redirect to 
+/blog/how-to-use-ai-accurate-moving-cost-estimation, keep that as the survivor):
+/blog/how-to-use-ai-accurate-moving-cost-estimation (SURVIVOR — already the target 
+  of 2 existing redirects)
+/blog/how-to-accurately-estimate-moving-costs-with-ai
+/blog/top-benefits-ai-moving
+/blog/top-5-benefits-of-using-ai-for-your-next-move
+/blog/using-ai-powered-moving-tools-for-a-stress-free-relocation
+/blog/dynamic-maps-the-future-of-accurate-moving-quotes
+/blog/leveraging-dynamic-maps-for-accurate-moving-quotes
+/blog/benefits-multistep-moving-cost-calculator
+
+Cluster 3 — Seasonal moving tips (note: 
+/blog/seasonal-moving-tips-for-every-time-of-year is already confirmed as the 
+survivor of one redirect, keep it as survivor, redirect these other two into it too):
+/blog/seasonal-moving-tips-for-every-time-of-year (SURVIVOR)
+/blog/seasonal-moving-tips--best-times-to-move-in-texas
+/blog/seasonal-moving-tips--preparing-for-a-summer-move-in-fort-worth
+
+Cluster 4 — Frisco storage (near-duplicate, same city same topic):
+/blog/comprehensive-storage-solutions-frisco-tx
+/blog/comprehensive-storage-solutions-in-frisco--texas--what-you-need-to-know
+
+After each merge, confirm the surviving page's canonical tag is self-referencing 
+(don't reintroduce the canonical bug from the prior pass).
+
+============================================
+PHASE 2 — Location page thin-content check (flag only, don't auto-rewrite)
+============================================
+There are 50+ /locations/[city] pages. Spot-check at least 10 across both the DFW 
+and Greater Austin groups. For each, report whether the page has genuinely unique 
+content (specific neighborhoods, distance from HQ, local testimonials, unique 
+copy) or is a template with only the city name swapped. Output a list of which 
+pages look like pure templates so a content writer can prioritize adding unique 
+detail — do not rewrite this content yourself, just flag it.
+
+============================================
+PHASE 3 — Final technical checklist
+============================================
+1. Confirm /openapi.json and /unpublished remain Disallowed in robots.txt (they 
+   already are — just verify nothing in this pass changed that).
+2. Confirm the sitemap's <lastmod> dates update automatically for any page edited 
+   in Phase 1, and that none of the redirected/removed URLs from Phase 1 remain 
+   listed in the sitemap.
+3. Do NOT touch: /services/local, /locations/bastrop, /locations/desoto, 
+   /locations/hurst, /locations/keller, /locations/wimberley, robots.txt, or the 
+   canonical-tag fixes from the prior pass — these are already confirmed correct.
+
+============================================
+REPORT BACK
+============================================
+- Every file changed, organized by phase
+- The final survivor URL for each consolidated cluster and confirmation all 
+  non-survivors now redirect directly (no chains)
+- The list of templated/thin location pages flagged in Phase 2
+- Any instances of the homepage-canonical bug found outside the pages already fixed
