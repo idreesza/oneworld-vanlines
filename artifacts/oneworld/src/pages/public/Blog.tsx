@@ -3,6 +3,7 @@ import { Link, useParams } from "wouter";
 import { useListBlogPosts, getListBlogPostsQueryKey, useListBlogCategories, getListBlogCategoriesQueryKey } from "@workspace/api-client-react";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
+import NotFound from "@/pages/not-found";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Star } from "lucide-react";
@@ -39,6 +40,14 @@ export default function Blog() {
   const posts = postsData?.posts ?? [];
   const total = postsData?.total ?? 0;
   const totalPages = Math.ceil(total / 9);
+
+  const categoriesLoaded = categories !== undefined;
+  const isInvalidCategory = catSlug !== undefined && categoriesLoaded && selectedCategory === undefined;
+  const isOutOfRangePage = !isLoading && postsData !== undefined && totalPages > 0 && page > totalPages;
+
+  if (isInvalidCategory || isOutOfRangePage) {
+    return <NotFound />;
+  }
 
   const isPaginated = page > 1;
 
