@@ -1,0 +1,236 @@
+[
+  {
+    "question": "How much does it cost to hire movers in DFW or Austin?",
+    "answer": "Local moves within the DFW or Austin metroplex are billed hourly, with crew rates ranging from $159 to $225 per hour depending on the size of the crew and truck, plus a fuel surcharge. The total depends on your home size, how much you are moving, stairs or elevators, and any add-ons like packing. Long-distance moves are priced differently — by the volume of your shipment and the distance. Call (660) 667-7770 for a free, no-obligation estimate.",
+    "category": "Pricing",
+    "sort_order": 1
+  },
+  {
+    "question": "How is a local move priced versus a long-distance move?",
+    "answer": "Local moves are billed by the hour for the crew and truck. Long-distance and interstate moves are priced by the volume of your shipment (measured in cubic feet) multiplied by a per-cubic-foot rate that depends on the mileage band, plus a fuel surcharge. With long-distance moves you also get a dedicated truck and a fixed delivery window.",
+    "category": "Pricing",
+    "sort_order": 2
+  },
+  {
+    "question": "Is there a minimum charge for a move?",
+    "answer": "Yes, local moves have a minimum charge, which covers the crew, truck, and travel time. For very small moves this minimum applies even if the work itself takes less time. Ask us about the current minimum when you request your quote.",
+    "category": "Pricing",
+    "sort_order": 3
+  },
+  {
+    "question": "Do you charge a fuel surcharge?",
+    "answer": "Yes. Local moves include a fuel surcharge of about 10% and long-distance moves about 15%, which covers fuel and the cost of operating the truck. This is disclosed up front in your estimate — no hidden fees.",
+    "category": "Pricing",
+    "sort_order": 4
+  },
+  {
+    "question": "Are your estimates free, and are they binding?",
+    "answer": "Estimates are always free and come with no obligation. We provide a clear price range based on the details of your move. The more accurate the inventory you give us, the more accurate your estimate will be. For larger or long-distance moves, a virtual or in-home survey produces the most precise quote.",
+    "category": "Pricing",
+    "sort_order": 5
+  },
+  {
+    "question": "Why is moving more expensive in summer?",
+    "answer": "Late spring through summer is peak moving season because families move when school is out and leases turn over. Demand for crews and trucks is highest, so peak-season moves can carry a seasonal surcharge of around 20%. Moving in the fall or winter, mid-week and mid-month, is the most affordable option.",
+    "category": "Pricing",
+    "sort_order": 6
+  },
+  {
+    "question": "How can I lower the cost of my move?",
+    "answer": "Declutter before move day (you pay by time and volume), move mid-week and mid-month, avoid the summer peak if you can, be fully packed and ready before the crew arrives, and reserve elevators ahead of time to avoid wait charges. Booking early also helps you lock in the best dates.",
+    "category": "Pricing",
+    "sort_order": 7
+  },
+  {
+    "question": "Do you charge extra for stairs or elevators?",
+    "answer": "Stairs are charged per flight (around $75 per flight) because they add time and labor. Elevator buildings do not have a stair charge, but long carries from the loading dock and elevator wait times add to an hourly move, which is why reserving the freight elevator in advance saves you money.",
+    "category": "Pricing",
+    "sort_order": 8
+  },
+  {
+    "question": "Do you offer packing services?",
+    "answer": "Yes. We offer full packing (we pack your entire home), partial packing (we pack just the kitchen, fragile items, or whatever you choose), and unpacking. Professional packing uses quality materials and protects fragile and high-value items, and it dramatically speeds up loading day. Ask for packing pricing when you request your quote.",
+    "category": "Packing",
+    "sort_order": 20
+  },
+  {
+    "question": "How much do packing services cost?",
+    "answer": "Packing is priced based on the amount of materials and labor your home requires — driven largely by volume and the number of fragile items. We can quote full or partial packing. If you prefer to pack yourself, we can also supply boxes and materials.",
+    "category": "Packing",
+    "sort_order": 21
+  },
+  {
+    "question": "Do I need to empty my dresser drawers before the move?",
+    "answer": "For local moves, lightweight clothing can often stay in dresser drawers, but remove anything heavy, fragile, or valuable. For long-distance moves, drawers should be emptied so furniture can be properly wrapped and protected. When in doubt, ask your crew lead.",
+    "category": "Packing",
+    "sort_order": 22
+  },
+  {
+    "question": "What should I not pack for the movers to take?",
+    "answer": "Keep valuables, important documents, jewelry, medications, and irreplaceable items with you. Movers also cannot transport hazardous materials such as propane tanks, gasoline, paint, aerosols, ammunition, or other flammables and corrosives. Pack a personal essentials box for your first night and keep it in your own vehicle.",
+    "category": "Packing",
+    "sort_order": 23
+  },
+  {
+    "question": "Will you disassemble and reassemble my furniture?",
+    "answer": "Yes. Our crews disassemble beds, tables, and other furniture that needs to come apart to move safely, and reassemble them at your new home. Let us know about any complex items (like a pool table) in advance so we plan the right crew and time.",
+    "category": "Packing",
+    "sort_order": 24
+  },
+  {
+    "question": "What time will the movers arrive on moving day?",
+    "answer": "We confirm your arrival window when you book. For summer moves we often schedule early-morning starts to beat the Texas heat. We will call ahead so you know when the crew is on the way.",
+    "category": "Moving Day",
+    "sort_order": 40
+  },
+  {
+    "question": "How long will my move take?",
+    "answer": "It depends on home size, how much you are moving, access (stairs, elevators, long carries), and how packed and ready you are. A small apartment may take a few hours, while a large house can take most of a day. Being fully packed and labeled before the crew arrives is the single biggest way to save time.",
+    "category": "Moving Day",
+    "sort_order": 41
+  },
+  {
+    "question": "Do I need to be present during the move?",
+    "answer": "Yes, you or a designated representative should be present to direct the crew, answer questions, and do the final walk-through. If you cannot be there, arrange for a trusted adult to represent you.",
+    "category": "Moving Day",
+    "sort_order": 42
+  },
+  {
+    "question": "What do I need to do to prepare for moving day?",
+    "answer": "Finish packing and label boxes by room, pack a first-night essentials box, reserve elevators and confirm truck parking on both ends, disconnect and prep appliances, arrange care for kids and pets, and keep valuables and documents with you. A clear path and ready home let the crew work efficiently.",
+    "category": "Moving Day",
+    "sort_order": 43
+  },
+  {
+    "question": "Should I tip the movers, and how much?",
+    "answer": "Tipping is optional but customary for good service. Common practice is roughly 10–20% of the bill split among the crew, or about $20–$60 per mover depending on the size and difficulty of the job. Cold water and snacks are also always appreciated, especially in summer.",
+    "category": "Moving Day",
+    "sort_order": 44
+  },
+  {
+    "question": "What happens if it rains on moving day?",
+    "answer": "We move in most weather. Our crews use floor protection and wrap furniture to keep items dry and protect your floors. In the rare case of dangerous conditions, we will communicate with you about timing for everyone's safety.",
+    "category": "Moving Day",
+    "sort_order": 45
+  },
+  {
+    "question": "Are you licensed and insured?",
+    "answer": "Yes. One World Van Lines is fully licensed and insured, operating under USDOT 2388619 and MC 820945. You can verify our credentials with the FMCSA. We have served DFW and Austin as a family-owned company since 2013.",
+    "category": "Insurance",
+    "sort_order": 60
+  },
+  {
+    "question": "What kind of coverage protects my belongings during the move?",
+    "answer": "Interstate movers are required to offer two levels of liability. Released value protection is included at no extra cost but only covers about 60 cents per pound per item. Full value protection costs more but makes the mover liable for repair or replacement value. For high-value items, you may also want separate moving insurance. We will explain your options before move day.",
+    "category": "Insurance",
+    "sort_order": 61
+  },
+  {
+    "question": "What happens if something is damaged during my move?",
+    "answer": "Our crews take great care to protect your belongings, but if an item is damaged, contact us promptly to file a claim. The resolution depends on the valuation coverage you selected. Documenting the condition of valuable items before the move and noting any issues at delivery helps the process go smoothly.",
+    "category": "Insurance",
+    "sort_order": 62
+  },
+  {
+    "question": "Can you provide a Certificate of Insurance (COI) for my building?",
+    "answer": "Yes. Most high-rises and commercial buildings in Dallas and Austin require a Certificate of Insurance before move day. We provide COIs on request — just send us your building's exact requirements as early as possible, since property managers often need 48 to 72 hours to approve them.",
+    "category": "Insurance",
+    "sort_order": 63
+  },
+  {
+    "question": "What payment methods do you accept?",
+    "answer": "We accept major payment methods. Cash is appreciated for crew tips. Confirm accepted payment types and any deposit requirements when you book your move. Be cautious of any mover demanding a large cash-only deposit up front — that is a common scam red flag, and it is not how we operate.",
+    "category": "Payment",
+    "sort_order": 80
+  },
+  {
+    "question": "Do you require a deposit to book a move?",
+    "answer": "Any deposit policy is disclosed clearly when you book, and it secures your date. We will never pressure you for a large upfront cash payment. Everything is provided in writing so you know exactly what to expect.",
+    "category": "Payment",
+    "sort_order": 81
+  },
+  {
+    "question": "When is payment due for my move?",
+    "answer": "For most moves, payment is due upon completion once your belongings are delivered. The exact terms are spelled out in your estimate and agreement before move day, so there are no surprises.",
+    "category": "Payment",
+    "sort_order": 82
+  },
+  {
+    "question": "What areas do you serve in the DFW metroplex?",
+    "answer": "We serve the entire Dallas–Fort Worth metroplex, including Dallas, Fort Worth, Plano, Frisco, McKinney, Allen, Arlington, Irving, Carrollton, Denton, Lewisville, Richardson, Garland, Grapevine, Southlake, Mansfield, and the surrounding communities. We are based in Carrollton, TX 75006.",
+    "category": "Service Areas",
+    "sort_order": 100
+  },
+  {
+    "question": "Do you serve the Austin metroplex?",
+    "answer": "Yes. We serve the greater Austin metro, including Austin, Round Rock, Cedar Park, Leander, Georgetown, Pflugerville, Kyle, Buda, San Marcos, and surrounding Hill Country communities — for local moves within Austin and for long-distance moves between Austin and DFW or other states.",
+    "category": "Service Areas",
+    "sort_order": 101
+  },
+  {
+    "question": "Can you move me from Dallas to Austin (or Austin to Dallas)?",
+    "answer": "Absolutely — it is one of our most common routes. The Dallas–Austin move is handled as a long-distance move on a dedicated truck with a fixed delivery window, so your belongings go straight from your old home to your new one without being mixed with other shipments. Pricing is based on your shipment volume and the distance.",
+    "category": "Service Areas",
+    "sort_order": 102
+  },
+  {
+    "question": "Are you based locally?",
+    "answer": "Yes. One World Van Lines is a family-owned, locally operated company based in Carrollton, TX, serving the DFW and Austin metroplexes since 2013. When you call (660) 667-7770, you reach real local people who know these areas.",
+    "category": "Service Areas",
+    "sort_order": 103
+  },
+  {
+    "question": "Do you handle moves out of state?",
+    "answer": "Yes. We are licensed for interstate moving (USDOT 2388619, MC 820945) and handle long-distance and cross-country moves out of Texas, with dedicated trucks and fixed delivery windows rather than slow, shared loads.",
+    "category": "Service Areas",
+    "sort_order": 104
+  },
+  {
+    "question": "How far in advance should I book a long-distance move?",
+    "answer": "Book your long-distance move six to eight weeks ahead when possible, and even earlier for summer. This gives you the best choice of dates and time to plan packing, utilities, and logistics on both ends.",
+    "category": "Long-Distance",
+    "sort_order": 120
+  },
+  {
+    "question": "What is a dedicated truck, and why does it matter?",
+    "answer": "A dedicated truck means your shipment travels alone, not consolidated with other families' belongings. The benefits are a faster, fixed delivery window and less handling, which means less risk of loss or damage. Many large national carriers use shared loads, which can stretch delivery into a multi-week window. We use dedicated trucks.",
+    "category": "Long-Distance",
+    "sort_order": 121
+  },
+  {
+    "question": "How long does a long-distance delivery take?",
+    "answer": "Because we use dedicated trucks, delivery is far more predictable than shared-load carriers. A move like Dallas to Austin can be completed in a tight window, while cross-country moves take longer based on distance. We give you a clear delivery window when you book.",
+    "category": "Long-Distance",
+    "sort_order": 122
+  },
+  {
+    "question": "How do I avoid moving scams on a long-distance move?",
+    "answer": "Verify the mover's USDOT number on the FMCSA website (ours is USDOT 2388619), get everything in writing, avoid companies demanding large cash deposits, read reviews on multiple platforms, and be skeptical of quotes that are dramatically lower than everyone else's — that is a classic hostage-load scam. A reputable mover surveys your inventory rather than quoting blind.",
+    "category": "Long-Distance",
+    "sort_order": 123
+  },
+  {
+    "question": "Can you move a piano?",
+    "answer": "Yes. Our trained crews use piano boards, straps, and proper technique to move uprights and grand pianos safely. Grands are partially disassembled (legs and pedal lyre removed) and moved on a padded board. Tell us the type of piano and the access (stairs, tight turns) so we plan the right crew and equipment.",
+    "category": "Specialty",
+    "sort_order": 140
+  },
+  {
+    "question": "Do you move gun safes and heavy safes?",
+    "answer": "Yes. Heavy safes can weigh 700 to 1,500 pounds or more and require specialized equipment, route planning, and floor and door protection. Stairs significantly increase the difficulty, so let us know the weight, dimensions, and access in advance for an accurate quote.",
+    "category": "Specialty",
+    "sort_order": 141
+  },
+  {
+    "question": "Can you handle antiques, fine art, and other fragile valuables?",
+    "answer": "Yes. Antiques, fine art, mirrors, and other delicate or high-value items receive custom padding, specialty boxes or crating, and careful handling. For especially valuable pieces, we will also talk through valuation coverage options.",
+    "category": "Specialty",
+    "sort_order": 142
+  },
+  {
+    "question": "What other specialty items can you move?",
+    "answer": "Beyond pianos and safes, we handle pool tables (which need disassembly and re-leveling), hot tubs and spas, large statuary and stone pieces, oversized appliances, and exercise equipment. If you have an unusual or oversized item, just ask — our specialty crews have the right equipment and experience.",
+    "category": "Specialty",
+    "sort_order": 143
+  }
+]

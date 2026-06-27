@@ -1,6 +1,6 @@
 import app from "./app";
 import { logger } from "./lib/logger";
-import { seedBlogPosts } from "./lib/seed";
+import { seedBlogPosts, seedFaqs } from "./lib/seed";
 
 const rawPort = process.env["PORT"];
 
@@ -16,8 +16,8 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-// Auto-seed blog posts on startup (idempotent, skips if posts exist)
-seedBlogPosts().then(() => {
+// Auto-seed blog posts and FAQs on startup (idempotent upserts)
+Promise.all([seedBlogPosts(), seedFaqs()]).then(() => {
   app.listen(port, (err) => {
     if (err) {
       logger.error({ err }, "Error listening on port");

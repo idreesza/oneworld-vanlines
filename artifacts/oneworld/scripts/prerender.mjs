@@ -35,6 +35,38 @@ const blogJsonPath = path.resolve(
   "blog_posts.json",
 );
 
+// FAQ content follows the same pattern. The JSON file is the source of truth
+// (upserted to the database on server startup). Reading it here lets us seed
+// the React Query cache for /faq at build time so the prerendered HTML ships
+// the full question list and FAQPage JSON-LD instead of loading skeletons.
+const faqJsonPath = path.resolve(
+  root,
+  "..",
+  "api-server",
+  "src",
+  "data",
+  "faqs.json",
+);
+
+function loadFaqs() {
+  if (!fs.existsSync(faqJsonPath)) {
+    console.warn(`prerender: FAQ source ${faqJsonPath} not found, /faq will prerender without seeded data`);
+    return [];
+  }
+  const raw = JSON.parse(fs.readFileSync(faqJsonPath, "utf-8"));
+  // Shape the raw JSON into the Faq objects the API returns (id and createdAt
+  // are database-generated at runtime; for prerender purposes we supply stable
+  // deterministic values so the cache seed works without a live DB).
+  return raw.map((f, i) => ({
+    id: i + 1,
+    question: f.question,
+    answer: f.answer,
+    category: f.category,
+    sortOrder: f.sort_order,
+    createdAt: "2024-01-01T00:00:00.000Z",
+  }));
+}
+
 function loadBlogPosts() {
   if (!fs.existsSync(blogJsonPath)) {
     console.warn(`prerender: blog source ${blogJsonPath} not found, skipping blog posts`);
@@ -199,8 +231,10 @@ function extractHelmetTags(body) {
 // writes the static HTML file. `blogPost`, when provided, is passed to render so
 // the page renders from a seeded query cache instead of fetching at build time.
 // `blogArchive`, when provided, seeds the post list + categories for archive routes.
-function renderPage(url, blogPost, blogArchive) {
-  return render(url, blogPost, blogArchive).then(({ html, head: contextHead }) => {
+// `faqs`, when provided, seeds the FAQ list so /faq ships real content and
+// FAQPage JSON-LD in the initial HTML.
+function renderPage(url, blogPost, blogArchive, faqs) {
+  return render(url, blogPost, blogArchive, faqs).then(({ html, head: contextHead }) => {
     const { headTags, body } = extractHelmetTags(html);
     const head = contextHead.trim() ? contextHead : headTags;
     if (!head.trim()) {
@@ -238,6 +272,8 @@ const categories = buildCategories(blogPosts);
 const PAGE_SIZE = 9;
 const totalPages = Math.ceil(blogPosts.length / PAGE_SIZE);
 
+const faqs = loadFaqs();
+
 let count = 0;
 
 // Render static routes from routesToPrerender
@@ -246,6 +282,10 @@ for (const url of routesToPrerender) {
   // real article cards and links instead of the loading skeleton.
   if (url === "/blog") {
     await renderPage(url, undefined, blogArchive);
+  } else if (url === "/faq") {
+    // Seed the full FAQ list so /faq ships real questions, answers, and the
+    // FAQPage JSON-LD structured-data script in the prerendered HTML.
+    await renderPage(url, undefined, undefined, faqs);
   } else {
     await renderPage(url);
   }

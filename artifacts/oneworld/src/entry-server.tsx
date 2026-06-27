@@ -14,9 +14,11 @@ import {
   getGetBlogPostQueryKey,
   getListBlogPostsQueryKey,
   getListBlogCategoriesQueryKey,
+  getListFaqsQueryKey,
   type BlogPost as BlogPostModel,
   type BlogCategory,
   type ListBlogPosts200,
+  type Faq as FaqModel,
 } from "@workspace/api-client-react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -82,10 +84,16 @@ interface BlogArchive {
 // links in the prerendered HTML instead of the loading skeleton.
 // Supply `blogArchive.categoryFilter` for /blog/category/:catSlug routes and
 // `blogArchive.pageNum` for /blog/page/:num routes.
+//
+// `faqs`, when supplied for the /faq route, seeds the React Query cache so
+// Faq.tsx renders the real question list and FAQPage JSON-LD in the initial
+// HTML instead of the loading skeleton. This makes the page fully crawlable
+// by search engines and AI bots without live API/DB access at build time.
 export async function render(
   url: string,
   blogPost?: BlogPostModel,
   blogArchive?: BlogArchive,
+  faqs?: FaqModel[],
 ): Promise<{ html: string; head: string }> {
   const helmetContext: { helmet?: HelmetServerState } = {};
   const queryClient = new QueryClient({
@@ -108,6 +116,15 @@ export async function render(
       getListBlogCategoriesQueryKey(),
       categories,
     );
+  }
+
+  if (faqs) {
+    // Seed the "all FAQs" query (no category filter) — used by Faq.tsx for
+    // both the visible list (when selectedCategory === "All") and the FAQPage
+    // JSON-LD schema. Seeding both query keys lets renderToString produce the
+    // full FAQ list and the structured-data script in the initial HTML.
+    queryClient.setQueryData(getListFaqsQueryKey({}), faqs);
+    queryClient.setQueryData(getListFaqsQueryKey(), faqs);
   }
 
   const html = renderToString(

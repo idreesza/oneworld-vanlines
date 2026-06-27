@@ -1,7 +1,9 @@
 import { db } from "@workspace/db";
-import { blogPostsTable } from "@workspace/db";
+import { blogPostsTable, faqsTable } from "@workspace/db";
+import { eq, asc } from "drizzle-orm";
 import { logger } from "./logger";
 import blogPostsData from "../data/blog_posts.json";
+import faqsData from "../data/faqs.json";
 
 /**
  * Sync blog posts from the bundled JSON on startup.
@@ -64,5 +66,51 @@ export async function seedBlogPosts() {
     logger.info({ synced, total: posts.length }, "Synced blog posts from JSON");
   } catch (err) {
     logger.error({ err }, "Failed to sync blog posts");
+  }
+}
+
+/**
+ * Sync FAQs from the bundled JSON on startup.
+ * The JSON file is the source of truth for FAQ content, so every FAQ is
+ * upserted by question text on each startup. This guarantees new or edited
+ * FAQs are reflected in both dev and production on the next deploy without
+ * a manual database seed.
+ */
+export async function seedFaqs() {
+  try {
+    const faqs = faqsData as Array<{
+      question: string;
+      answer: string;
+      category: string;
+      sort_order: number;
+    }>;
+
+    let synced = 0;
+    for (const f of faqs) {
+      const existing = await db
+        .select({ id: faqsTable.id })
+        .from(faqsTable)
+        .where(eq(faqsTable.question, f.question))
+        .limit(1);
+
+      if (existing.length) {
+        await db
+          .update(faqsTable)
+          .set({ answer: f.answer, category: f.category, sortOrder: f.sort_order })
+          .where(eq(faqsTable.id, existing[0]!.id));
+      } else {
+        await db.insert(faqsTable).values({
+          question: f.question,
+          answer: f.answer,
+          category: f.category,
+          sortOrder: f.sort_order,
+        });
+      }
+      synced++;
+    }
+
+    logger.info({ synced, total: faqs.length }, "Synced FAQs from JSON");
+  } catch (err) {
+    logger.error({ err }, "Failed to sync FAQs");
   }
 }
