@@ -117,7 +117,7 @@ export default function About() {
       <section className="bg-primary text-primary-foreground py-20 px-4">
         <div className="max-w-5xl mx-auto">
           <p className="text-sm font-medium uppercase tracking-widest text-secondary mb-4">Our Story</p>
-          <h1 className="text-5xl font-serif font-bold mb-6 max-w-2xl">Built in Carrollton. Built for Texas.</h1>
+          <h1 className="text-5xl font-serif font-bold mb-6 max-w-2xl">About One World Van Lines — Carrollton's Trusted Moving Company</h1>
           <p className="text-primary-foreground/70 text-xl max-w-2xl leading-relaxed">
             OneWorld Van Lines was founded with one conviction: moving should feel like working with people who genuinely care. We started in Carrollton, TX, and grew into one of DFW's most trusted moving companies — one move at a time.
           </p>

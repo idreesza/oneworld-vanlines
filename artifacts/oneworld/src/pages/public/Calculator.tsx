@@ -1044,7 +1044,7 @@ export default function Calculator() {
             <Truck className="w-4 h-4" /> Free Moving Cost Calculator
           </div>
           <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">
-            Get Your Moving Estimate
+            Moving Cost Calculator — DFW &amp; Texas
           </h1>
           <p className="text-primary-foreground/70 text-lg max-w-2xl mx-auto">
             Quick hourly estimate or room-by-room accuracy — choose your path. Clear crew-based pricing, no hidden fees.

@@ -176,7 +176,7 @@ export default function Home() {
             {/* Headline */}
             <h1 className="font-serif leading-tight mb-6 drop-shadow-lg">
               <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-white">
-                A Texas family tradition.
+                Trusted Movers in Carrollton &amp; DFW
               </span>
               <span className="block text-3xl md:text-4xl lg:text-5xl font-bold mt-2">
                 <span className="text-[hsl(38,92%,55%)]">Your move, our family promise.</span>
