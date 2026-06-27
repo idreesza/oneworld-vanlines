@@ -1399,6 +1399,254 @@ from = "/blog/page/9/"
 to = "/blog/page/9.html"
 
 [[services.production.rewrites]]
+from = "/blog/seasonal-moving-tips--what-to-know-before-you-go"
+to = "/blog/seasonal-moving-tips-for-every-time-of-year.html"
+
+[[services.production.rewrites]]
+from = "/blog/seasonal-moving-tips--what-to-know-before-you-go/"
+to = "/blog/seasonal-moving-tips-for-every-time-of-year.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes/"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/packing-services-in-frisco--tx--what-to-expect-and-how-to-choose"
+to = "/blog/packing-unpacking-services.html"
+
+[[services.production.rewrites]]
+from = "/blog/packing-services-in-frisco--tx--what-to-expect-and-how-to-choose/"
+to = "/blog/packing-unpacking-services.html"
+
+[[services.production.rewrites]]
+from = "/blog/top-tips-for-a-stress-free-holiday-season-move-in-frisco--tx"
+to = "/blog/best-time-of-year-to-move-in-texas-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/top-tips-for-a-stress-free-holiday-season-move-in-frisco--tx/"
+to = "/blog/best-time-of-year-to-move-in-texas-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/comparing-local-moving-companies-in-austin--what-sets-one-world-van-lines-apart"
+to = "/blog/comparing-moving-companies-one-world.html"
+
+[[services.production.rewrites]]
+from = "/blog/comparing-local-moving-companies-in-austin--what-sets-one-world-van-lines-apart/"
+to = "/blog/comparing-moving-companies-one-world.html"
+
+[[services.production.rewrites]]
+from = "/blog/comparing-moving-companies-in-dallas--what-sets-one-world-van-lines-apart"
+to = "/blog/comparing-moving-companies-one-world.html"
+
+[[services.production.rewrites]]
+from = "/blog/comparing-moving-companies-in-dallas--what-sets-one-world-van-lines-apart/"
+to = "/blog/comparing-moving-companies-one-world.html"
+
+[[services.production.rewrites]]
+from = "/blog/top-5-benefits-of-using-ai-for-your-next-move"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/top-5-benefits-of-using-ai-for-your-next-move/"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/long-distance-moving-across-the-usa--expert-advice-and-tips"
+to = "/blog/long-distance-moving-from-texas-what-to-expect-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/long-distance-moving-across-the-usa--expert-advice-and-tips/"
+to = "/blog/long-distance-moving-from-texas-what-to-expect-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/the-ultimate-guide-to-long-distance-moving-from-texas"
+to = "/blog/long-distance-moving-from-texas-what-to-expect-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/the-ultimate-guide-to-long-distance-moving-from-texas/"
+to = "/blog/long-distance-moving-from-texas-what-to-expect-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-pianos-and-safes--specialized-services-explained"
+to = "/blog/moving-pianos-safes-specialized-services.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-pianos-and-safes--specialized-services-explained/"
+to = "/blog/moving-pianos-safes-specialized-services.html"
+
+[[services.production.rewrites]]
+from = "/blog/top-10-tips-for-moving-a-piano-safely-in-austin"
+to = "/blog/moving-pianos-safes-specialized-services.html"
+
+[[services.production.rewrites]]
+from = "/blog/top-10-tips-for-moving-a-piano-safely-in-austin/"
+to = "/blog/moving-pianos-safes-specialized-services.html"
+
+[[services.production.rewrites]]
+from = "/blog/expert-tips-for-safe-and-efficient-piano-moving"
+to = "/blog/moving-pianos-safes-specialized-services.html"
+
+[[services.production.rewrites]]
+from = "/blog/expert-tips-for-safe-and-efficient-piano-moving/"
+to = "/blog/moving-pianos-safes-specialized-services.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-to-decide-the-right-tip-for-your-movers"
+to = "/blog/tipping-movers-in-texas-etiquette-guide-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-to-decide-the-right-tip-for-your-movers/"
+to = "/blog/tipping-movers-in-texas-etiquette-guide-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-much-should-you-tip-your-movers"
+to = "/blog/tipping-movers-in-texas-etiquette-guide-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-much-should-you-tip-your-movers/"
+to = "/blog/tipping-movers-in-texas-etiquette-guide-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/seasonal-moving-tips--preparing-for-a-summer-move-in-fort-worth"
+to = "/blog/seasonal-moving-tips-for-every-time-of-year.html"
+
+[[services.production.rewrites]]
+from = "/blog/seasonal-moving-tips--preparing-for-a-summer-move-in-fort-worth/"
+to = "/blog/seasonal-moving-tips-for-every-time-of-year.html"
+
+[[services.production.rewrites]]
+from = "/blog/seasonal-moving-tips--best-times-to-move-in-texas"
+to = "/blog/seasonal-moving-tips-for-every-time-of-year.html"
+
+[[services.production.rewrites]]
+from = "/blog/seasonal-moving-tips--best-times-to-move-in-texas/"
+to = "/blog/seasonal-moving-tips-for-every-time-of-year.html"
+
+[[services.production.rewrites]]
+from = "/blog/your-essential-guide-to-moving-preparation"
+to = "/blog/ultimate-moving-checklist-8-week-timeline-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/your-essential-guide-to-moving-preparation/"
+to = "/blog/ultimate-moving-checklist-8-week-timeline-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/comprehensive-storage-solutions-in-frisco--texas--what-you-need-to-know"
+to = "/blog/comprehensive-storage-solutions-frisco-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/comprehensive-storage-solutions-in-frisco--texas--what-you-need-to-know/"
+to = "/blog/comprehensive-storage-solutions-frisco-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/storage-solutions-for-moving--what-to-consider-when-storing-your-belongings"
+to = "/blog/storage-and-moving-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/storage-solutions-for-moving--what-to-consider-when-storing-your-belongings/"
+to = "/blog/storage-and-moving-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/why-choose-local-moving-companies-in-texas-over-brokers"
+to = "/blog/avoid-brokers-moving-company.html"
+
+[[services.production.rewrites]]
+from = "/blog/why-choose-local-moving-companies-in-texas-over-brokers/"
+to = "/blog/avoid-brokers-moving-company.html"
+
+[[services.production.rewrites]]
+from = "/blog/leveraging-dynamic-maps-for-accurate-moving-quotes"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/leveraging-dynamic-maps-for-accurate-moving-quotes/"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/frisco-tx-moving-services--what-to-expect-and-how-to-choose"
+to = "/blog/moving-companies-frisco-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/frisco-tx-moving-services--what-to-expect-and-how-to-choose/"
+to = "/blog/moving-companies-frisco-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/using-ai-powered-moving-tools-for-a-stress-free-relocation"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/using-ai-powered-moving-tools-for-a-stress-free-relocation/"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/lead-capture-strategies-for-moving-services--using-ai-for-better-results"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/lead-capture-strategies-for-moving-services--using-ai-for-better-results/"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/relocating-with-pets--tips-for-a-smooth-transition"
+to = "/blog/moving-with-pets-complete-guide-happy-furry-friends.html"
+
+[[services.production.rewrites]]
+from = "/blog/relocating-with-pets--tips-for-a-smooth-transition/"
+to = "/blog/moving-with-pets-complete-guide-happy-furry-friends.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-much-does-it-cost-to-move-in-dallas-2025-guide"
+to = "/blog/how-much-does-it-cost-to-move-in-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-much-does-it-cost-to-move-in-dallas-2025-guide/"
+to = "/blog/how-much-does-it-cost-to-move-in-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-pianos-safes-antiques-specialty-guide-2026"
+to = "/blog/moving-pianos-safes-specialized-services.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-pianos-safes-antiques-specialty-guide-2026/"
+to = "/blog/moving-pianos-safes-specialized-services.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-to-accurately-estimate-moving-costs-with-ai"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-to-accurately-estimate-moving-costs-with-ai/"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/top-benefits-ai-moving"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/top-benefits-ai-moving/"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/dynamic-maps-the-future-of-accurate-moving-quotes"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/dynamic-maps-the-future-of-accurate-moving-quotes/"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/benefits-multistep-moving-cost-calculator"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/benefits-multistep-moving-cost-calculator/"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
 from = "/gallery-of-our-works"
 to = "/gallery.html"
 

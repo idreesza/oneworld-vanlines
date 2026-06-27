@@ -1,0 +1,70 @@
+You're verifying whether 5 previously-flagged SEO audit issues are actually fixed, and fixing whatever 
+isn't. For EACH issue below: first check the current live/build state, report what you find, THEN fix 
+it only if it's still broken. Don't assume a prior pass already handled something — verify directly.
+
+============================================
+ISSUE 1 — Blog redirect mechanism (High)
+============================================
+CHECK: Do the 31 retired blog URLs currently redirect via server-side/build-time rewrites (a real HTTP 
+redirect a non-JS crawler would receive), or still via a client-side React <Redirect> component that 
+only fires after JavaScript executes? Test this by checking what raw HTML is returned for one retired 
+URL BEFORE any JavaScript runs (e.g. curl it, or check the prerendered output file directly — not what 
+a browser shows after hydration).
+
+IF still client-side only: convert these 31 redirects into real server-side/build-time redirect rules 
+(the same rewrite mechanism already used elsewhere on this site for page-level routing), so a crawler 
+that never executes JS still receives a proper redirect instead of generic SPA fallback HTML.
+
+============================================
+ISSUE 2 — Paginated blog archive robots directive (Medium)
+============================================
+CHECK: What exact robots meta value do paginated blog archive pages (page 2+) currently output — 
+"noindex, nofollow" or "noindex, follow"?
+
+IF "nofollow" is present: change it to "noindex, follow". These pages should stay out of the index 
+(correct), but crawlers should still be able to follow the article links listed on them through to the 
+individual posts.
+
+============================================
+ISSUE 3 — FAQ page prerendering (High)
+============================================
+CHECK: Does the prerendered HTML output for /faq contain the actual visible FAQ question/answer text, 
+or a loading skeleton placeholder? Check the actual built/prerendered file, not what renders in a 
+browser after hydration. Also check: did this start after the recent FAQPage schema work, or was it 
+already broken before — check git history/blame if possible.
+
+IF still shipping a loading skeleton: fix the prerendering so the real FAQ content is present in the 
+initial HTML output, and confirm the FAQPage schema mirrors that same visible content exactly.
+
+============================================
+ISSUE 4 — Duplicate legal URLs in sitemap (Low)
+============================================
+CHECK: Open the current sitemap.xml and check whether any legal page URLs (privacy, terms, cookies) 
+appear more than once.
+
+IF duplicates exist: fix the sitemap generator so each URL appears exactly once, and confirm no other 
+URL type has the same duplication issue while you're in there.
+
+============================================
+ISSUE 5 — AggregateRating schema (Medium) — HANDLE CAREFULLY, DO NOT GUESS
+============================================
+CHECK: Do city landing pages still publish AggregateRating schema? If so, what exact rating/count values 
+are used, and where in the codebase does that number come from — is it hardcoded, or computed from real 
+review records that exist somewhere in this codebase?
+
+This is the important part: if you cannot find real, individual review records (actual review text, 
+dates, authors — not just a summary stat) that justify the number currently shown, REMOVE the 
+AggregateRating schema entirely. Do not replace the number with a different invented figure, and do not 
+leave it in "because a prior pass already added it." The business's actual known review count is 12 
+(verified on Google Business Profile) — if the current schema shows a number meaningfully different from 
+that and you can't find supporting data, that confirms it should come out.
+
+============================================
+REPORT BACK — for each of the 5 issues:
+============================================
+1. What you found when you checked (already fixed / still broken / partially fixed)
+2. What action you took, if any
+3. For Issue 5 specifically: the exact source of the rating/count number you found, and your final 
+   decision on whether AggregateRating schema is now present or removed, and why
+4. For Issue 3 specifically: whether the FAQ prerendering bug predates the recent schema work or was 
+   introduced by it
