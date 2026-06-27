@@ -27,6 +27,10 @@ from = "/about"
 to = "/about.html"
 
 [[services.production.rewrites]]
+from = "/about/"
+to = "/about.html"
+
+[[services.production.rewrites]]
 from = "/services"
 to = "/services.html"
 
@@ -39,7 +43,15 @@ from = "/areas"
 to = "/areas.html"
 
 [[services.production.rewrites]]
+from = "/areas/"
+to = "/areas.html"
+
+[[services.production.rewrites]]
 from = "/calculator"
+to = "/calculator.html"
+
+[[services.production.rewrites]]
+from = "/calculator/"
 to = "/calculator.html"
 
 [[services.production.rewrites]]
@@ -47,7 +59,15 @@ from = "/contact"
 to = "/contact.html"
 
 [[services.production.rewrites]]
+from = "/contact/"
+to = "/contact.html"
+
+[[services.production.rewrites]]
 from = "/faq"
+to = "/faq.html"
+
+[[services.production.rewrites]]
+from = "/faq/"
 to = "/faq.html"
 
 [[services.production.rewrites]]
@@ -63,7 +83,15 @@ from = "/gallery"
 to = "/gallery.html"
 
 [[services.production.rewrites]]
+from = "/gallery/"
+to = "/gallery.html"
+
+[[services.production.rewrites]]
 from = "/payment"
+to = "/payment.html"
+
+[[services.production.rewrites]]
+from = "/payment/"
 to = "/payment.html"
 
 [[services.production.rewrites]]
@@ -71,7 +99,15 @@ from = "/privacy"
 to = "/privacy.html"
 
 [[services.production.rewrites]]
+from = "/privacy/"
+to = "/privacy.html"
+
+[[services.production.rewrites]]
 from = "/terms"
+to = "/terms.html"
+
+[[services.production.rewrites]]
+from = "/terms/"
 to = "/terms.html"
 
 [[services.production.rewrites]]
@@ -79,7 +115,15 @@ from = "/legal/cookies"
 to = "/legal/cookies.html"
 
 [[services.production.rewrites]]
+from = "/legal/cookies/"
+to = "/legal/cookies.html"
+
+[[services.production.rewrites]]
 from = "/moving-checklist"
+to = "/moving-checklist.html"
+
+[[services.production.rewrites]]
+from = "/moving-checklist/"
 to = "/moving-checklist.html"
 
 [[services.production.rewrites]]
@@ -95,7 +139,15 @@ from = "/paperwork/bill-of-lading"
 to = "/paperwork/bill-of-lading.html"
 
 [[services.production.rewrites]]
+from = "/paperwork/bill-of-lading/"
+to = "/paperwork/bill-of-lading.html"
+
+[[services.production.rewrites]]
 from = "/services/residential"
+to = "/services/residential.html"
+
+[[services.production.rewrites]]
+from = "/services/residential/"
 to = "/services/residential.html"
 
 [[services.production.rewrites]]
@@ -103,7 +155,15 @@ from = "/services/apartment"
 to = "/services/apartment.html"
 
 [[services.production.rewrites]]
+from = "/services/apartment/"
+to = "/services/apartment.html"
+
+[[services.production.rewrites]]
 from = "/services/commercial"
+to = "/services/commercial.html"
+
+[[services.production.rewrites]]
+from = "/services/commercial/"
 to = "/services/commercial.html"
 
 [[services.production.rewrites]]
@@ -111,7 +171,15 @@ from = "/services/local"
 to = "/services/local.html"
 
 [[services.production.rewrites]]
+from = "/services/local/"
+to = "/services/local.html"
+
+[[services.production.rewrites]]
 from = "/services/long-distance"
+to = "/services/long-distance.html"
+
+[[services.production.rewrites]]
+from = "/services/long-distance/"
 to = "/services/long-distance.html"
 
 [[services.production.rewrites]]
@@ -119,7 +187,15 @@ from = "/services/packing"
 to = "/services/packing.html"
 
 [[services.production.rewrites]]
+from = "/services/packing/"
+to = "/services/packing.html"
+
+[[services.production.rewrites]]
 from = "/services/storage"
+to = "/services/storage.html"
+
+[[services.production.rewrites]]
+from = "/services/storage/"
 to = "/services/storage.html"
 
 [[services.production.rewrites]]
@@ -127,7 +203,15 @@ from = "/services/specialty"
 to = "/services/specialty.html"
 
 [[services.production.rewrites]]
+from = "/services/specialty/"
+to = "/services/specialty.html"
+
+[[services.production.rewrites]]
 from = "/locations/carrollton"
+to = "/locations/carrollton.html"
+
+[[services.production.rewrites]]
+from = "/locations/carrollton/"
 to = "/locations/carrollton.html"
 
 [[services.production.rewrites]]
@@ -135,7 +219,15 @@ from = "/locations/dallas"
 to = "/locations/dallas.html"
 
 [[services.production.rewrites]]
+from = "/locations/dallas/"
+to = "/locations/dallas.html"
+
+[[services.production.rewrites]]
 from = "/locations/plano"
+to = "/locations/plano.html"
+
+[[services.production.rewrites]]
+from = "/locations/plano/"
 to = "/locations/plano.html"
 
 [[services.production.rewrites]]
@@ -143,7 +235,15 @@ from = "/locations/frisco"
 to = "/locations/frisco.html"
 
 [[services.production.rewrites]]
+from = "/locations/frisco/"
+to = "/locations/frisco.html"
+
+[[services.production.rewrites]]
 from = "/locations/mckinney"
+to = "/locations/mckinney.html"
+
+[[services.production.rewrites]]
+from = "/locations/mckinney/"
 to = "/locations/mckinney.html"
 
 [[services.production.rewrites]]
@@ -151,7 +251,15 @@ from = "/locations/allen"
 to = "/locations/allen.html"
 
 [[services.production.rewrites]]
+from = "/locations/allen/"
+to = "/locations/allen.html"
+
+[[services.production.rewrites]]
 from = "/locations/irving"
+to = "/locations/irving.html"
+
+[[services.production.rewrites]]
+from = "/locations/irving/"
 to = "/locations/irving.html"
 
 [[services.production.rewrites]]
@@ -159,7 +267,15 @@ from = "/locations/fort-worth"
 to = "/locations/fort-worth.html"
 
 [[services.production.rewrites]]
+from = "/locations/fort-worth/"
+to = "/locations/fort-worth.html"
+
+[[services.production.rewrites]]
 from = "/locations/arlington"
+to = "/locations/arlington.html"
+
+[[services.production.rewrites]]
+from = "/locations/arlington/"
 to = "/locations/arlington.html"
 
 [[services.production.rewrites]]
@@ -167,7 +283,15 @@ from = "/locations/richardson"
 to = "/locations/richardson.html"
 
 [[services.production.rewrites]]
+from = "/locations/richardson/"
+to = "/locations/richardson.html"
+
+[[services.production.rewrites]]
 from = "/locations/garland"
+to = "/locations/garland.html"
+
+[[services.production.rewrites]]
+from = "/locations/garland/"
 to = "/locations/garland.html"
 
 [[services.production.rewrites]]
@@ -175,7 +299,15 @@ from = "/locations/mesquite"
 to = "/locations/mesquite.html"
 
 [[services.production.rewrites]]
+from = "/locations/mesquite/"
+to = "/locations/mesquite.html"
+
+[[services.production.rewrites]]
 from = "/locations/denton"
+to = "/locations/denton.html"
+
+[[services.production.rewrites]]
+from = "/locations/denton/"
 to = "/locations/denton.html"
 
 [[services.production.rewrites]]
@@ -183,7 +315,15 @@ from = "/locations/lewisville"
 to = "/locations/lewisville.html"
 
 [[services.production.rewrites]]
+from = "/locations/lewisville/"
+to = "/locations/lewisville.html"
+
+[[services.production.rewrites]]
 from = "/locations/flower-mound"
+to = "/locations/flower-mound.html"
+
+[[services.production.rewrites]]
+from = "/locations/flower-mound/"
 to = "/locations/flower-mound.html"
 
 [[services.production.rewrites]]
@@ -191,7 +331,15 @@ from = "/locations/grapevine"
 to = "/locations/grapevine.html"
 
 [[services.production.rewrites]]
+from = "/locations/grapevine/"
+to = "/locations/grapevine.html"
+
+[[services.production.rewrites]]
 from = "/locations/southlake"
+to = "/locations/southlake.html"
+
+[[services.production.rewrites]]
+from = "/locations/southlake/"
 to = "/locations/southlake.html"
 
 [[services.production.rewrites]]
@@ -199,7 +347,15 @@ from = "/locations/grand-prairie"
 to = "/locations/grand-prairie.html"
 
 [[services.production.rewrites]]
+from = "/locations/grand-prairie/"
+to = "/locations/grand-prairie.html"
+
+[[services.production.rewrites]]
 from = "/locations/austin"
+to = "/locations/austin.html"
+
+[[services.production.rewrites]]
+from = "/locations/austin/"
 to = "/locations/austin.html"
 
 [[services.production.rewrites]]
@@ -207,7 +363,15 @@ from = "/locations/round-rock"
 to = "/locations/round-rock.html"
 
 [[services.production.rewrites]]
+from = "/locations/round-rock/"
+to = "/locations/round-rock.html"
+
+[[services.production.rewrites]]
 from = "/locations/cedar-park"
+to = "/locations/cedar-park.html"
+
+[[services.production.rewrites]]
+from = "/locations/cedar-park/"
 to = "/locations/cedar-park.html"
 
 [[services.production.rewrites]]
@@ -215,7 +379,15 @@ from = "/locations/pflugerville"
 to = "/locations/pflugerville.html"
 
 [[services.production.rewrites]]
+from = "/locations/pflugerville/"
+to = "/locations/pflugerville.html"
+
+[[services.production.rewrites]]
 from = "/locations/georgetown"
+to = "/locations/georgetown.html"
+
+[[services.production.rewrites]]
+from = "/locations/georgetown/"
 to = "/locations/georgetown.html"
 
 [[services.production.rewrites]]
@@ -223,7 +395,15 @@ from = "/locations/kyle"
 to = "/locations/kyle.html"
 
 [[services.production.rewrites]]
+from = "/locations/kyle/"
+to = "/locations/kyle.html"
+
+[[services.production.rewrites]]
 from = "/locations/buda"
+to = "/locations/buda.html"
+
+[[services.production.rewrites]]
+from = "/locations/buda/"
 to = "/locations/buda.html"
 
 [[services.production.rewrites]]
@@ -231,7 +411,15 @@ from = "/locations/leander"
 to = "/locations/leander.html"
 
 [[services.production.rewrites]]
+from = "/locations/leander/"
+to = "/locations/leander.html"
+
+[[services.production.rewrites]]
 from = "/locations/euless"
+to = "/locations/euless.html"
+
+[[services.production.rewrites]]
+from = "/locations/euless/"
 to = "/locations/euless.html"
 
 [[services.production.rewrites]]
@@ -239,7 +427,15 @@ from = "/locations/bedford"
 to = "/locations/bedford.html"
 
 [[services.production.rewrites]]
+from = "/locations/bedford/"
+to = "/locations/bedford.html"
+
+[[services.production.rewrites]]
 from = "/locations/mansfield"
+to = "/locations/mansfield.html"
+
+[[services.production.rewrites]]
+from = "/locations/mansfield/"
 to = "/locations/mansfield.html"
 
 [[services.production.rewrites]]
@@ -247,7 +443,15 @@ from = "/locations/coppell"
 to = "/locations/coppell.html"
 
 [[services.production.rewrites]]
+from = "/locations/coppell/"
+to = "/locations/coppell.html"
+
+[[services.production.rewrites]]
 from = "/locations/addison"
+to = "/locations/addison.html"
+
+[[services.production.rewrites]]
+from = "/locations/addison/"
 to = "/locations/addison.html"
 
 [[services.production.rewrites]]
@@ -255,7 +459,15 @@ from = "/locations/san-marcos"
 to = "/locations/san-marcos.html"
 
 [[services.production.rewrites]]
+from = "/locations/san-marcos/"
+to = "/locations/san-marcos.html"
+
+[[services.production.rewrites]]
 from = "/locations/new-braunfels"
+to = "/locations/new-braunfels.html"
+
+[[services.production.rewrites]]
+from = "/locations/new-braunfels/"
 to = "/locations/new-braunfels.html"
 
 [[services.production.rewrites]]
@@ -263,7 +475,15 @@ from = "/locations/colleyville"
 to = "/locations/colleyville.html"
 
 [[services.production.rewrites]]
+from = "/locations/colleyville/"
+to = "/locations/colleyville.html"
+
+[[services.production.rewrites]]
 from = "/locations/keller"
+to = "/locations/keller.html"
+
+[[services.production.rewrites]]
+from = "/locations/keller/"
 to = "/locations/keller.html"
 
 [[services.production.rewrites]]
@@ -271,7 +491,15 @@ from = "/locations/hurst"
 to = "/locations/hurst.html"
 
 [[services.production.rewrites]]
+from = "/locations/hurst/"
+to = "/locations/hurst.html"
+
+[[services.production.rewrites]]
 from = "/locations/desoto"
+to = "/locations/desoto.html"
+
+[[services.production.rewrites]]
+from = "/locations/desoto/"
 to = "/locations/desoto.html"
 
 [[services.production.rewrites]]
@@ -279,7 +507,15 @@ from = "/locations/cedar-hill"
 to = "/locations/cedar-hill.html"
 
 [[services.production.rewrites]]
+from = "/locations/cedar-hill/"
+to = "/locations/cedar-hill.html"
+
+[[services.production.rewrites]]
 from = "/locations/duncanville"
+to = "/locations/duncanville.html"
+
+[[services.production.rewrites]]
+from = "/locations/duncanville/"
 to = "/locations/duncanville.html"
 
 [[services.production.rewrites]]
@@ -287,7 +523,15 @@ from = "/locations/manor"
 to = "/locations/manor.html"
 
 [[services.production.rewrites]]
+from = "/locations/manor/"
+to = "/locations/manor.html"
+
+[[services.production.rewrites]]
 from = "/locations/bastrop"
+to = "/locations/bastrop.html"
+
+[[services.production.rewrites]]
+from = "/locations/bastrop/"
 to = "/locations/bastrop.html"
 
 [[services.production.rewrites]]
@@ -295,7 +539,15 @@ from = "/locations/lakeway"
 to = "/locations/lakeway.html"
 
 [[services.production.rewrites]]
+from = "/locations/lakeway/"
+to = "/locations/lakeway.html"
+
+[[services.production.rewrites]]
 from = "/locations/bee-cave"
+to = "/locations/bee-cave.html"
+
+[[services.production.rewrites]]
+from = "/locations/bee-cave/"
 to = "/locations/bee-cave.html"
 
 [[services.production.rewrites]]
@@ -303,7 +555,15 @@ from = "/locations/dripping-springs"
 to = "/locations/dripping-springs.html"
 
 [[services.production.rewrites]]
+from = "/locations/dripping-springs/"
+to = "/locations/dripping-springs.html"
+
+[[services.production.rewrites]]
 from = "/locations/wimberley"
+to = "/locations/wimberley.html"
+
+[[services.production.rewrites]]
+from = "/locations/wimberley/"
 to = "/locations/wimberley.html"
 
 [[services.production.rewrites]]
@@ -311,7 +571,15 @@ from = "/locations/houston"
 to = "/locations/houston.html"
 
 [[services.production.rewrites]]
+from = "/locations/houston/"
+to = "/locations/houston.html"
+
+[[services.production.rewrites]]
 from = "/locations/the-woodlands"
+to = "/locations/the-woodlands.html"
+
+[[services.production.rewrites]]
+from = "/locations/the-woodlands/"
 to = "/locations/the-woodlands.html"
 
 [[services.production.rewrites]]
@@ -319,7 +587,15 @@ from = "/locations/katy"
 to = "/locations/katy.html"
 
 [[services.production.rewrites]]
+from = "/locations/katy/"
+to = "/locations/katy.html"
+
+[[services.production.rewrites]]
 from = "/locations/sugar-land"
+to = "/locations/sugar-land.html"
+
+[[services.production.rewrites]]
+from = "/locations/sugar-land/"
 to = "/locations/sugar-land.html"
 
 [[services.production.rewrites]]
@@ -327,7 +603,15 @@ from = "/locations/cypress"
 to = "/locations/cypress.html"
 
 [[services.production.rewrites]]
+from = "/locations/cypress/"
+to = "/locations/cypress.html"
+
+[[services.production.rewrites]]
 from = "/locations/pearland"
+to = "/locations/pearland.html"
+
+[[services.production.rewrites]]
+from = "/locations/pearland/"
 to = "/locations/pearland.html"
 
 [[services.production.rewrites]]
@@ -335,7 +619,15 @@ from = "/locations/spring"
 to = "/locations/spring.html"
 
 [[services.production.rewrites]]
+from = "/locations/spring/"
+to = "/locations/spring.html"
+
+[[services.production.rewrites]]
 from = "/locations/conroe"
+to = "/locations/conroe.html"
+
+[[services.production.rewrites]]
+from = "/locations/conroe/"
 to = "/locations/conroe.html"
 
 [[services.production.rewrites]]
@@ -343,7 +635,15 @@ from = "/locations/tomball"
 to = "/locations/tomball.html"
 
 [[services.production.rewrites]]
+from = "/locations/tomball/"
+to = "/locations/tomball.html"
+
+[[services.production.rewrites]]
 from = "/locations/league-city"
+to = "/locations/league-city.html"
+
+[[services.production.rewrites]]
+from = "/locations/league-city/"
 to = "/locations/league-city.html"
 
 [[services.production.rewrites]]
@@ -351,7 +651,15 @@ from = "/blog/moving-company-scams-texas"
 to = "/blog/moving-company-scams-texas.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-company-scams-texas/"
+to = "/blog/moving-company-scams-texas.html"
+
+[[services.production.rewrites]]
 from = "/blog/summer-moving-tips-dallas-tx"
+to = "/blog/summer-moving-tips-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/summer-moving-tips-dallas-tx/"
 to = "/blog/summer-moving-tips-dallas-tx.html"
 
 [[services.production.rewrites]]
@@ -359,7 +667,15 @@ from = "/blog/moving-a-safe-dallas-tx"
 to = "/blog/moving-a-safe-dallas-tx.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-a-safe-dallas-tx/"
+to = "/blog/moving-a-safe-dallas-tx.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-to-houston-tx-guide"
+to = "/blog/moving-to-houston-tx-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-houston-tx-guide/"
 to = "/blog/moving-to-houston-tx-guide.html"
 
 [[services.production.rewrites]]
@@ -367,7 +683,15 @@ from = "/blog/moving-to-austin-tx-from-dallas"
 to = "/blog/moving-to-austin-tx-from-dallas.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-to-austin-tx-from-dallas/"
+to = "/blog/moving-to-austin-tx-from-dallas.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-to-dallas-tx-neighborhood-guide"
+to = "/blog/moving-to-dallas-tx-neighborhood-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-dallas-tx-neighborhood-guide/"
 to = "/blog/moving-to-dallas-tx-neighborhood-guide.html"
 
 [[services.production.rewrites]]
@@ -375,7 +699,15 @@ from = "/blog/commercial-moving-checklist-dallas-tx"
 to = "/blog/commercial-moving-checklist-dallas-tx.html"
 
 [[services.production.rewrites]]
+from = "/blog/commercial-moving-checklist-dallas-tx/"
+to = "/blog/commercial-moving-checklist-dallas-tx.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-with-kids-dallas-tx"
+to = "/blog/moving-with-kids-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-with-kids-dallas-tx/"
 to = "/blog/moving-with-kids-dallas-tx.html"
 
 [[services.production.rewrites]]
@@ -383,7 +715,15 @@ from = "/blog/same-day-movers-dallas-tx"
 to = "/blog/same-day-movers-dallas-tx.html"
 
 [[services.production.rewrites]]
+from = "/blog/same-day-movers-dallas-tx/"
+to = "/blog/same-day-movers-dallas-tx.html"
+
+[[services.production.rewrites]]
 from = "/blog/storage-and-moving-dallas-tx"
+to = "/blog/storage-and-moving-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/storage-and-moving-dallas-tx/"
 to = "/blog/storage-and-moving-dallas-tx.html"
 
 [[services.production.rewrites]]
@@ -391,7 +731,15 @@ from = "/blog/how-to-choose-a-moving-company-dallas"
 to = "/blog/how-to-choose-a-moving-company-dallas.html"
 
 [[services.production.rewrites]]
+from = "/blog/how-to-choose-a-moving-company-dallas/"
+to = "/blog/how-to-choose-a-moving-company-dallas.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-tips-first-time-renters-dallas"
+to = "/blog/moving-tips-first-time-renters-dallas.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-tips-first-time-renters-dallas/"
 to = "/blog/moving-tips-first-time-renters-dallas.html"
 
 [[services.production.rewrites]]
@@ -399,7 +747,15 @@ from = "/blog/moving-from-dallas-to-houston-tx"
 to = "/blog/moving-from-dallas-to-houston-tx.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-from-dallas-to-houston-tx/"
+to = "/blog/moving-from-dallas-to-houston-tx.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-from-dallas-to-austin-tx"
+to = "/blog/moving-from-dallas-to-austin-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-from-dallas-to-austin-tx/"
 to = "/blog/moving-from-dallas-to-austin-tx.html"
 
 [[services.production.rewrites]]
@@ -407,7 +763,15 @@ from = "/blog/moving-companies-addison-tx"
 to = "/blog/moving-companies-addison-tx.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-companies-addison-tx/"
+to = "/blog/moving-companies-addison-tx.html"
+
+[[services.production.rewrites]]
 from = "/blog/piano-movers-dallas-tx"
+to = "/blog/piano-movers-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/piano-movers-dallas-tx/"
 to = "/blog/piano-movers-dallas-tx.html"
 
 [[services.production.rewrites]]
@@ -415,7 +779,15 @@ from = "/blog/office-movers-dallas-tx"
 to = "/blog/office-movers-dallas-tx.html"
 
 [[services.production.rewrites]]
+from = "/blog/office-movers-dallas-tx/"
+to = "/blog/office-movers-dallas-tx.html"
+
+[[services.production.rewrites]]
 from = "/blog/long-distance-moving-company-texas"
+to = "/blog/long-distance-moving-company-texas.html"
+
+[[services.production.rewrites]]
+from = "/blog/long-distance-moving-company-texas/"
 to = "/blog/long-distance-moving-company-texas.html"
 
 [[services.production.rewrites]]
@@ -423,7 +795,15 @@ from = "/blog/packing-unpacking-services-dallas-tx"
 to = "/blog/packing-unpacking-services-dallas-tx.html"
 
 [[services.production.rewrites]]
+from = "/blog/packing-unpacking-services-dallas-tx/"
+to = "/blog/packing-unpacking-services-dallas-tx.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-companies-mckinney-tx"
+to = "/blog/moving-companies-mckinney-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-companies-mckinney-tx/"
 to = "/blog/moving-companies-mckinney-tx.html"
 
 [[services.production.rewrites]]
@@ -431,7 +811,15 @@ from = "/blog/moving-companies-plano-tx"
 to = "/blog/moving-companies-plano-tx.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-companies-plano-tx/"
+to = "/blog/moving-companies-plano-tx.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-companies-frisco-tx"
+to = "/blog/moving-companies-frisco-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-companies-frisco-tx/"
 to = "/blog/moving-companies-frisco-tx.html"
 
 [[services.production.rewrites]]
@@ -439,7 +827,15 @@ from = "/blog/apartment-movers-dallas-tx"
 to = "/blog/apartment-movers-dallas-tx.html"
 
 [[services.production.rewrites]]
+from = "/blog/apartment-movers-dallas-tx/"
+to = "/blog/apartment-movers-dallas-tx.html"
+
+[[services.production.rewrites]]
 from = "/blog/best-moving-companies-dallas-tx"
+to = "/blog/best-moving-companies-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/best-moving-companies-dallas-tx/"
 to = "/blog/best-moving-companies-dallas-tx.html"
 
 [[services.production.rewrites]]
@@ -447,7 +843,15 @@ from = "/blog/how-much-does-it-cost-to-move-in-dallas-tx"
 to = "/blog/how-much-does-it-cost-to-move-in-dallas-tx.html"
 
 [[services.production.rewrites]]
+from = "/blog/how-much-does-it-cost-to-move-in-dallas-tx/"
+to = "/blog/how-much-does-it-cost-to-move-in-dallas-tx.html"
+
+[[services.production.rewrites]]
 from = "/blog/houston-storage-solutions-guide-2026"
+to = "/blog/houston-storage-solutions-guide-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/houston-storage-solutions-guide-2026/"
 to = "/blog/houston-storage-solutions-guide-2026.html"
 
 [[services.production.rewrites]]
@@ -455,7 +859,15 @@ from = "/blog/moving-to-spring-tx-2026-relocation-guide"
 to = "/blog/moving-to-spring-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-to-spring-tx-2026-relocation-guide/"
+to = "/blog/moving-to-spring-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-to-pearland-tx-2026-relocation-guide"
+to = "/blog/moving-to-pearland-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-pearland-tx-2026-relocation-guide/"
 to = "/blog/moving-to-pearland-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
@@ -463,7 +875,15 @@ from = "/blog/houston-office-commercial-moving-guide-2026"
 to = "/blog/houston-office-commercial-moving-guide-2026.html"
 
 [[services.production.rewrites]]
+from = "/blog/houston-office-commercial-moving-guide-2026/"
+to = "/blog/houston-office-commercial-moving-guide-2026.html"
+
+[[services.production.rewrites]]
 from = "/blog/houston-apartment-moving-guide-2026"
+to = "/blog/houston-apartment-moving-guide-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/houston-apartment-moving-guide-2026/"
 to = "/blog/houston-apartment-moving-guide-2026.html"
 
 [[services.production.rewrites]]
@@ -471,7 +891,15 @@ from = "/blog/moving-from-houston-to-dallas-2026-guide"
 to = "/blog/moving-from-houston-to-dallas-2026-guide.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-from-houston-to-dallas-2026-guide/"
+to = "/blog/moving-from-houston-to-dallas-2026-guide.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-to-cypress-tx-2026-relocation-guide"
+to = "/blog/moving-to-cypress-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-cypress-tx-2026-relocation-guide/"
 to = "/blog/moving-to-cypress-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
@@ -479,7 +907,15 @@ from = "/blog/moving-to-sugar-land-tx-2026-relocation-guide"
 to = "/blog/moving-to-sugar-land-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-to-sugar-land-tx-2026-relocation-guide/"
+to = "/blog/moving-to-sugar-land-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-to-katy-tx-2026-relocation-guide"
+to = "/blog/moving-to-katy-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-katy-tx-2026-relocation-guide/"
 to = "/blog/moving-to-katy-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
@@ -487,7 +923,15 @@ from = "/blog/moving-to-the-woodlands-tx-2026-relocation-guide"
 to = "/blog/moving-to-the-woodlands-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-to-the-woodlands-tx-2026-relocation-guide/"
+to = "/blog/moving-to-the-woodlands-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
 from = "/blog/packing-unpacking-services"
+to = "/blog/packing-unpacking-services.html"
+
+[[services.production.rewrites]]
+from = "/blog/packing-unpacking-services/"
 to = "/blog/packing-unpacking-services.html"
 
 [[services.production.rewrites]]
@@ -495,7 +939,15 @@ from = "/blog/moving-pianos-safes-specialized-services"
 to = "/blog/moving-pianos-safes-specialized-services.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-pianos-safes-specialized-services/"
+to = "/blog/moving-pianos-safes-specialized-services.html"
+
+[[services.production.rewrites]]
 from = "/blog/avoid-brokers-moving-company"
+to = "/blog/avoid-brokers-moving-company.html"
+
+[[services.production.rewrites]]
+from = "/blog/avoid-brokers-moving-company/"
 to = "/blog/avoid-brokers-moving-company.html"
 
 [[services.production.rewrites]]
@@ -503,7 +955,15 @@ from = "/blog/benefits-multistep-moving-cost-calculator"
 to = "/blog/benefits-multistep-moving-cost-calculator.html"
 
 [[services.production.rewrites]]
+from = "/blog/benefits-multistep-moving-cost-calculator/"
+to = "/blog/benefits-multistep-moving-cost-calculator.html"
+
+[[services.production.rewrites]]
 from = "/blog/how-to-use-ai-accurate-moving-cost-estimation"
+to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-to-use-ai-accurate-moving-cost-estimation/"
 to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
 
 [[services.production.rewrites]]
@@ -511,7 +971,15 @@ from = "/blog/comparing-moving-companies-one-world"
 to = "/blog/comparing-moving-companies-one-world.html"
 
 [[services.production.rewrites]]
+from = "/blog/comparing-moving-companies-one-world/"
+to = "/blog/comparing-moving-companies-one-world.html"
+
+[[services.production.rewrites]]
 from = "/blog/top-benefits-ai-moving"
+to = "/blog/top-benefits-ai-moving.html"
+
+[[services.production.rewrites]]
+from = "/blog/top-benefits-ai-moving/"
 to = "/blog/top-benefits-ai-moving.html"
 
 [[services.production.rewrites]]
@@ -519,7 +987,15 @@ from = "/blog/comprehensive-storage-solutions-frisco-tx"
 to = "/blog/comprehensive-storage-solutions-frisco-tx.html"
 
 [[services.production.rewrites]]
+from = "/blog/comprehensive-storage-solutions-frisco-tx/"
+to = "/blog/comprehensive-storage-solutions-frisco-tx.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-to-dallas-tx-2026-relocation-guide"
+to = "/blog/moving-to-dallas-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-dallas-tx-2026-relocation-guide/"
 to = "/blog/moving-to-dallas-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
@@ -527,7 +1003,15 @@ from = "/blog/moving-to-houston-tx-2026-relocation-guide"
 to = "/blog/moving-to-houston-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-to-houston-tx-2026-relocation-guide/"
+to = "/blog/moving-to-houston-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-day-essentials-the-survival-kit-you-didnt-know-you-needed"
+to = "/blog/moving-day-essentials-the-survival-kit-you-didnt-know-you-needed.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-day-essentials-the-survival-kit-you-didnt-know-you-needed/"
 to = "/blog/moving-day-essentials-the-survival-kit-you-didnt-know-you-needed.html"
 
 [[services.production.rewrites]]
@@ -535,7 +1019,15 @@ from = "/blog/eco-friendly-moving-how-to-go-green-on-moving-day"
 to = "/blog/eco-friendly-moving-how-to-go-green-on-moving-day.html"
 
 [[services.production.rewrites]]
+from = "/blog/eco-friendly-moving-how-to-go-green-on-moving-day/"
+to = "/blog/eco-friendly-moving-how-to-go-green-on-moving-day.html"
+
+[[services.production.rewrites]]
 from = "/blog/tips-for-moving-in-the-rain-dont-let-water-ruin-your-day"
+to = "/blog/tips-for-moving-in-the-rain-dont-let-water-ruin-your-day.html"
+
+[[services.production.rewrites]]
+from = "/blog/tips-for-moving-in-the-rain-dont-let-water-ruin-your-day/"
 to = "/blog/tips-for-moving-in-the-rain-dont-let-water-ruin-your-day.html"
 
 [[services.production.rewrites]]
@@ -543,7 +1035,15 @@ from = "/blog/the-art-of-stress-free-moving-yes-it-exists"
 to = "/blog/the-art-of-stress-free-moving-yes-it-exists.html"
 
 [[services.production.rewrites]]
+from = "/blog/the-art-of-stress-free-moving-yes-it-exists/"
+to = "/blog/the-art-of-stress-free-moving-yes-it-exists.html"
+
+[[services.production.rewrites]]
 from = "/blog/understanding-your-moving-estimate-no-sticker-shock"
+to = "/blog/understanding-your-moving-estimate-no-sticker-shock.html"
+
+[[services.production.rewrites]]
+from = "/blog/understanding-your-moving-estimate-no-sticker-shock/"
 to = "/blog/understanding-your-moving-estimate-no-sticker-shock.html"
 
 [[services.production.rewrites]]
@@ -551,7 +1051,15 @@ from = "/blog/moving-with-pets-complete-guide-happy-furry-friends"
 to = "/blog/moving-with-pets-complete-guide-happy-furry-friends.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-with-pets-complete-guide-happy-furry-friends/"
+to = "/blog/moving-with-pets-complete-guide-happy-furry-friends.html"
+
+[[services.production.rewrites]]
 from = "/blog/how-to-pack-fragile-items-without-losing-your-mind"
+to = "/blog/how-to-pack-fragile-items-without-losing-your-mind.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-to-pack-fragile-items-without-losing-your-mind/"
 to = "/blog/how-to-pack-fragile-items-without-losing-your-mind.html"
 
 [[services.production.rewrites]]
@@ -559,7 +1067,15 @@ from = "/blog/commercial-moves-made-easy-office-relocation-playbook"
 to = "/blog/commercial-moves-made-easy-office-relocation-playbook.html"
 
 [[services.production.rewrites]]
+from = "/blog/commercial-moves-made-easy-office-relocation-playbook/"
+to = "/blog/commercial-moves-made-easy-office-relocation-playbook.html"
+
+[[services.production.rewrites]]
 from = "/blog/seasonal-moving-tips-for-every-time-of-year"
+to = "/blog/seasonal-moving-tips-for-every-time-of-year.html"
+
+[[services.production.rewrites]]
+from = "/blog/seasonal-moving-tips-for-every-time-of-year/"
 to = "/blog/seasonal-moving-tips-for-every-time-of-year.html"
 
 [[services.production.rewrites]]
@@ -567,7 +1083,15 @@ from = "/blog/dynamic-maps-the-future-of-accurate-moving-quotes"
 to = "/blog/dynamic-maps-the-future-of-accurate-moving-quotes.html"
 
 [[services.production.rewrites]]
+from = "/blog/dynamic-maps-the-future-of-accurate-moving-quotes/"
+to = "/blog/dynamic-maps-the-future-of-accurate-moving-quotes.html"
+
+[[services.production.rewrites]]
 from = "/blog/tipping-movers-in-texas-etiquette-guide-2026"
+to = "/blog/tipping-movers-in-texas-etiquette-guide-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/tipping-movers-in-texas-etiquette-guide-2026/"
 to = "/blog/tipping-movers-in-texas-etiquette-guide-2026.html"
 
 [[services.production.rewrites]]
@@ -575,7 +1099,15 @@ from = "/blog/moving-with-kids-and-pets-in-texas-2026"
 to = "/blog/moving-with-kids-and-pets-in-texas-2026.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-with-kids-and-pets-in-texas-2026/"
+to = "/blog/moving-with-kids-and-pets-in-texas-2026.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-pianos-safes-antiques-specialty-guide-2026"
+to = "/blog/moving-pianos-safes-antiques-specialty-guide-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-pianos-safes-antiques-specialty-guide-2026/"
 to = "/blog/moving-pianos-safes-antiques-specialty-guide-2026.html"
 
 [[services.production.rewrites]]
@@ -583,7 +1115,15 @@ from = "/blog/office-and-commercial-moving-dfw-austin-guide-2026"
 to = "/blog/office-and-commercial-moving-dfw-austin-guide-2026.html"
 
 [[services.production.rewrites]]
+from = "/blog/office-and-commercial-moving-dfw-austin-guide-2026/"
+to = "/blog/office-and-commercial-moving-dfw-austin-guide-2026.html"
+
+[[services.production.rewrites]]
 from = "/blog/best-time-of-year-to-move-in-texas-2026"
+to = "/blog/best-time-of-year-to-move-in-texas-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/best-time-of-year-to-move-in-texas-2026/"
 to = "/blog/best-time-of-year-to-move-in-texas-2026.html"
 
 [[services.production.rewrites]]
@@ -591,7 +1131,15 @@ from = "/blog/how-to-pack-a-house-room-by-room-2026"
 to = "/blog/how-to-pack-a-house-room-by-room-2026.html"
 
 [[services.production.rewrites]]
+from = "/blog/how-to-pack-a-house-room-by-room-2026/"
+to = "/blog/how-to-pack-a-house-room-by-room-2026.html"
+
+[[services.production.rewrites]]
 from = "/blog/ultimate-moving-checklist-8-week-timeline-2026"
+to = "/blog/ultimate-moving-checklist-8-week-timeline-2026.html"
+
+[[services.production.rewrites]]
+from = "/blog/ultimate-moving-checklist-8-week-timeline-2026/"
 to = "/blog/ultimate-moving-checklist-8-week-timeline-2026.html"
 
 [[services.production.rewrites]]
@@ -599,7 +1147,15 @@ from = "/blog/long-distance-moving-from-texas-what-to-expect-2026"
 to = "/blog/long-distance-moving-from-texas-what-to-expect-2026.html"
 
 [[services.production.rewrites]]
+from = "/blog/long-distance-moving-from-texas-what-to-expect-2026/"
+to = "/blog/long-distance-moving-from-texas-what-to-expect-2026.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-from-dallas-to-austin-2026-guide"
+to = "/blog/moving-from-dallas-to-austin-2026-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-from-dallas-to-austin-2026-guide/"
 to = "/blog/moving-from-dallas-to-austin-2026-guide.html"
 
 [[services.production.rewrites]]
@@ -607,7 +1163,15 @@ from = "/blog/moving-to-georgetown-tx-2026-relocation-guide"
 to = "/blog/moving-to-georgetown-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-to-georgetown-tx-2026-relocation-guide/"
+to = "/blog/moving-to-georgetown-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-to-cedar-park-leander-tx-2026-relocation-guide"
+to = "/blog/moving-to-cedar-park-leander-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-cedar-park-leander-tx-2026-relocation-guide/"
 to = "/blog/moving-to-cedar-park-leander-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
@@ -615,7 +1179,15 @@ from = "/blog/moving-to-round-rock-tx-2026-relocation-guide"
 to = "/blog/moving-to-round-rock-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-to-round-rock-tx-2026-relocation-guide/"
+to = "/blog/moving-to-round-rock-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-to-austin-tx-2026-relocation-guide"
+to = "/blog/moving-to-austin-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-austin-tx-2026-relocation-guide/"
 to = "/blog/moving-to-austin-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
@@ -623,7 +1195,15 @@ from = "/blog/dallas-high-rise-and-apartment-moving-guide-2026"
 to = "/blog/dallas-high-rise-and-apartment-moving-guide-2026.html"
 
 [[services.production.rewrites]]
+from = "/blog/dallas-high-rise-and-apartment-moving-guide-2026/"
+to = "/blog/dallas-high-rise-and-apartment-moving-guide-2026.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-to-arlington-tx-2026-relocation-guide"
+to = "/blog/moving-to-arlington-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-arlington-tx-2026-relocation-guide/"
 to = "/blog/moving-to-arlington-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
@@ -631,7 +1211,15 @@ from = "/blog/moving-to-fort-worth-tx-2026-relocation-guide"
 to = "/blog/moving-to-fort-worth-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-to-fort-worth-tx-2026-relocation-guide/"
+to = "/blog/moving-to-fort-worth-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-to-mckinney-tx-2026-relocation-guide"
+to = "/blog/moving-to-mckinney-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-mckinney-tx-2026-relocation-guide/"
 to = "/blog/moving-to-mckinney-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
@@ -639,7 +1227,15 @@ from = "/blog/moving-to-plano-tx-2026-relocation-guide"
 to = "/blog/moving-to-plano-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
+from = "/blog/moving-to-plano-tx-2026-relocation-guide/"
+to = "/blog/moving-to-plano-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
 from = "/blog/moving-to-frisco-tx-2026-relocation-guide"
+to = "/blog/moving-to-frisco-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-frisco-tx-2026-relocation-guide/"
 to = "/blog/moving-to-frisco-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
@@ -647,7 +1243,15 @@ from = "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know"
 to = "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know.html"
 
 [[services.production.rewrites]]
+from = "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know/"
+to = "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know.html"
+
+[[services.production.rewrites]]
 from = "/blog/how-to-accurately-estimate-moving-costs-with-ai"
+to = "/blog/how-to-accurately-estimate-moving-costs-with-ai.html"
+
+[[services.production.rewrites]]
+from = "/blog/how-to-accurately-estimate-moving-costs-with-ai/"
 to = "/blog/how-to-accurately-estimate-moving-costs-with-ai.html"
 
 [[services.production.rewrites]]
@@ -663,11 +1267,23 @@ from = "/blog/category/specialty-moving"
 to = "/blog/category/specialty-moving.html"
 
 [[services.production.rewrites]]
+from = "/blog/category/specialty-moving/"
+to = "/blog/category/specialty-moving.html"
+
+[[services.production.rewrites]]
 from = "/blog/category/houston-moving-guides"
 to = "/blog/category/houston-moving-guides.html"
 
 [[services.production.rewrites]]
+from = "/blog/category/houston-moving-guides/"
+to = "/blog/category/houston-moving-guides.html"
+
+[[services.production.rewrites]]
 from = "/blog/category/austin-moving-guides"
+to = "/blog/category/austin-moving-guides.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/austin-moving-guides/"
 to = "/blog/category/austin-moving-guides.html"
 
 [[services.production.rewrites]]
@@ -683,7 +1299,15 @@ from = "/blog/category/commercial-moving"
 to = "/blog/category/commercial-moving.html"
 
 [[services.production.rewrites]]
+from = "/blog/category/commercial-moving/"
+to = "/blog/category/commercial-moving.html"
+
+[[services.production.rewrites]]
 from = "/blog/category/long-distance-moving"
+to = "/blog/category/long-distance-moving.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/long-distance-moving/"
 to = "/blog/category/long-distance-moving.html"
 
 [[services.production.rewrites]]
@@ -691,7 +1315,15 @@ from = "/blog/category/packing--prep"
 to = "/blog/category/packing--prep.html"
 
 [[services.production.rewrites]]
+from = "/blog/category/packing--prep/"
+to = "/blog/category/packing--prep.html"
+
+[[services.production.rewrites]]
 from = "/blog/category/moving-tips/page/2"
+to = "/blog/category/moving-tips/page/2.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/moving-tips/page/2/"
 to = "/blog/category/moving-tips/page/2.html"
 
 [[services.production.rewrites]]
@@ -699,7 +1331,15 @@ from = "/blog/category/moving-tips/page/3"
 to = "/blog/category/moving-tips/page/3.html"
 
 [[services.production.rewrites]]
+from = "/blog/category/moving-tips/page/3/"
+to = "/blog/category/moving-tips/page/3.html"
+
+[[services.production.rewrites]]
 from = "/blog/category/dfw-moving-guides/page/2"
+to = "/blog/category/dfw-moving-guides/page/2.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/dfw-moving-guides/page/2/"
 to = "/blog/category/dfw-moving-guides/page/2.html"
 
 [[services.production.rewrites]]
@@ -707,7 +1347,15 @@ from = "/blog/page/2"
 to = "/blog/page/2.html"
 
 [[services.production.rewrites]]
+from = "/blog/page/2/"
+to = "/blog/page/2.html"
+
+[[services.production.rewrites]]
 from = "/blog/page/3"
+to = "/blog/page/3.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/3/"
 to = "/blog/page/3.html"
 
 [[services.production.rewrites]]
@@ -715,7 +1363,15 @@ from = "/blog/page/4"
 to = "/blog/page/4.html"
 
 [[services.production.rewrites]]
+from = "/blog/page/4/"
+to = "/blog/page/4.html"
+
+[[services.production.rewrites]]
 from = "/blog/page/5"
+to = "/blog/page/5.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/5/"
 to = "/blog/page/5.html"
 
 [[services.production.rewrites]]
@@ -723,7 +1379,15 @@ from = "/blog/page/6"
 to = "/blog/page/6.html"
 
 [[services.production.rewrites]]
+from = "/blog/page/6/"
+to = "/blog/page/6.html"
+
+[[services.production.rewrites]]
 from = "/blog/page/7"
+to = "/blog/page/7.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/7/"
 to = "/blog/page/7.html"
 
 [[services.production.rewrites]]
@@ -731,12 +1395,24 @@ from = "/blog/page/8"
 to = "/blog/page/8.html"
 
 [[services.production.rewrites]]
+from = "/blog/page/8/"
+to = "/blog/page/8.html"
+
+[[services.production.rewrites]]
 from = "/blog/page/9"
+to = "/blog/page/9.html"
+
+[[services.production.rewrites]]
+from = "/blog/page/9/"
 to = "/blog/page/9.html"
 
 [[services.production.rewrites]]
 from = "/gallery-of-our-works"
 to = "/gallery.html"
+
+[[services.production.rewrites]]
+from = "/gallery/*"
+to = "/gallery-images/*"
 
 [[services.production.rewrites]]
 from = "/*"

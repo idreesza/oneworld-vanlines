@@ -9,11 +9,11 @@ import { useEffect, useState } from "react";
  *    has finished loading, after which the slow crossfade + Ken Burns rotation begins.
  */
 const SLIDES = [
-  "/gallery/one-world-van-lines-moving-truck-dallas-tx.webp",
-  "/gallery/long-distance-moving-truck-dfw-to-austin.jpg",
-  "/gallery/fully-loaded-moving-truck-blue-blankets-secured-household-goods-dfw.jpg",
-  "/gallery/moving-truck-loaded-dfw-professional-movers.jpg",
-  "/gallery/one-world-van-lines-austin-tx-moving-company.jpg",
+  "/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp",
+  "/gallery-images/long-distance-moving-truck-dfw-to-austin.jpg",
+  "/gallery-images/fully-loaded-moving-truck-blue-blankets-secured-household-goods-dfw.jpg",
+  "/gallery-images/moving-truck-loaded-dfw-professional-movers.jpg",
+  "/gallery-images/one-world-van-lines-austin-tx-moving-company.jpg",
 ];
 
 export default function HeroBackdrop() {

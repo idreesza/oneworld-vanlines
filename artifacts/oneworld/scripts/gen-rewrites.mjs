@@ -82,23 +82,33 @@ const routes = [
   ...pageRoutes,
 ];
 
-// A route is a "parent page" when another prerendered route nests beneath it
-// (e.g. /blog has /blog/:slug). Such a route owns both a flat <route>.html file
-// AND a <route>/ directory of children, so Replit may 301 /route -> /route/;
-// emit a trailing-slash variant so the post-301 form still serves the page.
-const isParent = (r) => routes.some((o) => o !== r && o.startsWith(`${r}/`));
-
 const block = (from, to) =>
   `[[services.production.rewrites]]\nfrom = "${from}"\nto = "${to}"\n\n`;
 
+// Emit BOTH the clean URL and its trailing-slash variant for every route.
+// Replit static serving does not auto-resolve <dir>/ and there is no general
+// trailing-slash rule (wildcards are only valid at the END of `from`), so a
+// request to /route/ would otherwise fall through to the catch-all and serve
+// the homepage (wrong <title>/canonical). Parent pages whose flat file co-exists
+// with a real child directory (e.g. /blog, /services) are also 301'd from /route
+// to /route/ by the static server, so the trailing-slash variant is what serves
+// them after that redirect. Both point at the same flat <route>.html file, which
+// self-canonicalizes to the clean (no-slash) URL.
 let rewrites = "";
 for (const r of routes) {
   rewrites += block(r, `${r}.html`);
-  if (isParent(r)) rewrites += block(`${r}/`, `${r}.html`);
+  rewrites += block(`${r}/`, `${r}.html`);
 }
 // Old removed URL: serve the live gallery page so it consolidates instead of
 // reporting as a soft 404 (the SPA also client-redirects it to /gallery).
 rewrites += block("/gallery-of-our-works", "/gallery.html");
+// Legacy image URLs: gallery photos used to live at /gallery/<file> before that
+// folder was renamed to /gallery-images/ (the old name collided with the
+// /gallery page route). Old asset URLs may be indexed in Google Images or shared
+// externally, so map them forward. Wildcard is valid at the END of both from/to.
+// This is emitted AFTER the /gallery and /gallery/ page rewrites (in the loop
+// above) so it never shadows the gallery page, and BEFORE the catch-all.
+rewrites += block("/gallery/*", "/gallery-images/*");
 // SPA fallback for every non-prerendered route (admin, worker, auth, blog
 // redirects, unknown URLs). MUST be the last rewrite.
 rewrites += block("/*", "/index.html");

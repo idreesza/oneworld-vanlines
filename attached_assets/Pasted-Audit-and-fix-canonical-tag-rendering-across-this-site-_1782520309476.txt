@@ -1,0 +1,36 @@
+Audit and fix canonical tag rendering across this site (Next.js/React app on Replit, deployed via Netlify).
+
+CONFIRMED BUG: Several pages render <link rel="canonical"> pointing to the homepage 
+("https://oneworldvanlines.net/") instead of their own URL. Confirmed on:
+- /gallery (resolves with trailing slash as /gallery/, sitemap lists it without)
+- /calculator
+- At least one blog post reached via redirect
+
+TASKS:
+1. Find wherever the canonical tag / SEO meta logic lives (likely a shared Layout, 
+   Head, or SEO component). Identify why it defaults to the homepage URL instead of 
+   the current route when no explicit canonical prop is passed.
+2. Fix it so canonical ALWAYS self-references the current page's actual URL by 
+   default, with no fallback to "/", unless a page explicitly and intentionally 
+   sets a different canonical (e.g., paginated blog archives canonicalizing to /blog).
+3. Audit EVERY route in the sitemap (services pages, location pages, blog posts, 
+   /gallery, /calculator, /about, /faq, /contact, /areas) and confirm each one's 
+   rendered canonical matches its own URL. Output a list of any other pages found 
+   with the same bug.
+4. Fix the /gallery vs /gallery/ trailing-slash inconsistency: pick one canonical 
+   form (no trailing slash, to match the sitemap), and make sure internal links, 
+   the sitemap, and any redirect all agree on that exact URL.
+5. For the two blog posts reached via redirect 
+   (/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes -> 
+   /blog/how-to-use-ai-accurate-moving-cost-estimation, and 
+   /blog/seasonal-moving-tips--what-to-know-before-you-go -> 
+   /blog/seasonal-moving-tips-for-every-time-of-year): load the FINAL destination 
+   URL and confirm the rendered <title>, <h1>, and visible body content actually 
+   match that blog post — not the homepage. If they're rendering homepage content, 
+   find and fix the routing/fallback bug causing it.
+6. Do not change any redirect destinations, page copy, or URL structure beyond 
+   what's needed to fix the canonical/trailing-slash bugs above.
+
+Report back: which files you changed, which pages had the canonical bug, and 
+confirmation that /gallery, /calculator, and the two blog redirect destinations 
+now self-canonicalize correctly.

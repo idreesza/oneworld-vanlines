@@ -71,9 +71,9 @@ const cities = [
 ];
 
 const HERO_PHOTOS = [
-  "/gallery/moving-truck-fleet-one-world-van-lines-texas.jpg",
-  "/gallery/oneworld-van-lines-blanket-plastic-wrap-fully-packed-truck-irving-tx-dfw-movers.jpg",
-  "/gallery/professional-furniture-wrapping-dfw-movers.jpg",
+  "/gallery-images/moving-truck-fleet-one-world-van-lines-texas.jpg",
+  "/gallery-images/oneworld-van-lines-blanket-plastic-wrap-fully-packed-truck-irving-tx-dfw-movers.jpg",
+  "/gallery-images/professional-furniture-wrapping-dfw-movers.jpg",
 ];
 
 export default function Home() {
