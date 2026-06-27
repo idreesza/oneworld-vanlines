@@ -172,10 +172,4 @@
   <url><loc>https://oneworldvanlines.net/locations/tomball</loc><lastmod>2026-06-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://oneworldvanlines.net/locations/league-city</loc><lastmod>2026-06-08</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
-  <!-- Legal (low priority) -->
-  <url><loc>https://oneworldvanlines.net/payment</loc><lastmod>2026-06-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://oneworldvanlines.net/privacy</loc><lastmod>2026-06-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://oneworldvanlines.net/terms</loc><lastmod>2026-06-08</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://oneworldvanlines.net/legal/cookies</loc><lastmod>2026-06-08</lastmod><changefreq>yearly</changefreq><priority>0.2</priority></url>
-
 </urlset>

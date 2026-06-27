@@ -183,12 +183,6 @@ for (const r of locationRoutes) {
   xml += urlEntry(r, STATIC_DATE, changefreq, priority);
 }
 
-xml += `\n  <!-- Legal (low priority) -->\n`;
-for (const legal of ["/payment", "/privacy", "/terms", "/legal/cookies"]) {
-  const { priority, changefreq } = metaFor(legal);
-  xml += urlEntry(legal, STATIC_DATE, changefreq, priority);
-}
-
 xml += `\n</urlset>\n`;
 
 const publicSitemap = path.join(root, "public", "sitemap.xml");
