@@ -68,8 +68,8 @@ export const cityData: Record<string, CityData> = {
     name: "Carrollton", state: "TX", isHQ: true,
     metaTitle: "Carrollton TX Movers | Local & Licensed",
     metaDesc: "Headquartered in Carrollton. Licensed, bonded, insured movers who know the area — not a branch office. Free quote, 1-hour response.",
-    headline: "Carrollton's Most Trusted Moving Company",
-    intro: "One World Van Lines is headquartered right here in Carrollton, TX. We know every neighborhood in this city — from Josey Ranch to Old Carrollton — and we handle more local moves here than anyone.",
+    headline: "Carrollton's Licensed Moving Company — Headquartered Here",
+    intro: "One World Van Lines is headquartered right here in Carrollton, TX. We know every neighborhood in this city — from Josey Ranch to Old Carrollton — and our crews move families and businesses throughout Carrollton every week.",
     body: [
       "Carrollton is a diverse, fast-growing city at the crossroads of Dallas, Denton, and Collin counties. Whether you're moving within Carrollton, relocating to another DFW city, or heading long-distance, our crews are based right here and ready to go.",
       "We serve every ZIP code in Carrollton: 75006, 75007, 75010, and 75011. Apartments near the DART Green Line? High-rise condos near I-35? Single-family homes in Prestonwood? We've moved them all.",
@@ -93,11 +93,11 @@ export const cityData: Record<string, CityData> = {
   dallas: {
     name: "Dallas", state: "TX",
     metaTitle: "Dallas Movers | Moving Company Dallas TX | One World Van Lines",
-    metaDesc: "Top-rated Dallas movers — licensed, bonded & insured. One World Van Lines serves Uptown, Downtown, Oak Lawn, Deep Ellum, Lakewood & all Dallas neighborhoods. No hidden fees. Free estimate. (660) 667-7770.",
+    metaDesc: "Licensed, bonded & insured Dallas movers. One World Van Lines serves Uptown, Downtown, Oak Lawn, Deep Ellum, Lakewood & all Dallas neighborhoods. No hidden fees. Free estimate. (660) 667-7770.",
     headline: "Dallas Moving Company — All Neighborhoods, Every Zip Code",
     intro: "One World Van Lines serves every corner of Dallas — from Uptown high-rises and Deep Ellum lofts to Lakewood bungalows, Preston Hollow estates, and Oak Cliff homes. Licensed, bonded, insured, and transparent on pricing.",
     body: [
-      "Moving in Dallas requires knowing the city — which buildings require elevator reservations and COI paperwork, which streets have parking restrictions, and how to navigate peak-hour traffic. Our crews have done thousands of Dallas moves and know every block.",
+      "Moving in Dallas requires knowing the city — which buildings require elevator reservations and COI paperwork, which streets have parking restrictions, and how to navigate peak-hour traffic. Our Dallas-area crews have the local knowledge to handle every block.",
       "We've moved customers in Uptown, Highland Park, University Park, M Streets, Lakewood, Bishop Arts District, Oak Cliff, South Dallas, Lake Highlands, Deep Ellum, Knox-Henderson, Oak Lawn, Greenville Avenue, and everywhere in between.",
       "Whether you need local Dallas movers, a high-rise apartment move, a commercial office relocation, or a long-distance move from Dallas to Austin or Houston — call (660) 667-7770 for a same-day estimate."
     ],
@@ -159,7 +159,7 @@ export const cityData: Record<string, CityData> = {
   frisco: {
     name: "Frisco", state: "TX",
     metaTitle: "Frisco TX Movers | Moving Company Frisco TX | One World Van Lines",
-    metaDesc: "Top-rated movers in Frisco, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moves throughout Frisco. Same-day quotes. No hidden fees. (660) 667-7770.",
+    metaDesc: "Licensed, bonded & insured movers in Frisco, TX. One World Van Lines — local and long-distance moves throughout Frisco. Same-day quotes. No hidden fees. (660) 667-7770.",
     headline: "Moving Company in Frisco, TX — Fast, Reliable, Transparent",
     intro: "One World Van Lines handles dozens of Frisco moves every month. America's fastest-growing city deserves movers who can keep up — and we do.",
     body: [
@@ -264,8 +264,8 @@ export const cityData: Record<string, CityData> = {
   "fort-worth": {
     name: "Fort Worth", state: "TX",
     metaTitle: "Fort Worth TX Movers | Moving Company Fort Worth | One World Van Lines",
-    metaDesc: "Top-rated Fort Worth movers — licensed, bonded & insured. One World Van Lines serves Cultural District, Sundance Square, TCU area & all Fort Worth neighborhoods. (660) 667-7770.",
-    headline: "Fort Worth Movers — Cowtown's Most Professional Moving Company",
+    metaDesc: "Licensed, bonded & insured Fort Worth movers. One World Van Lines serves Cultural District, Sundance Square, TCU area & all Fort Worth neighborhoods. (660) 667-7770.",
+    headline: "Fort Worth Movers — Licensed, Insured & Local to DFW",
     intro: "One World Van Lines brings the same premium moving experience to Fort Worth. From the Cultural District to Sundance Square to Magnolia Avenue — trained crews, honest pricing, no surprises.",
     body: [
       "Fort Worth has its own distinct identity within DFW — and its own moving needs. The city's mix of historic neighborhoods, new suburban development, and commercial expansion keeps our crews busy year-round.",
@@ -656,7 +656,7 @@ export const cityData: Record<string, CityData> = {
   addison: {
     name: "Addison", state: "TX",
     metaTitle: "Addison Movers | Moving Company Addison TX | One World Van Lines",
-    metaDesc: "Top-rated Addison movers — licensed, bonded & insured. One World Van Lines serves Addison's apartments, condos & businesses in north Dallas. Free estimate. (660) 667-7770.",
+    metaDesc: "Licensed, bonded & insured Addison movers. One World Van Lines serves Addison's apartments, condos & businesses in north Dallas. Free estimate. (660) 667-7770.",
     headline: "Addison TX Moving Company — North Dallas Movers",
     intro: "One World Van Lines serves Addison, the dense, vibrant town in north Dallas known for its restaurants, apartments, and corporate offices. Just minutes from our Carrollton HQ, Addison is one of our fastest-response areas.",
     body: [

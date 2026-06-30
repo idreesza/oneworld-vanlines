@@ -117,9 +117,9 @@ export default function About() {
       <section className="bg-primary text-primary-foreground py-20 px-4">
         <div className="max-w-5xl mx-auto">
           <p className="text-sm font-medium uppercase tracking-widest text-secondary mb-4">Our Story</p>
-          <h1 className="text-5xl font-serif font-bold mb-6 max-w-2xl">About One World Van Lines — Carrollton's Trusted Moving Company</h1>
+          <h1 className="text-5xl font-serif font-bold mb-6 max-w-2xl">About One World Van Lines — Licensed Movers Headquartered in Carrollton, TX</h1>
           <p className="text-primary-foreground/70 text-xl max-w-2xl leading-relaxed">
-            OneWorld Van Lines was founded with one conviction: moving should feel like working with people who genuinely care. We started in Carrollton, TX, and grew into one of DFW's most trusted moving companies — one move at a time.
+            OneWorld Van Lines was founded with one conviction: moving should feel like working with people who genuinely care. We started in Carrollton, TX in 2013, and built our reputation on honest pricing, trained crews, and real accountability — one move at a time.
           </p>
         </div>
       </section>
@@ -132,7 +132,7 @@ export default function About() {
               <p>OneWorld Van Lines was founded in Carrollton, TX by a team that saw a clear problem in the moving industry: too many companies over-promised and under-delivered. Customers were getting bait-and-switch pricing, unreliable crews, and zero accountability.</p>
               <p>With over 45 years of combined experience in the moving and logistics industry, our leadership team decided to build something different — a direct carrier, not a broker, where every crew member is our employee, every truck is ours, and every move carries our name.</p>
               <p>We started with local moves across Carrollton, Plano, and the northern DFW suburbs when we founded the company in 2013. Word spread quickly. We expanded throughout the entire DFW Metroplex, added a dedicated Austin service area, and began handling long-distance moves across Texas and neighboring states.</p>
-              <p>Today, thousands of families and businesses have trusted us with their most valuable possessions. That trust still means everything to us.</p>
+              <p>Today, families and businesses across Texas trust us with their most valuable possessions. That trust still means everything to us.</p>
             </div>
           </motion.div>
 
