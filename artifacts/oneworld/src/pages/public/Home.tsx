@@ -80,6 +80,12 @@ export default function Home() {
   const [, navigate] = useLocation();
   const [showAllReviews, setShowAllReviews] = useState(false);
   const visibleTestimonials = showAllReviews ? [...testimonials, ...moreTestimonials] : testimonials;
+  // Guard lazy/Suspense from the SSR prerender path: renderToString never runs
+  // useEffect, so clientMounted stays false during prerendering and the
+  // KineticGrid Suspense boundaries are never encountered — no warning text in
+  // the crawlable HTML. On the client, the effect fires and mounts the canvas.
+  const [clientMounted, setClientMounted] = useState(false);
+  useEffect(() => { setClientMounted(true); }, []);
 
   const form = useForm<z.infer<typeof heroSchema>>({
     resolver: zodResolver(heroSchema),
@@ -158,10 +164,12 @@ export default function Home() {
         {/* Contrast overlays for readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-primary/20" />
-        {/* Mouse-reactive kinetic grid — loaded async so it never blocks the main chunk */}
-        <Suspense fallback={null}>
-          <KineticGrid baseOpacity={0.1} gridSize={56} radius={240} dotSize={1.6} />
-        </Suspense>
+        {/* Mouse-reactive kinetic grid — client-only; skipped during prerender */}
+        {clientMounted && (
+          <Suspense fallback={null}>
+            <KineticGrid baseOpacity={0.1} gridSize={56} radius={240} dotSize={1.6} />
+          </Suspense>
+        )}
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
@@ -391,14 +399,16 @@ export default function Home() {
 
       {/* Why Choose Us */}
       <section className="relative py-24 bg-primary text-primary-foreground overflow-hidden">
-        <Suspense fallback={null}>
-          <KineticGrid
-            baseOpacity={0.12}
-            gridSize={56}
-            radius={260}
-            dotSize={1.6}
-          />
-        </Suspense>
+        {clientMounted && (
+          <Suspense fallback={null}>
+            <KineticGrid
+              baseOpacity={0.12}
+              gridSize={56}
+              radius={260}
+              dotSize={1.6}
+            />
+          </Suspense>
+        )}
         <div className="relative z-10 max-w-7xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
