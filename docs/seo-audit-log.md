@@ -104,3 +104,19 @@ Direct verification against source + a fresh production build (did not trust tas
 **Verify (fresh prerendered files):** homepage, /locations/addison, /blog/apartment-movers-dallas-tx each show exactly ONE robots tag = `index, follow, max-image-preview:large`; one `<title>`; one canonical. Relocated tags now carry data-rh, so the client reconciles to one of each.
 
 **Deploy note:** Build-time change — requires Republish to go live. Live DOM verification deferred until after republish.
+
+## 2026-06-30 — Source-only SEO scan: crawlability clean, content-accuracy issues remain
+Reviewed the current source for the public marketing surface only (homepage, services, city pages, blog, calculator, FAQ, legal/utility pages). Confirmed the public site is prerendered via `src/entry-server.tsx` + `scripts/prerender.mjs`, `robots.txt` / `sitemap.xml` / `llms.txt` exist, AI crawlers are explicitly allowed in `robots.txt`, and built asset sizes stay well below Google's 2 MB per-resource rendering cap.
+
+**Existing issue reconciliation:**
+1. Legacy blog alias rewrites — fixed in source.
+2. Paginated archive `noindex, follow` behavior — fixed in source.
+3. FAQ prerendering / FAQPage initial HTML — fixed in source.
+4. Duplicate legal URLs in sitemap — fixed in source.
+5. City-page aggregateRating schema without evidence — fixed in source (removed).
+
+**New issues logged in this scan:**
+1. Core indexed pages still publish unsupported trust metrics (`4.9`, `15+ years`, `5430+ moves`) in visible copy. This conflicts with the standing rule to avoid invented numbers and with known verified facts (founded 2013; GBP review count on record = 12).
+2. City and service pages still publish unsupported pricing ranges / flat-fee language that do not match the current pricing model, especially on city FAQs and the packing service page.
+
+**No new crawlability blockers found.** The remaining actionable work is on content accuracy / E-E-A-T, not rendering or indexing infrastructure.
