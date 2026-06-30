@@ -93,3 +93,14 @@ Direct verification against source + a fresh production build (did not trust tas
 **Local verify (fresh build, prerendered files, not browser):** homepage, /locations/addison, /blog/apartment-movers-dallas-tx all show exactly ONE robots tag = `index, follow, max-image-preview:large`.
 
 **Deploy note:** Build-time change — requires Republish to go live. Pending owner publish + live verification.
+
+## 2026-06-30 — Fixed duplicate <meta name="robots"> in live (hydrated) DOM
+**Symptom:** Live pages showed TWO identical robots tags (`index, follow, max-image-preview:large`) in the rendered DOM. NOTE: raw served HTML (curl) had only ONE — the duplicate appeared after client JS ran.
+
+**Root cause (pre-existing, not the max-image-preview change):** The SPA uses `createRoot` (no hydration). `react-helmet-async@3`'s client `updateTags` only reconciles head nodes that carry the `data-rh` attribute (`querySelectorAll(\`${type}[data-rh]\`)`). The prerender (`scripts/prerender.mjs`) relocates helmet's body-rendered tags into `<head>` WITHOUT that attribute, so on mount helmet found nothing to match and APPENDED its own copies — doubling robots AND every other helmet-managed meta/link/ld+json tag in the live DOM. Only surfaced for robots now because that's what was inspected.
+
+**Fix:** `scripts/prerender.mjs` `extractHelmetTags` now stamps `data-rh="true"` onto the relocated meta/link/ld+json tags (title excluded — managed via document.title, never duplicates). No tag values/logic changed (canonical/title/og/twitter untouched in content).
+
+**Verify (fresh prerendered files):** homepage, /locations/addison, /blog/apartment-movers-dallas-tx each show exactly ONE robots tag = `index, follow, max-image-preview:large`; one `<title>`; one canonical. Relocated tags now carry data-rh, so the client reconciles to one of each.
+
+**Deploy note:** Build-time change — requires Republish to go live. Live DOM verification deferred until after republish.

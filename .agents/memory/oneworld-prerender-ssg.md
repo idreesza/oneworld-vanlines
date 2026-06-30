@@ -44,6 +44,15 @@ or new clean URLs silently fall through the catch-all to the homepage again.
   the rendered body and relocates them into the head. Relies on the fact that no app component
   emits bare head tags in the body. A build-time assertion enforces exactly one `<title>` and a
   canonical per page.
+- **Relocated head tags MUST carry `data-rh="true"` or the client DUPLICATES every meta/link/ld+json
+  tag.** Client uses `createRoot` (no hydration); RHA's `updateTags` only reconciles head nodes it
+  finds via `querySelectorAll(\`${type}[data-rh]\`)`. Prerendered tags without that attribute are
+  invisible to it, so on mount it APPENDS its own copies → two robots/description/og/etc. in the
+  live DOM (raw served HTML still shows one — the dup is post-JS only). `prerender.mjs`'s
+  `extractHelmetTags` stamps `data-rh="true"` on relocated meta/link/script tags (title excluded —
+  managed via `document.title`, never dups). **Why:** matches RHA's intended SSR→client handoff.
+  **How to apply:** never strip `data-rh` from relocated tags; if duplicates reappear, check that
+  attribute survives relocation.
 - **SSR-safety:** any `window`/`document` access during render (not in an effect/handler) crashes
   the prerender. Guard with `typeof window !== "undefined"`. (MoveDatePicker popover sizing was one.)
 - **`SeoHead` `canonical` prop is a PATH, not a full URL** — it prepends `https://oneworldvanlines.net`.

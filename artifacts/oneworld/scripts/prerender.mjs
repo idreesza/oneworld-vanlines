@@ -212,16 +212,29 @@ const { render, routesToPrerender } = await import(
 // helmet output. If a future helmet version populates the context instead, we
 // prefer that and still strip any body copies to avoid duplicates.
 function extractHelmetTags(body) {
-  const patterns = [
-    /<title[^>]*>[\s\S]*?<\/title>/gi,
+  // <title> is handled by react-helmet-async on the client via document.title
+  // (not the tag-append path), so it never duplicates — relocate it as-is.
+  const titleRe = /<title[^>]*>[\s\S]*?<\/title>/gi;
+  // meta/link/ld+json ARE managed on the client by helmet's updateTags, which
+  // only reconciles against existing head nodes carrying the `data-rh`
+  // attribute (querySelectorAll(`${type}[data-rh]`)). This app uses createRoot
+  // (no hydration), so without that attribute helmet finds nothing to match and
+  // APPENDS its own copies — doubling every tag (robots, description, og, etc.)
+  // in the live DOM. Stamp `data-rh="true"` onto the relocated tags so helmet
+  // recognizes and reconciles them (keeps exactly one each) instead.
+  const rhPatterns = [
     /<meta\b[^>]*?\/?>/gi,
     /<link\b[^>]*?\/?>/gi,
     /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi,
   ];
+  const stampRh = (tag) =>
+    /\sdata-rh\b/i.test(tag) ? tag : tag.replace(/^<(meta|link|script)\b/i, '<$1 data-rh="true"');
   const tags = [];
   let stripped = body;
-  for (const re of patterns) {
-    tags.push(...(stripped.match(re) ?? []));
+  tags.push(...(stripped.match(titleRe) ?? []));
+  stripped = stripped.replace(titleRe, "");
+  for (const re of rhPatterns) {
+    tags.push(...(stripped.match(re) ?? []).map(stampRh));
     stripped = stripped.replace(re, "");
   }
   return { headTags: tags.join("\n    "), body: stripped };
