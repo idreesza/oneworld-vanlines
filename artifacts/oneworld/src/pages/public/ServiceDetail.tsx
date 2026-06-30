@@ -55,7 +55,7 @@ export const serviceData: Record<string, { title: string; description: string; f
     description: "Professional packing saves time, reduces stress, and significantly lowers the risk of damage. Our packers are trained to protect even the most fragile belongings using premium materials and proven techniques.",
     features: ["Full-home packing service", "Room-by-room partial packing", "Specialty packing for fragile items", "Custom crating for art and antiques", "Wardrobe boxes included", "Unpacking service available"],
     faqs: [
-      { q: "How much does packing service cost?", a: "Full packing starts at a flat fee based on home size, typically $350–$800. Partial packing (kitchen only, fragile items) is quoted separately." },
+      { q: "How much does packing service cost?", a: "Packing is priced by the weight of items packed, so the cost varies with your home size and how much you need wrapped. Get a free, itemized packing estimate — call (660) 667-7770 or request a quote online." },
       { q: "Do I need to provide packing supplies?", a: "No. We bring all boxes, paper, bubble wrap, tape, and specialty materials. You don't need to source anything." },
     ],
   },

@@ -279,7 +279,7 @@ export default function Home() {
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                 ))}
-                <span className="text-sm font-semibold text-white ml-1 drop-shadow">Based on 4.9★ reviews on</span>
+                <span className="text-sm font-semibold text-white ml-1 drop-shadow">Reviewed on</span>
               </div>
               <div className="flex items-center gap-3 flex-wrap bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1.5 shadow">
                 <span className="font-bold text-[#4285F4] tracking-tight text-sm">
@@ -301,8 +301,8 @@ export default function Home() {
                 <p className="text-xs text-muted-foreground">TX Licensed Moving Company</p>
               </div>
               <div className="ml-auto text-right">
-                <p className="font-bold text-primary text-sm">4.9 ★</p>
-                <p className="text-xs text-muted-foreground">15+ years experience</p>
+                <p className="font-bold text-primary text-sm">Founded 2013</p>
+                <p className="text-xs text-muted-foreground">TX Licensed Carrier</p>
               </div>
             </div>
           </div>
@@ -318,8 +318,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              { number: "15+", label: "Years in Business" },
-              { number: "4.9 / 5", label: "Customer Rating" },
+              { number: "2013", label: "Founded" },
+              { number: "40+", label: "Cities Served" },
               { number: "< 1 hr", label: "Quote Response Time" },
               { number: "48+", label: "States Served" },
             ].map(stat => (
@@ -431,10 +431,10 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { label: "Years in Business", value: "15+" },
+                { label: "Founded", value: "2013" },
                 { label: "Cities Covered", value: "40+" },
                 { label: "States Served", value: "48+" },
-                { label: "Average Rating", value: "4.9/5" },
+                { label: "Quote Response", value: "< 1 hr" },
               ].map(item => (
                 <div key={item.label} className="bg-primary-foreground/5 border border-primary-foreground/10 rounded-xl p-6 text-center">
                   <div className="text-4xl font-serif font-bold text-secondary mb-2">{item.value}</div>
@@ -454,7 +454,7 @@ export default function Home() {
             <h2 className="text-4xl font-serif font-bold">What Our Customers Say</h2>
             <div className="flex items-center justify-center gap-1 mt-4">
               {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-amber-400 text-amber-400" />)}
-              <span className="ml-2 text-muted-foreground font-medium">4.9 out of 5 from our customers</span>
+              <span className="ml-2 text-muted-foreground font-medium">Trusted by families and businesses across Texas</span>
             </div>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

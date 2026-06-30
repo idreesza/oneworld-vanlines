@@ -131,7 +131,7 @@ export default function About() {
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>OneWorld Van Lines was founded in Carrollton, TX by a team that saw a clear problem in the moving industry: too many companies over-promised and under-delivered. Customers were getting bait-and-switch pricing, unreliable crews, and zero accountability.</p>
               <p>With over 45 years of combined experience in the moving and logistics industry, our leadership team decided to build something different — a direct carrier, not a broker, where every crew member is our employee, every truck is ours, and every move carries our name.</p>
-              <p>We started with local moves across Carrollton, Plano, and the northern DFW suburbs over 15 years ago. Word spread quickly. We expanded throughout the entire DFW Metroplex, added a dedicated Austin service area, and began handling long-distance moves across Texas and neighboring states.</p>
+              <p>We started with local moves across Carrollton, Plano, and the northern DFW suburbs when we founded the company in 2013. Word spread quickly. We expanded throughout the entire DFW Metroplex, added a dedicated Austin service area, and began handling long-distance moves across Texas and neighboring states.</p>
               <p>Today, thousands of families and businesses have trusted us with their most valuable possessions. That trust still means everything to us.</p>
             </div>
           </motion.div>
@@ -139,10 +139,10 @@ export default function About() {
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
             <div className="bg-primary text-primary-foreground rounded-2xl p-10 mb-6">
               <div className="grid grid-cols-2 gap-8">
-                <AnimatedStat target={5430} suffix="+" label="Moves Completed" delay={0} />
-                <AnimatedStat target={49} suffix="" label="Average Rating" isDecimal delay={150} />
-                <AnimatedStat target={40} suffix="+" label="Cities Served" delay={300} />
-                <AnimatedStat target={15} suffix="+" label="Years in Business" delay={450} />
+                <AnimatedStat target={40} suffix="+" label="Cities Served" delay={0} />
+                <AnimatedStat target={48} suffix="+" label="States Served" delay={150} />
+                <AnimatedStat target={new Date().getFullYear() - 2013} suffix="+" label="Years in Business" delay={300} />
+                <AnimatedStat target={2013} suffix="" label="Founded" delay={450} />
               </div>
             </div>
             <div className="bg-secondary/40 rounded-xl p-6">

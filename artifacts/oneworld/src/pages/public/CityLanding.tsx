@@ -86,7 +86,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local moves within Carrollton", "Moves to or from any DFW city", "Long-distance moves from Carrollton", "Apartment and condo moves", "Office and commercial relocation", "Full packing and unpacking service", "Piano and specialty item moving", "Labor-only moving (loading/unloading)"],
     zipCodes: ["75006", "75007", "75010", "75011"],
     faqs: [
-      { q: "How much does it cost to move in Carrollton?", a: "Most local Carrollton moves cost $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much does it cost to move in Carrollton?", a: "Local Carrollton move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
       { q: "Are you based in Carrollton?", a: "Yes — our headquarters is at 2305 Belt Line Rd, Suite 120B, Carrollton, TX 75006. We're local and respond fast." },
     ],
   },
@@ -126,8 +126,8 @@ export const cityData: Record<string, CityData> = {
     ],
     zipCodes: ["75201","75202","75204","75205","75206","75207","75208","75209","75214","75215","75216","75218","75219","75220","75223","75224","75225","75226","75227","75228","75229","75230","75231","75232","75233","75235","75238","75240","75243","75244","75248","75251","75252"],
     faqs: [
-      { q: "Who are the best movers in Dallas TX?", a: "One World Van Lines is consistently rated 4.9/5 by Dallas customers. We're licensed, bonded, and insured — a direct carrier with transparent pricing and no hidden fees." },
-      { q: "How much does it cost to hire movers in Dallas?", a: "Local Dallas moves typically range from $350–$700 for a 1–2 bedroom apartment and $700–$1,500+ for a 3–4 bedroom home. Long-distance moves have binding estimates. We never charge hidden fees." },
+      { q: "Who are the best movers in Dallas TX?", a: "One World Van Lines is a licensed, bonded, and insured direct carrier serving the Dallas area. We offer transparent pricing with no hidden fees and a dedicated coordinator assigned to every move." },
+      { q: "How much does it cost to hire movers in Dallas?", a: "Local Dallas move costs vary by crew size, hours worked, and home size. Long-distance moves are quoted with binding estimates. We never charge hidden fees — call (660) 667-7770 for a free itemized quote." },
       { q: "Do you move high-rise apartments in Uptown Dallas?", a: "Yes — Uptown, Victory Park, and Downtown high-rises are a specialty. We handle elevator reservations, COI documentation, and loading dock scheduling as part of every move." },
       { q: "Do you move pianos in Dallas?", a: "Yes. We move upright pianos, baby grands, and concert grands throughout DFW using trained specialists and proper equipment. Call (660) 667-7770 for a piano moving quote." },
     ],
@@ -153,7 +153,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Plano moves", "Apartment moves near Plano Parkway", "Office moves in the Legacy corridor", "Long-distance moves from Plano", "Piano and specialty item moving", "Full packing service"],
     zipCodes: ["75023", "75024", "75025", "75026", "75074", "75075", "75093", "75094"],
     faqs: [
-      { q: "How much do movers cost in Plano TX?", a: "Most Plano local moves cost $350–$1,200 depending on home size. We provide free, itemized estimates with no hidden fees. Call (660) 667-7770." },
+      { q: "How much do movers cost in Plano TX?", a: "Plano local move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (660) 667-7770 or get a quote online." },
     ],
   },
   frisco: {
@@ -224,7 +224,7 @@ export const cityData: Record<string, CityData> = {
     ],
     zipCodes: ["75002", "75013"],
     faqs: [
-      { q: "How much do movers cost in Allen, TX?", a: "Most local Allen moves run $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees. Call (660) 667-7770 or get an instant quote online." },
+      { q: "How much do movers cost in Allen, TX?", a: "Allen move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (660) 667-7770 or get an instant quote online." },
       { q: "How long does an Allen to Plano or Frisco move take?", a: "Allen to Plano is about 10 minutes south on US-75 and Allen to Frisco about 15 minutes west on SH-121, so most are same-day moves — typically 3–6 hours depending on home size and access." },
     ],
   },
@@ -258,7 +258,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["75038", "75039", "75061", "75062", "75063"],
     faqs: [
       { q: "Do you handle corporate office moves in Las Colinas?", a: "Yes — office relocation in Las Colinas and along the SH-114 corridor is a specialty. We schedule evenings and weekends to minimize downtime and handle everything from small suites to full-floor moves. Call (660) 667-7770." },
-      { q: "How much do movers cost in Irving, TX?", a: "Local Irving moves typically run $350–$700 for a 1–2 bedroom apartment and $700–$1,500 for a 3–4 bedroom home. We give free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Irving, TX?", a: "Irving move costs vary by crew size, hours worked, and home size. We give free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
     ],
   },
   "fort-worth": {
@@ -433,14 +433,14 @@ export const cityData: Record<string, CityData> = {
     ],
     zipCodes: ["75050", "75051", "75052", "75054"],
     faqs: [
-      { q: "How much do movers cost in Grand Prairie, TX?", a: "Local Grand Prairie moves typically run $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees. Call (660) 667-7770." },
+      { q: "How much do movers cost in Grand Prairie, TX?", a: "Grand Prairie move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (660) 667-7770 or get a quote online." },
       { q: "Do you move between Grand Prairie, Arlington, and Dallas?", a: "Yes — Grand Prairie sits right between Arlington and Dallas along I-30, so these are short same-day moves we handle constantly." },
     ],
   },
   austin: {
     name: "Austin", state: "TX",
     metaTitle: "Austin TX Movers | DFW & Austin Moving Co",
-    metaDesc: "Licensed Austin movers backed by a 15-year Texas moving company. Local crews, transparent pricing, real reviews.",
+    metaDesc: "Licensed Austin movers backed by a direct-carrier Texas moving company founded in 2013. Local crews, transparent pricing, no hidden fees.",
     headline: "Austin Moving Company — Local & Long-Distance from DFW",
     intro: "One World Van Lines serves Greater Austin locally and handles the DFW-to-Austin corridor — one of the most common long-distance routes in Texas. Trusted by hundreds of Austin-area families.",
     body: [
@@ -503,7 +503,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["78613", "78630"],
     faqs: [
       { q: "Do you move from Dallas to Cedar Park?", a: "Yes — the DFW-to-Cedar Park route is one of our regular long-distance runs. We use dedicated trucks (no shared loads) with guaranteed delivery windows. Call (660) 667-7770." },
-      { q: "How much do movers cost in Cedar Park, TX?", a: "Local Cedar Park moves typically run $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We give free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Cedar Park, TX?", a: "Cedar Park move costs vary by crew size, hours worked, and home size. We give free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
     ],
   },
   pflugerville: {
@@ -533,7 +533,7 @@ export const cityData: Record<string, CityData> = {
     ],
     zipCodes: ["78660", "78691"],
     faqs: [
-      { q: "How much do movers cost in Pflugerville, TX?", a: "Local Pflugerville moves typically run $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees. Call (660) 667-7770." },
+      { q: "How much do movers cost in Pflugerville, TX?", a: "Pflugerville move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (660) 667-7770 or get a quote online." },
       { q: "Do you move from Dallas to Pflugerville?", a: "Yes — we run the DFW-to-Pflugerville route regularly using dedicated trucks (no shared loads) with guaranteed delivery windows." },
     ],
   },
@@ -599,7 +599,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Euless moves", "Apartment and condo moves", "DFW Airport area relocations", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["76039", "76040"],
     faqs: [
-      { q: "How much do movers cost in Euless?", a: "Local Euless moves typically run $350–$700 for a 1–2 bedroom apartment and $700–$1,400 for a 3–4 bedroom home, with free itemized estimates and no hidden fees." },
+      { q: "How much do movers cost in Euless?", a: "Euless move costs vary by crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   bedford: {
@@ -616,7 +616,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Bedford moves", "Apartment and condo moves", "Office and commercial relocation", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["76021", "76022"],
     faqs: [
-      { q: "How much does it cost to move in Bedford?", a: "Most local Bedford moves cost $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much does it cost to move in Bedford?", a: "Bedford move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   mansfield: {
@@ -633,7 +633,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Mansfield moves", "New construction and HOA move-ins", "Family and estate home moves", "Long-distance moves", "Full packing and unpacking", "Piano and specialty item moving"],
     zipCodes: ["76063"],
     faqs: [
-      { q: "How much do movers cost in Mansfield?", a: "Local Mansfield moves typically run $350–$700 for a 1–2 bedroom and $700–$1,500+ for a 3–4 bedroom home, with free itemized estimates and no hidden fees." },
+      { q: "How much do movers cost in Mansfield?", a: "Mansfield move costs vary by crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   coppell: {
@@ -702,7 +702,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local New Braunfels moves", "Family and retiree relocations", "New subdivision move-ins", "DFW-to-New Braunfels long-distance", "Full packing and unpacking", "Apartment moves"],
     zipCodes: ["78130", "78132"],
     faqs: [
-      { q: "How much do movers cost in New Braunfels?", a: "Local New Braunfels moves typically run $350–$700 for a 1–2 bedroom and $700–$1,500+ for a 3–4 bedroom home, with free itemized estimates and no hidden fees." },
+      { q: "How much do movers cost in New Braunfels?", a: "New Braunfels move costs depend on crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   colleyville: {
@@ -723,7 +723,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Luxury home moves in Colleyville", "Estate and white-glove moving", "Long-distance moves to/from Colleyville", "Full packing and unpacking", "HOA move-in coordination"],
     zipCodes: ["76034"],
     faqs: [
-      { q: "How much do movers cost in Colleyville?", a: "Colleyville luxury home moves typically range from $700–$1,500+ for a 3–4 bedroom estate, with white-glove service available. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Colleyville?", a: "Colleyville luxury home moves are priced by crew size, hours, and estate size. White-glove service is available. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
     ],
   },
   keller: {
@@ -740,7 +740,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Keller moves", "New construction move-ins", "Family home moves", "Long-distance moves", "Full packing and unpacking"],
     zipCodes: ["76244", "76248", "76262"],
     faqs: [
-      { q: "How much does it cost to move in Keller?", a: "Local Keller moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400+ for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much does it cost to move in Keller?", a: "Keller move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   hurst: {
@@ -757,7 +757,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Hurst moves", "Apartment and condo moves", "Office and commercial relocation", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["76053", "76054"],
     faqs: [
-      { q: "How much do movers cost in Hurst?", a: "Most local Hurst moves cost $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Hurst?", a: "Hurst move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   desoto: {
@@ -774,7 +774,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local DeSoto moves", "Family home moves", "Apartment and condo moves", "Long-distance moves", "Full packing and unpacking", "Office relocation"],
     zipCodes: ["75115", "75123"],
     faqs: [
-      { q: "How much does it cost to move in DeSoto?", a: "Local DeSoto moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much does it cost to move in DeSoto?", a: "DeSoto move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   "cedar-hill": {
@@ -791,7 +791,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Cedar Hill moves", "Family home moves", "Apartment moves", "Long-distance moves", "Full packing and unpacking", "Specialty item moving"],
     zipCodes: ["75104"],
     faqs: [
-      { q: "How much do movers cost in Cedar Hill?", a: "Most local Cedar Hill moves cost $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Cedar Hill?", a: "Cedar Hill move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   duncanville: {
@@ -808,7 +808,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Duncanville moves", "Family home moves", "Apartment moves", "Long-distance moves", "Full packing and unpacking", "Office relocation"],
     zipCodes: ["75116", "75137", "75138"],
     faqs: [
-      { q: "How much does it cost to move in Duncanville?", a: "Local Duncanville moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much does it cost to move in Duncanville?", a: "Duncanville move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   manor: {
@@ -825,7 +825,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Manor moves", "New construction move-ins", "Family home moves", "DFW-to-Manor long-distance", "Full packing and unpacking"],
     zipCodes: ["78653"],
     faqs: [
-      { q: "How much do movers cost in Manor?", a: "Local Manor moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Manor?", a: "Manor move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   bastrop: {
@@ -842,7 +842,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Bastrop moves", "Historic home moves", "Family home moves", "DFW-to-Bastrop long-distance", "Full packing and unpacking"],
     zipCodes: ["78602"],
     faqs: [
-      { q: "How much do movers cost in Bastrop?", a: "Local Bastrop moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Bastrop?", a: "Bastrop move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   lakeway: {
@@ -863,7 +863,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Luxury home moves in Lakeway", "Lakefront property moving", "Hillside home moves", "Long-distance moves", "Full packing and unpacking", "White-glove furniture handling"],
     zipCodes: ["78734", "78738"],
     faqs: [
-      { q: "How much do movers cost in Lakeway?", a: "Lakeway luxury home moves typically range from $700–$1,500+ for a 3–4 bedroom home, with white-glove service available. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Lakeway?", a: "Lakeway luxury home moves are priced by crew size, hours, and estate size. White-glove service is available. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
     ],
   },
   "bee-cave": {
@@ -880,7 +880,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Bee Cave moves", "Family home moves", "Apartment moves", "DFW-to-Bee Cave long-distance", "Full packing and unpacking"],
     zipCodes: ["78733", "78738"],
     faqs: [
-      { q: "How much do movers cost in Bee Cave?", a: "Local Bee Cave moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Bee Cave?", a: "Bee Cave move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   "dripping-springs": {
@@ -897,7 +897,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Dripping Springs moves", "Ranch and estate property moves", "Family home moves", "DFW-to-Dripping Springs long-distance", "Full packing and unpacking"],
     zipCodes: ["78620"],
     faqs: [
-      { q: "How much do movers cost in Dripping Springs?", a: "Local Dripping Springs moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Dripping Springs?", a: "Dripping Springs move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   wimberley: {
@@ -914,7 +914,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Wimberley moves", "Ranch and property moves", "Family home moves", "DFW-to-Wimberley long-distance", "Full packing and unpacking"],
     zipCodes: ["78676"],
     faqs: [
-      { q: "How much do movers cost in Wimberley?", a: "Local Wimberley moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Wimberley?", a: "Wimberley move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
     ],
   },
   houston: {
@@ -939,7 +939,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Houston moves", "Houston apartment and high-rise moves", "Houston office and commercial relocation", "Long-distance moves to/from Houston", "Full packing and unpacking", "Climate-controlled storage"],
     zipCodes: ["77002", "77004", "77005", "77006", "77007", "77008", "77019", "77024", "77027", "77030", "77042", "77046", "77054", "77056", "77057", "77063", "77077", "77079", "77080", "77081", "77082", "77084", "77090", "77094", "77095", "77096", "77098", "77099", "77201", "77339", "77345", "77346", "77377", "77379", "77380", "77381", "77382", "77386", "77388", "77389", "77396", "77401", "77429", "77433", "77449", "77450", "77459", "77469", "77477", "77478", "77479", "77489", "77493", "77494", "77498", "77502", "77503", "77504", "77505", "77506", "77520", "77530", "77532", "77536", "77546", "77547", "77571", "77573", "77581", "77584", "77586", "77587", "77598", "77601"],
     faqs: [
-      { q: "How much do movers cost in Houston?", a: "Local Houston moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. Long-distance moves to/from Houston are priced by volume and distance. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Houston?", a: "Houston move costs vary by crew size, hours, and home size. Long-distance moves to/from Houston are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
       { q: "Do you move apartments and high-rises in Houston?", a: "Yes. We handle Houston apartment and high-rise moves with freight elevator coordination, COI provision, and floor protection. We know the buildings in Downtown, Uptown, the Galleria, and the Medical Center." },
     ],
   },
@@ -963,7 +963,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local The Woodlands moves", "Village-to-village moves", "Town Center apartment moves", "Long-distance moves to/from The Woodlands", "Full packing and unpacking", "Corporate relocation"],
     zipCodes: ["77354", "77375", "77380", "77381", "77382", "77383", "77384", "77385", "77386", "77389", "77393"],
     faqs: [
-      { q: "How much do movers cost in The Woodlands?", a: "Local The Woodlands moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. Long-distance moves to/from The Woodlands are priced by volume and distance. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in The Woodlands?", a: "The Woodlands move costs depend on crew size, hours, and home size. Long-distance moves to/from The Woodlands are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
     ],
   },
   katy: {
@@ -986,7 +986,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Katy moves", "Cinco Ranch and master-planned community moves", "Family home moves", "Long-distance moves to/from Katy", "Full packing and unpacking", "New construction move-ins"],
     zipCodes: ["77449", "77450", "77491", "77492", "77493", "77494"],
     faqs: [
-      { q: "How much do movers cost in Katy?", a: "Local Katy moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. Long-distance moves to/from Katy are priced by volume and distance. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Katy?", a: "Katy move costs vary by crew size, hours, and home size. Long-distance moves to/from Katy are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
     ],
   },
   "sugar-land": {
@@ -1009,7 +1009,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Sugar Land moves", "First Colony and Riverstone community moves", "Family home moves", "Long-distance moves to/from Sugar Land", "Full packing and unpacking", "Town Center condo moves"],
     zipCodes: ["77478", "77479", "77487", "77496", "77498"],
     faqs: [
-      { q: "How much do movers cost in Sugar Land?", a: "Local Sugar Land moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. Long-distance moves to/from Sugar Land are priced by volume and distance. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Sugar Land?", a: "Sugar Land move costs depend on crew size, hours, and home size. Long-distance moves to/from Sugar Land are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
     ],
   },
   cypress: {
@@ -1032,7 +1032,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Cypress moves", "Bridgeland and Towne Lake community moves", "Family home moves", "Long-distance moves to/from Cypress", "Full packing and unpacking", "New construction move-ins"],
     zipCodes: ["77429", "77433", "77410"],
     faqs: [
-      { q: "How much do movers cost in Cypress?", a: "Local Cypress moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. Long-distance moves to/from Cypress are priced by volume and distance. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Cypress?", a: "Cypress move costs vary by crew size, hours, and home size. Long-distance moves to/from Cypress are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
     ],
   },
   pearland: {
@@ -1054,7 +1054,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Pearland moves", "Shadow Creek Ranch community moves", "Family home moves", "Long-distance moves to/from Pearland", "Full packing and unpacking", "Medical Center corridor moves"],
     zipCodes: ["77581", "77583", "77584", "77588"],
     faqs: [
-      { q: "How much do movers cost in Pearland?", a: "Local Pearland moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. Long-distance moves to/from Pearland are priced by volume and distance. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Pearland?", a: "Pearland move costs depend on crew size, hours, and home size. Long-distance moves to/from Pearland are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
     ],
   },
   spring: {
@@ -1077,7 +1077,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Spring moves", "Old Town Spring historic home moves", "Master-planned community moves", "Long-distance moves to/from Spring", "Full packing and unpacking", "Corporate relocation"],
     zipCodes: ["77373", "77379", "77380", "77383", "77386", "77388", "77389", "77391", "77393"],
     faqs: [
-      { q: "How much do movers cost in Spring?", a: "Local Spring moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. Long-distance moves to/from Spring are priced by volume and distance. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Spring?", a: "Spring move costs vary by crew size, hours, and home size. Long-distance moves to/from Spring are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
     ],
   },
   conroe: {
@@ -1094,7 +1094,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Conroe moves", "Lake Conroe waterfront property moves", "Family home moves", "Long-distance moves to/from Conroe", "Full packing and unpacking", "Ranch and estate property moves"],
     zipCodes: ["77301", "77302", "77303", "77304", "77305", "77306", "77318", "77384", "77385", "77356", "77316", "77378", "77382", "77386", "77389", "77393"],
     faqs: [
-      { q: "How much do movers cost in Conroe?", a: "Local Conroe moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. Long-distance moves to/from Conroe are priced by volume and distance. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Conroe?", a: "Conroe move costs depend on crew size, hours, and home size. Long-distance moves to/from Conroe are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
     ],
   },
   tomball: {
@@ -1111,7 +1111,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Tomball moves", "Historic downtown home moves", "Family home moves", "Long-distance moves to/from Tomball", "Full packing and unpacking", "New construction move-ins"],
     zipCodes: ["77375", "77377", "77362", "77388", "77389", "77380", "77381", "77382", "77386", "77393"],
     faqs: [
-      { q: "How much do movers cost in Tomball?", a: "Local Tomball moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. Long-distance moves to/from Tomball are priced by volume and distance. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in Tomball?", a: "Tomball move costs vary by crew size, hours, and home size. Long-distance moves to/from Tomball are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
     ],
   },
   "league-city": {
@@ -1128,7 +1128,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local League City moves", "Clear Lake waterfront property moves", "Family home moves", "Long-distance moves to/from League City", "Full packing and unpacking", "NASA corridor relocation"],
     zipCodes: ["77573", "77565", "77574", "77539", "77546", "77586", "77598", "77511", "77518", "77590", "77591", "77568", "77563", "77554", "77551", "77550", "77552", "77553", "77555", "77566"],
     faqs: [
-      { q: "How much do movers cost in League City?", a: "Local League City moves typically range from $350–$700 for a 1–2 bedroom and $700–$1,400 for a 3–4 bedroom home. Long-distance moves to/from League City are priced by volume and distance. We provide free, itemized estimates with no hidden fees." },
+      { q: "How much do movers cost in League City?", a: "League City move costs depend on crew size, hours, and home size. Long-distance moves to/from League City are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
     ],
   },
 };
@@ -1230,7 +1230,7 @@ export default function CityLanding() {
             </div>
             <div className="flex items-center gap-4">
               <div className="flex gap-0.5">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-secondary text-secondary" />)}</div>
-              <span className="text-sm text-primary-foreground/70">4.9/5 · 15+ years of moves</span>
+              <span className="text-sm text-primary-foreground/70">Founded 2013 · Licensed & Insured</span>
             </div>
           </motion.div>
 
@@ -1392,7 +1392,7 @@ export default function CityLanding() {
                 {[
                   { icon: Shield, text: "Licensed, Bonded & Insured in TX" },
                   { icon: CheckCircle2, text: "No hidden fees — ever" },
-                  { icon: Award, text: "4.9★ · 15+ years of experience" },
+                  { icon: Award, text: "Founded 2013 · Direct Carrier" },
                   { icon: Truck, text: "Direct carrier — not a broker" },
                   { icon: Phone, text: "1-hour response, 7am–8pm daily" },
                 ].map(({ icon: Icon, text }) => (
@@ -1420,11 +1420,11 @@ export default function CityLanding() {
             </div>
 
             <div className="bg-primary text-primary-foreground rounded-xl p-5 text-center">
-              <div className="flex justify-center gap-0.5 mb-2">
-                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-secondary text-secondary" />)}
+              <div className="flex justify-center mb-3">
+                <Shield className="w-8 h-8 text-secondary" />
               </div>
-              <p className="font-semibold text-sm mb-1">4.9 / 5.0 Rating</p>
-              <p className="text-xs text-primary-foreground/70">Based on years of experience across DFW and Austin</p>
+              <p className="font-semibold text-sm mb-1">Licensed · Bonded · Insured</p>
+              <p className="text-xs text-primary-foreground/70">Direct carrier · Founded 2013</p>
             </div>
           </div>
         </div>
