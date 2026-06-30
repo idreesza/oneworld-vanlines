@@ -35,6 +35,7 @@
 
 ## Content accuracy guardrails
 - Do not publish owner-unverified ratings, review counts, years-in-business figures, or move-volume statistics on indexed pages.
+- Do not publish unsupported market-leadership or ranking claims such as `top-rated`, `most trusted`, or similar comparative trust language unless the owner can substantiate them.
 - Do not hardcode public pricing ranges unless they are owner-approved and traceable to the current pricing model; otherwise route users to the calculator or explain pricing factors qualitatively.
 
 ## Dismissed categories

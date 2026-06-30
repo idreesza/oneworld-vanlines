@@ -120,3 +120,18 @@ Reviewed the current source for the public marketing surface only (homepage, ser
 2. City and service pages still publish unsupported pricing ranges / flat-fee language that do not match the current pricing model, especially on city FAQs and the packing service page.
 
 **No new crawlability blockers found.** The remaining actionable work is on content accuracy / E-E-A-T, not rendering or indexing infrastructure.
+
+## 2026-06-30 — Source-only SEO scan reconciliation (public routes only)
+Confirmed the current public site is still build-time prerendered (`src/entry-server.tsx` + `scripts/prerender.mjs`) and that core crawlability foundations remain healthy: `robots.txt`, `sitemap.xml`, and `llms.txt` are present, AI crawlers are allowed, and built asset sizes stay well below Google's 2 MB per-resource rendering cap.
+
+**Existing issue reconciliation:**
+1. **Unsupported pricing claims (issue 25)** — fixed in current source. The hardcoded city/service price ranges cited in the older issue are gone; the relevant pages now use qualitative estimate language instead of unsupported static numbers.
+2. **Unsupported trust metrics (issue 26)** — superseded. The old `4.9`, `15+ years`, and `5430+` claims were removed, but similar unsupported trust-position and move-volume claims remain and were re-filed as a new issue for this scan.
+
+**New issues proposed in this scan:**
+1. The `Areas` page and footer still advertise 13 `/locations/*` URLs that have no corresponding published landing pages in `CityLanding.tsx`, so bots can follow internal links and structured-data URLs to fallback homepage HTML instead of real city pages.
+2. Two known legacy URLs (`/our-gallery`, `/instant-moving-cost-estimates`) still consolidate only after client-side JavaScript because `gen-rewrites.mjs` does not emit static rewrites for them.
+3. The homepage prerender still ships two React Suspense warning templates in raw HTML because `Home.tsx` lazy-loads `KineticGrid` while the prerender path uses `renderToString`.
+4. Current indexed copy still includes unsupported trust-position / scale claims such as `top-rated`, `most trusted`, and `thousands of moves` on `About.tsx` and `CityLanding.tsx`.
+
+**No new robots/sitemap/canonical/bundle-size blockers found.** Remaining work is concentrated in routing consistency, prerender HTML cleanliness, and content trust signals.
