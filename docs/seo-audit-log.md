@@ -82,3 +82,14 @@ Direct verification against source + a fresh production build (did not trust tas
 **Important deploy note:** Issues 1 and 3 are BUILD-TIME fixes (redirects + prerendered HTML). They only reach the live site on **Republish**, because the deploy runs `pnpm --filter @workspace/oneworld run build`, which regenerates `artifact.toml` and re-prerenders. Production was last published before these merged, so a republish is required.
 
 **Open Items updated:** Removed the "most recent audit round (in progress)" bullet — all 5 items in it are now verified/resolved (pending republish for #1 and #3). No new open items found.
+
+## 2026-06-27 — Added max-image-preview:large to robots meta (sitewide)
+**Change:** `artifacts/oneworld/src/components/SeoHead.tsx` (the single shared head component used by all indexed page types).
+- Before: `<meta name="robots" content="index, follow" />`
+- After:  `<meta name="robots" content="index, follow, max-image-preview:large" />`
+- noIndex branch left unchanged (`noindex, follow`): max-image-preview only affects indexed pages, so it's a no-op on intentionally-noindexed pages (paginated archives). `not-found.tsx` has its own hardcoded `noindex, follow` (404, never indexed) — left untouched.
+- Canonical/JSON-LD/OG logic untouched. Surgical one-line change.
+
+**Local verify (fresh build, prerendered files, not browser):** homepage, /locations/addison, /blog/apartment-movers-dallas-tx all show exactly ONE robots tag = `index, follow, max-image-preview:large`.
+
+**Deploy note:** Build-time change — requires Republish to go live. Pending owner publish + live verification.

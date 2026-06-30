@@ -1,0 +1,55 @@
+Add max-image-preview:large to the robots meta tag for oneworldvanlines.net, sitewide.
+
+============================================
+STEP 1 — Find the actual component
+============================================
+Locate the shared SEO/Head component that renders <meta name="robots"> across all pages. 
+Earlier work on this project referenced a component called SeoHead (confirmed correct, never 
+falls back the canonical to homepage) — find its actual file path in this codebase. Confirm 
+it's the single shared component used for every page type (homepage, location pages, service 
+pages, blog posts) before editing anything.
+
+============================================
+STEP 2 — Make the change
+============================================
+Find where the robots meta value is set. It likely currently outputs something like:
+<meta name="robots" content="index, follow" />
+
+Update the value to merge in max-image-preview:large:
+<meta name="robots" content="index, follow, max-image-preview:large" />
+
+Constraints:
+- Single, surgical change. Do not touch canonical logic, JSON-LD/schema, or anything else in 
+  this component.
+- There must be exactly ONE <meta name="robots"> tag per page after this change — no duplicates.
+- If this component is also used for pages that intentionally use "noindex" (if any exist), 
+  check whether max-image-preview:large should still be appended there too (it's compatible 
+  with noindex — it only affects image preview size if a page is indexed elsewhere or 
+  resurfaces) and confirm the existing conditional logic isn't broken either way.
+
+============================================
+STEP 3 — Rebuild and verify locally
+============================================
+Run this project's standard build/prerender process. Then check the actual prerendered output 
+files (not what renders in a browser after hydration) for at least these three: the homepage, 
+one /locations/[city] page, and one /blog/[slug] page. Confirm:
+- The robots tag shows content="index, follow, max-image-preview:large"
+- Exactly one robots meta tag exists per file (count it, don't just eyeball it)
+
+============================================
+STEP 4 — Do not assume it's live
+============================================
+This requires an actual republish to take effect — a successful local build does not mean 
+this is live. After committing, tell me explicitly that I need to go publish before this is 
+real, and wait for me to confirm publish is done before doing any live verification.
+
+============================================
+STEP 5 — Live verification (only after I confirm I've published)
+============================================
+Once I confirm, fetch the live homepage, one live location page, and one live blog post and 
+confirm the robots tag is updated there too, and that nothing else (titles, canonicals, status 
+codes) regressed as a side effect.
+
+REPORT BACK: the exact file path of the component edited, before/after of the robots tag line, 
+local verification results, and confirmation of what's needed from me before live verification 
+can happen.
