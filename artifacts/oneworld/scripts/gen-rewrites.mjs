@@ -116,6 +116,17 @@ for (const [alias, target] of Object.entries(blogRedirects)) {
 // Old removed URL: serve the live gallery page so it consolidates instead of
 // reporting as a soft 404 (the SPA also client-redirects it to /gallery).
 rewrites += block("/gallery-of-our-works", "/gallery.html");
+// Legacy URLs that only redirect client-side in the React app (via wouter
+// <Redirect>). Without these static entries, crawlers and social bots receive
+// the SPA shell / homepage HTML on first load — wrong title, canonical, and
+// meta tags — before any JavaScript runs (classic soft-404 pattern). The
+// static rewrite is the authoritative redirect for non-JS clients; the
+// client-side redirects remain as a fallback for browsers that land here via
+// the catch-all.
+rewrites += block("/our-gallery", "/gallery.html");
+rewrites += block("/our-gallery/", "/gallery.html");
+rewrites += block("/instant-moving-cost-estimates", "/calculator.html");
+rewrites += block("/instant-moving-cost-estimates/", "/calculator.html");
 // Legacy image URLs: gallery photos used to live at /gallery/<file> before that
 // folder was renamed to /gallery-images/ (the old name collided with the
 // /gallery page route). Old asset URLs may be indexed in Google Images or shared
@@ -145,5 +156,5 @@ const aliasCount = Object.keys(blogRedirects).length;
 console.log(
   `gen-rewrites: updated ${tomlPath} with ${routes.length} route rewrites` +
   ` (${categoryRoutes.length} category hubs, ${categoryPageRoutes.length} category pages, ${pageRoutes.length} uncategorized pages,` +
-  ` + ${aliasCount} legacy blog aliases + gallery alias + catch-all)`,
+  ` + ${aliasCount} legacy blog aliases + gallery alias + 2 legacy page aliases + catch-all)`,
 );

@@ -1651,6 +1651,22 @@ from = "/gallery-of-our-works"
 to = "/gallery.html"
 
 [[services.production.rewrites]]
+from = "/our-gallery"
+to = "/gallery.html"
+
+[[services.production.rewrites]]
+from = "/our-gallery/"
+to = "/gallery.html"
+
+[[services.production.rewrites]]
+from = "/instant-moving-cost-estimates"
+to = "/calculator.html"
+
+[[services.production.rewrites]]
+from = "/instant-moving-cost-estimates/"
+to = "/calculator.html"
+
+[[services.production.rewrites]]
 from = "/gallery/*"
 to = "/gallery-images/*"
 
