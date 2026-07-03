@@ -1,0 +1,81 @@
+Investigate and fix 4 issues found in the latest Google Search Console Coverage report 
+(July 3, 2026) for oneworldvanlines.net. Work through in order — Phase 1 is the most 
+urgent.
+
+============================================
+PHASE 1 — URGENT: _next/ paths appearing on a non-Next.js site
+============================================
+These two URLs are being crawled as if they are content pages on this site:
+https://oneworldvanlines.net/_next/static/chunks/0nu2itk1wngl_.js?dpl=dpl_EPXDEhTcdLtLyXHmodfJYyqWoe7x
+https://oneworldvanlines.net/_next/static/chunks/0j4qf-g08o4pf.js?dpl=dpl_5zZymKm3LzqD9hw7M8gywogVBzVX
+
+This site is a Vite React SPA — not Next.js. These _next/ paths should not exist here.
+
+Investigate: search the entire codebase for any reference to _next/, any hardcoded links 
+pointing to _next/ paths, and any sitemap entries or robots.txt rules touching _next/. 
+Also check whether any redirect rule accidentally passes _next/ requests through instead 
+of 404ing them.
+
+Fix: ensure _next/ paths 404 cleanly (do not serve content or redirect to the homepage), 
+and add Disallow: /_next/ to robots.txt so Googlebot stops crawling them entirely. 
+Remove any internal links or sitemap references pointing to _next/ paths.
+
+Report: where the _next/ reference was found and what was changed.
+
+============================================
+PHASE 2 — Fix 5 blog posts with unintentional noindex tags
+============================================
+These blog posts are being excluded from Google's index because they have a noindex 
+directive, but they appear to be real, intentional content pages — not pages that should 
+be excluded:
+
+/blog/commercial-moves-made-easy-office-relocation-playbook
+/blog/tipping-movers-in-texas-etiquette-guide-2026
+/blog/moving-to-houston-tx-2026-relocation-guide
+/blog/seasonal-moving-tips--what-to-know-before-you-go
+/blog/category/moving-tips/page/2
+
+For each: check whether the noindex directive is coming from the page's own metadata in 
+blog_posts.json (a _retired flag, a noindex field, or similar), from the SeoHead 
+component logic, or from somewhere else. 
+
+If the noindex is unintentional (i.e., there's no deliberate reason this page should be 
+excluded from Google's index), remove it and ensure the page self-canonicalizes correctly.
+
+Exception: /blog/category/moving-tips/page/2 should remain noindex — but change it to 
+"noindex, follow" not "noindex, nofollow" (per the standing rule: paginated pages must 
+allow link-following even when excluded from index).
+
+Do NOT remove noindex from any page where it was explicitly and intentionally set (e.g., 
+admin pages, draft posts). Only remove it where there's no legitimate reason for it.
+
+============================================
+PHASE 3 — FAQ page prerender fix (confirm or re-fix)
+============================================
+/faq was crawled by Google on June 27 but is still sitting in "Crawled – currently not 
+indexed." The most likely cause is that it's still prerendering a loading skeleton instead 
+of real content.
+
+Check the actual prerendered HTML output file for /faq (not what a browser renders after 
+hydration — the raw built file). Does it contain the real FAQ question/answer text, or a 
+skeleton/loading state?
+
+If it still contains a skeleton: fix the prerendering so real FAQ content is present in 
+the initial HTML. This was flagged as an open issue in a prior audit pass — confirm 
+whether the fix was actually applied or only attempted.
+
+============================================
+PHASE 4 — Confirm /openapi.json is blocked
+============================================
+/openapi.json is still appearing in the "Crawled – not indexed" bucket (last crawled 
+June 1). Check robots.txt — is Disallow: /openapi.json present and correctly formatted? 
+If so, no further action needed (Google will catch up). If not, add it.
+
+============================================
+REPORT BACK
+============================================
+- Where the _next/ paths were coming from and what was changed
+- Which of the 5 blog posts had noindex removed, and why (what was causing it)
+- Current state of /faq prerendered HTML — real content or skeleton, and what was done
+- Confirmation /openapi.json is blocked in robots.txt
+- Any pages where you chose NOT to remove noindex, and why

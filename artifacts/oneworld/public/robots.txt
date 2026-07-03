@@ -6,6 +6,7 @@ Disallow: /sign-in
 Disallow: /sign-up
 Disallow: /openapi.json
 Disallow: /unpublished
+Disallow: /_next/
 Disallow: /blog?q=
 Disallow: /blog?q&p=
 

@@ -134,6 +134,16 @@ rewrites += block("/instant-moving-cost-estimates/", "/calculator.html");
 // This is emitted AFTER the /gallery and /gallery/ page rewrites (in the loop
 // above) so it never shadows the gallery page, and BEFORE the catch-all.
 rewrites += block("/gallery/*", "/gallery-images/*");
+// /_next/ paths do not exist on this site (it is a Vite SPA, not Next.js) but
+// Googlebot discovered stale /_next/static/... URLs (external/bot-probed) and
+// the catch-all was serving them the homepage HTML with HTTP 200 — a soft-404
+// that pollutes the GSC coverage report. Rewriting them to themselves makes
+// them hit a missing file, and a missing rewrite target returns a clean 404
+// (no fall-through to later rules). robots.txt also has Disallow: /_next/.
+// MUST stay before the catch-all.
+rewrites += block("/_next", "/_next");
+rewrites += block("/_next/", "/_next/");
+rewrites += block("/_next/*", "/_next/*");
 // SPA fallback for every non-prerendered route (admin, worker, auth, blog
 // redirects, unknown URLs). MUST be the last rewrite.
 rewrites += block("/*", "/index.html");

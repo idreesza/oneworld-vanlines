@@ -135,3 +135,37 @@ Confirmed the current public site is still build-time prerendered (`src/entry-se
 4. Current indexed copy still includes unsupported trust-position / scale claims such as `top-rated`, `most trusted`, and `thousands of moves` on `About.tsx` and `CityLanding.tsx`.
 
 **No new robots/sitemap/canonical/bundle-size blockers found.** Remaining work is concentrated in routing consistency, prerender HTML cleanliness, and content trust signals.
+
+## 2026-07-03 — GSC coverage report follow-up (4 issues, 1 real fix)
+Investigated the July 3 GSC Coverage report items. All findings verified directly against the LIVE
+published site (curl, raw HTML — not browser-rendered) and current source.
+
+1. **`/_next/` soft-404s (URGENT — FIXED).** Two `/_next/static/chunks/*.js?dpl=...` URLs (Vercel/Next.js
+   deploy-style params) were being crawled. Zero `_next` references exist in source, sitemap, or robots —
+   these are external/bot-probed URLs (site was never Next.js). Root cause of GSC pollution: the SPA
+   catch-all rewrite (`/* → /index.html`) served them the FULL homepage HTML with HTTP 200 (verified live:
+   200, 89 KB). **Fix:** (a) `Disallow: /_next/` added to `public/robots.txt`; (b) `gen-rewrites.mjs` now
+   emits `/_next`, `/_next/`, `/_next/*` rewrites pointing at themselves BEFORE the catch-all — a missing
+   rewrite target returns a clean 404 with no fall-through (documented Replit static-serving semantics);
+   (c) same 3 blocks inserted into the committed `artifact.toml` (via verifyAndReplaceArtifactToml).
+   Build-time + config change — requires Republish to go live.
+2. **5 "noindex" blog URLs — NO ACTION NEEDED (stale GSC data).** Verified live raw HTML for all 5:
+   - 3 real posts (commercial-moves…, tipping-movers…, moving-to-houston…) serve exactly one
+     `index, follow, max-image-preview:large` + self-canonical. The noindex GSC saw almost certainly came
+     from pre-republish crawls, when these URLs fell to the SPA shell and Google's renderer hit the
+     BlogPost "Post Not Found" branch (which emits noindex when the API fetch fails/misses). Prerendered
+     HTML now ships real content; GSC will clear on recrawl.
+   - `seasonal-moving-tips--what-to-know-before-you-go` is an INTENTIONALLY retired alias (blog
+     consolidation Round 1); it serves the survivor post's HTML with canonical →
+     `/blog/seasonal-moving-tips-for-every-time-of-year`. It is index,follow + cross-canonical, exactly as
+     designed for consolidation. Do NOT "fix" — GSC will reclassify as duplicate/canonicalized.
+   - `/blog/category/moving-tips/page/2` already serves `noindex, follow` (NOT nofollow) — matches the
+     standing pagination rule. Intentional; left as-is.
+3. **`/faq` prerender — ALREADY FIXED, confirmed live.** Both `dist/public/faq.html` and the live `/faq`
+   raw HTML contain real Q&A text (0 skeleton/animate-pulse markup). GSC's "Crawled – currently not
+   indexed" is from a June 27 crawl, before the July 1 republish shipped the fix. Recrawl will resolve;
+   "crawled not indexed" is also partly Google discretion — no further dev action.
+4. **`/openapi.json` — confirmed blocked.** `Disallow: /openapi.json` present and correctly formatted in
+   both source `public/robots.txt` and the LIVE robots.txt. GSC last crawled it June 1; no action needed.
+
+**Deploy note:** Item 1 requires a Republish (robots.txt + rewrites are build/deploy config).

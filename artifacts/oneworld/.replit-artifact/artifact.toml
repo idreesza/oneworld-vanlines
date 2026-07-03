@@ -1671,6 +1671,18 @@ from = "/gallery/*"
 to = "/gallery-images/*"
 
 [[services.production.rewrites]]
+from = "/_next"
+to = "/_next"
+
+[[services.production.rewrites]]
+from = "/_next/"
+to = "/_next/"
+
+[[services.production.rewrites]]
+from = "/_next/*"
+to = "/_next/*"
+
+[[services.production.rewrites]]
 from = "/*"
 to = "/index.html"
 
