@@ -1,0 +1,184 @@
+SEO fix pass for oneworldvanlines.net — July 5, 2026.
+Read docs/seo-audit-log.md first before touching anything.
+Three confirmed issues from Google Search Console (July 5 export). 
+Work through all phases. Do not change anything not listed here.
+
+============================================
+PHASE 1 — CRITICAL: _next/ JavaScript paths (noindex bucket)
+============================================
+Google Search Console shows these two URLs being crawled and served noindex responses:
+/_next/static/chunks/0nu2itk1wngl_.js?dpl=dpl_EPXDEhTcdLtLyXHmodfJYyqWoe7x
+/_next/static/chunks/0j4qf-g08o4pf.js?dpl=dpl_5zZymKm3LzqD9hw7M8gywogVBzVX
+
+This site is a Vite React SPA — NOT Next.js. These paths should not exist here.
+
+Step 1: Search the ENTIRE codebase for any string containing "_next/" — check all source 
+files, public folder, rewrite rules, sitemap generator, any hardcoded links, and any 
+third-party script references. Report exactly where you find it.
+
+Step 2: Add Disallow: /_next/ to robots.txt immediately so Googlebot stops crawling 
+these paths regardless of the root cause.
+
+Step 3: Ensure any request to /_next/* returns a clean 404 — not a redirect to homepage, 
+not a page with noindex — a real 404 HTTP status. Confirm this in the rewrite rules.
+
+Step 4: Remove any internal links, sitemap entries, or script tags that reference 
+_next/ paths.
+
+Report: exact file and line where _next/ was found, and confirmation that /_next/* 
+now 404s cleanly and is disallowed in robots.txt.
+
+============================================
+PHASE 2 — Fix 5 blog posts with unintentional noindex
+============================================
+These real, published blog posts are being excluded from Google's index because of an 
+active noindex directive that should NOT be there:
+
+1. /blog/commercial-moves-made-easy-office-relocation-playbook
+2. /blog/tipping-movers-in-texas-etiquette-guide-2026
+3. /blog/moving-to-houston-tx-2026-relocation-guide
+4. /blog/seasonal-moving-tips--what-to-know-before-you-go
+
+For each of these 4 posts:
+- Find the source of the noindex directive (blog_posts.json metadata field, SeoHead 
+  component logic, a _retired flag, or something else)
+- If it was unintentionally applied — remove it
+- Confirm each post self-canonicalizes to its own URL after the fix
+- Confirm each post is included in the sitemap after the fix
+- Do NOT remove noindex from any post that was intentionally retired/consolidated in a 
+  prior pass — check the seo-audit-log.md to confirm which posts were deliberately 
+  retired before touching anything
+
+For /blog/seasonal-moving-tips--what-to-know-before-you-go specifically: this was a 
+redirect target in the prior consolidation pass. Verify it is the intended SURVIVOR 
+(not the one that should be retired) before removing noindex. If it should have been 
+retired, point its traffic to the correct survivor instead.
+
+============================================
+PHASE 3 — Fix paginated category page robots directive
+============================================
+/blog/category/moving-tips/page/2 is currently in the noindex bucket.
+
+Check its current robots meta value. It should be "noindex, follow" — NOT 
+"noindex, nofollow". Paginated archive pages must stay out of the index (noindex is 
+correct) but must allow crawlers to follow the article links on those pages (follow 
+is required — nofollow cuts off discovery of older posts).
+
+Fix: ensure this page and ALL other paginated category/archive pages use 
+"noindex, follow" not "noindex, nofollow".
+
+============================================
+PHASE 4 — Fix the 2 permanent 404s
+============================================
+These URLs have been returning 404 since at least May 2026 and need permanent 301 
+redirects to their correct consolidated survivor URLs:
+
+/blog/navigating-moving-regulations-in-texas--what-you-need-to-know
+→ 301 redirect to: /blog (main blog index, since this topic has no direct surviving 
+  equivalent — unless a closer match exists in blog_posts.json, in which case use that)
+
+/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes
+→ 301 redirect to: /blog/how-to-use-ai-accurate-moving-cost-estimation
+  (this is the confirmed survivor from the AI/cost-estimation cluster consolidation)
+
+Implement these as server-side rewrites (NOT client-side React redirects — must work 
+without JavaScript executing). Verify no redirect chain exists — the destination URLs 
+must be live, self-canonicalizing pages before adding the redirect.
+
+============================================
+PHASE 5 — FAQ page prerender fix
+============================================
+/faq has been crawled repeatedly (most recently June 27) but remains in "Crawled — 
+currently not indexed." The known cause is that the prerendered HTML outputs a loading 
+skeleton instead of real FAQ content.
+
+Check the actual prerendered output file for /faq — NOT what renders in a browser 
+after JavaScript hydration. Open dist/public/faq/index.html (or equivalent) and 
+confirm whether it contains:
+A) Real, visible FAQ question-and-answer text (good — no fix needed)
+B) A loading skeleton / spinner / empty container (bad — fix required)
+
+If (B): trace why this page fails to prerender its content while other pages succeed. 
+Common causes on this stack are: async data fetching that doesn't resolve during SSG, 
+a useEffect-only data load with no SSG equivalent, or a component that renders 
+conditionally only after client-side hydration. Fix the root cause so FAQ content 
+appears in the initial static HTML.
+
+After fixing: the FAQPage schema already implemented on this page must mirror the 
+visible rendered content exactly — verify this is still the case after the prerender fix.
+
+============================================
+PHASE 6 — Crawled-not-indexed blog posts: content quality check
+(Flag only — do not auto-rewrite)
+============================================
+These blog posts have been crawled but not indexed — the most likely cause is thin, 
+near-duplicate, or low-value content that Google judged not worth ranking:
+
+/blog/moving-to-fort-worth-tx-2026-relocation-guide
+/blog/moving-to-dallas-tx-2026-relocation-guide
+/blog/packing-services-in-frisco--tx--what-to-expect-and-how-to-choose
+/blog/top-tips-for-a-stress-free-holiday-season-move-in-frisco--tx
+/blog/comparing-local-moving-companies-in-austin--what-sets-one-world-van-lines-apart
+/blog/long-distance-moving-across-the-usa--expert-advice-and-tips
+/blog/how-to-decide-the-right-tip-for-your-movers
+/blog/your-essential-guide-to-moving-preparation
+
+For each post: read the actual content from blog_posts.json and report:
+1. Approximate word count
+2. Whether the content is genuinely specific (named cities, real advice, unique angles) 
+   or generic/could-apply-to-anyone boilerplate
+3. Whether it overlaps significantly in topic with any other live post
+
+Do NOT rewrite any of these posts. Do NOT change their noindex status. Just flag which 
+ones are thin/generic so a content writer can prioritize them. Output a simple table:
+Post slug | Word count | Quality assessment (Unique/Thin/Duplicate risk) | Action needed
+
+============================================
+PHASE 7 — Cleanup: /openapi.json and /unpublished
+============================================
+Both URLs are still appearing in the "Crawled — currently not indexed" bucket.
+
+Confirm robots.txt currently has:
+Disallow: /openapi.json
+Disallow: /unpublished
+
+If either is missing — add it. If both are already there — no action needed, Google 
+will eventually stop crawling them. Just confirm and report.
+
+============================================
+PHASE 8 — /our-gallery old redirect
+============================================
+/our-gallery is still crawled and not indexed (last crawled April 8, getting older — 
+good sign). Confirm it still 301 redirects to /gallery and that /gallery itself 
+self-canonicalizes correctly. No change needed if both are true — just verify and report.
+
+============================================
+PHASE 9 — /locations/sugar-land and /services (discovered, not crawled)
+============================================
+Both URLs are in the "Discovered — currently not indexed" bucket with epoch (never 
+crawled) timestamps, meaning Google knows they exist but hasn't prioritized crawling them.
+
+Confirm both pages:
+1. Load correctly (not a 404 or redirect)
+2. Are included in the sitemap with appropriate priority
+3. Are linked from at least one other page on the site (internal link exists)
+
+If any of those 3 conditions fail — fix it. If all 3 are fine — no action needed, 
+Google will crawl them when it's ready.
+
+============================================
+REPORT BACK — for each phase:
+============================================
+Phase 1: Where _next/ was found + confirmation 404 + robots.txt updated
+Phase 2: Which posts had noindex removed + what was causing it + canonical confirmed
+Phase 3: Paginated pages now using "noindex, follow" confirmed
+Phase 4: Both 301 redirects implemented as server-side rewrites, no chains
+Phase 5: FAQ prerender status (A or B) + what was fixed if B
+Phase 6: Content quality table for 8 posts (do not touch the posts themselves)
+Phase 7: robots.txt confirmation for both blocked URLs
+Phase 8: /our-gallery → /gallery redirect confirmed
+Phase 9: Status of both sugar-land and /services pages
+
+After completing all phases: update docs/seo-audit-log.md with a dated entry 
+summarizing what was fixed, what was flagged for content writer attention, and 
+move resolved items out of Open Items.
