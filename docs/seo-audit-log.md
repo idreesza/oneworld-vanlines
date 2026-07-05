@@ -169,3 +169,44 @@ published site (curl, raw HTML — not browser-rendered) and current source.
    both source `public/robots.txt` and the LIVE robots.txt. GSC last crawled it June 1; no action needed.
 
 **Deploy note:** Item 1 requires a Republish (robots.txt + rewrites are build/deploy config).
+
+## 2026-07-05 — July 5 GSC prompt review + Phase 6 content-quality audit (flag-only)
+Reviewed a 9-phase July 5 GSC fix prompt against the LIVE published site. Phases 1, 2, 3, 5, 7, 8, 9
+were all already resolved/verified (see 2026-07-03 entry; `_next/*` re-verified returning HTTP 404 live
+after the July 5 republish, robots.txt Disallow live). No code changes made this pass.
+
+**Phase 4 correction (IMPORTANT — prompt was wrong, do not re-apply):**
+- `/blog/navigating-moving-regulations-in-texas--what-you-need-to-know` is a LIVE published post
+  (published 2026-05-12, HTTP 200, self-canonical, no retirement flag). The prompt claimed it 404s and
+  asked for a 301 to /blog — executing that would have deleted a live page. REFUSED.
+- `/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes` already consolidates server-side
+  to survivor `how-to-use-ai-accurate-moving-cost-estimation` (200 + cross-canonical, survivor live and
+  self-canonicalizing, no chains). Note: Replit static rewrites serve survivor HTML + canonical rather
+  than emitting a literal 301 — equivalent consolidation signal; expect GSC to report these as
+  "duplicate, Google chose canonical" rather than "redirect".
+
+**Phase 9 note:** `/services` intentionally 301s once to `/services/` (flat services.html coexists with
+the /services/ child directory — documented static-server behavior); `/services/` serves 200 with
+canonical → `/services`. Single hop, correct. `/locations/sugar-land` = 200, self-canonical, in sitemap,
+linked from areas page.
+
+**Phase 6 content-quality audit (8 "crawled – not indexed" posts; flag-only, nothing edited):**
+- 6 of 8 are NOT live posts — they are intentionally retired aliases from earlier consolidation rounds,
+  serving survivor HTML + cross-canonical. "Crawled – not indexed" is the CORRECT outcome for them:
+  packing-services-in-frisco… → packing-unpacking-services; top-tips…holiday…frisco… →
+  best-time-of-year-to-move-in-texas-2026; comparing-local-moving-companies-in-austin… →
+  comparing-moving-companies-one-world; long-distance-moving-across-the-usa… →
+  long-distance-moving-from-texas-what-to-expect-2026; how-to-decide-the-right-tip-for-your-movers →
+  tipping-movers-in-texas-etiquette-guide-2026; your-essential-guide-to-moving-preparation →
+  ultimate-moving-checklist-8-week-timeline-2026.
+- 2 live posts flagged for the CONTENT WRITER (do not auto-rewrite):
+  1. `moving-to-fort-worth-tx-2026-relocation-guide` — 583 words. Specific but far too thin for a
+     "Complete Guide" (thinnest of the city-guide family). EXPAND: neighborhoods, cost of living,
+     schools, commutes. No overlap (only Fort Worth post).
+  2. `moving-to-dallas-tx-2026-relocation-guide` — 753 words. Thin + duplicate risk with the live
+     `moving-to-dallas-tx-neighborhood-guide` (and the broader Dallas cluster). EXPAND & DIFFERENTIATE:
+     make this the broad relocation hub (jobs/cost/logistics), let the neighborhood guide own
+     neighborhoods, cross-link both.
+
+**Open Items:** the 2 thin city guides above join the existing "31 of 55 city/location pages templated/
+thin" content-writer item (same root pattern). Nothing else new; no resolved Open Items this pass.
