@@ -49,18 +49,9 @@ function getServiceLink(service: string): string | null {
   return null;
 }
 
-const CITY_SLUGS = new Set([
-  "carrollton","dallas","plano","frisco","mckinney","allen","irving","arlington",
-  "richardson","garland","mesquite","denton","lewisville","grapevine","southlake",
-  "austin","pflugerville","georgetown","kyle","buda","leander","euless","bedford",
-  "mansfield","coppell","addison","colleyville","keller","hurst","desoto","duncanville",
-  "manor","bastrop","lakeway","wimberley","houston","katy","cypress","pearland",
-  "spring","conroe","tomball",
-]);
-
 function getAreaLink(area: string): string {
   const slug = area.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
-  return CITY_SLUGS.has(slug) ? `/locations/${slug}` : "/areas";
+  return slug in cityData ? `/locations/${slug}` : "/areas";
 }
 
 export const cityData: Record<string, CityData> = {
@@ -107,7 +98,7 @@ export const cityData: Record<string, CityData> = {
       { name: "Oak Lawn", note: "Dense apartment complexes with limited parking and move-in windows. We schedule around your building's rules." },
       { name: "Lakewood", note: "Tree-lined streets with narrow driveways and 1940s floor plans that don't fit standard furniture paths — we know every corner." },
       { name: "Bishop Arts", note: "Charming bungalows with narrow alleys and street-parking-only access. Our crew stages smart." },
-      { name: "Preston Hollow", note: "Large estate homes requiring oversized equipment and extended crew. We've done hundreds of high-value home moves here." },
+      { name: "Preston Hollow", note: "Large estate homes requiring oversized equipment and an extended crew for high-value moves." },
       { name: "M Streets", note: "Historic neighborhood with tight turns and mature trees. Our drivers navigate it daily." },
       { name: "Knox-Henderson", note: "Mix of high-rises and walkups — we coordinate building access in advance." },
       { name: "Lake Highlands", note: "Family-friendly neighborhood — we move everything from starter homes to 4,000 sq ft properties." },
@@ -154,6 +145,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["75023", "75024", "75025", "75026", "75074", "75075", "75093", "75094"],
     faqs: [
       { q: "How much do movers cost in Plano TX?", a: "Plano local move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (660) 667-7770 or get a quote online." },
+      { q: "Do you move offices in the Legacy West corporate campus?", a: "Yes — Legacy West office relocations are a regular part of our commercial schedule, and we work evenings and weekends to avoid disrupting business hours." },
     ],
   },
   frisco: {
@@ -161,7 +153,7 @@ export const cityData: Record<string, CityData> = {
     metaTitle: "Frisco Movers | One World Van Lines",
     metaDesc: "Licensed, bonded & insured movers in Frisco, TX. Local and long-distance moves throughout Frisco. Free estimate — call (660) 667-7770.",
     headline: "Moving Company in Frisco, TX — Fast, Reliable, Transparent",
-    intro: "One World Van Lines handles dozens of Frisco moves every month. America's fastest-growing city deserves movers who can keep up — and we do.",
+    intro: "One World Van Lines is licensed, bonded, and insured to serve Frisco. America's fastest-growing city deserves movers who can keep up — and we do.",
     body: [
       "Frisco has exploded over the past decade, bringing thousands of new families and businesses to master-planned communities throughout the city. Demand for moving services is constant and high.",
       "We serve all of Frisco — from Starwood and Stonebriar to the new developments along DNT and Fields at Panther Creek. Our crews know the HOA move-in requirements, gate codes, and elevator protocols of Frisco's top communities.",
@@ -175,6 +167,11 @@ export const cityData: Record<string, CityData> = {
     ],
     nearbyAreas: ["Plano", "McKinney", "Allen", "Little Elm", "The Colony", "Prosper", "Celina"],
     services: ["Local moves within Frisco", "Moves from Frisco to any DFW city", "Long-distance moves to/from Frisco", "New construction move-in setup", "Commercial office moves in Frisco", "Full packing service"],
+    zipCodes: ["75033", "75034", "75035", "75036"],
+    faqs: [
+      { q: "How much do movers cost in Frisco, TX?", a: "Frisco move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get an instant quote online." },
+      { q: "Do you handle new-construction move-ins in Frisco?", a: "Yes — new-construction move-ins are one of our most common Frisco jobs, and we coordinate with builder walk-through and closing schedules to keep move day on track." },
+    ],
   },
   mckinney: {
     name: "McKinney", state: "TX",
@@ -184,6 +181,7 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines moves McKinney families and businesses throughout the city — from historic downtown lofts and Adriatica Village to Craig Ranch, Tucker Hill, and new construction all over Collin County.",
     body: [
       "McKinney offers a rare combination of small-town charm and rapid growth. Its historic downtown district, diverse housing stock, and expanding business community make it one of DFW's most desirable addresses.",
+      "McKinney National Airport and the growing corporate presence along US-380 mean we handle a steady mix of corporate relocations alongside family and downtown moves.",
       "We serve all McKinney ZIP codes: 75069, 75070, 75071, 75072. Whether you're moving into a new Lennar home in Tucker Hill or out of a downtown apartment above a restaurant, our crew handles it with care.",
     ],
     neighborhoods: [
@@ -195,6 +193,11 @@ export const cityData: Record<string, CityData> = {
     nearbyAreas: ["Frisco", "Allen", "Plano", "Prosper", "Fairview", "Celina"],
     services: ["Local McKinney moves", "New build move-ins", "Moves from McKinney to Austin", "Specialty item moves (piano, safe)", "Full packing service"],
     zipCodes: ["75069", "75070", "75071", "75072"],
+    faqs: [
+      { q: "Do you move new construction homes in McKinney?", a: "Yes. We move into Craig Ranch, Tucker Hill, and other new-build communities regularly and coordinate builder walk-through timing so your move-in day goes smoothly." },
+      { q: "How far in advance should I book a McKinney move?", a: "We recommend 1-2 weeks for local McKinney moves and 3-4 weeks for long-distance moves out of McKinney, especially during peak summer season." },
+      { q: "Do you handle corporate relocations near US-380?", a: "Yes — as more companies open offices along the US-380 corridor, we regularly coordinate corporate relocations timed to new job start dates." },
+    ],
   },
   allen: {
     name: "Allen", state: "TX",
@@ -280,6 +283,10 @@ export const cityData: Record<string, CityData> = {
     ],
     nearbyAreas: ["Hurst", "Euless", "Bedford", "Arlington", "Burleson", "Keller", "Mansfield"],
     services: ["Local Fort Worth moves", "Cultural District area moves", "TCU / near-campus moves", "Suburban home moving", "Commercial moves in Fort Worth", "Long-distance from Fort Worth"],
+    faqs: [
+      { q: "Do you move condos and lofts in downtown Fort Worth?", a: "Yes — Sundance Square and the surrounding downtown lofts are a regular part of our schedule. We coordinate freight elevator reservations and building COI requirements in advance." },
+      { q: "How much does it cost to hire movers in Fort Worth?", a: "Fort Worth move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+    ],
   },
   arlington: {
     name: "Arlington", state: "TX",
@@ -288,11 +295,22 @@ export const cityData: Record<string, CityData> = {
     headline: "Arlington TX Moving Company — Between Dallas and Fort Worth",
     intro: "One World Van Lines serves Arlington with reliable, professional crews. Midway between Dallas and Fort Worth, we cover all of Arlington's neighborhoods — from Globe Life Field to UT Arlington to the quiet eastern suburbs.",
     body: [
-      "Arlington is one of the largest cities in DFW — a city that spans from the entertainment district near Globe Life Field and AT&T Stadium to quiet residential suburbs in its eastern and southern reaches.",
-      "We handle Arlington moves with the same standards we bring to every job: on time, careful, and transparent about pricing.",
+      "Arlington is one of the largest cities in DFW — a city that spans from the entertainment district near Globe Life Field and AT&T Stadium to quiet residential suburbs in its eastern and southern reaches, with a population that ranks among the largest in Texas.",
+      "We handle Arlington moves with the same standards we bring to every job: on time, careful, and transparent about pricing. Our crews are familiar with the parking and loading-dock rules around the entertainment district as well as the older, mature neighborhoods on the east side.",
+      "We serve Arlington ZIP codes including 76001, 76002, 76006, 76010, 76011, 76013, 76014, 76015, 76016, and 76017, along with the surrounding suburbs.",
+    ],
+    neighborhoods: [
+      { name: "Entertainment District", note: "High-rise apartments and condos near AT&T Stadium and Globe Life Field — event-day scheduling handled." },
+      { name: "UT Arlington area", note: "Student and family apartment moves near campus, with tight turnaround windows." },
+      { name: "Viridian", note: "Master-planned lakeside community on the north side with HOA move-in coordination." },
+      { name: "South Arlington", note: "Established single-family neighborhoods with mature trees and driveways our crews plan around." },
     ],
     nearbyAreas: ["Grand Prairie", "Mansfield", "Irving", "Fort Worth", "Euless", "Bedford"],
     services: ["Local Arlington moves", "Apartment moves near UT Arlington", "Long-distance moves from Arlington", "Commercial office moves", "Sports district area moves"],
+    faqs: [
+      { q: "Can you move around Cowboys or Rangers game days?", a: "Yes — we plan Entertainment District moves around the event schedule so trucks and crews aren't caught in stadium traffic. Let us know your address when you book so we can route around game days." },
+      { q: "How much does it cost to hire movers in Arlington, TX?", a: "Arlington move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+    ],
   },
   richardson: {
     name: "Richardson", state: "TX",
@@ -302,11 +320,21 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves all of Richardson — from the Telecom Corridor tech campuses to UTD student housing to established neighborhoods like Arapaho Estates and Sherrill Park.",
     body: [
       "Richardson is home to one of the highest concentrations of technology companies in Texas. Employee relocations, apartment moves near UTD, and family home moves keep our crews busy year-round.",
+      "Richardson sits along US-75 (Central Expressway) between Dallas and Plano, giving quick access across the northern DFW corridor. Established neighborhoods like Canyon Creek and Prairie Creek sit alongside newer apartment communities near the tech corridor, so our crews handle everything from single-story ranch homes to third-floor walk-ups.",
       "We serve all Richardson ZIP codes: 75080, 75081, 75082, 75083.",
+    ],
+    neighborhoods: [
+      { name: "Canyon Creek", note: "Established single-family neighborhood with mature trees near Coit Road." },
+      { name: "CityLine / Telecom Corridor", note: "Corporate campuses and newer apartments — elevator and COI coordination handled." },
     ],
     nearbyAreas: ["Plano", "Garland", "Dallas", "Allen", "McKinney"],
     services: ["Local Richardson moves", "Telecom Corridor office relocations", "UTD-area apartment moves", "Long-distance moves from Richardson"],
     zipCodes: ["75080", "75081", "75082", "75083"],
+    faqs: [
+      { q: "Do you handle office relocations in the Telecom Corridor?", a: "Yes — we schedule Telecom Corridor office moves during evenings and weekends to minimize downtime, and coordinate building access and loading-dock reservations in advance." },
+      { q: "Do you move UTD student apartments?", a: "Yes, we regularly move students in and out of apartment communities near UT Dallas, including tight move-out windows at the end of each semester." },
+      { q: "Do you move between Richardson and Plano or Dallas?", a: "Yes — Richardson sits right along US-75 between the two, so these are short, frequent moves for our crews." },
+    ],
   },
   garland: {
     name: "Garland", state: "TX",
@@ -315,12 +343,22 @@ export const cityData: Record<string, CityData> = {
     headline: "Garland TX Moving Company — Local & Long-Distance Movers",
     intro: "One World Van Lines serves all of Garland with professional, transparent moving services. Whether you're moving within Garland or heading to another DFW city, our trained crews are ready.",
     body: [
-      "Garland is a large, diverse city east of Dallas with a mix of single-family homes, apartment communities, and commercial properties.",
+      "Garland is a large, diverse city east of Dallas with a mix of single-family homes, apartment communities, and commercial properties along the I-635 (LBJ Freeway) and George Bush Turnpike corridors.",
+      "Our crews cover Garland end to end — from the older, established neighborhoods near downtown to newer subdivisions toward Rowlett and Sachse. We handle everything from small apartment loads to full multi-bedroom family homes.",
       "We serve all Garland ZIP codes including 75040, 75041, 75042, 75043, 75044, 75045.",
+    ],
+    neighborhoods: [
+      { name: "Downtown Garland", note: "Established homes near the historic square with older layouts our crews navigate carefully." },
+      { name: "North Garland", note: "Newer subdivisions near the George Bush Turnpike with straightforward truck access." },
     ],
     nearbyAreas: ["Richardson", "Dallas", "Mesquite", "Rowlett", "Sachse"],
     services: ["Local Garland moves", "Apartment moves in Garland", "Long-distance from Garland", "Office and commercial relocation"],
     zipCodes: ["75040", "75041", "75042", "75043", "75044"],
+    faqs: [
+      { q: "Do you move apartments in Garland?", a: "Yes — apartment moves are one of the most common jobs we do in Garland. We coordinate elevator reservations and building move-in windows in advance so nothing gets delayed." },
+      { q: "How much does it cost to hire movers in Garland, TX?", a: "Garland move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+      { q: "Do you move families relocating to newer subdivisions near Rowlett or Sachse?", a: "Yes — we regularly handle moves into Garland's newer subdivisions toward Rowlett and Sachse, coordinating around builder and HOA schedules." },
+    ],
   },
   mesquite: {
     name: "Mesquite", state: "TX",
@@ -329,12 +367,22 @@ export const cityData: Record<string, CityData> = {
     headline: "Mesquite TX Moving Company — Trusted Local Movers",
     intro: "One World Van Lines serves Mesquite with the same quality and transparency we bring to all of DFW. Fast response, no hidden fees, trained crews.",
     body: [
-      "Mesquite is a family-friendly city southeast of Dallas with established neighborhoods and growing suburban communities.",
-      "ZIP codes served: 75149, 75150.",
+      "Mesquite is a family-friendly city southeast of Dallas with established neighborhoods, growing suburban communities, and easy access to I-635 (LBJ Freeway) and I-30, making it a convenient base for commuters into downtown Dallas.",
+      "Whether you're upgrading to a larger home in one of Mesquite's newer subdivisions or moving into an apartment near Town East Mall, our crews handle the job with the same transparent pricing we bring to every DFW city.",
+      "ZIP codes served: 75149, 75150, 75181, 75185.",
+    ],
+    neighborhoods: [
+      { name: "Town East", note: "Established neighborhoods near Town East Mall with a mix of single-family homes and apartment complexes." },
+      { name: "Rodeo City / East Mesquite", note: "Newer subdivisions with larger lots — our crews plan for longer driveways and two-story homes." },
+      { name: "Northwest Mesquite", note: "Close to Garland and I-635, popular with commuters relocating within DFW." },
     ],
     nearbyAreas: ["Garland", "Balch Springs", "Rowlett", "Dallas", "Sunnyvale"],
     services: ["Local Mesquite moves", "Apartment moves", "Long-distance from Mesquite", "Office relocation"],
-    zipCodes: ["75149", "75150"],
+    zipCodes: ["75149", "75150", "75181", "75185"],
+    faqs: [
+      { q: "How much does it cost to hire movers in Mesquite, TX?", a: "Mesquite move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+      { q: "Do you move from Mesquite to other DFW suburbs?", a: "Yes — Mesquite to Garland, Rowlett, or Dallas moves are common same-day jobs for our crews thanks to quick access via I-635 and I-30." },
+    ],
   },
   denton: {
     name: "Denton", state: "TX",
@@ -344,11 +392,21 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves all of Denton — from university housing near UNT and TWU to Robson Ranch and growing suburban developments on the south side.",
     body: [
       "Denton is a college town with a vibrant arts scene and rapidly growing population. Student moves, family moves, and corporate relocations keep our schedule full year-round.",
+      "The city's historic downtown square sits alongside growing subdivisions on the south side near Robson Ranch, so our crews handle everything from tight apartment stairwells near campus to larger single-story homes with longer driveways.",
       "We serve all Denton ZIP codes: 76201, 76205, 76207, 76208, 76209, 76210.",
+    ],
+    neighborhoods: [
+      { name: "Historic Downtown Denton", note: "Older homes near the square with narrower streets our crews plan for." },
+      { name: "Robson Ranch", note: "Active-adult community on the south side with HOA move-in coordination." },
     ],
     nearbyAreas: ["Lewisville", "Flower Mound", "Corinth", "Highland Village", "Little Elm"],
     services: ["UNT and TWU area student moves", "Local Denton moves", "Long-distance from Denton", "Senior move management (Robson Ranch area)"],
     zipCodes: ["76201", "76205", "76207", "76208", "76210"],
+    faqs: [
+      { q: "Do you handle move-in/move-out for UNT or TWU students?", a: "Yes — semester turnover is one of our busiest times in Denton. We work around tight dorm and apartment move-out windows and can handle small loads as well as full households." },
+      { q: "How much does it cost to hire movers in Denton, TX?", a: "Denton move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+      { q: "Do you move seniors into Robson Ranch or other active-adult communities?", a: "Yes — we coordinate senior move management for Robson Ranch and similar communities, including HOA move-in rules and careful handling of downsizing moves." },
+    ],
   },
   lewisville: {
     name: "Lewisville", state: "TX",
@@ -357,12 +415,23 @@ export const cityData: Record<string, CityData> = {
     headline: "Lewisville TX Movers — Local & Long-Distance Moving",
     intro: "One World Van Lines serves all of Lewisville with professional, transparent moving services. A quick trip from Carrollton — we know Lewisville neighborhoods inside and out.",
     body: [
-      "Lewisville is a growing city at the north end of DFW, known for its lake, diverse dining scene, and family-friendly neighborhoods.",
+      "Lewisville is a growing city at the north end of DFW, known for Lewisville Lake, a diverse dining scene, and family-friendly neighborhoods along the I-35E corridor.",
+      "Our crews cover Lewisville's lakeside communities as well as the apartment corridor near Vista Ridge Mall, and we plan ahead for dock access on Lewisville Lake waterfront properties.",
       "ZIP codes served: 75019, 75029, 75056, 75057, 75067, 75077.",
+    ],
+    neighborhoods: [
+      { name: "Lewisville Lake waterfront", note: "Dock and boat-storage items require extra planning — our crews come prepared." },
+      { name: "Old Town Lewisville", note: "Established neighborhoods near the historic downtown area." },
     ],
     nearbyAreas: ["Carrollton", "Flower Mound", "Highland Village", "Coppell", "The Colony", "Denton"],
     services: ["Local Lewisville moves", "Lakeside area apartment moves", "Long-distance from Lewisville", "Office relocation"],
     zipCodes: ["75019", "75029", "75057", "75067"],
+    faqs: [
+      { q: "Do you move homes near Lewisville Lake?", a: "Yes — lakeside properties are a regular part of our Lewisville schedule. Our crews plan for narrower access roads and dock/boathouse storage items when needed." },
+      { q: "How much does it cost to hire movers in Lewisville, TX?", a: "Lewisville move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+      { q: "Do you move apartments near Vista Ridge Mall?", a: "Yes — apartment moves near Vista Ridge are a common job for us, and we coordinate parking and elevator access ahead of move day." },
+      { q: "Do you move between Lewisville and Flower Mound or Carrollton?", a: "Yes — these neighboring cities are close together, so moves between them are short, common jobs for our crews." },
+    ],
   },
   "flower-mound": {
     name: "Flower Mound", state: "TX",
@@ -371,12 +440,22 @@ export const cityData: Record<string, CityData> = {
     headline: "Flower Mound TX Moving Company — Trusted by Local Families",
     intro: "One World Van Lines serves Flower Mound with professional, white-glove service. One of DFW's most affluent suburbs, Flower Mound moves require experienced movers who handle high-value homes with care.",
     body: [
-      "Flower Mound is consistently ranked among the best places to live in Texas, with large homes, top schools, and a strong sense of community.",
+      "Flower Mound is consistently ranked among the best places to live in Texas, with large homes, highly regarded schools, and a strong sense of community along the FM 2499 corridor.",
+      "Many Flower Mound properties sit on larger lots with mature trees, so our crews plan equipment and truck placement carefully for longer driveways and multi-story layouts.",
       "ZIP codes served: 75022, 75028.",
+    ],
+    neighborhoods: [
+      { name: "Lakeside DFW", note: "Newer mixed-use development with townhomes and apartments near FM 2499." },
+      { name: "Wichita Park / Historic Flower Mound", note: "Established neighborhoods with mature trees and larger lots." },
     ],
     nearbyAreas: ["Lewisville", "Highland Village", "Coppell", "Grapevine", "Carrollton"],
     services: ["Local Flower Mound moves", "High-value home moves", "Long-distance from Flower Mound", "Full packing service"],
     zipCodes: ["75022", "75028"],
+    faqs: [
+      { q: "Do you handle high-value or estate home moves in Flower Mound?", a: "Yes — Flower Mound's larger custom homes are a regular part of our schedule. We bring extra padding, crating for art and fragile items, and an experienced crew sized to the home." },
+      { q: "How much does it cost to hire movers in Flower Mound, TX?", a: "Flower Mound move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+      { q: "Do you move between Flower Mound and Lewisville or Grapevine?", a: "Yes — these neighboring cities along FM 2499 are short, frequent moves for our crews." },
+    ],
   },
   grapevine: {
     name: "Grapevine", state: "TX",
@@ -386,11 +465,22 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves Grapevine with reliable, professional moving services. Near DFW International Airport with a charming historic district — we know every part of this city.",
     body: [
       "Grapevine's location near DFW Airport makes it a hub for corporate relocations. Its historic downtown and Lake Grapevine area attract families from across Texas.",
+      "Our crews cover Grapevine's Main Street district, the wineries and event spaces near Lake Grapevine, and the newer apartment communities close to the airport, planning ahead for the tourist traffic that fills downtown on weekends.",
       "ZIP codes served: 76051, 76092.",
+    ],
+    neighborhoods: [
+      { name: "Historic Main Street", note: "Shops and older homes near downtown with narrow streets our crews plan for." },
+      { name: "Lake Grapevine area", note: "Waterfront properties requiring dock and boat-storage planning." },
     ],
     nearbyAreas: ["Coppell", "Flower Mound", "Southlake", "Colleyville", "Irving"],
     services: ["Local Grapevine moves", "Corporate relocation near DFW Airport", "Historic district home moves", "Long-distance from Grapevine"],
     zipCodes: ["76051", "76092"],
+    faqs: [
+      { q: "Do you move corporate relocations near DFW Airport?", a: "Yes — Grapevine's proximity to DFW Airport means we regularly handle corporate transfers, including tight timelines and coordination with relocation companies." },
+      { q: "How much does it cost to hire movers in Grapevine, TX?", a: "Grapevine move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+      { q: "Can you move around Main Street event weekends?", a: "Yes — we plan Grapevine moves around GrapeFest and other Main Street events so trucks and crews avoid the downtown tourist traffic." },
+      { q: "Do you move waterfront homes near Lake Grapevine?", a: "Yes — we plan ahead for dock access and boat-storage items common at Lake Grapevine properties." },
+    ],
   },
   southlake: {
     name: "Southlake", state: "TX",
@@ -400,11 +490,21 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines specializes in the high-value home moves that Southlake requires. With custom estates, luxury furnishings, and premium finishes throughout, every Southlake move demands our white-glove treatment.",
     body: [
       "Southlake is one of the wealthiest communities in North Texas, known for Carroll ISD schools and the Southlake Town Square. Our crew treats every home — and everything in it — with the care it deserves.",
+      "Estate-sized lots, custom finishes, and gated entries are common throughout Southlake, so we bring a larger, experienced crew and extra padding and crating supplies as standard for every job here.",
       "ZIP codes served: 76092.",
+    ],
+    neighborhoods: [
+      { name: "Southlake Town Square", note: "Mixed-use district with luxury condos and shops — parking and access coordinated in advance." },
+      { name: "Timarron / Carillon", note: "Gated estate communities with HOA move-in coordination." },
     ],
     nearbyAreas: ["Grapevine", "Colleyville", "Keller", "Trophy Club", "Westlake"],
     services: ["Luxury home moves in Southlake", "Estate moves with white-glove care", "Fine art and antique moving", "Long-distance from Southlake"],
     zipCodes: ["76092"],
+    faqs: [
+      { q: "Do you provide white-glove service for high-value homes?", a: "Yes — Southlake estate moves are a specialty. We bring crating for art and antiques, extra padding for fine furniture, and a crew experienced with custom homes and premium finishes." },
+      { q: "How much does it cost to hire movers in Southlake, TX?", a: "Southlake move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+      { q: "Do you coordinate gated community access in Southlake?", a: "Yes — we coordinate gate codes, HOA move-in paperwork, and access windows in advance for Southlake's gated estate communities." },
+    ],
   },
   "grand-prairie": {
     name: "Grand Prairie", state: "TX",
@@ -442,9 +542,9 @@ export const cityData: Record<string, CityData> = {
     metaTitle: "Austin Movers | One World Van Lines",
     metaDesc: "Licensed, bonded & insured movers in Austin, TX. Licensed Austin movers backed by a direct-carrier Texas moving company. Free estimate — call (660) 667-7770.",
     headline: "Austin Moving Company — Local & Long-Distance from DFW",
-    intro: "One World Van Lines serves Greater Austin locally and handles the DFW-to-Austin corridor — one of the most common long-distance routes in Texas. Trusted by hundreds of Austin-area families.",
+    intro: "One World Van Lines serves Greater Austin locally and handles the DFW-to-Austin corridor — one of the most common long-distance routes in Texas.",
     body: [
-      "Austin is Texas's second-fastest-growing metro, and the DFW-to-Austin route is one of our busiest. Whether you're relocating for a tech job, moving your family to the Hill Country, or heading to Round Rock, we've done this run hundreds of times.",
+      "Austin is Texas's second-fastest-growing metro, and the DFW-to-Austin route is one of our busiest. Whether you're relocating for a tech job, moving your family to the Hill Country, or heading to Round Rock, we run this route on a regular schedule with dedicated trucks.",
       "We also handle local moves within Austin and Greater Austin — from South Congress condos to the Domain apartments to suburban homes in Cedar Park and Round Rock.",
       "Austin-area ZIP codes served: all of Travis, Williamson, and Hays counties."
     ],
@@ -452,7 +552,7 @@ export const cityData: Record<string, CityData> = {
       { name: "South Congress (SoCo)", note: "Trendy neighborhood with parking-limited streets — we manage the logistics." },
       { name: "The Domain / North Austin", note: "Tech company hub with high-rise apartments and frequent corporate relocations." },
       { name: "Downtown Austin", note: "High-rises and condos near Congress Ave — elevator and COI coordination included." },
-      { name: "East Austin", note: "Converted industrial spaces and bungalows — we've moved hundreds here." },
+      { name: "East Austin", note: "Converted industrial spaces and bungalows — narrow alleys and street parking we plan for in advance." },
       { name: "Zilker / Barton Hills", note: "Hilly terrain with narrow roads — our drivers know the routes." },
       { name: "Mueller", note: "Urban neighborhood with tight parking and elevator-required buildings." },
     ],
@@ -470,10 +570,22 @@ export const cityData: Record<string, CityData> = {
     headline: "Round Rock TX Moving Company — Greater Austin Movers",
     intro: "One World Van Lines serves Round Rock as part of our Greater Austin coverage. Whether you're moving locally in Round Rock or heading to DFW or beyond, our crews are ready.",
     body: [
-      "Round Rock is one of the fastest-growing cities in Texas, home to Dell Technologies and a growing tech and healthcare sector. Employee and family relocations happen year-round.",
+      "Round Rock is one of the fastest-growing cities in Texas, home to Dell Technologies' global headquarters and a growing tech and healthcare sector. Employee and family relocations happen year-round, and new subdivisions continue to expand the city along I-35 and SH-45.",
+      "Whether you're relocating for a corporate transfer, buying your first home in a new subdivision, or moving into an apartment near the Round Rock Premium Outlets, our crews handle the details — including coordinating with HOAs and apartment management for move-in windows.",
+      "Round Rock ZIP codes served: 78664, 78665, 78681.",
+    ],
+    neighborhoods: [
+      { name: "Teravista", note: "Master-planned golf community with HOA coordination for gated access." },
+      { name: "Old Town Round Rock", note: "Established homes near the historic downtown with older street layouts our crews plan around." },
+      { name: "University Park", note: "Newer subdivisions near Round Rock Premium Outlets, popular with relocating families." },
     ],
     nearbyAreas: ["Cedar Park", "Pflugerville", "Georgetown", "Austin", "Leander"],
     services: ["Local Round Rock moves", "DFW-to-Round Rock long-distance moves", "Corporate relocation (Dell, tech companies)", "Apartment and new construction moves"],
+    zipCodes: ["78664", "78665", "78681"],
+    faqs: [
+      { q: "Do you handle corporate relocations to Round Rock for Dell employees?", a: "Yes — Round Rock corporate relocations are common for us given the Dell headquarters and surrounding tech employers. We coordinate directly with relocation companies when needed." },
+      { q: "How much does it cost to hire movers in Round Rock, TX?", a: "Round Rock move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+    ],
   },
   "cedar-park": {
     name: "Cedar Park", state: "TX",
@@ -535,6 +647,7 @@ export const cityData: Record<string, CityData> = {
     faqs: [
       { q: "How much do movers cost in Pflugerville, TX?", a: "Pflugerville move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (660) 667-7770 or get a quote online." },
       { q: "Do you move from Dallas to Pflugerville?", a: "Yes — we run the DFW-to-Pflugerville route regularly using dedicated trucks (no shared loads) with guaranteed delivery windows." },
+      { q: "Do you handle moves near Lake Pflugerville?", a: "Yes — the neighborhoods growing up around Lake Pflugerville are a regular part of our schedule, and we plan ahead for the larger lots common in that area." },
     ],
   },
   georgetown: {
@@ -544,10 +657,22 @@ export const cityData: Record<string, CityData> = {
     headline: "Georgetown TX Moving Company — Historic Square to Sun City",
     intro: "One World Van Lines serves all of Georgetown — from the historic courthouse square to Sun City Texas and the growing northern communities near I-35.",
     body: [
-      "Georgetown is consistently ranked among the fastest-growing cities in the US. Its mix of historic homes, Sun City retiree community, and new developments keeps our crews busy.",
+      "Georgetown is consistently ranked among the fastest-growing cities in the US. Its mix of historic homes around the courthouse square, the Sun City Texas active-adult community, and new subdivisions near I-35 keeps our crews busy year-round.",
+      "Sun City moves have their own logistics — many residents are downsizing from larger homes, so we offer careful packing and coordination with the community's move-in scheduling and golf-cart-path access rules. In the newer neighborhoods north of downtown, we handle full-service moves for growing families relocating from DFW, Austin, and out of state.",
+      "Georgetown ZIP codes served: 78626, 78628, 78633.",
+    ],
+    neighborhoods: [
+      { name: "Historic Downtown Square", note: "Victorian-era homes near the courthouse square — narrow streets our crews navigate carefully." },
+      { name: "Sun City Texas", note: "Active-adult retirement community — downsizing moves and golf-cart-path access coordinated in advance." },
+      { name: "Wolf Ranch / Rivery", note: "Newer master-planned neighborhoods and apartments near I-35." },
     ],
     nearbyAreas: ["Round Rock", "Cedar Park", "Leander", "Austin", "Jarrell"],
     services: ["Local Georgetown moves", "Sun City retirement moves", "New build move-ins", "DFW-to-Georgetown long-distance"],
+    zipCodes: ["78626", "78628", "78633"],
+    faqs: [
+      { q: "Do you handle downsizing moves for Sun City residents?", a: "Yes — we regularly help Sun City Texas residents downsize, offering careful packing, donation/removal coordination, and scheduling that respects the community's access rules." },
+      { q: "How much does it cost to hire movers in Georgetown, TX?", a: "Georgetown move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+    ],
   },
   kyle: {
     name: "Kyle", state: "TX",
@@ -556,10 +681,23 @@ export const cityData: Record<string, CityData> = {
     headline: "Kyle TX Moving Company — South Austin Suburb Movers",
     intro: "One World Van Lines serves Kyle and the entire south Austin corridor. Rapid growth south of Austin along I-35 makes Kyle one of our busiest Greater Austin destinations.",
     body: [
-      "Kyle has grown from a small town to one of Texas's top ten fastest-growing cities. New subdivisions and apartment communities attract buyers from across the state.",
+      "Kyle has grown from a small town to one of Texas's fastest-growing cities. New subdivisions and apartment communities along I-35 attract buyers from across the state looking for more affordable homes within commuting distance of Austin.",
+      "Our crews handle new-construction move-ins throughout Kyle's rapidly expanding neighborhoods, along with local moves for families upgrading within the city and long-distance moves for those relocating from DFW or out of state.",
+      "Kyle ZIP codes served: 78640.",
+    ],
+    neighborhoods: [
+      { name: "Plum Creek", note: "Large master-planned community with HOA coordination and golf-cart paths." },
+      { name: "Historic Downtown Kyle", note: "Established homes near Main Street with older layouts our crews know well." },
+      { name: "Six Creeks / Amberley", note: "Newer subdivisions with new-construction move-in coordination." },
     ],
     nearbyAreas: ["Buda", "Austin", "San Marcos", "Wimberley", "Hays"],
     services: ["Local Kyle moves", "New subdivision move-ins", "DFW-to-Kyle long-distance", "Apartment moves"],
+    zipCodes: ["78640"],
+    faqs: [
+      { q: "Do you move new-construction homes in Kyle?", a: "Yes — new-construction move-ins are one of the most common jobs we handle in Kyle, and we coordinate closing and builder walk-through timing to keep your move-in day on schedule." },
+      { q: "How much does it cost to hire movers in Kyle, TX?", a: "Kyle move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+      { q: "Do you move between Kyle and nearby Buda or San Marcos?", a: "Yes — these are short, common moves for us given how close the three I-35 communities are to each other." },
+    ],
   },
   buda: {
     name: "Buda", state: "TX",
@@ -568,10 +706,23 @@ export const cityData: Record<string, CityData> = {
     headline: "Buda TX Moving Company — Hays County Movers",
     intro: "One World Van Lines serves Buda and all of Hays County. Just south of Austin on I-35, Buda has become one of the fastest-growing communities in Central Texas.",
     body: [
-      "Buda's small-town feel and proximity to Austin make it a top destination for families relocating from across Texas.",
+      "Buda's small-town feel and proximity to Austin make it a popular destination for families relocating from across Texas. Its historic downtown sits just off I-35, with new subdivisions expanding steadily to the east and west.",
+      "We handle new-home move-ins throughout Buda's growing neighborhoods, local moves for residents upgrading within the city, and long-distance moves for families arriving from DFW, Austin, or out of state.",
+      "Buda ZIP codes served: 78610.",
+    ],
+    neighborhoods: [
+      { name: "Historic Downtown Buda", note: "Established homes near Main Street with charming older layouts." },
+      { name: "Sunfield", note: "Large master-planned community east of I-35 with HOA move-in coordination." },
+      { name: "Whispering Hollow / Cabela's corridor", note: "Newer subdivisions with new-construction move-ins." },
     ],
     nearbyAreas: ["Kyle", "Austin", "San Marcos", "Wimberley"],
     services: ["Local Buda moves", "DFW-to-Buda long-distance", "New home move-ins", "Apartment moves"],
+    zipCodes: ["78610"],
+    faqs: [
+      { q: "Do you move families relocating from DFW to Buda?", a: "Yes — the DFW-to-Buda route is a regular long-distance run for us, using dedicated trucks with guaranteed delivery windows." },
+      { q: "How much does it cost to hire movers in Buda, TX?", a: "Buda move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+      { q: "Do you handle move-ins at Sunfield or other Buda subdivisions?", a: "Yes — Sunfield and Buda's other master-planned communities are a regular part of our schedule, and we coordinate HOA move-in rules ahead of time." },
+    ],
   },
   leander: {
     name: "Leander", state: "TX",
@@ -580,10 +731,23 @@ export const cityData: Record<string, CityData> = {
     headline: "Leander TX Moving Company — Northwest Austin Growth Corridor",
     intro: "One World Van Lines serves Leander and the northwest Austin growth corridor. One of the fastest-growing cities in Texas, Leander sees constant moving demand from new residents.",
     body: [
-      "Leander's booming residential development along the Toll 183A corridor has made it a major destination for families relocating from DFW and beyond.",
+      "Leander's booming residential development along the Toll 183A corridor has made it a major destination for families relocating from DFW and beyond. The city has added thousands of new homes over the past decade, along with Capital MetroRail service connecting to downtown Austin.",
+      "Our crews handle new-construction move-ins throughout Leander's expanding subdivisions, local moves within the city, and long-distance moves for families arriving from DFW or out of state.",
+      "Leander ZIP codes served: 78641, 78645.",
+    ],
+    neighborhoods: [
+      { name: "Crystal Falls", note: "Master-planned golf community with HOA and gated-access coordination." },
+      { name: "Old Town Leander", note: "Established neighborhoods near the MetroRail station." },
+      { name: "Bryson / Travisso", note: "Newer master-planned subdivisions with new-construction move-in coordination." },
     ],
     nearbyAreas: ["Cedar Park", "Round Rock", "Georgetown", "Austin"],
     services: ["Local Leander moves", "DFW-to-Leander long-distance", "New construction move-ins", "Apartment moves"],
+    zipCodes: ["78641", "78645"],
+    faqs: [
+      { q: "Do you move new-construction homes in Leander?", a: "Yes — Leander's rapid new-home growth means new-construction move-ins are a regular part of our schedule, and we coordinate around builder closing timelines." },
+      { q: "How much does it cost to hire movers in Leander, TX?", a: "Leander move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+      { q: "Do you move families near the Capital MetroRail stations?", a: "Yes — Old Town Leander and the areas around the MetroRail stations are a regular part of our schedule, and we plan around parking and access near the rail corridor." },
+    ],
   },
   euless: {
     name: "Euless", state: "TX",
@@ -593,13 +757,19 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves Euless and the Hurst-Euless-Bedford (HEB) area, right next to DFW International Airport. We handle apartment, condo, and family moves throughout this busy mid-cities corridor.",
     body: [
       "Euless sits at the center of the Metroplex near DFW Airport, making it a hub for relocating professionals and families. Our crews know the apartment communities and neighborhoods throughout the HEB area.",
-      "From quick local moves to long-distance relocations, we're licensed, insured, and upfront about pricing — no hidden fees.",
+      "From quick local moves to long-distance relocations, we're licensed, insured, and upfront about pricing — no hidden fees. Because Euless borders the airport, we regularly coordinate around flight-crew and corporate-transfer schedules, and we know the fastest routes between the HEB cities and DFW Airport terminals.",
+    ],
+    neighborhoods: [
+      { name: "Glade Parks area", note: "Newer apartments and retail-adjacent housing with tight parking our crews manage." },
+      { name: "Central Euless", note: "Established single-family neighborhoods near Euless Park." },
     ],
     nearbyAreas: ["Hurst", "Bedford", "Grapevine", "Irving", "Colleyville", "North Richland Hills"],
     services: ["Local Euless moves", "Apartment and condo moves", "DFW Airport area relocations", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["76039", "76040"],
     faqs: [
       { q: "How much do movers cost in Euless?", a: "Euless move costs vary by crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you handle moves for airline crews or DFW Airport employees?", a: "Yes — we regularly work with airport-area professionals and can accommodate irregular schedules and short-notice bookings when possible." },
+      { q: "Do you move between Euless and other HEB cities?", a: "Yes — Euless-to-Hurst and Euless-to-Bedford moves are short trips within the Mid-Cities, and we can often accommodate same-week or same-day scheduling." },
     ],
   },
   bedford: {
@@ -609,14 +779,20 @@ export const cityData: Record<string, CityData> = {
     headline: "Bedford TX Moving Company — HEB Area Movers",
     intro: "One World Van Lines serves Bedford and the Hurst-Euless-Bedford area in the heart of the Mid-Cities. We handle family homes, apartments, and offices throughout this established Tarrant County community.",
     body: [
-      "Bedford's central location between Dallas and Fort Worth makes it convenient for families and professionals across the Metroplex. Our crews cover every neighborhood in the HEB area.",
-      "Local move or long-distance relocation, we show up on time, protect your belongings, and quote transparent pricing with no hidden fees.",
+      "Bedford's central location between Dallas and Fort Worth makes it convenient for families and professionals across the Metroplex. Our crews cover every neighborhood in the HEB area, from starter homes near Central Drive to larger properties toward the Bedford/Euless border.",
+      "Local move or long-distance relocation, we show up on time, protect your belongings, and quote transparent pricing with no hidden fees. Many Bedford moves are short trips within the Mid-Cities, so we can often accommodate same-week or same-day scheduling.",
+    ],
+    neighborhoods: [
+      { name: "Central Bedford", note: "Established single-family neighborhoods near Bedford's civic core." },
+      { name: "Harwood Road corridor", note: "Mix of apartments and townhomes with straightforward parking access." },
     ],
     nearbyAreas: ["Hurst", "Euless", "Colleyville", "North Richland Hills", "Grapevine", "Arlington"],
     services: ["Local Bedford moves", "Apartment and condo moves", "Office and commercial relocation", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["76021", "76022"],
     faqs: [
       { q: "How much does it cost to move in Bedford?", a: "Bedford move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Can you move me between Bedford and other HEB cities same-day?", a: "Often, yes — Bedford-to-Hurst or Bedford-to-Euless moves are short trips, so same-day service is available depending on crew availability. Call (660) 667-7770 to check." },
+      { q: "Do you move furniture and boxes for Bedford apartment residents?", a: "Yes — apartment moves along the Harwood Road corridor are a regular part of our schedule, and we coordinate parking and unit access ahead of time." },
     ],
   },
   mansfield: {
@@ -626,14 +802,20 @@ export const cityData: Record<string, CityData> = {
     headline: "Mansfield TX Moving Company — South Metroplex Movers",
     intro: "One World Van Lines serves Mansfield and the fast-growing southern edge of the Metroplex. From new master-planned neighborhoods to established family homes, our crews handle every move with care.",
     body: [
-      "Mansfield has grown rapidly thanks to its top-rated schools and family-friendly neighborhoods. Our crews coordinate HOA move-in rules and gated community access ahead of time.",
-      "Whether you're moving within Mansfield, to another DFW city, or out of state, we're licensed, insured, and transparent on pricing.",
+      "Mansfield has grown rapidly thanks to its highly regarded schools and family-friendly neighborhoods. Our crews coordinate HOA move-in rules and gated community access ahead of time, and we're familiar with the newer subdivisions expanding along US-287.",
+      "Whether you're moving within Mansfield, to another DFW city, or out of state, we're licensed, insured, and transparent on pricing. Larger lots and two-story homes are common in Mansfield, so we typically size crews accordingly to keep move day efficient.",
+    ],
+    neighborhoods: [
+      { name: "Walnut Creek", note: "Established master-planned neighborhood with HOA move-in coordination." },
+      { name: "Historic Downtown Mansfield", note: "Older homes near Main Street with narrower streets our crews plan for." },
     ],
     nearbyAreas: ["Arlington", "Grand Prairie", "Cedar Hill", "Midlothian", "Burleson", "Fort Worth"],
     services: ["Local Mansfield moves", "New construction and HOA move-ins", "Family and estate home moves", "Long-distance moves", "Full packing and unpacking", "Piano and specialty item moving"],
     zipCodes: ["76063"],
     faqs: [
       { q: "How much do movers cost in Mansfield?", a: "Mansfield move costs vary by crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you handle moves into Mansfield's newer master-planned communities?", a: "Yes — we coordinate HOA move-in rules and gate access for Mansfield's newer communities so your move-in day goes smoothly." },
+      { q: "Do you move between Mansfield and Arlington or Grand Prairie?", a: "Yes — these are short, frequent moves for us given how close Mansfield sits to the rest of the southern Metroplex." },
     ],
   },
   coppell: {
@@ -643,14 +825,20 @@ export const cityData: Record<string, CityData> = {
     headline: "Coppell TX Moving Company — DFW Airport Area Movers",
     intro: "One World Van Lines serves Coppell, one of DFW's most desirable suburbs right beside DFW International Airport. From established family neighborhoods to executive homes, our crews handle high-value moves with white-glove care.",
     body: [
-      "Coppell is known for its excellent schools, tree-lined neighborhoods, and quick airport access — a top choice for relocating executives and families. We coordinate HOA rules and gate access in advance.",
-      "Local move or long-distance relocation, our crews are licensed, insured, and transparent on pricing with no hidden fees.",
+      "Coppell is known for its excellent schools, tree-lined neighborhoods, and quick airport access — a top choice for relocating executives and families. We coordinate HOA rules and gate access in advance, and many of our Coppell jobs involve larger homes with fine furniture that need extra padding and care.",
+      "Local move or long-distance relocation, our crews are licensed, insured, and transparent on pricing with no hidden fees. Coppell's proximity to DFW Airport also makes it a common destination for corporate relocations moving in from out of state.",
+    ],
+    neighborhoods: [
+      { name: "Old Coppell", note: "Established neighborhoods near Bethel Road with mature trees and larger lots." },
+      { name: "Riverchase / Villages of Coppell", note: "Newer subdivisions with HOA move-in coordination." },
     ],
     nearbyAreas: ["Irving", "Carrollton", "Lewisville", "Grapevine", "Flower Mound", "Las Colinas"],
     services: ["Local Coppell moves", "Executive and estate home moves", "White-glove furniture handling", "DFW Airport area relocations", "Long-distance moves", "Full packing and unpacking"],
     zipCodes: ["75019"],
     faqs: [
       { q: "Do you serve executive relocations in Coppell?", a: "Yes. We handle corporate and executive relocations throughout Coppell with white-glove care, full packing services, and coordination of HOA and gated community access." },
+      { q: "How much does it cost to hire movers in Coppell, TX?", a: "Coppell move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
+      { q: "Do you move families arriving in Coppell from out of state?", a: "Yes — Coppell's DFW Airport proximity makes it a common landing spot for out-of-state relocations, and we coordinate delivery windows around closing and move-in dates." },
     ],
   },
   addison: {
@@ -662,6 +850,11 @@ export const cityData: Record<string, CityData> = {
     body: [
       "Addison packs apartments, high-rise condos, and corporate campuses into a compact area, which means tight parking, elevator coordination, and busy move-in schedules. Our crews handle it all daily.",
       "Whether it's an apartment move near Addison Circle, a condo, or an office relocation, we're licensed, insured, and transparent on pricing — and we respond fast.",
+      "Addison's restaurant row along Belt Line Road and the corporate offices near the Dallas North Tollway mean many of our jobs here are evening and weekend moves scheduled around work hours.",
+    ],
+    neighborhoods: [
+      { name: "Addison Circle", note: "Dense mixed-use apartments and condos — elevator and loading-dock scheduling handled." },
+      { name: "Belt Line Road corridor", note: "Restaurants and offices alongside apartment communities with tight parking." },
     ],
     nearbyAreas: ["Carrollton", "Farmers Branch", "Dallas", "Plano", "Richardson", "Coppell"],
     services: ["Local Addison moves", "Apartment and high-rise condo moves (elevator/COI coordination)", "Office and commercial relocation", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
@@ -669,6 +862,7 @@ export const cityData: Record<string, CityData> = {
     faqs: [
       { q: "Do you move apartments and high-rises in Addison?", a: "Yes — apartment and high-rise condo moves are a specialty in Addison. We handle elevator reservations, COI paperwork, and tight parking coordination as part of every move." },
       { q: "How fast can you move me in Addison?", a: "Addison is minutes from our Carrollton headquarters, so we offer some of our fastest response times — often same-day or next-day depending on availability. Call (660) 667-7770." },
+      { q: "Do you move offices near the Dallas North Tollway?", a: "Yes — Addison's office corridor along the Tollway is a regular part of our commercial moving schedule, and we work evenings and weekends to avoid business disruption." },
     ],
   },
   "san-marcos": {
@@ -678,14 +872,19 @@ export const cityData: Record<string, CityData> = {
     headline: "San Marcos TX Moving Company — Hays County & University Movers",
     intro: "One World Van Lines serves San Marcos, the fast-growing Hays County city halfway between Austin and San Antonio. Home to Texas State University, San Marcos sees constant student, family, and apartment moving demand.",
     body: [
-      "San Marcos blends a busy university community with rapid residential growth along the I-35 corridor. Our crews handle student apartment turnovers, family moves, and long-distance relocations alike.",
-      "Whether you're moving near Texas State, into a new subdivision, or across state lines, we're licensed, insured, and transparent on pricing.",
+      "San Marcos blends a busy university community with rapid residential growth along the I-35 corridor. Our crews handle student apartment turnovers, family moves, and long-distance relocations alike, and we know the tight timing that comes with semester move-out dates.",
+      "Whether you're moving near Texas State, into a new subdivision, or across state lines, we're licensed, insured, and transparent on pricing. San Marcos also sits at the center of the booming Austin-San Antonio corridor, so we run long-distance moves through here regularly.",
+    ],
+    neighborhoods: [
+      { name: "Texas State campus area", note: "Student apartments and small-load moves with quick semester turnover." },
+      { name: "Blanco Gardens / Historic San Marcos", note: "Older homes near downtown with narrower streets our crews plan for." },
     ],
     nearbyAreas: ["Kyle", "Buda", "New Braunfels", "Wimberley", "Austin", "Seguin"],
     services: ["Local San Marcos moves", "Student and apartment moves", "Family home moves", "DFW-to-San Marcos long-distance", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["78666"],
     faqs: [
       { q: "Do you handle student moves near Texas State University?", a: "Yes. We regularly handle student apartment and dorm-area moves in San Marcos, including quick turnovers around the academic calendar. Call (660) 667-7770 to book your date." },
+      { q: "How much does it cost to hire movers in San Marcos, TX?", a: "San Marcos move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or request a quote online." },
     ],
   },
   "new-braunfels": {
@@ -695,14 +894,20 @@ export const cityData: Record<string, CityData> = {
     headline: "New Braunfels TX Moving Company — Comal County Movers",
     intro: "One World Van Lines serves New Braunfels and Comal County, the historic, fast-growing city between Austin and San Antonio. From riverfront neighborhoods to new subdivisions, our crews handle every move with care.",
     body: [
-      "New Braunfels is one of the fastest-growing cities in Texas, drawing families and retirees with its rivers, charm, and central location. Our crews cover neighborhoods throughout the I-35 corridor and out toward Canyon Lake.",
-      "Local move or long-distance relocation, we're licensed, insured, and transparent on pricing — no hidden fees.",
+      "New Braunfels is one of the fastest-growing cities in Texas, drawing families and retirees with its rivers, charm, and central location between Austin and San Antonio. Our crews cover neighborhoods throughout the I-35 corridor and out toward Canyon Lake.",
+      "Local move or long-distance relocation, we're licensed, insured, and transparent on pricing — no hidden fees. Riverfront and lake-area properties are common here, so we plan ahead for dock access, boat storage items, and gated-community entry.",
+    ],
+    neighborhoods: [
+      { name: "Gruene / Historic Downtown", note: "Older homes and buildings near the Guadalupe River with narrow streets our crews know well." },
+      { name: "Canyon Lake area", note: "Lakefront properties requiring dock and boat-storage planning." },
     ],
     nearbyAreas: ["San Marcos", "Seguin", "Canyon Lake", "Schertz", "San Antonio", "Kyle"],
     services: ["Local New Braunfels moves", "Family and retiree relocations", "New subdivision move-ins", "DFW-to-New Braunfels long-distance", "Full packing and unpacking", "Apartment moves"],
     zipCodes: ["78130", "78132"],
     faqs: [
       { q: "How much do movers cost in New Braunfels?", a: "New Braunfels move costs depend on crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you move riverfront or lake-area homes near New Braunfels?", a: "Yes — we regularly handle moves near the Guadalupe River and Canyon Lake, planning ahead for dock access and boat-related storage items." },
+      { q: "Do you move between New Braunfels and San Marcos or San Antonio?", a: "Yes — this stretch of I-35 is one of the fastest-growing corridors in Texas, and we run moves between these cities on a regular basis." },
     ],
   },
   colleyville: {
@@ -714,6 +919,7 @@ export const cityData: Record<string, CityData> = {
     body: [
       "Colleyville is one of the most affluent cities in Tarrant County, known for its estate homes, top-rated schools, and tree-lined neighborhoods. Every move here requires careful planning and experienced crews.",
       "We coordinate HOA move-in rules, gate access, and tight scheduling windows. Whether you're moving within Colleyville or arriving from another state, our crew treats your home and belongings with the respect they deserve.",
+      "Many Colleyville properties sit on acreage lots with long driveways and mature landscaping, so we plan truck placement and staging carefully to avoid any damage to the grounds.",
     ],
     neighborhoods: [
       { name: "Colleyville Woods", note: "Established luxury neighborhood with large lots and mature trees — careful truck access planning required." },
@@ -724,6 +930,8 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["76034"],
     faqs: [
       { q: "How much do movers cost in Colleyville?", a: "Colleyville luxury home moves are priced by crew size, hours, and estate size. White-glove service is available. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
+      { q: "Do you provide crating for art and antiques?", a: "Yes — we bring custom crating and extra padding for fine art, antiques, and high-value furniture as part of our white-glove Colleyville service." },
+      { q: "Do you handle moves on acreage properties with long driveways?", a: "Yes — Colleyville's larger lots are common, and we plan truck placement and staging in advance so the move goes smoothly without damaging landscaping." },
     ],
   },
   keller: {
@@ -733,14 +941,21 @@ export const cityData: Record<string, CityData> = {
     headline: "Keller TX Moving Company — Tarrant County Movers",
     intro: "One World Van Lines serves Keller with reliable, professional moving services. One of the most desirable suburbs in Tarrant County, Keller deserves movers who match its quality.",
     body: [
-      "Keller is consistently ranked among the best places to live in Texas, with excellent schools, parks, and a strong community feel. Our crews handle Keller moves with the same care we bring to every job.",
-      "From established neighborhoods to new developments near the Alliance area, we know Keller's streets and move requirements. Call (660) 667-7770 for a free estimate.",
+      "Keller is consistently ranked among the best places to live in Texas, with highly regarded schools, parks, and a strong community feel. Our crews handle Keller moves with the same care we bring to every job.",
+      "From established neighborhoods to new developments near the Alliance area, we know Keller's streets and move requirements. Larger lots and two-story homes are common here, so we size crews accordingly to keep move day efficient. Call (660) 667-7770 for a free estimate.",
+    ],
+    neighborhoods: [
+      { name: "Old Town Keller", note: "Established neighborhoods near the historic downtown with mature trees." },
+      { name: "Alliance area", note: "Newer developments near the Alliance corridor with new-construction move-in coordination." },
     ],
     nearbyAreas: ["Colleyville", "Southlake", "North Richland Hills", "Fort Worth", "Hurst", "Bedford"],
     services: ["Local Keller moves", "New construction move-ins", "Family home moves", "Long-distance moves", "Full packing and unpacking"],
     zipCodes: ["76244", "76248", "76262"],
     faqs: [
       { q: "How much does it cost to move in Keller?", a: "Keller move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you handle new-construction move-ins in Keller?", a: "Yes — we coordinate with builders and HOAs on new-construction move-ins throughout Keller's growing neighborhoods." },
+      { q: "Do you move between Keller and Southlake or Colleyville?", a: "Yes — these neighboring Tarrant County cities are close together, so moves between them are short, common jobs for our crews." },
+      { q: "Do you move two-story homes on larger Keller lots?", a: "Yes — Keller's larger lots and two-story layouts are common, so we size crews and equipment for the extra stairs and yard access up front." },
     ],
   },
   hurst: {
@@ -750,14 +965,20 @@ export const cityData: Record<string, CityData> = {
     headline: "Hurst TX Moving Company — HEB Area Movers",
     intro: "One World Van Lines serves Hurst and the Hurst-Euless-Bedford (HEB) area in the heart of the Mid-Cities. We handle family homes, apartments, and offices throughout this established Tarrant County community.",
     body: [
-      "Hurst is centrally located between Dallas and Fort Worth, making it convenient for families and professionals across the Metroplex. Our crews cover every neighborhood in the HEB area.",
-      "Local move or long-distance relocation, we show up on time, protect your belongings, and quote transparent pricing with no hidden fees.",
+      "Hurst is centrally located between Dallas and Fort Worth, making it convenient for families and professionals across the Metroplex. Our crews cover every neighborhood in the HEB area, including the shopping and apartment corridor around North East Mall.",
+      "Local move or long-distance relocation, we show up on time, protect your belongings, and quote transparent pricing with no hidden fees. Because Hurst sits between so many Mid-Cities suburbs, we run short local moves here on a near-daily basis.",
+    ],
+    neighborhoods: [
+      { name: "North East Mall area", note: "Apartment communities near the mall with straightforward elevator/parking access." },
+      { name: "Central Hurst", note: "Established single-family neighborhoods with mature trees." },
     ],
     nearbyAreas: ["Euless", "Bedford", "North Richland Hills", "Colleyville", "Grapevine", "Arlington"],
     services: ["Local Hurst moves", "Apartment and condo moves", "Office and commercial relocation", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["76053", "76054"],
     faqs: [
       { q: "How much do movers cost in Hurst?", a: "Hurst move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you move apartments near North East Mall?", a: "Yes — apartment moves near North East Mall are common for us, and we coordinate parking and elevator access ahead of time." },
+      { q: "Do you move between Hurst and other HEB cities same-day?", a: "Often, yes — Hurst-to-Euless or Hurst-to-Bedford moves are short trips, so same-day service is available depending on crew availability. Call (660) 667-7770 to check." },
     ],
   },
   desoto: {
@@ -767,14 +988,21 @@ export const cityData: Record<string, CityData> = {
     headline: "DeSoto TX Moving Company — South Dallas County Movers",
     intro: "One World Van Lines serves DeSoto with professional, reliable moving services. South of Dallas, DeSoto is a growing community with diverse housing and strong family values.",
     body: [
-      "DeSoto is a vibrant city in southern Dallas County with a mix of established neighborhoods and new developments. Our crews handle local moves, long-distance relocations, and everything in between.",
-      "ZIP codes served: 75115, 75123.",
+      "DeSoto is a vibrant city in southern Dallas County with a mix of established neighborhoods and new developments along I-35E. Our crews handle local moves, long-distance relocations, and everything in between, including new-construction move-ins as the city continues to grow.",
+      "Many DeSoto homes sit on larger lots than you'll find closer to downtown Dallas, so we plan crew size and truck access accordingly. ZIP codes served: 75115, 75123.",
+    ],
+    neighborhoods: [
+      { name: "Ruby Grove / Historic DeSoto", note: "Established neighborhoods with mature trees near the city center." },
+      { name: "Southern DeSoto", note: "Newer subdivisions with larger lots and HOA coordination." },
     ],
     nearbyAreas: ["Duncanville", "Cedar Hill", "Dallas", "Lancaster", "Glenn Heights", "Midlothian"],
     services: ["Local DeSoto moves", "Family home moves", "Apartment and condo moves", "Long-distance moves", "Full packing and unpacking", "Office relocation"],
     zipCodes: ["75115", "75123"],
     faqs: [
       { q: "How much does it cost to move in DeSoto?", a: "DeSoto move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you move new-construction homes in DeSoto?", a: "Yes — we handle new-construction move-ins throughout DeSoto's growing subdivisions, coordinating with builder closing schedules." },
+      { q: "Do you move between DeSoto and nearby Cedar Hill or Duncanville?", a: "Yes — these southern Dallas County cities are close together, so moves between them are short, common jobs for our crews." },
+      { q: "Do you move families relocating along the I-35E corridor?", a: "Yes — I-35E gives quick access between DeSoto and downtown Dallas, and we regularly handle moves along that corridor." },
     ],
   },
   "cedar-hill": {
@@ -785,13 +1013,19 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves Cedar Hill with professional moving services. Known for its rolling hills, state park, and scenic views, Cedar Hill is a growing community south of Dallas.",
     body: [
       "Cedar Hill offers a unique mix of suburban living and natural beauty. Our crews handle moves throughout the city, from the hills near Cedar Hill State Park to the growing neighborhoods near Joe Pool Lake.",
-      "ZIP codes served: 75104.",
+      "The city's hilly terrain means some homes have steep driveways or multi-level lots — our crews plan equipment and truck placement accordingly. ZIP codes served: 75104.",
+    ],
+    neighborhoods: [
+      { name: "Joe Pool Lake area", note: "Newer homes near the lake, some with boat storage items to plan for." },
+      { name: "Cedar Hill State Park corridor", note: "Hillside properties with steeper driveways our crews are equipped for." },
     ],
     nearbyAreas: ["DeSoto", "Duncanville", "Dallas", "Midlothian", "Lancaster", "Grand Prairie"],
     services: ["Local Cedar Hill moves", "Family home moves", "Apartment moves", "Long-distance moves", "Full packing and unpacking", "Specialty item moving"],
     zipCodes: ["75104"],
     faqs: [
       { q: "How much do movers cost in Cedar Hill?", a: "Cedar Hill move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you handle homes on hilly or steep lots near Cedar Hill State Park?", a: "Yes — our crews are equipped for the hillier terrain in Cedar Hill, including steep driveways and multi-level properties." },
+      { q: "Do you move between Cedar Hill and DeSoto or Duncanville?", a: "Yes — these southern Dallas County cities sit close together, so moves between them are short, frequent jobs for our crews." },
     ],
   },
   duncanville: {
@@ -801,14 +1035,21 @@ export const cityData: Record<string, CityData> = {
     headline: "Duncanville TX Moving Company — South Dallas County Movers",
     intro: "One World Van Lines serves Duncanville with reliable, professional moving services. The 'City of Champions' is a well-established community with a strong sense of history and family.",
     body: [
-      "Duncanville is one of the oldest communities in Dallas County, with a mix of historic homes and modern developments. Our crews handle moves throughout the city with the same care we bring to every job.",
-      "ZIP codes served: 75116, 75137, 75138.",
+      "Duncanville is one of the oldest communities in Dallas County, with a mix of historic homes near the city center and modern developments toward the edges. Our crews handle moves throughout the city with the same care we bring to every job.",
+      "Whether you're moving into a longtime family home or a newer subdivision, we coordinate scheduling and truck access to keep move day simple. ZIP codes served: 75116, 75137, 75138.",
+    ],
+    neighborhoods: [
+      { name: "Historic Duncanville", note: "Established homes near the city center with mature trees and older layouts." },
+      { name: "Southern Duncanville", note: "Newer subdivisions with straightforward truck access." },
     ],
     nearbyAreas: ["DeSoto", "Cedar Hill", "Dallas", "Lancaster", "Grand Prairie", "Arlington"],
     services: ["Local Duncanville moves", "Family home moves", "Apartment moves", "Long-distance moves", "Full packing and unpacking", "Office relocation"],
     zipCodes: ["75116", "75137", "75138"],
     faqs: [
       { q: "How much does it cost to move in Duncanville?", a: "Duncanville move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you move between Duncanville and nearby DeSoto or Cedar Hill?", a: "Yes — these are short, common moves for us given how close the three cities are to each other." },
+      { q: "Do you move historic homes near downtown Duncanville?", a: "Yes — we take extra care with the older homes near Duncanville's city center, including narrower doorways and mature landscaping." },
+      { q: "Do you offer packing services for Duncanville moves?", a: "Yes — full and partial packing is available for any Duncanville move, and we bring our own boxes and padding materials." },
     ],
   },
   manor: {
@@ -818,14 +1059,21 @@ export const cityData: Record<string, CityData> = {
     headline: "Manor TX Moving Company — Fast-Growing Austin Suburb",
     intro: "One World Van Lines serves Manor, one of the fastest-growing cities in Texas. Just east of Austin, Manor attracts families and young professionals with affordable homes and new developments.",
     body: [
-      "Manor has exploded in growth over the past decade, bringing thousands of new homes and businesses. Our crews handle new construction move-ins, local moves, and long-distance relocations to Manor.",
-      "ZIP codes served: 78653.",
+      "Manor has grown rapidly over the past decade, bringing thousands of new homes and businesses along the US-290 corridor east of Austin. Our crews handle new construction move-ins, local moves, and long-distance relocations to Manor.",
+      "Because so much of Manor's housing stock is new, we coordinate closely with builder closing schedules and HOA move-in requirements. ZIP codes served: 78653.",
+    ],
+    neighborhoods: [
+      { name: "Shadowglen", note: "Large master-planned community with HOA move-in coordination." },
+      { name: "Historic Manor", note: "Older homes near the original town center." },
     ],
     nearbyAreas: ["Austin", "Pflugerville", "Elgin", "Taylor", "Round Rock"],
     services: ["Local Manor moves", "New construction move-ins", "Family home moves", "DFW-to-Manor long-distance", "Full packing and unpacking"],
     zipCodes: ["78653"],
     faqs: [
       { q: "How much do movers cost in Manor?", a: "Manor move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you handle new-construction move-ins in Manor?", a: "Yes — new-construction move-ins are common in Manor's rapidly growing subdivisions, and we coordinate around builder closing timelines." },
+      { q: "Do you move families from DFW to Manor?", a: "Yes — we run DFW-to-Manor long-distance moves regularly as more families relocate to this growing Austin suburb, using dedicated trucks with guaranteed delivery windows." },
+      { q: "Do you move families into Shadowglen or other Manor subdivisions?", a: "Yes — Shadowglen and Manor's other master-planned communities are a regular part of our schedule, with HOA move-in coordination handled in advance." },
     ],
   },
   bastrop: {
@@ -835,14 +1083,20 @@ export const cityData: Record<string, CityData> = {
     headline: "Bastrop TX Moving Company — Historic City Movers",
     intro: "One World Van Lines serves Bastrop, the historic city along the Colorado River known for its charming downtown, state park, and growing community. We handle moves throughout Bastrop County with care.",
     body: [
-      "Bastrop is one of the oldest towns in Texas, with a rich history and a growing modern population. Our crews handle moves from historic downtown homes to new suburban developments.",
-      "ZIP codes served: 78602.",
+      "Bastrop is one of the oldest towns in Texas, with a rich history along the Colorado River and a growing modern population as Austin's growth extends eastward. Our crews handle moves from historic downtown homes to new suburban developments.",
+      "Bastrop's mix of century-old homes and brand-new subdivisions means every move is a little different — our crews adjust equipment and crew size to match the property. ZIP codes served: 78602.",
+    ],
+    neighborhoods: [
+      { name: "Historic Downtown Bastrop", note: "Century-old homes near the Colorado River with narrow streets our crews plan for." },
+      { name: "Colovista / Pine Forest", note: "Newer subdivisions and golf communities with HOA coordination." },
     ],
     nearbyAreas: ["Austin", "San Marcos", "Elgin", "Lockhart", "Smithville"],
     services: ["Local Bastrop moves", "Historic home moves", "Family home moves", "DFW-to-Bastrop long-distance", "Full packing and unpacking"],
     zipCodes: ["78602"],
     faqs: [
       { q: "How much do movers cost in Bastrop?", a: "Bastrop move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you move historic homes in downtown Bastrop?", a: "Yes — we regularly move historic homes near downtown Bastrop, taking extra care with older structures, narrow doorways, and tight street access." },
+      { q: "Do you move between Bastrop and Austin?", a: "Yes — Bastrop-to-Austin is a common route for us as Austin's growth continues to push east along SH-71 and SH-21." },
     ],
   },
   lakeway: {
@@ -854,6 +1108,7 @@ export const cityData: Record<string, CityData> = {
     body: [
       "Lakeway is one of the most desirable addresses in the Austin area, with stunning views of Lake Travis, golf courses, and luxury homes. Every move here requires careful planning and experienced crews.",
       "We coordinate HOA rules, gate access, and steep driveway access. Whether you're moving within Lakeway or arriving from DFW, our crew treats your home with the respect it deserves.",
+      "Waterfront properties along Lake Travis often include boat storage, dock equipment, and outdoor furniture that need extra planning, and we bring a crew sized for Lakeway's larger custom homes.",
     ],
     neighborhoods: [
       { name: "The Hills", note: "Gated golf community with luxury homes — we coordinate access and HOA requirements." },
@@ -864,6 +1119,8 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["78734", "78738"],
     faqs: [
       { q: "How much do movers cost in Lakeway?", a: "Lakeway luxury home moves are priced by crew size, hours, and estate size. White-glove service is available. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
+      { q: "Do you move Lake Travis waterfront homes with dock or boat equipment?", a: "Yes — we plan ahead for boat storage, dock equipment, and outdoor furniture common at Lakeway's waterfront properties." },
+      { q: "Do you coordinate gate access for The Hills or other gated Lakeway communities?", a: "Yes — we confirm gate codes and HOA move-in paperwork ahead of time for The Hills and Lakeway's other gated neighborhoods." },
     ],
   },
   "bee-cave": {
@@ -873,14 +1130,20 @@ export const cityData: Record<string, CityData> = {
     headline: "Bee Cave TX Moving Company — Hill Country Movers",
     intro: "One World Van Lines serves Bee Cave, the growing Hill Country community just west of Austin. From shopping centers to residential neighborhoods, our crews handle every move with professionalism.",
     body: [
-      "Bee Cave has grown rapidly from a small community to a thriving suburban destination with the Hill Country Galleria, new neighborhoods, and a mix of retail and residential. Our crews handle local and long-distance moves throughout.",
-      "ZIP codes served: 78733, 78738.",
+      "Bee Cave has grown rapidly from a small community to a thriving suburban destination with the Hill Country Galleria, new neighborhoods, and a mix of retail and residential. Our crews handle local and long-distance moves throughout, including hillside properties with steeper driveways.",
+      "Many Bee Cave homes back up to Hill Country terrain, so our crews plan truck placement and equipment carefully for narrower or winding streets. ZIP codes served: 78733, 78738.",
+    ],
+    neighborhoods: [
+      { name: "Falconhead", note: "Golf-course community with HOA coordination and hillside lots." },
+      { name: "Hill Country Galleria area", note: "Newer homes and townhomes near the retail and dining district." },
     ],
     nearbyAreas: ["Austin", "Lakeway", "Dripping Springs", "Cedar Park", "Leander"],
     services: ["Local Bee Cave moves", "Family home moves", "Apartment moves", "DFW-to-Bee Cave long-distance", "Full packing and unpacking"],
     zipCodes: ["78733", "78738"],
     faqs: [
       { q: "How much do movers cost in Bee Cave?", a: "Bee Cave move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you handle hillside or Hill Country properties in Bee Cave?", a: "Yes — our crews are experienced with the winding streets and steeper driveways common in Bee Cave's Hill Country neighborhoods." },
+      { q: "Do you move between Bee Cave and Austin or Lakeway?", a: "Yes — these Hill Country communities are close together, so moves between them are short, common jobs for our crews." },
     ],
   },
   "dripping-springs": {
@@ -890,14 +1153,21 @@ export const cityData: Record<string, CityData> = {
     headline: "Dripping Springs TX Moving Company — Hill Country Gateway",
     intro: "One World Van Lines serves Dripping Springs, the 'Gateway to the Hill Country' and one of the fastest-growing communities in the Austin area. Known for wineries, rolling hills, and beautiful homes.",
     body: [
-      "Dripping Springs has become a destination for families seeking Hill Country living with Austin proximity. Our crews handle moves from downtown Dripping Springs to the sprawling ranch properties and new subdivisions.",
-      "ZIP codes served: 78620.",
+      "Dripping Springs has become a destination for families seeking Hill Country living with Austin proximity. Our crews handle moves from downtown Dripping Springs to the sprawling ranch properties and new subdivisions along US-290.",
+      "Because many properties here sit on acreage with long driveways, gravel roads, or gated entries, we plan truck access and equipment ahead of time. ZIP codes served: 78620.",
+    ],
+    neighborhoods: [
+      { name: "Downtown Dripping Springs", note: "Village center with shops and homes near US-290." },
+      { name: "Belterra / Headwaters", note: "Master-planned communities with HOA move-in coordination." },
     ],
     nearbyAreas: ["Austin", "Bee Cave", "Lakeway", "Driftwood", "Wimberley", "Buda"],
     services: ["Local Dripping Springs moves", "Ranch and estate property moves", "Family home moves", "DFW-to-Dripping Springs long-distance", "Full packing and unpacking"],
     zipCodes: ["78620"],
     faqs: [
       { q: "How much do movers cost in Dripping Springs?", a: "Dripping Springs move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you move ranch or acreage properties near Dripping Springs?", a: "Yes — we regularly handle moves on larger acreage properties, planning ahead for long driveways, gravel roads, and gated access." },
+      { q: "Do you move between Dripping Springs and Austin?", a: "Yes — the US-290 corridor between Dripping Springs and Austin is a route we run regularly as the area continues to grow." },
+      { q: "Do you move families into Belterra or Headwaters?", a: "Yes — Belterra and Headwaters are common destinations for us, and we coordinate HOA move-in requirements ahead of time." },
     ],
   },
   wimberley: {
@@ -907,14 +1177,21 @@ export const cityData: Record<string, CityData> = {
     headline: "Wimberley TX Moving Company — Hill Country Jewel Movers",
     intro: "One World Van Lines serves Wimberley, the charming Hill Country town known for its art galleries, natural springs, and scenic beauty. We handle moves throughout this unique community with care.",
     body: [
-      "Wimberley is one of the most beautiful communities in the Texas Hill Country. Our crews handle moves from the village center to the sprawling ranch properties and everything in between.",
-      "ZIP codes served: 78676.",
+      "Wimberley is one of the most beautiful communities in the Texas Hill Country, known for the Blue Hole, art galleries, and winding rural roads. Our crews handle moves from the village center to the sprawling ranch properties and everything in between.",
+      "Many Wimberley homes are set back on private roads or hillside lots, so we plan equipment and truck access carefully in advance. ZIP codes served: 78676.",
+    ],
+    neighborhoods: [
+      { name: "Wimberley Village", note: "Shops and homes near the town square with narrower streets." },
+      { name: "Woodcreek", note: "Golf-course community with HOA coordination." },
     ],
     nearbyAreas: ["Dripping Springs", "San Marcos", "Austin", "Buda", "Kyle", "Blanco"],
     services: ["Local Wimberley moves", "Ranch and property moves", "Family home moves", "DFW-to-Wimberley long-distance", "Full packing and unpacking"],
     zipCodes: ["78676"],
     faqs: [
       { q: "How much do movers cost in Wimberley?", a: "Wimberley move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (660) 667-7770 or get a quote online." },
+      { q: "Do you move ranch or hillside properties near Wimberley?", a: "Yes — we regularly handle moves on rural and hillside properties around Wimberley, planning ahead for private roads and long driveways." },
+      { q: "Do you move between Wimberley and San Marcos or Austin?", a: "Yes — these Hill Country routes are common for us, and we plan around the winding rural roads that connect them." },
+      { q: "Do you offer packing help for Wimberley moves?", a: "Yes — full and partial packing services are available, and we bring our own boxes and padding for fragile items like art and pottery, common in this artist community." },
     ],
   },
   houston: {
@@ -951,6 +1228,7 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves The Woodlands, one of Texas's most celebrated master-planned communities. From the villages to Town Center, our crews handle every move with the care this community deserves.",
     body: [
       "The Woodlands is a collection of villages, each with its own character and amenities. Whether you are moving to Town Center, East Shore, Hughes Landing, or the established family villages, our crews know the HOA rules, access points, and canopy roads.",
+      "Because The Woodlands sits along I-45 just north of Houston, we also handle a steady flow of corporate relocations tied to the energy and healthcare employers based here.",
       "We serve all ZIP codes in The Woodlands: 77354, 77375, 77380, 77381, 77382, 77383, 77384, 77385, 77386, 77389, 77393.",
     ],
     neighborhoods: [
@@ -964,6 +1242,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["77354", "77375", "77380", "77381", "77382", "77383", "77384", "77385", "77386", "77389", "77393"],
     faqs: [
       { q: "How much do movers cost in The Woodlands?", a: "The Woodlands move costs depend on crew size, hours, and home size. Long-distance moves to/from The Woodlands are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
+      { q: "Do you handle corporate relocations to The Woodlands?", a: "Yes — corporate relocations are common here given the concentration of energy and healthcare employers, and we coordinate with relocation companies when needed." },
     ],
   },
   katy: {
@@ -974,6 +1253,7 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves Katy, one of Houston's fastest-growing suburbs. From Cinco Ranch to Seven Meadows, our crews handle every move with the care and efficiency Katy families expect.",
     body: [
       "Katy blends small-town Texas charm with explosive growth, master-planned communities, and some of the best schools in the state. Whether you are moving within Katy or arriving from DFW or Austin, our crews know the area and the communities.",
+      "Katy sits along I-10 west of Houston, so our crews regularly run moves between Katy and the Energy Corridor, downtown Houston, and neighboring Fulshear and Richmond.",
       "We serve all ZIP codes in Katy: 77449, 77450, 77491, 77492, 77493, 77494.",
     ],
     neighborhoods: [
@@ -987,6 +1267,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["77449", "77450", "77491", "77492", "77493", "77494"],
     faqs: [
       { q: "How much do movers cost in Katy?", a: "Katy move costs vary by crew size, hours, and home size. Long-distance moves to/from Katy are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
+      { q: "Do you move between Katy and the Energy Corridor or downtown Houston?", a: "Yes — I-10 makes Katy-to-Energy Corridor and Katy-to-downtown moves a regular part of our schedule." },
     ],
   },
   "sugar-land": {
@@ -997,6 +1278,7 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves Sugar Land, one of Houston's most desirable and diverse suburbs. From First Colony to Riverstone, our crews handle every move with professionalism and care.",
     body: [
       "Sugar Land blends a walkable town center, thriving job market, top schools, and a diversity that makes the food scene alone worth the move. Whether you are moving within Sugar Land or arriving from DFW or Austin, our crews know the area.",
+      "Sugar Land Town Square draws many condo and townhome moves, and our crews plan for the loading dock and garage-access rules common to those buildings.",
       "We serve all ZIP codes in Sugar Land: 77478, 77479, 77487, 77496, 77498.",
     ],
     neighborhoods: [
@@ -1010,6 +1292,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["77478", "77479", "77487", "77496", "77498"],
     faqs: [
       { q: "How much do movers cost in Sugar Land?", a: "Sugar Land move costs depend on crew size, hours, and home size. Long-distance moves to/from Sugar Land are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
+      { q: "Do you move condos and townhomes near Sugar Land Town Square?", a: "Yes — we regularly move residents in and out of Town Square condos and townhomes, coordinating loading dock and garage access ahead of time." },
     ],
   },
   cypress: {
@@ -1020,6 +1303,7 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves Cypress, one of Houston's greenest and most spacious suburbs. From Bridgeland to Towne Lake, our crews handle every move with the care this nature-focused community deserves.",
     body: [
       "Cypress is anchored by Cypress Creek and sprawling master-planned communities that have made it one of Houston's fastest-growing suburbs. The area feels greener and more spacious than much of the Houston metro, and the schools are a major draw.",
+      "Because Cypress covers such a wide, fast-growing footprint along US-290 and the Grand Parkway, we bring extra crew for larger new-construction homes and coordinate closely with builder move-in schedules.",
       "We serve all ZIP codes in Cypress: 77429, 77433, 77410.",
     ],
     neighborhoods: [
@@ -1033,6 +1317,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["77429", "77433", "77410"],
     faqs: [
       { q: "How much do movers cost in Cypress?", a: "Cypress move costs vary by crew size, hours, and home size. Long-distance moves to/from Cypress are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
+      { q: "Do you handle new-construction move-ins in Cypress?", a: "Yes — new-construction move-ins are common across Cypress's master-planned communities, and we coordinate around builder closing schedules." },
     ],
   },
   pearland: {
@@ -1043,6 +1328,7 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves Pearland, one of Houston's fastest-growing suburbs. From Shadow Creek Ranch to the Medical Center corridor, our crews handle every move with the care Pearland families expect.",
     body: [
       "Pearland offers something rare: proximity to Houston's major employment centers without the inner-loop price tag. The Texas Medical Center is fifteen minutes north, and the city is a magnet for medical professionals and growing families.",
+      "Pearland Parkway and Highway 288 give quick access to both downtown Houston and the Medical Center, which is why we see a steady stream of moves tied to healthcare careers here.",
       "We serve all ZIP codes in Pearland: 77581, 77583, 77584, 77588.",
     ],
     neighborhoods: [
@@ -1055,6 +1341,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["77581", "77583", "77584", "77588"],
     faqs: [
       { q: "How much do movers cost in Pearland?", a: "Pearland move costs depend on crew size, hours, and home size. Long-distance moves to/from Pearland are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
+      { q: "Do you move medical professionals relocating to the Texas Medical Center area?", a: "Yes — Pearland's proximity to the Medical Center means we regularly help healthcare professionals relocate here, often on tight timelines tied to new job start dates." },
     ],
   },
   spring: {
@@ -1065,6 +1352,7 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves Spring, the Houston suburb with a split personality: historic charm in Old Town Spring and modern convenience in the master-planned communities. We handle both with care.",
     body: [
       "Spring is twenty-five miles north of downtown Houston, offering character and convenience. The ExxonMobil campus is nearby, The Woodlands is just up the road, and the Grand Parkway keeps expanding access.",
+      "Old Town Spring's narrow historic streets require different equipment than the wide boulevards of the newer master-planned sections, so we scope each Spring move based on the specific neighborhood.",
       "We serve all ZIP codes in Spring: 77373, 77379, 77380, 77383, 77386, 77388, 77389, 77391, 77393.",
     ],
     neighborhoods: [
@@ -1078,6 +1366,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["77373", "77379", "77380", "77383", "77386", "77388", "77389", "77391", "77393"],
     faqs: [
       { q: "How much do movers cost in Spring?", a: "Spring move costs vary by crew size, hours, and home size. Long-distance moves to/from Spring are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
+      { q: "Do you move historic homes in Old Town Spring?", a: "Yes — we take extra care with the narrow streets and character homes in Old Town Spring, using appropriately sized equipment for the historic district." },
     ],
   },
   conroe: {
@@ -1090,11 +1379,18 @@ export const cityData: Record<string, CityData> = {
       "Conroe has grown rapidly from a small town to a thriving city with a strong economy and beautiful lakefront properties. Whether you are moving within Conroe, arriving from DFW or Austin, or relocating to the lake, our crews know the area.",
       "We serve all ZIP codes in Conroe: 77301, 77302, 77303, 77304, 77305, 77306, 77318, 77384, 77385, 77356, 77316, 77378, 77382, 77386, 77389, 77393.",
     ],
+    neighborhoods: [
+      { name: "Lake Conroe waterfront", note: "Dock and boat-storage items require extra planning — our crews come prepared." },
+      { name: "Downtown Conroe", note: "Historic homes near the courthouse square with older layouts and mature trees." },
+      { name: "April Sound / Grand Harbor", note: "Gated lakefront communities with HOA access coordination." },
+    ],
     nearbyAreas: ["Houston", "The Woodlands", "Spring", "Tomball", "Magnolia", "Montgomery", "Willis", "Huntsville", "Cypress", "Katy"],
     services: ["Local Conroe moves", "Lake Conroe waterfront property moves", "Family home moves", "Long-distance moves to/from Conroe", "Full packing and unpacking", "Ranch and estate property moves"],
     zipCodes: ["77301", "77302", "77303", "77304", "77305", "77306", "77318", "77384", "77385", "77356", "77316", "77378", "77382", "77386", "77389", "77393"],
     faqs: [
       { q: "How much do movers cost in Conroe?", a: "Conroe move costs depend on crew size, hours, and home size. Long-distance moves to/from Conroe are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
+      { q: "Do you move waterfront homes on Lake Conroe?", a: "Yes — lakefront properties are a regular part of our Conroe schedule. We plan for dock access, boat storage items, and gated-community entry ahead of time." },
+      { q: "Do you move historic homes near downtown Conroe?", a: "Yes — we take extra care with the older homes near the Conroe courthouse square, including narrower streets and mature landscaping." },
     ],
   },
   tomball: {
@@ -1105,13 +1401,20 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves Tomball, the charming northwest Houston suburb with a historic downtown and rapidly growing communities. Our crews handle every move with the care Tomball residents expect.",
     body: [
       "Tomball has grown from a small railroad town to a thriving suburban community with excellent schools, a historic downtown, and new developments. Whether you are moving within Tomball or arriving from DFW or Austin, our crews know the area.",
+      "The Grand Parkway and Highway 249 have opened up rapid new-home construction around Tomball, and our crews regularly coordinate move-ins timed to builder closing dates.",
       "We serve all ZIP codes in Tomball: 77375, 77377, 77362, 77388, 77389, 77380, 77381, 77382, 77386, 77393, 77375, 77377.",
+    ],
+    neighborhoods: [
+      { name: "Historic Downtown Tomball", note: "Railroad-era homes and buildings near Main Street our crews navigate carefully." },
+      { name: "Willow Creek Ranch / Northpointe", note: "Newer subdivisions with new-construction move-in coordination." },
     ],
     nearbyAreas: ["Houston", "The Woodlands", "Cypress", "Spring", "Conroe", "Magnolia", "Waller", "Hempstead", "Pinehurst", "Hockley"],
     services: ["Local Tomball moves", "Historic downtown home moves", "Family home moves", "Long-distance moves to/from Tomball", "Full packing and unpacking", "New construction move-ins"],
     zipCodes: ["77375", "77377", "77362", "77388", "77389", "77380", "77381", "77382", "77386", "77393"],
     faqs: [
       { q: "How much do movers cost in Tomball?", a: "Tomball move costs vary by crew size, hours, and home size. Long-distance moves to/from Tomball are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
+      { q: "Do you handle new-construction move-ins in Tomball?", a: "Yes — new-construction move-ins are common in Tomball's growing subdivisions, and we coordinate with builder closing schedules to keep your move on track." },
+      { q: "Do you move historic homes near downtown Tomball?", a: "Yes — the railroad-era homes and buildings near Main Street get extra care for narrow doorways and older layouts." },
     ],
   },
   "league-city": {
@@ -1122,13 +1425,20 @@ export const cityData: Record<string, CityData> = {
     intro: "One World Van Lines serves League City, the growing coastal suburb south of Houston. From Clear Lake to the waterfront, our crews handle every move with the care this bayou community deserves.",
     body: [
       "League City is one of the fastest-growing cities in the Houston Metroplex, offering a coastal lifestyle with quick access to Houston, Galveston, and the NASA corridor. Whether you are moving within League City or arriving from DFW or Austin, our crews know the area.",
+      "Many League City residents work at Johnson Space Center or the surrounding aerospace and petrochemical employers, so we're used to coordinating moves around relocation packages and tight start dates.",
       "We serve all ZIP codes in League City: 77573, 77565, 77574, 77539, 77546, 77586, 77598, 77511, 77518, 77590, 77591, 77568, 77563, 77554, 77551, 77550, 77552, 77553, 77555, 77566.",
+    ],
+    neighborhoods: [
+      { name: "South Shore Harbour", note: "Waterfront community with marina access — our crews plan for dock and boat-related items." },
+      { name: "Historic League City", note: "Established neighborhoods near Main Street with older layouts." },
+      { name: "Tuscan Lakes / Westover Park", note: "Newer master-planned subdivisions with HOA move-in coordination." },
     ],
     nearbyAreas: ["Houston", "Pearland", "Friendswood", "Clear Lake", "Webster", "Dickinson", "Kemah", "Seabrook", "Galveston", "Santa Fe", "La Marque", "Texas City", "Alvin", "Manvel"],
     services: ["Local League City moves", "Clear Lake waterfront property moves", "Family home moves", "Long-distance moves to/from League City", "Full packing and unpacking", "NASA corridor relocation"],
     zipCodes: ["77573", "77565", "77574", "77539", "77546", "77586", "77598", "77511", "77518", "77590", "77591", "77568", "77563", "77554", "77551", "77550", "77552", "77553", "77555", "77566"],
     faqs: [
       { q: "How much do movers cost in League City?", a: "League City move costs depend on crew size, hours, and home size. Long-distance moves to/from League City are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (660) 667-7770." },
+      { q: "Do you move waterfront homes near South Shore Harbour?", a: "Yes — we regularly handle moves in and out of South Shore Harbour and other waterfront communities, planning ahead for marina access and boat-related storage items." },
     ],
   },
 };

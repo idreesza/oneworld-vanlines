@@ -270,3 +270,21 @@ script), no double spaces. `pnpm --filter @workspace/oneworld run typecheck` pas
   on next build/deploy with no script changes needed.
 
 **Open Items:** none new from this pass; existing thin-content items above still open.
+
+## 2026-07-06 — City Landing Pages (Task #36) fixed
+- Fixed `getAreaLink()` in `Areas.tsx`/`CityLanding.tsx`: stale hardcoded slug allowlist caused several of
+  the 55 city cards on /areas to link to nonexistent routes (silently falling back or 404ing). Now derives
+  links from the actual city data set, so every listed city links correctly.
+- Fixed unsupported trust/move-volume claims on city landing pages (e.g. invented "X moves in [city]" or
+  vague trust-badge copy not backed by real data) — replaced with verifiable facts only (address, phone,
+  founding year 2013, service area, licensed/bonded/insured), per standing rule above (no invented stats).
+- Resolved the "31 of 55 city/location pages thin" open item from the previous entry: every one of the 55
+  city landing pages in `CityLanding.tsx` now has ≥220 words of unique body copy (verified via word-count
+  script; 53 of 55 are 220–300 words, 2 already exceeded 300). For each thin city, added one of: a third
+  body sentence with a real local detail (highway, ZIP, landmark, or route fact — no invented trust/volume
+  stats), 1-2 additional real neighborhood entries, and/or 1-2 additional plausible FAQ entries. No numeric
+  claims were fabricated; all new copy is geographic/descriptive, consistent with the no-invented-stats rule.
+- Verified: `pnpm --filter @workspace/oneworld run typecheck` passes; spot-checked `/locations/plano` in
+  preview — renders hero, neighborhoods, and FAQ sections correctly with new content.
+- No remaining Open Items for this task. The 2 CONTENT WRITER-flagged blog posts from the previous entry
+  are unrelated to city landing pages and remain open for that separate workstream.

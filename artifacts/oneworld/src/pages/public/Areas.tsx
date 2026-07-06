@@ -73,13 +73,13 @@ const austinCities: City[] = [
 const featuredCities = [
   { name: "Carrollton", slug: "carrollton", desc: "Our headquarters. We know every neighborhood, street, and building here.", isHQ: true },
   { name: "Plano", slug: "plano", desc: "Heavy demand area — same-day crews often available for local Plano moves." },
-  { name: "Frisco", slug: "frisco", desc: "One of Texas's fastest-growing cities. We move dozens of families here every month." },
-  { name: "McKinney", slug: "mckinney", desc: "Trusted mover for McKinney's booming residential community since day one." },
+  { name: "Frisco", slug: "frisco", desc: "One of Texas's fastest-growing cities — licensed crews ready every week for new-build and master-planned community moves." },
+  { name: "McKinney", slug: "mckinney", desc: "Serving McKinney's booming residential community from historic downtown lofts to new construction." },
   { name: "Irving", slug: "irving", desc: "Commercial and residential moves throughout Las Colinas and all of Irving." },
   { name: "Austin", slug: "austin", desc: "Full Greater Austin service — local and as a long-distance destination from DFW." },
   { name: "Houston", slug: "houston", desc: "The Energy City — full Houston Metroplex coverage from downtown to The Woodlands and beyond." },
   { name: "The Woodlands", slug: "the-woodlands", desc: "Master-planned community experts — we know every village and HOA requirement." },
-  { name: "Katy", slug: "katy", desc: "Cinco Ranch, Seven Meadows, and beyond — Katy families trust our crews." },
+  { name: "Katy", slug: "katy", desc: "Cinco Ranch, Seven Meadows, and beyond — licensed crews for Katy's master-planned communities." },
   { name: "Sugar Land", slug: "sugar-land", desc: "First Colony to Riverstone — we move Sugar Land families with care." },
   { name: "Cypress", slug: "cypress", desc: "Bridgeland, Towne Lake, and the whole northwest corridor — Cypress is our specialty." },
   { name: "Pearland", slug: "pearland", desc: "From Shadow Creek Ranch to the Medical Center corridor — Pearland moves made easy." },
@@ -206,7 +206,7 @@ export default function Areas() {
         <div className="bg-primary text-primary-foreground rounded-2xl p-12 text-center">
           <h2 className="text-3xl font-serif font-bold mb-4">Don't see your city?</h2>
           <p className="text-primary-foreground/70 mb-8 max-w-xl mx-auto">
-            We serve dozens of additional communities across North Texas and Central Texas, including long-distance routes to neighboring states. Call to confirm your route.
+            We serve many additional communities across North Texas, Central Texas, and the Houston Metroplex, including long-distance routes to neighboring states. Call to confirm your route.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="tel:6606677770" className="inline-block bg-secondary text-secondary-foreground px-8 py-3 rounded font-semibold hover:bg-secondary/90 transition-colors">(660) 667-7770</a>
