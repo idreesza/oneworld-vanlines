@@ -1,6 +1,6 @@
 import { db } from "@workspace/db";
 import { blogPostsTable, faqsTable } from "@workspace/db";
-import { eq, asc } from "drizzle-orm";
+import { eq, asc, notInArray } from "drizzle-orm";
 import { logger } from "./logger";
 import blogPostsData from "../data/blog_posts.json";
 import faqsData from "../data/faqs.json";
@@ -11,10 +11,15 @@ import faqsData from "../data/faqs.json";
  * upserted by slug on each startup. This guarantees new posts are inserted and
  * edited posts (title, meta, content) are refreshed in both dev and production
  * on the next deploy, without requiring a manual database seed.
+ *
+ * Retired/redirected posts (`_retired` / `_redirect_to` in the JSON) are
+ * excluded from upsert AND actively deleted from the DB if they were
+ * previously seeded, so consolidated duplicates don't keep serving from
+ * stale rows after retirement.
  */
 export async function seedBlogPosts() {
   try {
-    const posts = (blogPostsData as Array<{
+    const allEntries = blogPostsData as Array<{
       slug: string;
       title: string;
       excerpt: string;
@@ -28,7 +33,19 @@ export async function seedBlogPosts() {
       published_at: string | null;
       _redirect_to?: string;
       _retired?: boolean;
-    }>).filter((p) => !p._redirect_to && !p._retired);
+    }>;
+    const posts = allEntries.filter((p) => !p._redirect_to && !p._retired);
+    const activeSlugs = posts.map((p) => p.slug);
+
+    if (activeSlugs.length > 0) {
+      const deleted = await db
+        .delete(blogPostsTable)
+        .where(notInArray(blogPostsTable.slug, activeSlugs))
+        .returning({ slug: blogPostsTable.slug });
+      if (deleted.length > 0) {
+        logger.info({ removed: deleted.map((d) => d.slug) }, "Removed retired/stale blog posts from DB");
+      }
+    }
 
     let synced = 0;
     for (const p of posts) {

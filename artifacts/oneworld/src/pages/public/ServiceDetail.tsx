@@ -55,7 +55,7 @@ export const serviceData: Record<string, { title: string; description: string; f
     description: "Professional packing saves time, reduces stress, and significantly lowers the risk of damage. Our packers are trained to protect even the most fragile belongings using premium materials and proven techniques.",
     features: ["Full-home packing service", "Room-by-room partial packing", "Specialty packing for fragile items", "Custom crating for art and antiques", "Wardrobe boxes included", "Unpacking service available"],
     faqs: [
-      { q: "How much does packing service cost?", a: "Packing is priced by the weight of items packed, so the cost varies with your home size and how much you need wrapped. Get a free, itemized packing estimate — call (660) 667-7770 or request a quote online." },
+      { q: "How much does packing service cost?", a: "Packing cost depends on your home size, how much needs to be wrapped, and whether you choose full or partial service. Use our moving calculator for a ballpark, or call (660) 667-7770 for a free, itemized packing estimate." },
       { q: "Do I need to provide packing supplies?", a: "No. We bring all boxes, paper, bubble wrap, tape, and specialty materials. You don't need to source anything." },
     ],
   },

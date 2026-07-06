@@ -43,9 +43,9 @@ const services = [
   {
     slug: "packing",
     title: "Packing Services",
-    desc: "Professional packing and unpacking with premium materials. Full or partial service. Priced at $1 per cubic foot — transparent, fair.",
+    desc: "Professional packing and unpacking with premium materials. Full or partial service, priced to fit your home and inventory.",
     image: "/services/packing-services.webp",
-    tag: "$1/cu ft",
+    tag: "Full or Partial",
   },
   {
     slug: "storage",

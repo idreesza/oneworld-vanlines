@@ -7,24 +7,22 @@ description: How SEO blog posts and FAQs are stored and seeded; where the FAQ ca
 
 Blog posts and FAQs are served from DB rows (`blog_posts`, `faqs`). The durable source of truth for blog content is `artifacts/api-server/src/data/blog_posts.json`.
 
-**Blog auto-sync (no manual seed needed):** `seedBlogPosts()` in `artifacts/api-server/src/lib/seed.ts` runs on EVERY API-server startup and **upserts every non-retired post by `slug`** from `blog_posts.json` (title/meta/content/tags/publishedAt all refreshed on conflict). So adding/editing a post = edit JSON + restart the API workflow (dev) or redeploy (prod). Prod picks up changes automatically on the next deploy — you do NOT need a manual blog seed run. Prerender + gen-sitemap read the same JSON directly (filter `published_at && !_redirect_to`).
-**FAQs** still rely on the separate `scripts/src/seed-content.ts` (`pnpm --filter @workspace/scripts run seed:content`) and must be run against the **production** DATABASE_URL after deploy for FAQ changes to appear live; idempotent (FAQs upsert by `question` text, `publishedAt` preserved).
+**Blog auto-sync (no manual seed needed):** the blog seed function runs on every API-server startup, upserting active posts by slug AND deleting any DB row whose slug is no longer active in the JSON (retired/redirected/removed). The delete half is required — upsert alone never removes rows for posts dropped from the JSON, so the API would keep serving stale/retired duplicates forever otherwise. Editing/retiring a post = edit JSON + restart (dev) or redeploy (prod); prerender/sitemap read the same JSON directly.
+**FAQs** use a separate seed script that must be run manually against the **production** DB after deploy for FAQ changes to go live (idempotent).
 **Why:** dev and prod each have their own database; blog is auto-handled at boot, FAQs are not.
 
 # FAQ category filter buttons are HARDCODED
 
-The category filter pills on the FAQ page come from a hardcoded `CATEGORIES` array in `artifacts/oneworld/src/pages/public/Faq.tsx`, NOT from the database. Any FAQ whose `category` is not in that array is only reachable under the "All" tab.
-**How to apply:** when you add FAQs with a new category, add that category string to the `CATEGORIES` array too. (Blog categories, by contrast, are dynamic — they auto-appear from `useListBlogCategories`.)
+The category filter pills on the FAQ page come from a hardcoded array in code, NOT the database. A FAQ whose `category` isn't in that array is only reachable under "All".
+**How to apply:** adding a new FAQ category string requires updating that hardcoded array too. (Blog categories, by contrast, are dynamic.)
 
 # Retiring / consolidating duplicate blog posts (dual mechanism)
 
-To retire a blog post (e.g. consolidating duplicate-topic posts into one survivor) you must touch TWO places:
-1. In `artifacts/api-server/src/data/blog_posts.json` set `"_retired": true` + `"_redirect_to": "<survivor-slug>"` on the dead post. The `!p._redirect_to` filter (in prerender, seed.ts, gen-sitemap, gen-rewrites) then excludes it from prerendering, DB seeding, sitemap, and route rewrites.
-2. In `artifacts/oneworld/src/App.tsx` add `"<dead-slug>": "<survivor-slug>"` to `BLOG_REDIRECTS` — this client-side `<Redirect>` (SPA) actually sends the old URL to the survivor.
-
-**Why:** step 1 alone just removes the page (old URL would 404 via catch-all); step 2 alone leaves the post still seeded/prerendered. You need both.
-**How to apply / chain trap:** redirect targets MUST be live survivors. If you retire a post that is itself the TARGET of existing `BLOG_REDIRECTS` entries, repoint those entries straight to the new survivor — otherwise you create a redirect chain (old → now-retired → survivor). Also: bump the survivor's `updated_at` so sitemap `<lastmod>` (uses `updated_at ?? published_at`) refreshes, fix any internal `/blog/<dead-slug>` cross-links in live post bodies + the hardcoded related-posts list in `BlogPost.tsx`, and update static `public/llms.txt` (NOT auto-generated). Survivors self-canonicalize via BlogPost.tsx; rewrites/sitemap only refresh on republish.
+Retiring a post requires touching TWO places: (1) mark it retired/redirected in the blog JSON so it's excluded from prerender/sitemap/DB-seed and its DB row gets deleted, and (2) add an old-slug → survivor-slug mapping to the frontend's blog-redirects JSON so the old URL actually 302s client-side instead of 404ing.
+**Why:** step 1 alone removes the page but a visitor hitting the old URL still 404s; step 2 alone leaves the retired post live and seeded. You need both.
+**Chain trap:** redirect targets must be live survivors — if you retire a post that is itself the target of existing redirect entries, repoint those entries to the new final survivor or you create a chain. Also bump the survivor's `updated_at` (sitemap lastmod), fix internal cross-links in other live post bodies/related-post lists, and update any static llms.txt-style file (not auto-generated).
+**Verifying it actually took effect:** don't just trust the JSON flags — grep live post bodies for the dead slug, then build+run the API server once against the real DB and confirm `GET /blog/posts` no longer returns it.
 
 # Structured data
 
-`SeoHead` accepts a `schema` prop (object | object[]) rendered as JSON-LD via react-helmet. BlogPost.tsx emits BlogPosting + BreadcrumbList; Faq.tsx emits FAQPage built from a full (unfiltered) faqs query. Because the unfiltered query and the "All" list query share the same query key (`getListFaqsQueryKey({})`), TanStack Query dedupes them — no double fetch on the default view.
+JSON-LD schema is emitted per-page (BlogPosting + BreadcrumbList on posts, FAQPage on the FAQ page). The FAQ page's unfiltered and "All"-view queries intentionally share a query key so they dedupe instead of double-fetching.

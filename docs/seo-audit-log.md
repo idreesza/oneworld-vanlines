@@ -235,3 +235,38 @@ dangling-word/grammar artifacts before considering the batch done — spot-check
 
 **Verified:** all 55 city titles ≤60 chars, all 55 descriptions ≤160 chars, 0 dangling fragments (checked via
 script), no double spaces. `pnpm --filter @workspace/oneworld run typecheck` passes.
+
+## 2026-07-06 — Content Accuracy and Blog Targeting (Task #37)
+- Blog consolidation Round 3 — retired 5 duplicate-topic posts, 0 chains (repointed 1 pre-existing
+  redirect that targeted a now-retired slug), 80→75 live posts:
+  1. `moving-to-houston-tx-guide` → `moving-to-houston-tx-2026-relocation-guide`
+  2. `moving-from-dallas-to-austin-tx` → `moving-from-dallas-to-austin-2026-guide`
+  3. `moving-to-austin-tx-from-dallas` → `moving-to-austin-tx-2026-relocation-guide`
+  4. `moving-to-dallas-tx-neighborhood-guide` → `moving-to-dallas-tx-2026-relocation-guide`
+  5. `packing-unpacking-services` → `packing-unpacking-services-dallas-tx`
+  Survivors chosen by internal-link evidence (heavily cross-linked from other city-guide posts and are
+  the intended canonical "2026 relocation guide" family) even though shorter than the retired versions.
+  No live post bodies or `BlogPost.tsx` related-post arrays linked to the retired slugs (verified via
+  grep); `llms.txt` already referenced the correct survivors.
+- Fixed a real pricing-drift bug: ~20 live posts cited a stale hourly crew rate ("$159–$225/hour")
+  that no longer matches the live calculator model (actual: $169/$199/$229 per hour for 2/3/4-mover
+  crews, see `Calculator.tsx` `CREW_OPTIONS`). Rather than hardcode the new numbers (which will drift
+  again the next time pricing changes), replaced all with qualitative language + calculator CTA.
+- Removed/softened other unsupported flat-dollar pricing claims that were never derived from the live
+  pricing model (Plano/Frisco cross-town flat quotes, Dallas-Houston/Dallas-Austin apartment tiers,
+  Houston-Dallas $4–$5/cuft claim, safe-moving $150–$400, piano $150–$600+, AI-estimate post's
+  $400–$1,200/$2,000–$8,000 FAQ answer) in favor of qualitative ranges + calculator CTA.
+- Fully rewrote `how-much-does-it-cost-to-move-in-dallas-tx` (the platform's main pricing-explainer
+  post) — removed the "average cost range" column and all flat $ tiers from its pricing table and body
+  copy, kept the qualitative crew-size/hours structure, pointed readers to the calculator for a live
+  number. Left illustrative/non-company figures alone (tipping guideline ranges, insurance-claim
+  examples, a $5 mug / $10 plastic-wrap teaching example) since those aren't company pricing claims.
+  `carrollton-tx-local-movers-guide` was already correctly fixed in a prior pass (unverified pricing
+  sits inside an HTML comment, live copy is already qualitative) — confirmed, no change needed.
+- Also removed a stale "$1 per cubic foot" packing price tag from `Services.tsx` and a contradictory
+  "priced by weight" packing FAQ claim from `ServiceDetail.tsx` (both now point to the calculator).
+- Confirmed via `pnpm typecheck` (api-server + oneworld) that JSON edits and redirect wiring are valid;
+  prerender/sitemap/seed all already filter on `!p._redirect_to` so retirements take effect automatically
+  on next build/deploy with no script changes needed.
+
+**Open Items:** none new from this pass; existing thin-content items above still open.
