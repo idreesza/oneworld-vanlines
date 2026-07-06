@@ -115,8 +115,8 @@ export default function MovingChecklist() {
   return (
     <PublicLayout>
       <SeoHead
-        title="Moving Checklist | Step-by-Step Moving Timeline | One World Van Lines"
-        description="A free, week-by-week moving checklist from One World Van Lines. Stay organized from 8 weeks out to moving day. Serving DFW and Greater Austin — (660) 667-7770."
+        title="Moving Checklist | One World Van Lines"
+        description="A free week-by-week moving checklist. Stay organized from 8 weeks out to moving day. Serving DFW and Greater Austin — (660) 667-7770."
         canonical="/moving-checklist"
         schema={[
           {

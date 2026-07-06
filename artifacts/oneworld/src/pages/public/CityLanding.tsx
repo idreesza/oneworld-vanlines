@@ -66,8 +66,8 @@ function getAreaLink(area: string): string {
 export const cityData: Record<string, CityData> = {
   carrollton: {
     name: "Carrollton", state: "TX", isHQ: true,
-    metaTitle: "Carrollton TX Movers | Local & Licensed",
-    metaDesc: "Headquartered in Carrollton. Licensed, bonded, insured movers who know the area — not a branch office. Free quote, 1-hour response.",
+    metaTitle: "Carrollton Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers headquartered in Carrollton, TX. We know every neighborhood. Free estimate — call (660) 667-7770.",
     headline: "Carrollton's Licensed Moving Company — Headquartered Here",
     intro: "One World Van Lines is headquartered right here in Carrollton, TX. We know every neighborhood in this city — from Josey Ranch to Old Carrollton — and our crews move families and businesses throughout Carrollton every week.",
     body: [
@@ -92,8 +92,8 @@ export const cityData: Record<string, CityData> = {
   },
   dallas: {
     name: "Dallas", state: "TX",
-    metaTitle: "Dallas Movers | Moving Company Dallas TX | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured Dallas movers. One World Van Lines serves Uptown, Downtown, Oak Lawn, Deep Ellum, Lakewood & all Dallas neighborhoods. No hidden fees. Free estimate. (660) 667-7770.",
+    metaTitle: "Dallas Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Dallas, TX. Serving Uptown, Downtown, Oak Lawn, Deep Ellum, Lakewood & more. Free estimate — call (660) 667-7770.",
     headline: "Dallas Moving Company — All Neighborhoods, Every Zip Code",
     intro: "One World Van Lines serves every corner of Dallas — from Uptown high-rises and Deep Ellum lofts to Lakewood bungalows, Preston Hollow estates, and Oak Cliff homes. Licensed, bonded, insured, and transparent on pricing.",
     body: [
@@ -134,8 +134,8 @@ export const cityData: Record<string, CityData> = {
   },
   plano: {
     name: "Plano", state: "TX",
-    metaTitle: "Plano TX Movers | Moving Company Plano TX | One World Van Lines",
-    metaDesc: "Professional movers in Plano, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving in West Plano, Legacy, and all ZIP codes. No hidden fees. (660) 667-7770.",
+    metaTitle: "Plano Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Plano, TX. Local and long-distance moving in West Plano, Legacy, and all ZIP codes. Free estimate — call (660) 667-7770.",
     headline: "Professional Movers in Plano, TX — Local & Long-Distance",
     intro: "One World Van Lines serves all of Plano — from the Legacy business corridor to West Plano master-planned communities to the apartment complexes near US-75. Fast response, transparent pricing, trained crews.",
     body: [
@@ -158,8 +158,8 @@ export const cityData: Record<string, CityData> = {
   },
   frisco: {
     name: "Frisco", state: "TX",
-    metaTitle: "Frisco TX Movers | Moving Company Frisco TX | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Frisco, TX. One World Van Lines — local and long-distance moves throughout Frisco. Same-day quotes. No hidden fees. (660) 667-7770.",
+    metaTitle: "Frisco Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Frisco, TX. Local and long-distance moves throughout Frisco. Free estimate — call (660) 667-7770.",
     headline: "Moving Company in Frisco, TX — Fast, Reliable, Transparent",
     intro: "One World Van Lines handles dozens of Frisco moves every month. America's fastest-growing city deserves movers who can keep up — and we do.",
     body: [
@@ -178,8 +178,8 @@ export const cityData: Record<string, CityData> = {
   },
   mckinney: {
     name: "McKinney", state: "TX",
-    metaTitle: "McKinney TX Movers | Moving Company McKinney TX | One World Van Lines",
-    metaDesc: "Reliable movers in McKinney, TX. One World Van Lines — licensed, bonded & insured. Downtown McKinney, Craig Ranch, Tucker Hill & all ZIP codes. No hidden fees. (660) 667-7770.",
+    metaTitle: "McKinney Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in McKinney, TX. Downtown McKinney, Craig Ranch, Tucker Hill & all ZIP codes. Free estimate — call (660) 667-7770.",
     headline: "McKinney, TX Moving Company — Historic Downtown to New Build",
     intro: "One World Van Lines moves McKinney families and businesses throughout the city — from historic downtown lofts and Adriatica Village to Craig Ranch, Tucker Hill, and new construction all over Collin County.",
     body: [
@@ -198,8 +198,8 @@ export const cityData: Record<string, CityData> = {
   },
   allen: {
     name: "Allen", state: "TX",
-    metaTitle: "Allen TX Movers | Moving Company Allen TX | One World Van Lines",
-    metaDesc: "Trusted movers in Allen, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Allen. Free estimate. (660) 667-7770.",
+    metaTitle: "Allen Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Allen, TX. Local and long-distance moving throughout Allen. Free estimate — call (660) 667-7770.",
     headline: "Movers in Allen, TX — Collin County Specialists",
     intro: "One World Van Lines serves Allen with the same quality crew and transparent pricing we're known for across DFW. Quick response, trained movers, real estimates.",
     body: [
@@ -230,8 +230,8 @@ export const cityData: Record<string, CityData> = {
   },
   irving: {
     name: "Irving", state: "TX",
-    metaTitle: "Irving TX Movers | Moving Company Irving TX | One World Van Lines",
-    metaDesc: "Professional movers in Irving, TX — Las Colinas, DFW Airport area & beyond. One World Van Lines: licensed, bonded & insured. No hidden fees. (660) 667-7770.",
+    metaTitle: "Irving Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Irving, TX. Las Colinas, DFW Airport area & beyond. Free estimate — call (660) 667-7770.",
     headline: "Irving TX Moving Company — Las Colinas & Corporate Relocation",
     intro: "Irving is one of DFW's most connected cities — corporate headquarters, international airport access, and the Las Colinas urban center. One World Van Lines handles corporate and residential moves throughout.",
     body: [
@@ -263,8 +263,8 @@ export const cityData: Record<string, CityData> = {
   },
   "fort-worth": {
     name: "Fort Worth", state: "TX",
-    metaTitle: "Fort Worth TX Movers | Moving Company Fort Worth | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured Fort Worth movers. One World Van Lines serves Cultural District, Sundance Square, TCU area & all Fort Worth neighborhoods. (660) 667-7770.",
+    metaTitle: "Fort Worth Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Fort Worth, TX. Serving Cultural District, Sundance Square, TCU area & more. Free estimate — call (660) 667-7770.",
     headline: "Fort Worth Movers — Licensed, Insured & Local to DFW",
     intro: "One World Van Lines brings the same premium moving experience to Fort Worth. From the Cultural District to Sundance Square to Magnolia Avenue — trained crews, honest pricing, no surprises.",
     body: [
@@ -283,8 +283,8 @@ export const cityData: Record<string, CityData> = {
   },
   arlington: {
     name: "Arlington", state: "TX",
-    metaTitle: "Arlington TX Movers | Moving Company Arlington TX | One World Van Lines",
-    metaDesc: "Reliable movers in Arlington, TX — AT&T Stadium area, UT Arlington & beyond. One World Van Lines: licensed, bonded & insured. No hidden fees. (660) 667-7770.",
+    metaTitle: "Arlington Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Arlington, TX. AT&T Stadium area, UT Arlington & beyond. Free estimate — call (660) 667-7770.",
     headline: "Arlington TX Moving Company — Between Dallas and Fort Worth",
     intro: "One World Van Lines serves Arlington with reliable, professional crews. Midway between Dallas and Fort Worth, we cover all of Arlington's neighborhoods — from Globe Life Field to UT Arlington to the quiet eastern suburbs.",
     body: [
@@ -296,8 +296,8 @@ export const cityData: Record<string, CityData> = {
   },
   richardson: {
     name: "Richardson", state: "TX",
-    metaTitle: "Richardson TX Movers | Moving Company Richardson TX | One World Van Lines",
-    metaDesc: "Professional movers in Richardson, TX — Telecom Corridor, UTD area & all neighborhoods. One World Van Lines: licensed, bonded & insured. Free estimate. (660) 667-7770.",
+    metaTitle: "Richardson Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Richardson, TX. Telecom Corridor, UTD area & all neighborhoods. Free estimate — call (660) 667-7770.",
     headline: "Richardson TX Movers — Telecom Corridor & Beyond",
     intro: "One World Van Lines serves all of Richardson — from the Telecom Corridor tech campuses to UTD student housing to established neighborhoods like Arapaho Estates and Sherrill Park.",
     body: [
@@ -310,8 +310,8 @@ export const cityData: Record<string, CityData> = {
   },
   garland: {
     name: "Garland", state: "TX",
-    metaTitle: "Garland TX Movers | Moving Company Garland TX | One World Van Lines",
-    metaDesc: "Trusted movers in Garland, TX. One World Van Lines — licensed, bonded & insured. Residential, apartment & commercial moving throughout Garland. (660) 667-7770.",
+    metaTitle: "Garland Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Garland, TX. Residential, apartment & commercial moving throughout Garland. Free estimate — call (660) 667-7770.",
     headline: "Garland TX Moving Company — Local & Long-Distance Movers",
     intro: "One World Van Lines serves all of Garland with professional, transparent moving services. Whether you're moving within Garland or heading to another DFW city, our trained crews are ready.",
     body: [
@@ -324,8 +324,8 @@ export const cityData: Record<string, CityData> = {
   },
   mesquite: {
     name: "Mesquite", state: "TX",
-    metaTitle: "Mesquite TX Movers | Moving Company Mesquite TX | One World Van Lines",
-    metaDesc: "Reliable movers in Mesquite, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Mesquite. Free estimate. (660) 667-7770.",
+    metaTitle: "Mesquite Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Mesquite, TX. Local and long-distance moving throughout Mesquite. Free estimate — call (660) 667-7770.",
     headline: "Mesquite TX Moving Company — Trusted Local Movers",
     intro: "One World Van Lines serves Mesquite with the same quality and transparency we bring to all of DFW. Fast response, no hidden fees, trained crews.",
     body: [
@@ -338,8 +338,8 @@ export const cityData: Record<string, CityData> = {
   },
   denton: {
     name: "Denton", state: "TX",
-    metaTitle: "Denton TX Movers | Moving Company Denton TX | One World Van Lines",
-    metaDesc: "Professional movers in Denton, TX — UNT, TWU & all Denton neighborhoods. One World Van Lines: licensed, bonded & insured. No hidden fees. (660) 667-7770.",
+    metaTitle: "Denton Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Denton, TX. UNT, TWU & all Denton neighborhoods. Free estimate — call (660) 667-7770.",
     headline: "Denton TX Moving Company — UNT Area & Beyond",
     intro: "One World Van Lines serves all of Denton — from university housing near UNT and TWU to Robson Ranch and growing suburban developments on the south side.",
     body: [
@@ -352,8 +352,8 @@ export const cityData: Record<string, CityData> = {
   },
   lewisville: {
     name: "Lewisville", state: "TX",
-    metaTitle: "Lewisville TX Movers | Moving Company Lewisville TX | One World Van Lines",
-    metaDesc: "Trusted movers in Lewisville, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving in Lewisville and all surrounding cities. (660) 667-7770.",
+    metaTitle: "Lewisville Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Lewisville, TX. Local and long-distance moving in Lewisville and nearby cities. Free estimate — call (660) 667-7770.",
     headline: "Lewisville TX Movers — Local & Long-Distance Moving",
     intro: "One World Van Lines serves all of Lewisville with professional, transparent moving services. A quick trip from Carrollton — we know Lewisville neighborhoods inside and out.",
     body: [
@@ -366,8 +366,8 @@ export const cityData: Record<string, CityData> = {
   },
   "flower-mound": {
     name: "Flower Mound", state: "TX",
-    metaTitle: "Flower Mound TX Movers | Moving Company Flower Mound | One World Van Lines",
-    metaDesc: "Professional movers in Flower Mound, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving in all Flower Mound communities. (660) 667-7770.",
+    metaTitle: "Flower Mound Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Flower Mound, TX. Local and long-distance moving in all Flower Mound communities. Free estimate — call (660) 667-7770.",
     headline: "Flower Mound TX Moving Company — Trusted by Local Families",
     intro: "One World Van Lines serves Flower Mound with professional, white-glove service. One of DFW's most affluent suburbs, Flower Mound moves require experienced movers who handle high-value homes with care.",
     body: [
@@ -380,8 +380,8 @@ export const cityData: Record<string, CityData> = {
   },
   grapevine: {
     name: "Grapevine", state: "TX",
-    metaTitle: "Grapevine TX Movers | Moving Company Grapevine TX | One World Van Lines",
-    metaDesc: "Reliable movers in Grapevine, TX — near DFW Airport & Main Street. One World Van Lines: licensed, bonded & insured. No hidden fees. (660) 667-7770.",
+    metaTitle: "Grapevine Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Grapevine, TX. Near DFW Airport & Main Street. Free estimate — call (660) 667-7770.",
     headline: "Grapevine TX Moving Company — Near DFW Airport",
     intro: "One World Van Lines serves Grapevine with reliable, professional moving services. Near DFW International Airport with a charming historic district — we know every part of this city.",
     body: [
@@ -394,8 +394,8 @@ export const cityData: Record<string, CityData> = {
   },
   southlake: {
     name: "Southlake", state: "TX",
-    metaTitle: "Southlake TX Movers | Moving Company Southlake TX | One World Van Lines",
-    metaDesc: "White-glove movers in Southlake, TX. One World Van Lines — licensed, bonded & insured. High-value home moving in Southlake Town Square area & all neighborhoods. (660) 667-7770.",
+    metaTitle: "Southlake Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Southlake, TX. High-value home moving near Southlake Town Square and beyond. Free estimate — call (660) 667-7770.",
     headline: "Southlake TX Moving Company — White-Glove Movers for Luxury Homes",
     intro: "One World Van Lines specializes in the high-value home moves that Southlake requires. With custom estates, luxury furnishings, and premium finishes throughout, every Southlake move demands our white-glove treatment.",
     body: [
@@ -408,8 +408,8 @@ export const cityData: Record<string, CityData> = {
   },
   "grand-prairie": {
     name: "Grand Prairie", state: "TX",
-    metaTitle: "Grand Prairie TX Movers | Moving Company Grand Prairie | One World Van Lines",
-    metaDesc: "Trusted movers in Grand Prairie, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Grand Prairie. (660) 667-7770.",
+    metaTitle: "Grand Prairie Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Grand Prairie, TX. Local and long-distance moving throughout Grand Prairie. Free estimate — call (660) 667-7770.",
     headline: "Grand Prairie TX Moving Company — Dallas–Fort Worth Corridor",
     intro: "One World Van Lines serves all of Grand Prairie — from the entertainment district near South Grand Prairie to the growing residential neighborhoods throughout the city.",
     body: [
@@ -439,8 +439,8 @@ export const cityData: Record<string, CityData> = {
   },
   austin: {
     name: "Austin", state: "TX",
-    metaTitle: "Austin TX Movers | DFW & Austin Moving Co",
-    metaDesc: "Licensed Austin movers backed by a direct-carrier Texas moving company founded in 2013. Local crews, transparent pricing, no hidden fees.",
+    metaTitle: "Austin Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Austin, TX. Licensed Austin movers backed by a direct-carrier Texas moving company. Free estimate — call (660) 667-7770.",
     headline: "Austin Moving Company — Local & Long-Distance from DFW",
     intro: "One World Van Lines serves Greater Austin locally and handles the DFW-to-Austin corridor — one of the most common long-distance routes in Texas. Trusted by hundreds of Austin-area families.",
     body: [
@@ -465,8 +465,8 @@ export const cityData: Record<string, CityData> = {
   },
   "round-rock": {
     name: "Round Rock", state: "TX",
-    metaTitle: "Round Rock TX Movers | Moving Company Round Rock TX | One World Van Lines",
-    metaDesc: "Professional movers in Round Rock, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving in Round Rock and all Greater Austin cities. (660) 667-7770.",
+    metaTitle: "Round Rock Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Round Rock, TX. Local and long-distance moving in Round Rock and Greater Austin. Free estimate — call (660) 667-7770.",
     headline: "Round Rock TX Moving Company — Greater Austin Movers",
     intro: "One World Van Lines serves Round Rock as part of our Greater Austin coverage. Whether you're moving locally in Round Rock or heading to DFW or beyond, our crews are ready.",
     body: [
@@ -477,8 +477,8 @@ export const cityData: Record<string, CityData> = {
   },
   "cedar-park": {
     name: "Cedar Park", state: "TX",
-    metaTitle: "Cedar Park TX Movers | Moving Company Cedar Park TX | One World Van Lines",
-    metaDesc: "Trusted movers in Cedar Park, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Cedar Park and Greater Austin. (660) 667-7770.",
+    metaTitle: "Cedar Park Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Cedar Park, TX. Local and long-distance moving throughout Cedar Park. Free estimate — call (660) 667-7770.",
     headline: "Cedar Park TX Moving Company — Northwest Austin Movers",
     intro: "One World Van Lines serves Cedar Park and the entire northwest Austin corridor. One of the fastest-growing suburbs in the country, Cedar Park sees constant moving activity.",
     body: [
@@ -508,8 +508,8 @@ export const cityData: Record<string, CityData> = {
   },
   pflugerville: {
     name: "Pflugerville", state: "TX",
-    metaTitle: "Pflugerville TX Movers | Moving Company Pflugerville TX | One World Van Lines",
-    metaDesc: "Reliable movers in Pflugerville, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving in Pflugerville and all of Greater Austin. (660) 667-7770.",
+    metaTitle: "Pflugerville Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Pflugerville, TX. Local and long-distance moving in Pflugerville and Greater Austin. Free estimate — call (660) 667-7770.",
     headline: "Pflugerville TX Moving Company — Northeast Austin Suburb Movers",
     intro: "One World Van Lines serves Pflugerville with professional moving services. Convenient location northeast of Austin with growing master-planned communities.",
     body: [
@@ -539,8 +539,8 @@ export const cityData: Record<string, CityData> = {
   },
   georgetown: {
     name: "Georgetown", state: "TX",
-    metaTitle: "Georgetown TX Movers | Moving Company Georgetown TX | One World Van Lines",
-    metaDesc: "Professional movers in Georgetown, TX — historic square & Sun City. One World Van Lines: licensed, bonded & insured. (660) 667-7770.",
+    metaTitle: "Georgetown Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Georgetown, TX. Historic square & Sun City. Free estimate — call (660) 667-7770.",
     headline: "Georgetown TX Moving Company — Historic Square to Sun City",
     intro: "One World Van Lines serves all of Georgetown — from the historic courthouse square to Sun City Texas and the growing northern communities near I-35.",
     body: [
@@ -551,8 +551,8 @@ export const cityData: Record<string, CityData> = {
   },
   kyle: {
     name: "Kyle", state: "TX",
-    metaTitle: "Kyle TX Movers | Moving Company Kyle TX | One World Van Lines",
-    metaDesc: "Trusted movers in Kyle, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving in Kyle and all of Hays County. (660) 667-7770.",
+    metaTitle: "Kyle Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Kyle, TX. Local and long-distance moving in Kyle and all of Hays County. Free estimate — call (660) 667-7770.",
     headline: "Kyle TX Moving Company — South Austin Suburb Movers",
     intro: "One World Van Lines serves Kyle and the entire south Austin corridor. Rapid growth south of Austin along I-35 makes Kyle one of our busiest Greater Austin destinations.",
     body: [
@@ -563,8 +563,8 @@ export const cityData: Record<string, CityData> = {
   },
   buda: {
     name: "Buda", state: "TX",
-    metaTitle: "Buda TX Movers | Moving Company Buda TX | One World Van Lines",
-    metaDesc: "Reliable movers in Buda, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving in Buda and Hays County. Free estimate. (660) 667-7770.",
+    metaTitle: "Buda Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Buda, TX. Local and long-distance moving in Buda and Hays County. Free estimate — call (660) 667-7770.",
     headline: "Buda TX Moving Company — Hays County Movers",
     intro: "One World Van Lines serves Buda and all of Hays County. Just south of Austin on I-35, Buda has become one of the fastest-growing communities in Central Texas.",
     body: [
@@ -575,8 +575,8 @@ export const cityData: Record<string, CityData> = {
   },
   leander: {
     name: "Leander", state: "TX",
-    metaTitle: "Leander TX Movers | Moving Company Leander TX | One World Van Lines",
-    metaDesc: "Professional movers in Leander, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Leander and northwest Austin. (660) 667-7770.",
+    metaTitle: "Leander Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Leander, TX. Local and long-distance moving throughout Leander and northwest Austin. Free estimate — call (660) 667-7770.",
     headline: "Leander TX Moving Company — Northwest Austin Growth Corridor",
     intro: "One World Van Lines serves Leander and the northwest Austin growth corridor. One of the fastest-growing cities in Texas, Leander sees constant moving demand from new residents.",
     body: [
@@ -587,8 +587,8 @@ export const cityData: Record<string, CityData> = {
   },
   euless: {
     name: "Euless", state: "TX",
-    metaTitle: "Euless Movers | Moving Company Euless TX | One World Van Lines",
-    metaDesc: "Professional Euless movers — licensed, bonded & insured. One World Van Lines serves Euless and the HEB area near DFW Airport. Local & long-distance. (660) 667-7770.",
+    metaTitle: "Euless Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Euless, TX. Serving Euless and the HEB area near DFW Airport. Free estimate — call (660) 667-7770.",
     headline: "Euless TX Moving Company — HEB & DFW Airport Area Movers",
     intro: "One World Van Lines serves Euless and the Hurst-Euless-Bedford (HEB) area, right next to DFW International Airport. We handle apartment, condo, and family moves throughout this busy mid-cities corridor.",
     body: [
@@ -604,8 +604,8 @@ export const cityData: Record<string, CityData> = {
   },
   bedford: {
     name: "Bedford", state: "TX",
-    metaTitle: "Bedford Movers | Moving Company Bedford TX | One World Van Lines",
-    metaDesc: "Reliable Bedford movers — licensed, bonded & insured. One World Van Lines serves Bedford and the HEB area. Local and long-distance moving. Free estimate. (660) 667-7770.",
+    metaTitle: "Bedford Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Bedford, TX. Serving Bedford and the HEB area with local and long-distance moves. Free estimate — call (660) 667-7770.",
     headline: "Bedford TX Moving Company — HEB Area Movers",
     intro: "One World Van Lines serves Bedford and the Hurst-Euless-Bedford area in the heart of the Mid-Cities. We handle family homes, apartments, and offices throughout this established Tarrant County community.",
     body: [
@@ -621,8 +621,8 @@ export const cityData: Record<string, CityData> = {
   },
   mansfield: {
     name: "Mansfield", state: "TX",
-    metaTitle: "Mansfield Movers | Moving Company Mansfield TX | One World Van Lines",
-    metaDesc: "Trusted Mansfield movers — licensed, bonded & insured. One World Van Lines serves Mansfield and south Tarrant County. Local & long-distance moving. (660) 667-7770.",
+    metaTitle: "Mansfield Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Mansfield, TX. Serving Mansfield and south Tarrant County. Free estimate — call (660) 667-7770.",
     headline: "Mansfield TX Moving Company — South Metroplex Movers",
     intro: "One World Van Lines serves Mansfield and the fast-growing southern edge of the Metroplex. From new master-planned neighborhoods to established family homes, our crews handle every move with care.",
     body: [
@@ -638,8 +638,8 @@ export const cityData: Record<string, CityData> = {
   },
   coppell: {
     name: "Coppell", state: "TX",
-    metaTitle: "Coppell Movers | Moving Company Coppell TX | One World Van Lines",
-    metaDesc: "Professional Coppell movers — licensed, bonded & insured. One World Van Lines serves Coppell near DFW Airport. Local and long-distance moving. (660) 667-7770.",
+    metaTitle: "Coppell Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Coppell, TX. Serving Coppell near DFW Airport with local and long-distance moves. Free estimate — call (660) 667-7770.",
     headline: "Coppell TX Moving Company — DFW Airport Area Movers",
     intro: "One World Van Lines serves Coppell, one of DFW's most desirable suburbs right beside DFW International Airport. From established family neighborhoods to executive homes, our crews handle high-value moves with white-glove care.",
     body: [
@@ -655,8 +655,8 @@ export const cityData: Record<string, CityData> = {
   },
   addison: {
     name: "Addison", state: "TX",
-    metaTitle: "Addison Movers | Moving Company Addison TX | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured Addison movers. One World Van Lines serves Addison's apartments, condos & businesses in north Dallas. Free estimate. (660) 667-7770.",
+    metaTitle: "Addison Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Addison, TX. Serving Addison's apartments, condos and businesses in north Dallas. Free estimate — call (660) 667-7770.",
     headline: "Addison TX Moving Company — North Dallas Movers",
     intro: "One World Van Lines serves Addison, the dense, vibrant town in north Dallas known for its restaurants, apartments, and corporate offices. Just minutes from our Carrollton HQ, Addison is one of our fastest-response areas.",
     body: [
@@ -673,8 +673,8 @@ export const cityData: Record<string, CityData> = {
   },
   "san-marcos": {
     name: "San Marcos", state: "TX",
-    metaTitle: "San Marcos Movers | Moving Company San Marcos TX | One World Van Lines",
-    metaDesc: "Reliable San Marcos movers — licensed, bonded & insured. One World Van Lines serves San Marcos, Texas State University & Hays County. Local & long-distance. (660) 667-7770.",
+    metaTitle: "San Marcos Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in San Marcos, TX. Serving Texas State University and Hays County. Free estimate — call (660) 667-7770.",
     headline: "San Marcos TX Moving Company — Hays County & University Movers",
     intro: "One World Van Lines serves San Marcos, the fast-growing Hays County city halfway between Austin and San Antonio. Home to Texas State University, San Marcos sees constant student, family, and apartment moving demand.",
     body: [
@@ -690,8 +690,8 @@ export const cityData: Record<string, CityData> = {
   },
   "new-braunfels": {
     name: "New Braunfels", state: "TX",
-    metaTitle: "New Braunfels Movers | Moving Company New Braunfels TX | One World Van Lines",
-    metaDesc: "Professional New Braunfels movers — licensed, bonded & insured. One World Van Lines serves New Braunfels and Comal County. Local and long-distance moving. (660) 667-7770.",
+    metaTitle: "New Braunfels Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in New Braunfels, TX. Serving New Braunfels and Comal County. Free estimate — call (660) 667-7770.",
     headline: "New Braunfels TX Moving Company — Comal County Movers",
     intro: "One World Van Lines serves New Braunfels and Comal County, the historic, fast-growing city between Austin and San Antonio. From riverfront neighborhoods to new subdivisions, our crews handle every move with care.",
     body: [
@@ -707,8 +707,8 @@ export const cityData: Record<string, CityData> = {
   },
   colleyville: {
     name: "Colleyville", state: "TX",
-    metaTitle: "Colleyville TX Movers | Moving Company Colleyville | One World Van Lines",
-    metaDesc: "White-glove movers in Colleyville, TX. One World Van Lines — licensed, bonded & insured. Luxury home moving in Colleyville and all of Tarrant County. (660) 667-7770.",
+    metaTitle: "Colleyville Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Colleyville, TX. Luxury home moving in Colleyville and all of Tarrant County. Free estimate — call (660) 667-7770.",
     headline: "Colleyville TX Moving Company — Luxury Home Movers",
     intro: "One World Van Lines serves Colleyville with the white-glove moving service this upscale community demands. Large homes, high-value furnishings, and strict HOA requirements — we handle it all.",
     body: [
@@ -728,8 +728,8 @@ export const cityData: Record<string, CityData> = {
   },
   keller: {
     name: "Keller", state: "TX",
-    metaTitle: "Keller TX Movers | Moving Company Keller TX | One World Van Lines",
-    metaDesc: "Trusted movers in Keller, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Keller and Tarrant County. (660) 667-7770.",
+    metaTitle: "Keller Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Keller, TX. Local and long-distance moving throughout Keller and Tarrant County. Free estimate — call (660) 667-7770.",
     headline: "Keller TX Moving Company — Tarrant County Movers",
     intro: "One World Van Lines serves Keller with reliable, professional moving services. One of the most desirable suburbs in Tarrant County, Keller deserves movers who match its quality.",
     body: [
@@ -745,8 +745,8 @@ export const cityData: Record<string, CityData> = {
   },
   hurst: {
     name: "Hurst", state: "TX",
-    metaTitle: "Hurst TX Movers | Moving Company Hurst TX | One World Van Lines",
-    metaDesc: "Reliable movers in Hurst, TX — HEB area. One World Van Lines: licensed, bonded & insured. Local and long-distance moving throughout Hurst. (660) 667-7770.",
+    metaTitle: "Hurst Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Hurst, TX. Serving the HEB area with local and long-distance moves. Free estimate — call (660) 667-7770.",
     headline: "Hurst TX Moving Company — HEB Area Movers",
     intro: "One World Van Lines serves Hurst and the Hurst-Euless-Bedford (HEB) area in the heart of the Mid-Cities. We handle family homes, apartments, and offices throughout this established Tarrant County community.",
     body: [
@@ -762,8 +762,8 @@ export const cityData: Record<string, CityData> = {
   },
   desoto: {
     name: "DeSoto", state: "TX",
-    metaTitle: "DeSoto TX Movers | Moving Company DeSoto TX | One World Van Lines",
-    metaDesc: "Trusted movers in DeSoto, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout DeSoto and southern Dallas County. (660) 667-7770.",
+    metaTitle: "DeSoto Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in DeSoto, TX. Local and long-distance moving throughout DeSoto and southern Dallas. Free estimate — call (660) 667-7770.",
     headline: "DeSoto TX Moving Company — South Dallas County Movers",
     intro: "One World Van Lines serves DeSoto with professional, reliable moving services. South of Dallas, DeSoto is a growing community with diverse housing and strong family values.",
     body: [
@@ -779,8 +779,8 @@ export const cityData: Record<string, CityData> = {
   },
   "cedar-hill": {
     name: "Cedar Hill", state: "TX",
-    metaTitle: "Cedar Hill TX Movers | Moving Company Cedar Hill TX | One World Van Lines",
-    metaDesc: "Reliable movers in Cedar Hill, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Cedar Hill and southern Dallas County. (660) 667-7770.",
+    metaTitle: "Cedar Hill Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Cedar Hill, TX. Local and long-distance moving throughout Cedar Hill. Free estimate — call (660) 667-7770.",
     headline: "Cedar Hill TX Moving Company — South Dallas County Movers",
     intro: "One World Van Lines serves Cedar Hill with professional moving services. Known for its rolling hills, state park, and scenic views, Cedar Hill is a growing community south of Dallas.",
     body: [
@@ -796,8 +796,8 @@ export const cityData: Record<string, CityData> = {
   },
   duncanville: {
     name: "Duncanville", state: "TX",
-    metaTitle: "Duncanville TX Movers | Moving Company Duncanville TX | One World Van Lines",
-    metaDesc: "Trusted movers in Duncanville, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Duncanville and southern Dallas County. (660) 667-7770.",
+    metaTitle: "Duncanville Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Duncanville, TX. Local and long-distance moving throughout Duncanville. Free estimate — call (660) 667-7770.",
     headline: "Duncanville TX Moving Company — South Dallas County Movers",
     intro: "One World Van Lines serves Duncanville with reliable, professional moving services. The 'City of Champions' is a well-established community with a strong sense of history and family.",
     body: [
@@ -813,8 +813,8 @@ export const cityData: Record<string, CityData> = {
   },
   manor: {
     name: "Manor", state: "TX",
-    metaTitle: "Manor TX Movers | Moving Company Manor TX | One World Van Lines",
-    metaDesc: "Reliable movers in Manor, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Manor and Travis County. (660) 667-7770.",
+    metaTitle: "Manor Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Manor, TX. Local and long-distance moving throughout Manor and Travis County. Free estimate — call (660) 667-7770.",
     headline: "Manor TX Moving Company — Fast-Growing Austin Suburb",
     intro: "One World Van Lines serves Manor, one of the fastest-growing cities in Texas. Just east of Austin, Manor attracts families and young professionals with affordable homes and new developments.",
     body: [
@@ -830,8 +830,8 @@ export const cityData: Record<string, CityData> = {
   },
   bastrop: {
     name: "Bastrop", state: "TX",
-    metaTitle: "Bastrop TX Movers | Moving Company Bastrop TX | One World Van Lines",
-    metaDesc: "Trusted movers in Bastrop, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Bastrop County. (660) 667-7770.",
+    metaTitle: "Bastrop Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Bastrop, TX. Local and long-distance moving throughout Bastrop County. Free estimate — call (660) 667-7770.",
     headline: "Bastrop TX Moving Company — Historic City Movers",
     intro: "One World Van Lines serves Bastrop, the historic city along the Colorado River known for its charming downtown, state park, and growing community. We handle moves throughout Bastrop County with care.",
     body: [
@@ -847,8 +847,8 @@ export const cityData: Record<string, CityData> = {
   },
   lakeway: {
     name: "Lakeway", state: "TX",
-    metaTitle: "Lakeway TX Movers | Moving Company Lakeway TX | One World Van Lines",
-    metaDesc: "White-glove movers in Lakeway, TX. One World Van Lines — licensed, bonded & insured. Luxury home moving on Lake Travis and throughout Lakeway. (660) 667-7770.",
+    metaTitle: "Lakeway Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Lakeway, TX. Luxury home moving on Lake Travis and throughout Lakeway. Free estimate — call (660) 667-7770.",
     headline: "Lakeway TX Moving Company — Lake Travis Luxury Movers",
     intro: "One World Van Lines serves Lakeway with the white-glove moving service this upscale Lake Travis community demands. Waterfront homes, hillside properties, and gated communities — we handle it all.",
     body: [
@@ -868,8 +868,8 @@ export const cityData: Record<string, CityData> = {
   },
   "bee-cave": {
     name: "Bee Cave", state: "TX",
-    metaTitle: "Bee Cave TX Movers | Moving Company Bee Cave TX | One World Van Lines",
-    metaDesc: "Professional movers in Bee Cave, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Bee Cave and Hill Country. (660) 667-7770.",
+    metaTitle: "Bee Cave Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Bee Cave, TX. Local and long-distance moving throughout Bee Cave and Hill Country. Free estimate — call (660) 667-7770.",
     headline: "Bee Cave TX Moving Company — Hill Country Movers",
     intro: "One World Van Lines serves Bee Cave, the growing Hill Country community just west of Austin. From shopping centers to residential neighborhoods, our crews handle every move with professionalism.",
     body: [
@@ -885,8 +885,8 @@ export const cityData: Record<string, CityData> = {
   },
   "dripping-springs": {
     name: "Dripping Springs", state: "TX",
-    metaTitle: "Dripping Springs TX Movers | Moving Company Dripping Springs | One World Van Lines",
-    metaDesc: "Trusted movers in Dripping Springs, TX — 'Gateway to the Hill Country.' One World Van Lines: licensed, bonded & insured. Local and long-distance moving. (660) 667-7770.",
+    metaTitle: "Dripping Springs Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Dripping Springs, TX. The 'Gateway to the Hill Country.' Free estimate — call (660) 667-7770.",
     headline: "Dripping Springs TX Moving Company — Hill Country Gateway",
     intro: "One World Van Lines serves Dripping Springs, the 'Gateway to the Hill Country' and one of the fastest-growing communities in the Austin area. Known for wineries, rolling hills, and beautiful homes.",
     body: [
@@ -902,8 +902,8 @@ export const cityData: Record<string, CityData> = {
   },
   wimberley: {
     name: "Wimberley", state: "TX",
-    metaTitle: "Wimberley TX Movers | Moving Company Wimberley TX | One World Van Lines",
-    metaDesc: "Reliable movers in Wimberley, TX — Hill Country jewel. One World Van Lines: licensed, bonded & insured. Local and long-distance moving throughout Wimberley and Hays County. (660) 667-7770.",
+    metaTitle: "Wimberley Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Wimberley, TX. A Hill Country jewel — local and long-distance moves available. Free estimate — call (660) 667-7770.",
     headline: "Wimberley TX Moving Company — Hill Country Jewel Movers",
     intro: "One World Van Lines serves Wimberley, the charming Hill Country town known for its art galleries, natural springs, and scenic beauty. We handle moves throughout this unique community with care.",
     body: [
@@ -919,8 +919,8 @@ export const cityData: Record<string, CityData> = {
   },
   houston: {
     name: "Houston", state: "TX",
-    metaTitle: "Houston TX Movers | Moving Company Houston TX | One World Van Lines",
-    metaDesc: "One World Van Lines — trusted Houston movers. Licensed, bonded & insured. Local, long-distance, apartment, and office moving across the Houston Metroplex. Call (660) 667-7770 for a free estimate.",
+    metaTitle: "Houston Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Houston, TX. Local, long-distance, apartment, and office moving across Houston. Free estimate — call (660) 667-7770.",
     headline: "Houston's Trusted Moving Company — One World Van Lines",
     intro: "One World Van Lines serves the entire Houston Metroplex, from downtown high-rises to suburban homes in The Woodlands, Katy, Sugar Land, and beyond. Licensed, insured, and family-owned since 2013.",
     body: [
@@ -945,8 +945,8 @@ export const cityData: Record<string, CityData> = {
   },
   "the-woodlands": {
     name: "The Woodlands", state: "TX",
-    metaTitle: "The Woodlands TX Movers | Moving Company The Woodlands | One World Van Lines",
-    metaDesc: "Trusted movers in The Woodlands, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout The Woodlands and Montgomery County. (660) 667-7770.",
+    metaTitle: "The Woodlands Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in The Woodlands, TX. Local and long-distance moving throughout The Woodlands. Free estimate — call (660) 667-7770.",
     headline: "The Woodlands TX Moving Company — Master-Planned Community Movers",
     intro: "One World Van Lines serves The Woodlands, one of Texas's most celebrated master-planned communities. From the villages to Town Center, our crews handle every move with the care this community deserves.",
     body: [
@@ -968,8 +968,8 @@ export const cityData: Record<string, CityData> = {
   },
   katy: {
     name: "Katy", state: "TX",
-    metaTitle: "Katy TX Movers | Moving Company Katy TX | One World Van Lines",
-    metaDesc: "Trusted movers in Katy, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Katy, Cinco Ranch, and the Energy Corridor. (660) 667-7770.",
+    metaTitle: "Katy Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Katy, TX. Local and long-distance moving throughout Katy, Cinco Ranch, and nearby. Free estimate — call (660) 667-7770.",
     headline: "Katy TX Moving Company — Cinco Ranch & Beyond",
     intro: "One World Van Lines serves Katy, one of Houston's fastest-growing suburbs. From Cinco Ranch to Seven Meadows, our crews handle every move with the care and efficiency Katy families expect.",
     body: [
@@ -991,8 +991,8 @@ export const cityData: Record<string, CityData> = {
   },
   "sugar-land": {
     name: "Sugar Land", state: "TX",
-    metaTitle: "Sugar Land TX Movers | Moving Company Sugar Land TX | One World Van Lines",
-    metaDesc: "Trusted movers in Sugar Land, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Sugar Land, First Colony, and Fort Bend County. (660) 667-7770.",
+    metaTitle: "Sugar Land Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Sugar Land, TX. Local and long-distance moving throughout Sugar Land and First Colony. Free estimate — call (660) 667-7770.",
     headline: "Sugar Land TX Moving Company — First Colony & Riverstone Movers",
     intro: "One World Van Lines serves Sugar Land, one of Houston's most desirable and diverse suburbs. From First Colony to Riverstone, our crews handle every move with professionalism and care.",
     body: [
@@ -1014,8 +1014,8 @@ export const cityData: Record<string, CityData> = {
   },
   cypress: {
     name: "Cypress", state: "TX",
-    metaTitle: "Cypress TX Movers | Moving Company Cypress TX | One World Van Lines",
-    metaDesc: "Trusted movers in Cypress, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Cypress, Bridgeland, and Towne Lake. (660) 667-7770.",
+    metaTitle: "Cypress Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Cypress, TX. Local and long-distance moving throughout Cypress and Bridgeland. Free estimate — call (660) 667-7770.",
     headline: "Cypress TX Moving Company — Bridgeland & Towne Lake Movers",
     intro: "One World Van Lines serves Cypress, one of Houston's greenest and most spacious suburbs. From Bridgeland to Towne Lake, our crews handle every move with the care this nature-focused community deserves.",
     body: [
@@ -1037,8 +1037,8 @@ export const cityData: Record<string, CityData> = {
   },
   pearland: {
     name: "Pearland", state: "TX",
-    metaTitle: "Pearland TX Movers | Moving Company Pearland TX | One World Van Lines",
-    metaDesc: "Trusted movers in Pearland, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Pearland, Shadow Creek Ranch, and Brazoria County. (660) 667-7770.",
+    metaTitle: "Pearland Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Pearland, TX. Local and long-distance moving throughout Pearland, Shadow Creek. Free estimate — call (660) 667-7770.",
     headline: "Pearland TX Moving Company — Shadow Creek Ranch & Beyond",
     intro: "One World Van Lines serves Pearland, one of Houston's fastest-growing suburbs. From Shadow Creek Ranch to the Medical Center corridor, our crews handle every move with the care Pearland families expect.",
     body: [
@@ -1059,8 +1059,8 @@ export const cityData: Record<string, CityData> = {
   },
   spring: {
     name: "Spring", state: "TX",
-    metaTitle: "Spring TX Movers | Moving Company Spring TX | One World Van Lines",
-    metaDesc: "Trusted movers in Spring, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Spring, Old Town Spring, and Klein ISD. (660) 667-7770.",
+    metaTitle: "Spring Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Spring, TX. Local and long-distance moving throughout Spring, Old Town Spring. Free estimate — call (660) 667-7770.",
     headline: "Spring TX Moving Company — Old Town Spring & Master-Planned Movers",
     intro: "One World Van Lines serves Spring, the Houston suburb with a split personality: historic charm in Old Town Spring and modern convenience in the master-planned communities. We handle both with care.",
     body: [
@@ -1082,8 +1082,8 @@ export const cityData: Record<string, CityData> = {
   },
   conroe: {
     name: "Conroe", state: "TX",
-    metaTitle: "Conroe TX Movers | Moving Company Conroe TX | One World Van Lines",
-    metaDesc: "Trusted movers in Conroe, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Conroe, Lake Conroe, and Montgomery County. (660) 667-7770.",
+    metaTitle: "Conroe Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Conroe, TX. Local and long-distance moving throughout Conroe, Lake Conroe. Free estimate — call (660) 667-7770.",
     headline: "Conroe TX Moving Company — Lake Conroe & Montgomery County Movers",
     intro: "One World Van Lines serves Conroe, the growing city north of Houston on the shores of Lake Conroe. From downtown to the lakefront, our crews handle every move with care and professionalism.",
     body: [
@@ -1099,8 +1099,8 @@ export const cityData: Record<string, CityData> = {
   },
   tomball: {
     name: "Tomball", state: "TX",
-    metaTitle: "Tomball TX Movers | Moving Company Tomball TX | One World Van Lines",
-    metaDesc: "Trusted movers in Tomball, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout Tomball and the northwest Houston corridor. (660) 667-7770.",
+    metaTitle: "Tomball Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in Tomball, TX. Local and long-distance moving throughout Tomball and northwest Houston. Free estimate — call (660) 667-7770.",
     headline: "Tomball TX Moving Company — Northwest Houston Corridor Movers",
     intro: "One World Van Lines serves Tomball, the charming northwest Houston suburb with a historic downtown and rapidly growing communities. Our crews handle every move with the care Tomball residents expect.",
     body: [
@@ -1116,8 +1116,8 @@ export const cityData: Record<string, CityData> = {
   },
   "league-city": {
     name: "League City", state: "TX",
-    metaTitle: "League City TX Movers | Moving Company League City TX | One World Van Lines",
-    metaDesc: "Trusted movers in League City, TX. One World Van Lines — licensed, bonded & insured. Local and long-distance moving throughout League City, Clear Lake, and Galveston County. (660) 667-7770.",
+    metaTitle: "League City Movers | One World Van Lines",
+    metaDesc: "Licensed, bonded & insured movers in League City, TX. Local and long-distance moving throughout League City, Clear Lake. Free estimate — call (660) 667-7770.",
     headline: "League City TX Moving Company — Clear Lake & Galveston County Movers",
     intro: "One World Van Lines serves League City, the growing coastal suburb south of Houston. From Clear Lake to the waterfront, our crews handle every move with the care this bayou community deserves.",
     body: [

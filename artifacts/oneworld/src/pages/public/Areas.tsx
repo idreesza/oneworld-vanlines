@@ -89,8 +89,8 @@ export default function Areas() {
   return (
     <PublicLayout>
       <SeoHead
-        title="Service Areas | DFW, Houston & Greater Austin Movers | One World Van Lines"
-        description="One World Van Lines serves the entire DFW metroplex, Houston Metroplex, and Greater Austin — Dallas, Houston, Plano, Frisco, Fort Worth, Arlington, The Woodlands, Katy, Round Rock, Cedar Park and more. Find your city and get a free moving quote."
+        title="Service Areas | DFW, Houston & Austin Movers"
+        description="One World Van Lines serves DFW, Houston, and Greater Austin — Dallas, Plano, Fort Worth, Houston, Austin and more. Find your city and get a free quote."
         canonical="/areas"
         schema={[
           {

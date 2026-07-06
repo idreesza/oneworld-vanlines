@@ -819,6 +819,75 @@ export default function Gallery() {
         title="Moving Photos | DFW & Austin Moves"
         description="See real moves across DFW and Austin — from Carrollton homes to high-rise apartments. Licensed, bonded, insured."
         canonical="/gallery"
+        ogImage="/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: "https://oneworldvanlines.net/",
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Gallery",
+                item: "https://oneworldvanlines.net/gallery",
+              },
+            ],
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            name: "Moving Photos | One World Van Lines",
+            description:
+              "Real photos from One World Van Lines moves across DFW and Austin — fleet, packing, residential, storage, and specialty item handling.",
+            url: "https://oneworldvanlines.net/gallery",
+            about: {
+              "@type": "MovingCompany",
+              name: "One World Van Lines",
+            },
+            mainEntity: {
+              "@type": "ImageGallery",
+              name: "One World Van Lines Moving Photo Gallery",
+              image: [
+                {
+                  "@type": "ImageObject",
+                  contentUrl: "https://oneworldvanlines.net/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp",
+                  name: "Branded Moving Truck — Dallas, TX",
+                  description: "One World Van Lines branded moving truck parked at a luxury home in Dallas, TX",
+                },
+                {
+                  "@type": "ImageObject",
+                  contentUrl: "https://oneworldvanlines.net/gallery-images/professional-furniture-wrapping-dfw-movers.jpg",
+                  name: "Furniture Wrapping — DFW",
+                  description: "Professional furniture wrapping with moving blankets — DFW movers protecting items",
+                },
+                {
+                  "@type": "ImageObject",
+                  contentUrl: "https://oneworldvanlines.net/gallery-images/floor-protection-home-moving-dallas-fort-worth.jpg",
+                  name: "Floor Protection — Dallas–Fort Worth",
+                  description: "Floor and door-frame protection during a residential move — Dallas–Fort Worth",
+                },
+                {
+                  "@type": "ImageObject",
+                  contentUrl: "https://oneworldvanlines.net/gallery-images/piano-moving-dallas-tx-specialty-movers.jpg",
+                  name: "Piano Moving — Dallas, TX",
+                  description: "Grand piano wrapped and secured for specialty moving service — Dallas, TX",
+                },
+                {
+                  "@type": "ImageObject",
+                  contentUrl: "https://oneworldvanlines.net/gallery-images/secure-storage-units-dallas-fort-worth-movers.jpg",
+                  name: "Secure Storage — Dallas–Fort Worth",
+                  description: "Secure storage vault unit with wardrobe boxes — Dallas–Fort Worth storage movers",
+                },
+              ],
+            },
+          },
+        ]}
       />
       {/* ── CINEMATIC HERO SLIDESHOW ── */}
       <div className="relative h-[52vh] min-h-[360px] overflow-hidden bg-primary">

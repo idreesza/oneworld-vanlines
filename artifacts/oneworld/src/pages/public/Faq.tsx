@@ -30,8 +30,8 @@ export default function Faq() {
   return (
     <PublicLayout>
       <SeoHead
-        title="Moving FAQs | Pricing, Insurance & Moving Day | One World Van Lines"
-        description="Answers to common moving questions — pricing, insurance, packing, moving day, service areas and payment. One World Van Lines, licensed DFW & Austin movers. Call (660) 667-7770."
+        title="Moving FAQs | One World Van Lines"
+        description="Answers on pricing, insurance, packing, moving day, service areas and payment from licensed DFW & Austin movers. Call (660) 667-7770."
         canonical="/faq"
         schema={faqSchema}
       />

@@ -381,7 +381,7 @@ export default function Paperwork() {
     <div className="min-h-screen bg-background">
       <SeoHead
         title="Moving Paperwork | OneWorld Van Lines"
-        description="Complete and submit your moving paperwork online: Bill of Lading, Inventory List, Packing Materials, Post Contract Services, Valuation Addendum, Revised Estimate, and Carrier Agreement."
+        description="Complete and submit your moving paperwork online: Bill of Lading, Inventory List, Valuation Addendum, Revised Estimate, and Carrier Agreement."
         canonical="/paperwork"
       />
 

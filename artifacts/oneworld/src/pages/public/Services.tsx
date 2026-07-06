@@ -72,8 +72,8 @@ export default function Services() {
   return (
     <PublicLayout>
       <SeoHead
-        title="Moving Services in DFW & Austin | Residential, Commercial & Long-Distance | One World Van Lines"
-        description="Full-service moving from One World Van Lines: residential, apartment, commercial, long-distance, packing, storage, piano & labor-only moving across DFW and Greater Austin. Free estimate — (660) 667-7770."
+        title="Moving Services DFW & Austin | One World Van Lines"
+        description="Residential, apartment, commercial, long-distance, packing, storage & specialty moving across DFW and Greater Austin. Free estimate — (660) 667-7770."
         canonical="/services"
         schema={{
           "@context": "https://schema.org",

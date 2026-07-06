@@ -210,3 +210,28 @@ linked from areas page.
 
 **Open Items:** the 2 thin city guides above join the existing "31 of 55 city/location pages templated/
 thin" content-writer item (same root pattern). Nothing else new; no resolved Open Items this pass.
+
+## 2026-07-06 — On-page meta/social fixes: Gallery schema + overlong titles/descriptions sitewide
+Fixed two dev-flagged issues (not from GSC this time — internal on-page audit).
+
+1. **`/gallery` missing JSON-LD + generic OG image (FIXED).** `Gallery.tsx` now sets a gallery-specific
+   `ogImage` (from the existing `/gallery-images/` set, not the sitewide default) and adds `BreadcrumbList`
+   + `CollectionPage`/`ImageGallery` schema (5 representative `ImageObject` entries pulled from the existing
+   `HERO_INDICES` photo set — no invented image URLs).
+2. **Overlong `<title>`/meta description truncating in SERPs (FIXED, 63 pages).** All 55 `CityLanding.tsx`
+   entries plus `Services.tsx`, `ServiceDetail.tsx` (serviceMeta), `Areas.tsx`, `Contact.tsx`, `Faq.tsx`,
+   `MovingChecklist.tsx`, `Paperwork.tsx` were over the ~60/160 char title/description budget. Rewrote to a
+   consistent short template (`"{City} Movers | One World Van Lines"` / `"Licensed, bonded & insured movers
+   in {City}, TX. {hook}. Free estimate — call (660) 667-7770."`) — no new numbers/claims invented, hooks
+   sourced only from each page's existing intro/neighborhood copy.
+
+**Self-caught regression (important process note):** the first automated pass that shortened all 55 city
+descriptions left ~23 with grammatically broken/dangling fragments (mid-clause truncation, e.g. "...and
+southern.", "...movers who.", "Addison movers. 's apartments..."), plus a sitewide double-space bug before
+"Free estimate". Both were caught by a second verification pass (regex length/pattern check across all 55
+descriptions, not just spot-checking) and hand-fixed with complete, grammatical hooks. **Lesson:** when
+bulk-editing templated copy across dozens of entries, always re-scan 100% of the generated output for
+dangling-word/grammar artifacts before considering the batch done — spot-checking a few entries missed this.
+
+**Verified:** all 55 city titles ≤60 chars, all 55 descriptions ≤160 chars, 0 dangling fragments (checked via
+script), no double spaces. `pnpm --filter @workspace/oneworld run typecheck` passes.

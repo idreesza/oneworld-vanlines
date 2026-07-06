@@ -42,8 +42,8 @@ export default function Contact() {
   return (
     <PublicLayout>
       <SeoHead
-        title="Contact One World Van Lines | Free Moving Quote | (660) 667-7770"
-        description="Contact One World Van Lines for a free, no-obligation moving quote. Call (660) 667-7770 or send a message — we respond within the hour. Serving DFW and Greater Austin."
+        title="Contact Us | Free Moving Quote | One World Van Lines"
+        description="Get a free, no-obligation moving quote. Call (660) 667-7770 or send a message — we respond within the hour. Serving DFW and Greater Austin."
         canonical="/contact"
         schema={{
           "@context": "https://schema.org",
