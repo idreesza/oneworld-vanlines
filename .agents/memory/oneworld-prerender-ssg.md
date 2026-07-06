@@ -55,6 +55,14 @@ or new clean URLs silently fall through the catch-all to the homepage again.
   attribute survives relocation.
 - **SSR-safety:** any `window`/`document` access during render (not in an effect/handler) crashes
   the prerender. Guard with `typeof window !== "undefined"`. (MoveDatePicker popover sizing was one.)
+- **Client-only `lazy()`/`Suspense` inside an eagerly-SSR'd public page must be gated on
+  `!import.meta.env.SSR`, not just runtime state (e.g. a `clientMounted` flag set in `useEffect`).**
+  A state-only guard is logically correct (effects don't run in `renderToString`) but gives no
+  build-time guarantee; a stale/pre-fix `dist/` or a future effect-timing change can let React's
+  "renderToString does not support Suspense" warning leak as literal text into the prerendered
+  body. `import.meta.env.SSR` is statically known, so Vite dead-code-eliminates the lazy branch
+  from the server bundle entirely. Combine both (`!import.meta.env.SSR && clientMounted`) so the
+  client still waits for post-hydration mount.
 - **`SeoHead` `canonical` prop is a PATH, not a full URL** — it prepends `https://oneworldvanlines.net`.
   Passing a full URL doubles it.
 - **Drift risk:** the SSR route table is hand-mirrored from `App.tsx`; when adding/removing public

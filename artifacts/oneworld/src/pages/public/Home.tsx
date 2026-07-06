@@ -80,12 +80,16 @@ export default function Home() {
   const [, navigate] = useLocation();
   const [showAllReviews, setShowAllReviews] = useState(false);
   const visibleTestimonials = showAllReviews ? [...testimonials, ...moreTestimonials] : testimonials;
-  // Guard lazy/Suspense from the SSR prerender path: renderToString never runs
-  // useEffect, so clientMounted stays false during prerendering and the
-  // KineticGrid Suspense boundaries are never encountered — no warning text in
-  // the crawlable HTML. On the client, the effect fires and mounts the canvas.
+  // Guard lazy/Suspense from the SSR prerender path. `import.meta.env.SSR` is
+  // statically true during the server/prerender build, so this branch is
+  // dead-code-eliminated from that bundle entirely — KineticGrid's lazy()
+  // import and its Suspense boundaries can never execute (and never throw the
+  // "renderToString does not support Suspense" warning into the crawlable
+  // HTML) no matter how state/effects behave. On the client, the effect fires
+  // after hydration and mounts the canvas.
   const [clientMounted, setClientMounted] = useState(false);
   useEffect(() => { setClientMounted(true); }, []);
+  const showKineticGrid = !import.meta.env.SSR && clientMounted;
 
   const form = useForm<z.infer<typeof heroSchema>>({
     resolver: zodResolver(heroSchema),
@@ -165,7 +169,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-primary/20" />
         {/* Mouse-reactive kinetic grid — client-only; skipped during prerender */}
-        {clientMounted && (
+        {showKineticGrid && (
           <Suspense fallback={null}>
             <KineticGrid baseOpacity={0.1} gridSize={56} radius={240} dotSize={1.6} />
           </Suspense>
@@ -399,7 +403,7 @@ export default function Home() {
 
       {/* Why Choose Us */}
       <section className="relative py-24 bg-primary text-primary-foreground overflow-hidden">
-        {clientMounted && (
+        {showKineticGrid && (
           <Suspense fallback={null}>
             <KineticGrid
               baseOpacity={0.12}
