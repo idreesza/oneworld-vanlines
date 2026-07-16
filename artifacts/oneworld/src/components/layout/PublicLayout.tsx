@@ -246,6 +246,16 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           <span className="text-center">2305 Belt Line Rd #120B, Carrollton, TX 75006 · <a href="tel:6606677770" className="hover:text-white transition-colors">(660) 667-7770</a> · <a href="mailto:Sales@oneworldvanlines.net" className="hover:text-white transition-colors">Sales@oneworldvanlines.net</a></span>
           <span>Licensed, Bonded &amp; Insured in TX</span>
         </div>
+
+        <div className="max-w-7xl mx-auto mt-6 flex items-center justify-center">
+          <a href="https://koalas.social" target="_blank" rel="noopener"
+            className="inline-flex items-center gap-2 text-xs text-primary-foreground/40 hover:text-white transition-colors"
+            aria-label="Website by Koalas.Social — websites, SEO and marketing">
+            <span>Website by</span>
+            <img src="/koalas-social.png" alt="Koalas.Social — Websites, SEO & Marketing" width="110" height="40"
+              loading="lazy" className="h-8 w-auto rounded bg-[#f5f0e8] px-2 py-1" />
+          </a>
+        </div>
       </footer>
 
       {/* WhatsApp */}

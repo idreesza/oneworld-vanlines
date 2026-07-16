@@ -299,3 +299,10 @@ Top Blog Posts converted to link-list form; added an `## Optional` section with 
 No facts changed — same company profile data (2013 founding, no invented numbers). The other Agentic
 Browsing items (WebMCP form coverage/tools/schemas) are "Not applicable/Unscored" — the site has no
 in-page agent tooling; no action taken. Static public file — requires Republish to go live.
+
+## 2026-07-16 (later) — Koalas.Social designer credit + backlink (owner request)
+Added a "Website by Koalas.Social" credit at the bottom of the sitewide footer
+(PublicLayout.tsx): logo image (`public/koalas-social.png`, resized 400px/70KB, lazy-loaded,
+cream chip on the dark footer) wrapped in a dofollow link to https://koalas.social
+(rel="noopener" only — backlink intentionally dofollow per owner request). Also added a
+`## Credits` section to llms.txt. Appears on every public page; requires Republish to go live.
