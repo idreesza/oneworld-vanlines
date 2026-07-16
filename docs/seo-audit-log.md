@@ -288,3 +288,14 @@ script), no double spaces. `pnpm --filter @workspace/oneworld run typecheck` pas
   preview — renders hero, neighborhoods, and FAQ sections correctly with new content.
 - No remaining Open Items for this task. The 2 CONTENT WRITER-flagged blog posts from the previous entry
   are unrelated to city landing pages and remain open for that separate workstream.
+
+## 2026-07-16 — llms.txt reformatted to llms.txt spec (PageSpeed "Agentic Browsing" audit)
+PageSpeed Insights' new Agentic Browsing category (2/3) flagged "llms.txt does not follow
+recommendations." Content was accurate but format was non-standard. Rewrote
+`artifacts/oneworld/public/llms.txt` to the llms.txt spec: H1 title, required `>` blockquote summary,
+prose context paragraphs, and H2 sections whose entries are markdown links in the
+`- [Name](url): description` form (Services now link to the 8 real /services/:type pages; Key Pages and
+Top Blog Posts converted to link-list form; added an `## Optional` section with privacy/terms/sitemap).
+No facts changed — same company profile data (2013 founding, no invented numbers). The other Agentic
+Browsing items (WebMCP form coverage/tools/schemas) are "Not applicable/Unscored" — the site has no
+in-page agent tooling; no action taken. Static public file — requires Republish to go live.
