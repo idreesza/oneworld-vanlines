@@ -140,7 +140,7 @@ export default function BlogPost() {
   if (isLoading) {
     return (
       <PublicLayout>
-        <div className="max-w-3xl mx-auto px-4 py-20">
+        <div className="max-w-3xl mx-auto px-4 pt-10 md:pt-12 pb-20">
           <Skeleton className="h-8 w-32 mb-8" />
           <Skeleton className="h-12 w-full mb-4" />
           <Skeleton className="h-6 w-48 mb-10" />
@@ -159,7 +159,7 @@ export default function BlogPost() {
           canonical="/blog"
           noIndex
         />
-        <div className="max-w-3xl mx-auto px-4 py-20 text-center">
+        <div className="max-w-3xl mx-auto px-4 pt-10 md:pt-12 pb-20 text-center">
           <h1 className="text-3xl font-serif font-bold mb-4">Post Not Found</h1>
           <Link href="/blog" className="text-primary hover:underline">Back to Blog</Link>
         </div>
@@ -227,7 +227,7 @@ export default function BlogPost() {
         articleModifiedTime={post.updatedAt}
         schema={schemas}
       />
-      <div className="max-w-3xl mx-auto px-4 py-20">
+      <div className="max-w-3xl mx-auto px-4 pt-10 md:pt-12 pb-20">
         <Link href="/blog" className="inline-flex items-center gap-2 text-muted-foreground text-sm hover:text-primary mb-8 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to Blog
         </Link>

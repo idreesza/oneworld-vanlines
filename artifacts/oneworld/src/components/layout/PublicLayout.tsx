@@ -268,7 +268,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
 
         <div className="max-w-7xl mx-auto pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-primary-foreground/40">
           <span>&copy; {new Date().getFullYear()} One World Van Lines. All rights reserved.</span>
-          <span className="text-center">2305 Belt Line Rd #120B, Carrollton, TX 75006 · <a href="tel:2544355877" className="hover:text-white transition-colors">(254) 435-5877</a> · <a href="mailto:Sales@oneworldvanlines.net" className="hover:text-white transition-colors">Sales@oneworldvanlines.net</a></span>
+          <span className="text-center"><a href="https://www.google.com/maps/dir/?api=1&destination=2305%20Belt%20Line%20Rd%20%23120B%2C%20Carrollton%2C%20TX%2075006" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">2305 Belt Line Rd #120B, Carrollton, TX 75006</a> · <a href="tel:2544355877" className="hover:text-white transition-colors">(254) 435-5877</a> · <a href="mailto:Sales@oneworldvanlines.net" className="hover:text-white transition-colors">Sales@oneworldvanlines.net</a></span>
           <span>Licensed, Bonded &amp; Insured in TX · USDOT 2388619 · MC 820945</span>
         </div>
 

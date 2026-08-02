@@ -1,5 +1,5 @@
-import { HQ_GEO, OPENING_HOURS_SPEC, SAME_AS } from "@/data/company-links";
-import { AGGREGATE_RATING } from "@/data/reviews";
+import { COMPANY_IMAGE, HQ_GEO, OPENING_HOURS_SPEC, SAME_AS } from "@/data/company-links";
+import { AGGREGATE_RATING, GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from "@/data/reviews";
 import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useEffect, lazy, Suspense } from "react";
@@ -169,6 +169,7 @@ export default function Home() {
             "Commercial Moving", "Packing Services", "Storage"
           ],
           "foundingDate": "2012",
+          "image": COMPANY_IMAGE,
           "priceRange": "$$",
           "openingHoursSpecification": OPENING_HOURS_SPEC,
           "sameAs": SAME_AS
@@ -304,13 +305,21 @@ export default function Home() {
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
                 ))}
-                <span className="text-sm font-semibold text-white ml-1 drop-shadow">Reviewed on</span>
+                <span className="text-sm font-semibold text-white ml-1 drop-shadow">
+                  {GOOGLE_REVIEWS.rating?.toFixed(1)} on
+                </span>
               </div>
-              <div className="flex items-center gap-3 flex-wrap bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1.5 shadow">
+              <a
+                href={GOOGLE_REVIEWS_URL ?? undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 flex-wrap bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1.5 shadow hover:bg-white transition-colors"
+              >
                 <span className="font-bold text-[#4285F4] tracking-tight text-sm">
                   G<span className="text-[#EA4335]">o</span><span className="text-[#FBBC05]">o</span><span className="text-[#4285F4]">g</span><span className="text-[#34A853]">l</span><span className="text-[#EA4335]">e</span>
                 </span>
-              </div>
+                <span className="text-xs font-medium text-gray-600">{GOOGLE_REVIEWS.count} reviews</span>
+              </a>
             </div>
 
             {/* Trust badge — moved under review badges */}

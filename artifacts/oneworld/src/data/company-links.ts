@@ -38,3 +38,14 @@ export const OPENING_HOURS_SPEC = [
     closes: "20:00",
   },
 ];
+
+// Real existing photo (hero slide #1: company truck in Dallas) for schema "image".
+export const COMPANY_IMAGE =
+  "https://oneworldvanlines.net/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp";
+
+// Real address links (owner-confirmed). Keyless embed — no API key required.
+export const HQ_ADDRESS = "2305 Belt Line Rd #120B, Carrollton, TX 75006";
+export const MAPS_EMBED_URL =
+  "https://www.google.com/maps?q=" + encodeURIComponent(HQ_ADDRESS) + "&output=embed";
+export const DIRECTIONS_URL =
+  "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(HQ_ADDRESS);

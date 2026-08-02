@@ -27,3 +27,9 @@ export const AGGREGATE_RATING =
     : null;
 
 export const GOOGLE_REVIEWS_URL = reviewData.platforms.google.url;
+
+/** Live Google rating/count for visible badges (same synced source as the schema). */
+export const GOOGLE_REVIEWS = {
+  rating: reviewData.platforms.google.rating,
+  count: reviewData.platforms.google.reviewCount,
+};

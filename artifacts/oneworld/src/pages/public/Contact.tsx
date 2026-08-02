@@ -1,4 +1,4 @@
-import { HQ_GEO, OPENING_HOURS_SPEC } from "@/data/company-links";
+import { COMPANY_IMAGE, DIRECTIONS_URL, HQ_ADDRESS, HQ_GEO, MAPS_EMBED_URL, OPENING_HOURS_SPEC, SAME_AS } from "@/data/company-links";
 import { AGGREGATE_RATING } from "@/data/reviews";
 import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { useForm } from "react-hook-form";
@@ -71,12 +71,13 @@ export default function Contact() {
             "geo": HQ_GEO,
             "areaServed": AREA_SERVED_CITIES,
             "foundingDate": "2012",
+            "image": COMPANY_IMAGE,
             "priceRange": "$$",
             "openingHoursSpecification": OPENING_HOURS_SPEC
           }
         }}
       />
-      <div className="max-w-6xl mx-auto px-4 py-20">
+      <div className="max-w-6xl mx-auto px-4 pt-10 md:pt-12 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">Contact One World Van Lines — Free Moving Quote</h1>
           <p className="text-muted-foreground text-lg">We respond to all inquiries within 1 business hour during operating hours (7am–8pm CST).</p>
@@ -89,6 +90,7 @@ export default function Contact() {
                 { icon: Phone, label: "Call or Text", value: "(254) 435-5877", href: "tel:2544355877" },
                 { icon: MessageCircle, label: "WhatsApp", value: "Message us on WhatsApp", href: "https://wa.me/12544355877" },
                 { icon: Mail, label: "Email", value: "Sales@oneworldvanlines.net", href: "mailto:Sales@oneworldvanlines.net" },
+                { icon: MapPin, label: "Headquarters", value: HQ_ADDRESS, href: DIRECTIONS_URL },
                 { icon: MapPin, label: "Service Areas", value: "DFW Metroplex & Greater Austin, TX", href: "/areas" },
               ].map(contact => {
                 const Icon = contact.icon;
@@ -104,6 +106,23 @@ export default function Contact() {
                   </a>
                 );
               })}
+            </div>
+            <div className="mb-10 rounded-xl overflow-hidden border border-border shadow-sm">
+              <iframe
+                src={MAPS_EMBED_URL}
+                title="One World Van Lines — 2305 Belt Line Rd #120B, Carrollton, TX 75006"
+                className="w-full h-64 block"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <div className="flex items-center justify-between gap-3 flex-wrap bg-muted/50 px-4 py-3">
+                <span className="text-sm text-muted-foreground">{HQ_ADDRESS}</span>
+                <div className="flex items-center gap-4">
+                  <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-primary hover:underline">Get Directions</a>
+                  <a href={SAME_AS[0]} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-primary hover:underline">View on Google</a>
+                </div>
+              </div>
             </div>
             <div className="bg-primary text-primary-foreground rounded-xl p-6">
               <h3 className="font-serif font-bold text-xl mb-2">Prefer a quick estimate?</h3>

@@ -553,3 +553,72 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
   added alongside the existing Service/breadcrumb/FAQ schemas.
 - Verified in prerendered HTML (visible text x2 per page incl. schema; reviewedBy JSON present).
   Typecheck + build pass. Requires Republish.
+
+## 2026-08-02 — image property on business schema (batch 4 item 1)
+- Added "image" to Home/About/Contact business schema via COMPANY_IMAGE in company-links.ts:
+  https://oneworldvanlines.net/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp
+  (real existing photo — hero slide #1 company truck; file verified on disk, no placeholder).
+- Verified in prerendered HTML on all three pages. Typecheck + build pass. Requires Republish.
+
+## 2026-08-02 — Trust-badge row verified real-data-only (batch 4 item 2)
+- Confirmed sitewide: no BBB/Angi/Yelp badges or references remain anywhere in src (only the
+  documented BBB exclusion comment in company-links.ts). Hero row was already Google-only after
+  the batch-3 trim.
+- Upgraded hero badge from decorative to data-backed: now shows "5.0 on Google · 12 reviews"
+  pulled from scripts/review-data.json (same synced source as the AggregateRating schema — updates
+  automatically with the sync), and links to the owner's GBP share URL (target=_blank noopener).
+- Verified in prerendered HTML. Typecheck + build pass. Requires Republish.
+
+## 2026-08-02 — Google Maps embed + Get Directions (batch 4 item 3)
+- Contact page: keyless Google Maps iframe embed (google.com/maps?q=<HQ address>&output=embed,
+  lazy-loaded) with address caption, "Get Directions" (google.com/maps/dir/?api=1&destination=...)
+  and "View on Google" (owner's GBP share link). New "Headquarters" row in the contact list also
+  links to directions. Shared constants HQ_ADDRESS/MAPS_EMBED_URL/DIRECTIONS_URL in company-links.ts.
+- Sitewide footer address is now a Get-Directions link (covers homepage).
+- CSP frame-src updated in artifact.toml (via verify/replace flow, not direct edit) to allow
+  https://www.google.com + https://maps.google.com for the embed — verify map loads on LIVE site
+  after publish (CSP headers are production-only).
+- Verified visually in dev (map pin renders at HQ, links present). Typecheck + build pass.
+  Requires Republish.
+
+## 2026-08-02 — Above-the-fold blank space + WhatsApp overlap re-check (batch 4 item 4)
+- Investigated: NO empty hero/banner element exists — the audit's "blank space" was the uniform
+  py-20 (80px) top padding on inner-page content wrappers, which reads as a large white band
+  between header and H1, especially on mobile.
+- Reduced top padding py-20 -> pt-10 md:pt-12 (bottom padding kept) on top-level wrappers of:
+  Contact, ServiceDetail, Blog, BlogPost (incl. loading/error states), FAQ, MovingChecklist,
+  Payment, Privacy, Terms, Cookies. NOT touched: Home/About/Areas/Services/CityLanding wrappers
+  that sit below real dark hero sections (their py-20 is mid-page rhythm, not top gap).
+- Verified via screenshots (desktop 1280 + mobile 402): title now sits tight under header.
+- WhatsApp widget re-verified on the ACTUAL homepage (mobile 402x874 + desktop): fixed
+  bottom-right 48px bubble overlaps only hero background art, no inputs/CTAs/badges. (Prior
+  calculator + checklist overlap checks from item 3 remain valid.) Note: 402x3000 screenshots
+  show a huge dark area on Home — artifact of min-h-[100dvh] hero with an artificial viewport,
+  not a real defect.
+- Typecheck + build pass. Requires Republish.
+
+## 2026-08-02 — Licensed-mover Q&A on all 55 city pages (batch 4 item 5)
+- CityLanding now appends a standardized Q&A at render time to every city's FAQ list (visible
+  "{City} Moving FAQ" section + FAQPage schema): "Is One World Van Lines a licensed mover in
+  {City}, TX?" Answer uses ONLY verified facts: USDOT 2388619, MC 820945, direct carrier not
+  broker, founded 2012, HQ 2305 Belt Line Rd #120B Carrollton TX 75006, Mon-Sun 7am-8pm. City
+  name is the only variable — no city-specific claims invented.
+- Cities that previously had no FAQ section now render one (the section/schema gate switched
+  from city.faqs to the derived list).
+- Verified: all 55 prerendered city pages contain the Q&A in both visible HTML and schema.
+  Typecheck + build pass. Requires Republish.
+
+## 2026-08-02 — Carrollton keyword-cannibalization investigation (batch 4 item 6) — REPORT ONLY, no changes
+- Three pages touch Carrollton mover terms: Homepage ("Carrollton & DFW Movers" title, H1 "Trusted
+  Movers in Carrollton & DFW" — broad brand/multi-metro page), /locations/carrollton ("Carrollton
+  Movers" title, H1 "Carrollton's Licensed Moving Company — Headquartered Here" — the dedicated
+  local-intent page, densest Carrollton+movers/moving-company usage), and blog
+  /blog/carrollton-tx-local-movers-guide (informational guide, H1 "Carrollton, TX Movers: Local,
+  Family-Owned, Right Down the Street" — closest true overlap risk with the city page).
+- Mild-not-severe: distinct canonicals, no duplicated titles; internal anchors overwhelmingly
+  send "Carrollton (HQ)" (164x sitewide footer) to /locations/carrollton, which signals the city
+  page as the local landing page. Homepage inevitably ranks for brand+Carrollton but targets DFW
+  broadly.
+- Options presented to owner (decision pending): (a) leave as-is, monitor GSC; (b) sharpen blog
+  post toward informational angle + strengthen its link to city page; (c) differentiate homepage
+  title away from "Carrollton Movers" phrasing. NO merging/deleting done.

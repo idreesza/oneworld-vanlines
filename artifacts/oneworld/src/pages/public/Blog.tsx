@@ -106,7 +106,7 @@ export default function Blog() {
           }
         ] : undefined}
       />
-      <div className="max-w-7xl mx-auto px-4 py-20">
+      <div className="max-w-7xl mx-auto px-4 pt-10 md:pt-12 pb-20">
         <div className="text-center mb-12">
           <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground mb-4">Moving Insights</p>
           <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">

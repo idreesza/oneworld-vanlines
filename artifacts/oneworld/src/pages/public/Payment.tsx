@@ -17,7 +17,7 @@ export default function Payment() {
         description="Accepted payment methods and deposit policy for One World Van Lines moving services. Transparent pricing, no hidden fees. Serving DFW and Greater Austin."
         canonical="/payment"
       />
-      <div className="max-w-3xl mx-auto px-4 py-20">
+      <div className="max-w-3xl mx-auto px-4 pt-10 md:pt-12 pb-20">
         <div className="text-center mb-12">
           <h1 className="text-4xl font-serif font-bold mb-4">Payment Methods</h1>
           <p className="text-muted-foreground text-lg">Flexible, transparent payment options with no hidden fees.</p>

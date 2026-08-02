@@ -1548,6 +1548,15 @@ export default function CityLanding() {
     "description": city.intro
   };
 
+  // Standardized licensed-mover Q&A on every city page — built ONLY from
+  // verified facts (USDOT/MC, HQ address, founding year, hours); the city name
+  // is the only per-page variable, so nothing city-specific can be invented.
+  const licensedFaq = {
+    q: `Is One World Van Lines a licensed mover in ${city.name}, TX?`,
+    a: `Yes. One World Van Lines is a licensed, bonded, and insured moving company (USDOT 2388619, MC 820945) serving ${city.name} and the surrounding area. We are a direct carrier — not a broker — founded in 2012 and headquartered at 2305 Belt Line Rd #120B, Carrollton, TX 75006. Crews are available Monday through Sunday, 7:00 AM to 8:00 PM.`,
+  };
+  const cityFaqs = [...(city.faqs ?? []), licensedFaq];
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -1564,10 +1573,10 @@ export default function CityLanding() {
         title={city.metaTitle}
         description={city.metaDesc}
         canonical={`/locations/${citySlug}`}
-        schema={[structuredData, breadcrumbSchema, ...(city.faqs && city.faqs.length > 0 ? [{
+        schema={[structuredData, breadcrumbSchema, ...(cityFaqs.length > 0 ? [{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          "mainEntity": city.faqs.map(f => ({
+          "mainEntity": cityFaqs.map(f => ({
             "@type": "Question",
             "name": f.q,
             "acceptedAnswer": { "@type": "Answer", "text": f.a }
@@ -1719,11 +1728,11 @@ export default function CityLanding() {
             )}
 
             {/* FAQ section for AIO / AI search */}
-            {city.faqs && city.faqs.length > 0 && (
+            {cityFaqs.length > 0 && (
               <div className="mt-12">
                 <h3 className="text-2xl font-serif font-bold mb-6">{city.name} Moving FAQ</h3>
                 <div className="space-y-4">
-                  {city.faqs.map((faq, i) => (
+                  {cityFaqs.map((faq, i) => (
                     <div key={i} className="border border-border rounded-xl p-5">
                       <h4 className="font-semibold mb-2">{faq.q}</h4>
                       <p className="text-muted-foreground text-sm leading-relaxed">{faq.a}</p>

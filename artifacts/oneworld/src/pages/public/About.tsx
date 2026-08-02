@@ -1,4 +1,4 @@
-import { HQ_GEO, OPENING_HOURS_SPEC, SAME_AS } from "@/data/company-links";
+import { COMPANY_IMAGE, HQ_GEO, OPENING_HOURS_SPEC, SAME_AS } from "@/data/company-links";
 import { AGGREGATE_RATING } from "@/data/reviews";
 import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { motion, useInView } from "framer-motion";
@@ -117,6 +117,7 @@ export default function About() {
             "Commercial Moving", "Packing Services", "Storage"
           ],
           "foundingDate": "2012",
+          "image": COMPANY_IMAGE,
           "priceRange": "$$",
           "openingHoursSpecification": OPENING_HOURS_SPEC,
           "sameAs": SAME_AS

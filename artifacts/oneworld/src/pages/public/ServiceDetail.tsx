@@ -162,7 +162,7 @@ export default function ServiceDetail() {
   return (
     <PublicLayout>
       <SeoHead title={meta.title} description={meta.desc} canonical={canonical} schema={schemas} />
-      <div className="max-w-4xl mx-auto px-4 py-20">
+      <div className="max-w-4xl mx-auto px-4 pt-10 md:pt-12 pb-20">
         <div className="mb-4">
           <Link href="/services" className="text-muted-foreground text-sm hover:text-primary transition-colors">
             ← All Services
