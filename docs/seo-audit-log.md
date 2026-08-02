@@ -693,3 +693,20 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
 - Also: smallest editorial bodies sitewide = lewisville, buda, mesquite, bastrop, southlake,
   leander, georgetown, hurst — thin pages are the similarity risk even where prose differs.
 - Owner decides next steps; nothing rewritten.
+
+## 2026-08-02 — Verify 5 removed Houston-metro city URLs on live site — PASS
+- Method: curl -s -L each old URL on https://oneworldvanlines.net, inspect final URL, HTTP status,
+  page <title>, and <link rel="canonical">. Also checked sitemap.xml location count and absence
+  of removed slugs. Checked /locations/dripping-springs still resolves normally.
+- Results (all PASS):
+  - /locations/tomball  → HTTP 200, <title> "The Woodlands Movers | One World Van Lines"
+  - /locations/spring   → HTTP 200, <title> "The Woodlands Movers | One World Van Lines"
+  - /locations/conroe   → HTTP 200, <title> "The Woodlands Movers | One World Van Lines"
+  - /locations/league-city → HTTP 200, <title> "Pearland Movers | One World Van Lines"
+  - /locations/cypress  → HTTP 200, <title> "Houston Movers | One World Van Lines"
+  - /locations/dripping-springs → HTTP 200, unaffected (PASS)
+- Sitemap: 50 location entries (correct — was 55 before removal). None of the 5 removed slugs
+  appear in sitemap.xml.
+- Mechanism confirmed: production static rewrite serves target page's prerendered HTML
+  (with its self-canonical) directly; client-side <Redirect> in App.tsx moves browser URL
+  to the target on page load. Both layers working correctly on published site.
