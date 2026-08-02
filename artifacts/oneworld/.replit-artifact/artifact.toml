@@ -630,52 +630,12 @@ from = "/locations/sugar-land/"
 to = "/locations/sugar-land.html"
 
 [[services.production.rewrites]]
-from = "/locations/cypress"
-to = "/locations/cypress.html"
-
-[[services.production.rewrites]]
-from = "/locations/cypress/"
-to = "/locations/cypress.html"
-
-[[services.production.rewrites]]
 from = "/locations/pearland"
 to = "/locations/pearland.html"
 
 [[services.production.rewrites]]
 from = "/locations/pearland/"
 to = "/locations/pearland.html"
-
-[[services.production.rewrites]]
-from = "/locations/spring"
-to = "/locations/spring.html"
-
-[[services.production.rewrites]]
-from = "/locations/spring/"
-to = "/locations/spring.html"
-
-[[services.production.rewrites]]
-from = "/locations/conroe"
-to = "/locations/conroe.html"
-
-[[services.production.rewrites]]
-from = "/locations/conroe/"
-to = "/locations/conroe.html"
-
-[[services.production.rewrites]]
-from = "/locations/tomball"
-to = "/locations/tomball.html"
-
-[[services.production.rewrites]]
-from = "/locations/tomball/"
-to = "/locations/tomball.html"
-
-[[services.production.rewrites]]
-from = "/locations/league-city"
-to = "/locations/league-city.html"
-
-[[services.production.rewrites]]
-from = "/locations/league-city/"
-to = "/locations/league-city.html"
 
 [[services.production.rewrites]]
 from = "/blog/moving-company-scams-texas"
@@ -1660,6 +1620,46 @@ to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
 [[services.production.rewrites]]
 from = "/blog/benefits-multistep-moving-cost-calculator/"
 to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+
+[[services.production.rewrites]]
+from = "/locations/tomball"
+to = "/locations/the-woodlands.html"
+
+[[services.production.rewrites]]
+from = "/locations/tomball/"
+to = "/locations/the-woodlands.html"
+
+[[services.production.rewrites]]
+from = "/locations/spring"
+to = "/locations/the-woodlands.html"
+
+[[services.production.rewrites]]
+from = "/locations/spring/"
+to = "/locations/the-woodlands.html"
+
+[[services.production.rewrites]]
+from = "/locations/conroe"
+to = "/locations/the-woodlands.html"
+
+[[services.production.rewrites]]
+from = "/locations/conroe/"
+to = "/locations/the-woodlands.html"
+
+[[services.production.rewrites]]
+from = "/locations/league-city"
+to = "/locations/pearland.html"
+
+[[services.production.rewrites]]
+from = "/locations/league-city/"
+to = "/locations/pearland.html"
+
+[[services.production.rewrites]]
+from = "/locations/cypress"
+to = "/locations/houston.html"
+
+[[services.production.rewrites]]
+from = "/locations/cypress/"
+to = "/locations/houston.html"
 
 [[services.production.rewrites]]
 from = "/gallery-of-our-works"

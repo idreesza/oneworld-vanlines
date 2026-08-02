@@ -53,12 +53,7 @@ export const cityBlogLinks: Record<string, BlogLink[]> = {
   "the-woodlands": [{ slug: "moving-to-the-woodlands-tx-2026-relocation-guide", title: "Moving to The Woodlands, TX in 2026: The Complete Relocation Guide" }, { slug: "moving-to-houston-tx-2026-relocation-guide", title: "Moving to Houston, TX in 2026: The Complete Relocation Guide" }, { slug: "moving-from-dallas-to-houston-tx", title: "Moving from Dallas to Houston, TX \u2014 What to Know Before You Relocate" }],
   "katy": [{ slug: "moving-to-katy-tx-2026-relocation-guide", title: "Moving to Katy, TX in 2026: Schools, Neighborhoods & Moving Costs" }, { slug: "moving-to-houston-tx-2026-relocation-guide", title: "Moving to Houston, TX in 2026: The Complete Relocation Guide" }, { slug: "moving-from-dallas-to-houston-tx", title: "Moving from Dallas to Houston, TX \u2014 What to Know Before You Relocate" }],
   "sugar-land": [{ slug: "moving-to-sugar-land-tx-2026-relocation-guide", title: "Moving to Sugar Land, TX in 2026: A Complete Relocation Guide" }, { slug: "moving-to-houston-tx-2026-relocation-guide", title: "Moving to Houston, TX in 2026: The Complete Relocation Guide" }, { slug: "moving-from-dallas-to-houston-tx", title: "Moving from Dallas to Houston, TX \u2014 What to Know Before You Relocate" }],
-  "cypress": [{ slug: "moving-to-cypress-tx-2026-relocation-guide", title: "Moving to Cypress, TX in 2026: Neighborhoods, Schools & Moving Costs" }, { slug: "moving-to-houston-tx-2026-relocation-guide", title: "Moving to Houston, TX in 2026: The Complete Relocation Guide" }, { slug: "moving-from-dallas-to-houston-tx", title: "Moving from Dallas to Houston, TX \u2014 What to Know Before You Relocate" }],
   "pearland": [{ slug: "moving-to-pearland-tx-2026-relocation-guide", title: "Moving to Pearland, TX in 2026: Neighborhoods, Schools & Moving Costs" }, { slug: "moving-to-houston-tx-2026-relocation-guide", title: "Moving to Houston, TX in 2026: The Complete Relocation Guide" }, { slug: "moving-from-dallas-to-houston-tx", title: "Moving from Dallas to Houston, TX \u2014 What to Know Before You Relocate" }],
-  "spring": [{ slug: "moving-to-spring-tx-2026-relocation-guide", title: "Moving to Spring, TX in 2026: A Complete Relocation Guide" }, { slug: "moving-to-houston-tx-2026-relocation-guide", title: "Moving to Houston, TX in 2026: The Complete Relocation Guide" }, { slug: "moving-from-dallas-to-houston-tx", title: "Moving from Dallas to Houston, TX \u2014 What to Know Before You Relocate" }],
-  "conroe": [{ slug: "moving-to-houston-tx-2026-relocation-guide", title: "Moving to Houston, TX in 2026: The Complete Relocation Guide" }, { slug: "moving-from-dallas-to-houston-tx", title: "Moving from Dallas to Houston, TX \u2014 What to Know Before You Relocate" }, { slug: "houston-apartment-moving-guide-2026", title: "Houston Apartment Moving Guide 2026: High-Rises, Lofts & Mid-Rises" }],
-  "tomball": [{ slug: "moving-to-houston-tx-2026-relocation-guide", title: "Moving to Houston, TX in 2026: The Complete Relocation Guide" }, { slug: "moving-from-dallas-to-houston-tx", title: "Moving from Dallas to Houston, TX \u2014 What to Know Before You Relocate" }, { slug: "houston-apartment-moving-guide-2026", title: "Houston Apartment Moving Guide 2026: High-Rises, Lofts & Mid-Rises" }],
-  "league-city": [{ slug: "moving-to-houston-tx-2026-relocation-guide", title: "Moving to Houston, TX in 2026: The Complete Relocation Guide" }, { slug: "moving-from-dallas-to-houston-tx", title: "Moving from Dallas to Houston, TX \u2014 What to Know Before You Relocate" }, { slug: "houston-apartment-moving-guide-2026", title: "Houston Apartment Moving Guide 2026: High-Rises, Lofts & Mid-Rises" }],
 };
 
 export const serviceBlogLinks: Record<string, BlogLink[]> = {
@@ -124,12 +119,7 @@ export const CITY_NAMES: Record<string, string> = {
   "the-woodlands": "The Woodlands",
   "katy": "Katy",
   "sugar-land": "Sugar Land",
-  "cypress": "Cypress",
   "pearland": "Pearland",
-  "spring": "Spring",
-  "conroe": "Conroe",
-  "tomball": "Tomball",
-  "league-city": "League City",
 };
 
 const SERVICE_KEYWORDS: [string, string, string][] = [

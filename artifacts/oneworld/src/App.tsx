@@ -169,6 +169,12 @@ function AppRoutes() {
             <Route path="/terms" component={Terms} />
             <Route path="/legal/cookies" component={Cookies} />
             <Route path="/moving-checklist" component={MovingChecklist} />
+            {/* Removed Houston-metro city pages -> consolidation targets (2026-08-02) */}
+            <Route path="/locations/tomball"><Redirect to="/locations/the-woodlands" /></Route>
+            <Route path="/locations/spring"><Redirect to="/locations/the-woodlands" /></Route>
+            <Route path="/locations/conroe"><Redirect to="/locations/the-woodlands" /></Route>
+            <Route path="/locations/league-city"><Redirect to="/locations/pearland" /></Route>
+            <Route path="/locations/cypress"><Redirect to="/locations/houston" /></Route>
             <Route path="/locations/:city" component={CityLanding} />
             <Route path="/paperwork" component={Paperwork} />
             <Route path="/paperwork/bill-of-lading" component={BillOfLading} />

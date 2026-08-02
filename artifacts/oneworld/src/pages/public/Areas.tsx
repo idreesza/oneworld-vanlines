@@ -43,12 +43,7 @@ const houstonCities: City[] = [
   { name: "The Woodlands", slug: "the-woodlands" },
   { name: "Katy", slug: "katy" },
   { name: "Sugar Land", slug: "sugar-land" },
-  { name: "Cypress", slug: "cypress" },
   { name: "Pearland", slug: "pearland" },
-  { name: "Spring", slug: "spring" },
-  { name: "Conroe", slug: "conroe" },
-  { name: "Tomball", slug: "tomball" },
-  { name: "League City", slug: "league-city" },
 ];
 
 const austinCities: City[] = [
@@ -81,7 +76,6 @@ const featuredCities = [
   { name: "The Woodlands", slug: "the-woodlands", desc: "Master-planned community experts — we know every village and HOA requirement." },
   { name: "Katy", slug: "katy", desc: "Cinco Ranch, Seven Meadows, and beyond — licensed crews for Katy's master-planned communities." },
   { name: "Sugar Land", slug: "sugar-land", desc: "First Colony to Riverstone — we move Sugar Land families with care." },
-  { name: "Cypress", slug: "cypress", desc: "Bridgeland, Towne Lake, and the whole northwest corridor — Cypress is our specialty." },
   { name: "Pearland", slug: "pearland", desc: "From Shadow Creek Ranch to the Medical Center corridor — Pearland moves made easy." },
 ];
 

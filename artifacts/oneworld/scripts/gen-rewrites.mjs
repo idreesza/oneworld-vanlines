@@ -115,6 +115,21 @@ for (const [alias, target] of Object.entries(blogRedirects)) {
 }
 // Old removed URL: serve the live gallery page so it consolidates instead of
 // reporting as a soft 404 (the SPA also client-redirects it to /gallery).
+// Removed Houston-metro city pages (owner decision 2026-08-02): serve the
+// consolidation target's prerendered HTML (with its self-canonical) so crawlers
+// and non-JS clients get real content instead of the SPA-shell soft-404; the
+// client-side <Redirect>s in App.tsx move browsers onto the target URL.
+const cityRedirects = {
+  "tomball": "the-woodlands",
+  "spring": "the-woodlands",
+  "conroe": "the-woodlands",
+  "league-city": "pearland",
+  "cypress": "houston",
+};
+for (const [from, to] of Object.entries(cityRedirects)) {
+  rewrites += block(`/locations/${from}`, `/locations/${to}.html`);
+  rewrites += block(`/locations/${from}/`, `/locations/${to}.html`);
+}
 rewrites += block("/gallery-of-our-works", "/gallery.html");
 // Legacy URLs that only redirect client-side in the React app (via wouter
 // <Redirect>). Without these static entries, crawlers and social bots receive

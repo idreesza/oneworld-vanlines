@@ -622,3 +622,74 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
 - Options presented to owner (decision pending): (a) leave as-is, monitor GSC; (b) sharpen blog
   post toward informational angle + strengthen its link to city page; (c) differentiate homepage
   title away from "Carrollton Movers" phrasing. NO merging/deleting done.
+
+## 2026-08-02 — Cannibalization fix: Carrollton blog post retitled + linked (batch 5 item 1, owner-approved option b)
+- Blog post carrollton-tx-local-movers-guide retitled to informational angle. title/H1: "How to
+  Choose a Local Moving Company in Carrollton, TX (Broker vs. Local Carrier)"; meta_title: "How to
+  Choose a Local Moving Company in Carrollton, TX | One World Van Lines" (note: BlogPost <title>
+  comes from meta_title, NOT title — both must be updated); meta_description + excerpt rewritten
+  to match. No longer competes with /locations/carrollton "Carrollton Movers" targeting.
+- Added early in-content link "[[Carrollton movers page|/locations/carrollton]]" right after the
+  intro (in addition to the existing late "Carrollton service details" link) — post now links to
+  the city page 2x, reinforcing it as the ranking target.
+- NOTHING deleted/merged; slug + canonical unchanged (no redirect needed).
+- Edited in seed source of truth (api-server blog_posts.json); prerender pulls from it. PROD
+  Postgres copy still has old title until a prod seed refresh (admin-served content only; the
+  public prerendered page is correct on Republish).
+- Build pass, verified in dist (title, H1, 2 city-page links).
+
+## 2026-08-02 — Removed 5 Houston-metro small-city pages (batch 5 item 2, owner-approved)
+- Removed (55 -> 50 cities): Tomball (pop ~12k), Spring (unincorporated CDP, ambiguous name),
+  Conroe (far north edge), League City (Galveston Bay side, least central), Cypress
+  (unincorporated CDP — no city government, most redundant with Houston hub). Katy KEPT
+  deliberately despite small city-proper population: outsized "movers Katy TX" search demand +
+  dedicated relocation guide. Kept: Houston, Katy, Sugar Land, The Woodlands, Pearland.
+- Redirect targets (nearest-larger/most relevant): tomball/spring/conroe -> the-woodlands,
+  league-city -> pearland, cypress -> houston. Implemented BOTH layers per established pattern:
+  static rewrites in gen-rewrites.mjs cityRedirects (serves target's prerendered HTML with the
+  target's self-canonical — the platform's static hosting has no true 301 mechanism except
+  trailing-slash; canonical consolidation is the equivalent) + client-side wouter <Redirect>s in
+  App.tsx that move browsers onto the target URL.
+- Cascaded automatically via CITY_NAMES/citySlugs derivation: sitemap (50 location URLs),
+  prerender routes, areaServed org schema (50 cities), rewrites. Manually updated: Areas.tsx
+  houstonCities list, llms.txt (5 lines), blog-crosslinks (5 map entries + CITY_NAMES).
+- No blog content linked to the removed slugs (checked). Cross-link validation passes at 50
+  cities. CSP/frame-src edits survived the gen-rewrites artifact.toml regeneration (verified).
+- Requires Republish; the 5 old URLs then serve their target pages.
+- Review fixes (architect caught both): client <Redirect>s were declared AFTER the /locations/:city
+  dynamic route in the wouter Switch (first-match — they were unreachable); moved them immediately
+  BEFORE it. Areas.tsx also still had Cypress in featuredCities (broken card link); removed.
+  Re-verified: /locations/cypress now renders the Houston page in-browser; no references to any
+  removed slug remain in src/ or public/ (dripping-springs unaffected).
+
+## 2026-08-02 — Austin persona fix: homepage title/H1 + long-distance differentiator (batch 5 item 3)
+- Title tag: "Carrollton & DFW Movers" -> "Carrollton, DFW & Austin Movers | One World Van Lines".
+  H1: "Trusted Movers in Carrollton & DFW" -> "Trusted Movers in Carrollton, DFW & Austin".
+  Meta description rewritten to lead with the dedicated-truck differentiator.
+- New hero line directly under the H1 (above the quote form): "Long-distance to Austin or
+  Houston?" + checkmarked "Dedicated truck / No shared loads / Fixed delivery windows". All three
+  claims are pre-existing confirmed site copy (services card + Austin-metro city pages); worded
+  as "fixed delivery windows" (NOT "guaranteed" — Bill of Lading only guarantees dates with
+  optional P.G.S., so "guaranteed" is avoided on the homepage). No new stats/claims invented.
+- Typecheck + build pass; verified in prerendered index.html. Requires Republish.
+
+## 2026-08-02 — Location-page uniqueness check, 50 pages (batch 5 item 4) — REPORT ONLY
+- Method: 6-word shingle overlap across all 1,225 page pairs of prerendered /locations/*.html,
+  city names masked so pure find-and-replace text is caught. Two passes:
+  (A) whole rendered page (what crude audit crawlers measure — includes header/footer/nav/CTA
+  chrome shared by every page on any site) and (B) editorial content only (shingles present on
+  >=70% of location pages excluded as template boilerplate).
+- PASS B (editorial content): ALL 50 pages pass the 60% bar. Worst pair bedford-hurst shares 33%
+  of body content; every other pair <26%.
+- PASS A (whole page): median pair shares 56%; 42 of 50 pages fall below "60% unique vs closest
+  sibling" — driven by shared template sections (services bullets, FAQ phrasing patterns, CTA
+  blocks), NOT copied city prose.
+- Genuinely closest pairs/clusters (flagged for owner decision, no rewrites done):
+  1. bedford-hurst (76% whole-page / 33% body) — clear outlier, twin HEB pages.
+  2. desoto-duncanville-cedar-hill (~64-66%) — Best Southwest trio.
+  3. bee-cave / wimberley / dripping-springs / bastrop / manor (~64-66%) — small Hill Country
+     pages, thinnest body content on the site.
+  4. buda-kyle-leander (~64%).
+- Also: smallest editorial bodies sitewide = lewisville, buda, mesquite, bastrop, southlake,
+  leander, georgetown, hurst — thin pages are the similarity risk even where prose differs.
+- Owner decides next steps; nothing rewritten.

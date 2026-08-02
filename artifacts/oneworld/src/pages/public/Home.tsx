@@ -133,8 +133,8 @@ export default function Home() {
   return (
     <PublicLayout>
       <SeoHead
-        title="Carrollton & DFW Movers | One World Van Lines"
-        description="Family-run Carrollton, TX movers serving DFW, Austin & Houston. Real-time WhatsApp updates, no broker markups. Get a quote in 2 minutes."
+        title="Carrollton, DFW & Austin Movers | One World Van Lines"
+        description="Family-run movers in Carrollton serving DFW, Austin & Houston. Dedicated trucks for long-distance — no shared loads, fixed delivery windows. Quote in 2 minutes."
         canonical="/"
         schema={{
           "@context": "https://schema.org",
@@ -202,7 +202,7 @@ export default function Home() {
             {/* Headline */}
             <h1 className="font-serif leading-tight mb-6 drop-shadow-lg">
               <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-white">
-                Trusted Movers in Carrollton &amp; DFW
+                Trusted Movers in Carrollton, DFW &amp; Austin
               </span>
               <span className="block text-3xl md:text-4xl lg:text-5xl font-bold mt-2">
                 <span className="text-[hsl(38,92%,55%)]">Your move, our family promise.</span>
@@ -213,6 +213,14 @@ export default function Home() {
                 </span>
               </span>
             </h1>
+
+            {/* Long-distance differentiator — key for Austin/long-distance customers */}
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-6 text-sm md:text-base text-white/90 font-medium [text-shadow:0_1px_8px_rgba(0,0,0,0.7)]">
+              <span className="text-secondary font-semibold">Long-distance to Austin or Houston?</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-secondary shrink-0" /> Dedicated truck</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-secondary shrink-0" /> No shared loads</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-secondary shrink-0" /> Fixed delivery windows</span>
+            </p>
 
             {/* ─── QUOTE FORM (transparent — photos show through) ─── */}
             <div className="rounded-2xl p-5 md:p-6 shadow-2xl border border-white/25">
