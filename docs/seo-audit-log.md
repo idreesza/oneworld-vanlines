@@ -743,3 +743,20 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
   real change dates, no invented bulk timestamps.
 - Cleanup: removed the retired `cypress` and `spring` slugs from the REGIONAL_CITIES priority
   set in gen-sitemap.mjs (dead entries after the 2026-08-02 city removals; output unchanged).
+
+## 2026-08-02 — Production DB blog/FAQ content sync verification (Task: live content matches seed) — PASS, NO CHANGES NEEDED
+- Premise checked: prod Postgres was suspected stale vs seed JSON after recent SEO edits
+  (since-2013→2012 fixes, Carrollton retitle, retired posts). It is NOT stale — the API server's
+  startup seed (seedBlogPosts + seedFaqs both run on boot, incl. delete of retired slugs) already
+  synced it on the last republish.
+- Verified via read-only queries against the production replica:
+  - 69 blog posts in prod = 69 active (non-retired) posts in blog_posts.json; per-slug md5 over
+    title|excerpt|content|category|meta_title|meta_description matches for ALL 69; zero extra rows.
+  - carrollton-tx-local-movers-guide title = "How to Choose a Local Moving Company in Carrollton,
+    TX (Broker vs. Local Carrier)" (new title, correct).
+  - Retired moving-to-houston-tx-guide absent; survivor moving-to-houston-tx-2026-relocation-guide present.
+  - 0 rows containing "since 2013" in blog content or FAQ answers.
+  - 39 FAQs in prod = 39 in faqs.json; md5 over question|answer|category|sort_order matches for all.
+- No writes performed (prod DB is read-only from workspace anyway; sync happens via deploy-time startup seed).
+- Note: earlier belief that FAQs required a manual prod seed run is outdated — seedFaqs now runs at
+  API-server startup alongside seedBlogPosts.

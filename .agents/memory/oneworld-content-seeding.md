@@ -8,8 +8,8 @@ description: How SEO blog posts and FAQs are stored and seeded; where the FAQ ca
 Blog posts and FAQs are served from DB rows (`blog_posts`, `faqs`). The durable source of truth for blog content is `artifacts/api-server/src/data/blog_posts.json`.
 
 **Blog auto-sync (no manual seed needed):** the blog seed function runs on every API-server startup, upserting active posts by slug AND deleting any DB row whose slug is no longer active in the JSON (retired/redirected/removed). The delete half is required — upsert alone never removes rows for posts dropped from the JSON, so the API would keep serving stale/retired duplicates forever otherwise. Editing/retiring a post = edit JSON + restart (dev) or redeploy (prod); prerender/sitemap read the same JSON directly.
-**FAQs** use a separate seed script that must be run manually against the **production** DB after deploy for FAQ changes to go live (idempotent).
-**Why:** dev and prod each have their own database; blog is auto-handled at boot, FAQs are not.
+**FAQs** are also auto-synced at API-server startup (seedFaqs upserts by question text; runs alongside seedBlogPosts on boot). No manual prod seed needed — a republish syncs both. Caveat: seedFaqs upserts/updates but does NOT delete rows removed from faqs.json; rewording a question creates a new row and orphans the old one.
+**Why:** dev and prod each have their own database; both content types sync at boot on deploy. Verified in-sync against prod replica 2026-08-02.
 
 # FAQ category filter buttons are HARDCODED
 
