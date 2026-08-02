@@ -9,6 +9,19 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [location] = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [showWhatsApp, setShowWhatsApp] = useState(false);
+
+  // Lazy-mount the WhatsApp bubble after the browser is idle (fallback: 2s)
+  // so it never competes with first paint or LCP.
+  useEffect(() => {
+    const show = () => setShowWhatsApp(true);
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(show, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = setTimeout(show, 2000);
+    return () => clearTimeout(t);
+  }, []);
 
   // Transparent header only over the dark homepage hero; solid once scrolled
   // or on any other (light-background) page so nav stays readable.
@@ -61,7 +74,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-20">
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <div className="h-14 w-14 rounded-full overflow-hidden shadow-sm shrink-0">
-              <img src="/logo.jpg" alt="OneWorld Van Lines" className="h-full w-full object-cover scale-125 group-hover:opacity-90 transition-opacity" />
+              <img src="/logo.jpg" alt="OneWorld Van Lines" width={56} height={56} className="h-full w-full object-cover scale-125 group-hover:opacity-90 transition-opacity" />
             </div>
             <div className={`hidden min-[400px]:flex flex-col leading-tight ${transparent ? "text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]" : ""}`}>
               <span className="font-serif font-bold text-xl tracking-tight">One World</span>
@@ -146,7 +159,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           <div className="sm:col-span-2">
             <div className="flex items-center gap-3 mb-4">
               <div className="h-14 w-14 rounded-full overflow-hidden shadow-md shrink-0">
-                <img src="/logo.jpg" alt="OneWorld Van Lines" className="h-full w-full object-cover scale-125" />
+                <img src="/logo.jpg" alt="OneWorld Van Lines" width={56} height={56} className="h-full w-full object-cover scale-125" />
               </div>
               <div className="flex flex-col leading-tight">
                 <span className="font-serif font-bold text-lg tracking-tight text-primary-foreground">One World</span>
@@ -270,15 +283,18 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         </div>
       </footer>
 
-      {/* WhatsApp */}
-      <a href="https://wa.me/12544355877" target="_blank" rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 w-14 h-14 bg-[#25D366] text-white rounded-full shadow-xl flex items-center justify-center hover:bg-[#20bd5a] hover:scale-110 transition-all z-50 group"
-        aria-label="Chat on WhatsApp">
-        <MessageCircle className="w-6 h-6" />
-        <span className="absolute right-16 bg-foreground text-background text-xs px-3 py-1.5 rounded shadow opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-          Chat on WhatsApp
-        </span>
-      </a>
+      {/* WhatsApp — mounted lazily after the page is idle so it never competes
+          with initial render, and fades in to avoid a layout pop. */}
+      {showWhatsApp && (
+        <a href="https://wa.me/12544355877" target="_blank" rel="noopener noreferrer"
+          className="fixed bottom-5 right-4 md:bottom-6 md:right-6 w-12 h-12 md:w-14 md:h-14 bg-[#25D366] text-white rounded-full shadow-xl flex items-center justify-center hover:bg-[#20bd5a] hover:scale-110 transition-all z-40 group animate-in fade-in duration-300"
+          aria-label="Chat on WhatsApp">
+          <MessageCircle className="w-6 h-6" />
+          <span className="absolute right-16 bg-foreground text-background text-xs px-3 py-1.5 rounded shadow opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            Chat on WhatsApp
+          </span>
+        </a>
+      )}
     </div>
   );
 }

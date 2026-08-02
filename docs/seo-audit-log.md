@@ -388,3 +388,94 @@ This completes all 4 external-audit critical issues (1 licenses, 2 phone, 3 loca
 sitemap lastmod, 4 mobile header).
 Addendum: review pass flagged a squeeze on 320px-wide phones — wordmark text now hides below 400px
 (logo mark stays), and the menu button gained aria-expanded/aria-controls. Verified at 320px and 375px.
+
+## 2026-08-02 — Removed maximum-scale=1 from viewport meta (external SEO audit follow-up item 1)
+index.html (the single template every prerendered page is built from) had
+maximum-scale=1, which blocks pinch-to-zoom. Removed; now width=device-width, initial-scale=1.0 only.
+Sitewide via the shared template — one occurrence in source, dist regenerates on build. Requires Republish.
+
+## 2026-08-02 — Security headers added (external SEO audit follow-up item 2)
+Added 5 response headers to the production static config (artifact.toml, path /*), validated via schema:
+X-Content-Type-Options: nosniff; X-Frame-Options: SAMEORIGIN; Referrer-Policy:
+strict-origin-when-cross-origin; Permissions-Policy: camera/microphone/geolocation/payment all denied;
+Content-Security-Policy scoped to actual third parties in use: Google Analytics/Tag Manager, Google
+Fonts, Clerk (*.clerk.accounts.dev dev keys + clerk.oneworldvanlines.net for future prod keys),
+Cloudflare Turnstile. img-src allows https: broadly (GA pixels, external images). frame-ancestors 'self'.
+Verified the headers block survives gen-rewrites.mjs's artifact.toml rewrite region (full build run).
+NOTE: headers only apply to the PUBLISHED site — cannot be tested in dev preview. After Republish,
+check browser console on live site for CSP violations (esp. sign-in flow and GA beacons).
+
+## 2026-08-02 — Calculator debounce + WhatsApp bubble lazy-mount & overlap check (audit follow-up item 3)
+- Home hero form ran the distance lookup on EVERY keystroke via form.watch; now debounced 300ms.
+- Calculator quick-mode re-ran estimateDistance on every render for static URL prefill values; now
+  memoized (useMemo on prefillFrom/prefillTo).
+- "Chat widget" is NOT a third-party script — it is a plain wa.me anchor (zero JS). Still, it now
+  lazy-mounts via requestIdleCallback (2s fallback) with a fade-in so it never competes with first
+  paint, and dropped from z-50 to z-40 (below sticky header).
+- Overlap: bubble shrunk on mobile (48px, bottom-5 right-4; 56px from md up). Verified via 375x812
+  screenshots of /calculator and /moving-checklist: checklist checkboxes are left-aligned away from the
+  bubble, calculator inputs clear it, and footer runway below content means any control can always be
+  scrolled out of the bubble zone. Typecheck passes. Requires Republish.
+
+## 2026-08-02 — Blog <-> location/service cross-linking (audit follow-up item 4)
+- New module src/data/blog-crosslinks.ts (generated + validated: every slug checked against
+  blog_posts.json published posts; redirect stubs excluded).
+- City pages: "{City} Moving Guides" section (up to 3 posts) — exact city-slug matches first
+  (e.g. moving-to-katy-...), then metro fallbacks (Houston metro -> Houston guides, Austin metro ->
+  Austin guides, DFW -> Dallas guide/cost/checklist). All 52+3 city slugs covered.
+- Service pages: "Expert Guides" section, 3 curated posts per service (all 8 services).
+- Blog posts: "Our Services in This Area" pill links back to matching /locations/* and /services/*
+  pages, derived from post slug (city regex + service keyword map; "spring" vs dripping-springs
+  false positive handled). Capped at 4.
+- Verified in prerendered build output (locations/katy.html, services/packing.html, blog post html).
+  Typecheck + full build pass. Requires Republish.
+- Review round caught 2 missing cities (Addison, Lewisville) — added (Addison gets its exact-match
+  post). Added build-time validation in prerender.mjs: build FAILS if any cross-link slug is not a
+  published post, any map key is not a real route, or any location/service route lacks an entry.
+
+## 2026-08-02 — Explicit width/height on logo + hero images (audit follow-up item 5)
+- Header + footer logo imgs (/logo.jpg, displayed 56x56 in fixed circular wrappers): width/height 56 added.
+- HeroBackdrop slideshow: SLIDES now carry per-image intrinsic dimensions (measured with identify),
+  passed as width/height on each <img>. Images are absolutely positioned object-cover, so visual
+  size is unchanged; attributes give the browser the aspect ratio up front for CLS.
+- Note: koalas-social footer badge already had explicit width/height. Typecheck passes. Requires Republish.
+
+## 2026-08-02 — Trailing slashes, HSTS preload, IndexNow (audit follow-up item 6)
+- Trailing-slash convention: NO trailing slash (already the de-facto standard — all internal links,
+  canonicals, and sitemap URLs are bare; rewrites serve both /x and /x/). Completed it with a
+  client-side TrailingSlashNormalizer in App.tsx that replace-navigates /x/ -> /x (preserving
+  query/hash). Static hosting can't 301, so normalizer + canonicals handle dupes.
+- HSTS preload: Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" added to
+  artifact.toml responseHeaders (via verifyAndReplaceArtifactToml). Verified it survives
+  gen-rewrites. NOTE for owner: submitting to hstspreload.org is optional and one-way-ish; header
+  alone already covers returning visitors. Preload directive present so the domain is eligible.
+- IndexNow: key file public/90b020d444cebdcea8e39d782ff5a3b4.txt (key is public by design, not a
+  secret) + scripts/indexnow-submit.mjs (`pnpm run indexnow`). Default submits sitemap URLs with
+  lastmod within 2 days (leverages per-page lastmod work); --all submits everything; --days=N.
+  MUST run AFTER Republish (script fetches the LIVE sitemap; fails loudly if site not published).
+  Google ignores IndexNow (Bing/Yandex use it).
+- Full build passes incl. cross-link validation. Requires Republish; then run pnpm run indexnow --all once.
+
+## 2026-08-02 — Structured areaServed City entities, full coverage (audit follow-up item 7)
+- New src/data/area-served.ts: AREA_SERVED_CITIES (all 55 location-page cities as {"@type":"City",
+  "name":"X, TX"}, alphabetized, derived from CITY_NAMES in blog-crosslinks.ts — which the prerender
+  build validation keeps in lockstep with real /locations/* routes, so schema coverage can't drift
+  from actual pages); AREA_SERVED_METROS (Dallas/Fort Worth/Austin/Houston) for per-Service schema
+  to keep JSON-LD compact; cityEntity() helper.
+- Applied: Home, About, Contact org-level MovingCompany schema -> all 55 City entities (was 9-15
+  plain strings). Services.tsx 6 Service entries + ServiceDetail Service schema -> structured metro
+  Cities (was "Dallas, TX"/"Texas" strings). CityLanding -> cityEntity(city.name) (was string).
+- Verified in prerendered HTML: 55 City entities on index/about/contact, 24 on services (6x4),
+  4 on service detail, 1 on each city page. Typecheck + build pass. Requires Republish.
+
+## 2026-08-02 — llms.txt rebuild + robots.txt AI-input unblock (audit follow-up item 8)
+- robots.txt Content-Signal changed: search=yes, ai-input=yes, ai-train=no (was ai-input=no, which
+  told AI answer engines not to use our content as input — directly against AIO/citation goals).
+  ai-train=no kept (training opt-out does not affect answer-engine reading/citing). All explicit
+  AI crawler User-agent Allow blocks unchanged.
+- llms.txt rebuilt as a structured link list (109 links, generated from CITY_NAMES + published
+  blog posts, so URLs are real): brief factual summary block, then Services (8), Key Pages (10),
+  Locations by metro (29 DFW + 16 Austin + 10 Houston = all 55 city pages), City Relocation
+  Guides (all moving-to-X + route guides), Moving Guides & Tips (12 evergreen), Optional.
+  Replaced prose paragraphs (service-area sentence, contact sentence) with links + summary line.
+- Files are in public/ so they ship on next Republish.

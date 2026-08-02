@@ -1,4 +1,5 @@
 import { useParams, Link } from "wouter";
+import { relatedPagesForPost } from "@/data/blog-crosslinks";
 import { useGetBlogPost, getGetBlogPostQueryKey } from "@workspace/api-client-react";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
@@ -283,6 +284,23 @@ export default function BlogPost() {
             </Link>
           </div>
         </div>
+
+        {(() => {
+          const pages = relatedPagesForPost(slug ?? "");
+          if (pages.length === 0) return null;
+          return (
+            <div className="mt-12">
+              <h3 className="font-serif font-bold text-lg mb-4">Our Services in This Area</h3>
+              <div className="flex flex-wrap gap-3">
+                {pages.map(p => (
+                  <Link key={p.href} href={p.href} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border text-sm font-medium hover:border-primary/40 hover:text-primary transition-colors">
+                    {p.label} <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
 
         {(() => {
           const related = getRelatedPosts(slug ?? "", post.category);

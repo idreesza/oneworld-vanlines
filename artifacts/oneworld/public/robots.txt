@@ -10,8 +10,8 @@ Disallow: /_next/
 Disallow: /blog?q=
 Disallow: /blog?q&p=
 
-# Content usage signals: allow search indexing, disallow AI training & AI input
-Content-Signal: search=yes, ai-train=no, ai-input=no
+# Content usage signals: allow search indexing and AI input (answer engines reading/citing); disallow AI training
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 # Allow AI crawlers explicitly for AIO/AI answer engine visibility
 User-agent: GPTBot

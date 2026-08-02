@@ -108,6 +108,19 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 // gen-rewrites.mjs to emit production-level server rewrites for these aliases).
 const BLOG_REDIRECTS: Record<string, string> = BLOG_REDIRECTS_JSON;
 
+// Site-wide convention: NO trailing slash (canonicals, sitemap, and internal
+// links are all bare). Static hosting serves both forms via rewrites, so
+// normalize any trailing-slash entry URL client-side to keep one URL per page.
+function TrailingSlashNormalizer() {
+  const [location, setLocation] = useLocation();
+  useEffect(() => {
+    if (location.length > 1 && location.endsWith("/")) {
+      setLocation(location.replace(/\/+$/, "") + window.location.search + window.location.hash, { replace: true });
+    }
+  }, [location, setLocation]);
+  return null;
+}
+
 function AppRoutes() {
   const [, setLocation] = useLocation();
   return (
@@ -122,6 +135,7 @@ function AppRoutes() {
     >
       <QueryClientProvider client={queryClient}>
         <ClerkQueryClientCacheInvalidator />
+        <TrailingSlashNormalizer />
         <TooltipProvider>
           <Suspense fallback={<div className="min-h-screen" />}>
           <Switch>

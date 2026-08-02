@@ -1,3 +1,4 @@
+import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useEffect, lazy, Suspense } from "react";
 import { useForm } from "react-hook-form";
@@ -98,17 +99,22 @@ export default function Home() {
 
   const [distanceInfo, setDistanceInfo] = useState<{miles: number; category: string} | null>(null);
 
-  // Auto-calculate distance whenever both fields have values
+  // Auto-calculate distance whenever both fields have values, debounced so
+  // the lookup doesn't run on every keystroke.
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const subscription = form.watch((values) => {
       const from = values.moveFromAddress;
       const to = values.moveToAddress;
+      if (timer) clearTimeout(timer);
       if (from && to && from.length >= 3 && to.length >= 3) {
-        const d = estimateDistance(from, to);
-        setDistanceInfo(d);
+        timer = setTimeout(() => setDistanceInfo(estimateDistance(from, to)), 300);
       }
     });
-    return () => subscription.unsubscribe();
+    return () => {
+      if (timer) clearTimeout(timer);
+      subscription.unsubscribe();
+    };
   }, [form]);
 
   function onSubmit(values: z.infer<typeof heroSchema>) {
@@ -152,13 +158,7 @@ export default function Home() {
             "postalCode": "75006",
             "addressCountry": "US"
           },
-          "areaServed": [
-            "Dallas, TX", "Fort Worth, TX", "Austin, TX",
-            "Plano, TX", "Frisco, TX", "McKinney, TX",
-            "Irving, TX", "Arlington, TX", "Houston, TX",
-            "The Woodlands, TX", "Katy, TX", "Sugar Land, TX",
-            "Cypress, TX", "Pearland, TX", "Spring, TX"
-          ],
+          "areaServed": AREA_SERVED_CITIES,
           "serviceType": [
             "Local Moving", "Long Distance Moving",
             "Commercial Moving", "Packing Services", "Storage"

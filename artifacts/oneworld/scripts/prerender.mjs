@@ -287,6 +287,62 @@ const totalPages = Math.ceil(blogPosts.length / PAGE_SIZE);
 
 const faqs = loadFaqs();
 
+// --- Validate blog cross-links (src/data/blog-crosslinks.ts) ---------------
+// Every referenced blog slug must be a real published post, and every map key
+// must be a real prerendered /locations/:slug or /services/:slug route.
+// Every location route must also HAVE a cityBlogLinks entry so the "Moving
+// Guides" section never silently disappears from a city page.
+{
+  const src = fs.readFileSync(
+    path.resolve(__dirname, "../src/data/blog-crosslinks.ts"),
+    "utf-8",
+  );
+  const postSlugs = new Set(blogPosts.map((p) => p.slug));
+  const locationRoutes = new Set(
+    routesToPrerender
+      .filter((r) => r.startsWith("/locations/"))
+      .map((r) => r.slice("/locations/".length)),
+  );
+  const serviceRoutes = new Set(
+    routesToPrerender
+      .filter((r) => r.startsWith("/services/") && r !== "/services")
+      .map((r) => r.slice("/services/".length)),
+  );
+  const errors = [];
+
+  const grabBlock = (name) => {
+    const start = src.indexOf(`export const ${name}`);
+    const end = src.indexOf("};", start);
+    return src.slice(start, end);
+  };
+  const keysAndSlugs = (block) => ({
+    keys: [...block.matchAll(/^\s{2}"([a-z-]+)":/gm)].map((m) => m[1]),
+    slugs: [...block.matchAll(/slug: "([^"]+)"/g)].map((m) => m[1]),
+  });
+
+  const city = keysAndSlugs(grabBlock("cityBlogLinks"));
+  const service = keysAndSlugs(grabBlock("serviceBlogLinks"));
+
+  for (const s of [...city.slugs, ...service.slugs])
+    if (!postSlugs.has(s)) errors.push(`cross-links: unknown/unpublished blog slug "${s}"`);
+  for (const k of city.keys)
+    if (!locationRoutes.has(k)) errors.push(`cityBlogLinks: "${k}" is not a location route`);
+  for (const k of service.keys)
+    if (!serviceRoutes.has(k)) errors.push(`serviceBlogLinks: "${k}" is not a service route`);
+  for (const r of locationRoutes)
+    if (!city.keys.includes(r)) errors.push(`cityBlogLinks: missing entry for location "${r}"`);
+  for (const r of serviceRoutes)
+    if (!service.keys.includes(r)) errors.push(`serviceBlogLinks: missing entry for service "${r}"`);
+
+  if (errors.length) {
+    console.error("prerender: blog cross-link validation failed:\n  " + errors.join("\n  "));
+    process.exit(1);
+  }
+  console.log(
+    `prerender: cross-links OK (${city.keys.length} cities, ${service.keys.length} services, ${city.slugs.length + service.slugs.length} blog refs)`,
+  );
+}
+
 let count = 0;
 
 // Render static routes from routesToPrerender

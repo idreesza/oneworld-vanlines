@@ -8,12 +8,14 @@ import { useEffect, useState } from "react";
  *  - The remaining slides are not mounted (and not downloaded) until the whole page
  *    has finished loading, after which the slow crossfade + Ken Burns rotation begins.
  */
-const SLIDES = [
-  "/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp",
-  "/gallery-images/long-distance-moving-truck-dfw-to-austin.jpg",
-  "/gallery-images/fully-loaded-moving-truck-blue-blankets-secured-household-goods-dfw.jpg",
-  "/gallery-images/moving-truck-loaded-dfw-professional-movers.jpg",
-  "/gallery-images/one-world-van-lines-austin-tx-moving-company.jpg",
+// Intrinsic dimensions declared per slide so the browser knows the aspect
+// ratio before the file downloads (prevents layout shift / CLS).
+const SLIDES: { src: string; width: number; height: number }[] = [
+  { src: "/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp", width: 1400, height: 467 },
+  { src: "/gallery-images/long-distance-moving-truck-dfw-to-austin.jpg", width: 1400, height: 1050 },
+  { src: "/gallery-images/fully-loaded-moving-truck-blue-blankets-secured-household-goods-dfw.jpg", width: 1050, height: 1400 },
+  { src: "/gallery-images/moving-truck-loaded-dfw-professional-movers.jpg", width: 1053, height: 1400 },
+  { src: "/gallery-images/one-world-van-lines-austin-tx-moving-company.jpg", width: 866, height: 862 },
 ];
 
 export default function HeroBackdrop() {
@@ -52,7 +54,7 @@ export default function HeroBackdrop() {
 
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-      {SLIDES.map((src, i) => {
+      {SLIDES.map(({ src, width, height }, i) => {
         if (i !== 0 && !started) return null;
         const active = i === index;
         return (
@@ -60,6 +62,8 @@ export default function HeroBackdrop() {
             key={src}
             src={src}
             alt=""
+            width={width}
+            height={height}
             loading={i === 0 ? "eager" : "lazy"}
             fetchPriority={i === 0 ? "high" : "auto"}
             decoding="async"

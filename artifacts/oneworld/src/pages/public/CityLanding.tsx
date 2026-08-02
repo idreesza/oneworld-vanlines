@@ -1,3 +1,4 @@
+import { cityEntity } from "@/data/area-served";
 import { useParams, Link } from "wouter";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
@@ -15,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { cityBlogLinks } from "@/data/blog-crosslinks";
 
 type Neighborhood = {
   name: string;
@@ -1509,6 +1511,7 @@ export const citySlugs = Object.keys(cityData);
 export default function CityLanding() {
   const { city: citySlug } = useParams<{ city: string }>();
   const city = citySlug ? cityData[citySlug] : undefined;
+  const relatedGuides = (citySlug && cityBlogLinks[citySlug]) || [];
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
   const createLead = useCreateLead();
@@ -1541,7 +1544,7 @@ export default function CityLanding() {
       "postalCode": "75006",
       "addressCountry": "US"
     },
-    "areaServed": `${city.name}, TX`,
+    "areaServed": cityEntity(city.name),
     "description": city.intro
   };
 
@@ -1725,6 +1728,22 @@ export default function CityLanding() {
                       <h4 className="font-semibold mb-2">{faq.q}</h4>
                       <p className="text-muted-foreground text-sm leading-relaxed">{faq.a}</p>
                     </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Related moving guides from the blog */}
+            {relatedGuides.length > 0 && (
+              <div className="mt-12">
+                <h3 className="text-2xl font-serif font-bold mb-2">{city.name} Moving Guides</h3>
+                <p className="text-muted-foreground text-sm mb-6">In-depth guides from our moving experts to help you plan your {city.name} move.</p>
+                <div className="space-y-3">
+                  {relatedGuides.map(g => (
+                    <Link key={g.slug} href={`/blog/${g.slug}`} className="flex items-center justify-between gap-3 border border-border rounded-xl p-4 hover:border-primary/40 hover:bg-muted/40 transition-colors group">
+                      <span className="font-medium text-sm group-hover:text-primary">{g.title}</span>
+                      <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary shrink-0" />
+                    </Link>
                   ))}
                 </div>
               </div>

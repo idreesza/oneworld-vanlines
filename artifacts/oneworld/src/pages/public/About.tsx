@@ -1,3 +1,4 @@
+import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
@@ -105,12 +106,7 @@ export default function About() {
             "postalCode": "75006",
             "addressCountry": "US"
           },
-          "areaServed": [
-            "Dallas, TX", "Fort Worth, TX", "Austin, TX",
-            "Plano, TX", "Frisco, TX", "McKinney, TX",
-            "Irving, TX", "Arlington, TX", "Houston, TX",
-            "The Woodlands, TX", "Katy, TX", "Sugar Land, TX"
-          ],
+          "areaServed": AREA_SERVED_CITIES,
           "serviceType": [
             "Local Moving", "Long Distance Moving",
             "Commercial Moving", "Packing Services", "Storage"

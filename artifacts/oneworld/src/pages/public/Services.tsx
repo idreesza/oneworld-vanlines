@@ -1,3 +1,4 @@
+import { AREA_SERVED_METROS } from "@/data/area-served";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import PublicLayout from "@/components/layout/PublicLayout";
@@ -89,7 +90,7 @@ export default function Services() {
                 "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
-              "areaServed": "Dallas, TX"
+              "areaServed": AREA_SERVED_METROS
             },
             {
               "@type": "Service",
@@ -101,7 +102,7 @@ export default function Services() {
                 "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
-              "areaServed": "Dallas, TX"
+              "areaServed": AREA_SERVED_METROS
             },
             {
               "@type": "Service",
@@ -113,7 +114,7 @@ export default function Services() {
                 "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
-              "areaServed": "Dallas, TX"
+              "areaServed": AREA_SERVED_METROS
             },
             {
               "@type": "Service",
@@ -125,7 +126,7 @@ export default function Services() {
                 "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
-              "areaServed": "Texas"
+              "areaServed": AREA_SERVED_METROS
             },
             {
               "@type": "Service",
@@ -137,7 +138,7 @@ export default function Services() {
                 "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
-              "areaServed": "Dallas, TX"
+              "areaServed": AREA_SERVED_METROS
             },
             {
               "@type": "Service",
@@ -149,7 +150,7 @@ export default function Services() {
                 "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
-              "areaServed": "Dallas, TX"
+              "areaServed": AREA_SERVED_METROS
             }
           ]
         }}

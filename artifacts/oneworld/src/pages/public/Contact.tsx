@@ -1,3 +1,4 @@
+import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -63,11 +64,7 @@ export default function Contact() {
               "postalCode": "75006",
               "addressCountry": "US"
             },
-            "areaServed": [
-              "Dallas, TX", "Fort Worth, TX", "Austin, TX",
-              "Plano, TX", "Frisco, TX", "McKinney, TX",
-              "Houston, TX", "The Woodlands, TX", "Katy, TX"
-            ],
+            "areaServed": AREA_SERVED_CITIES,
             "openingHours": "Mo-Su 07:00-20:00"
           }
         }}

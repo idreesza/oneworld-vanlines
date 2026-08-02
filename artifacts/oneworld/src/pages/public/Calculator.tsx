@@ -779,6 +779,7 @@ export default function Calculator() {
   const params = useMemo(() => new URLSearchParams(rawSearch), [rawSearch]);
   const prefillFrom = params.get("from") ?? "";
   const prefillTo = params.get("to") ?? "";
+  const prefillDist = useMemo(() => estimateDistance(prefillFrom, prefillTo), [prefillFrom, prefillTo]);
   const prefillPhone = params.get("phone") ?? "";
 
   const [mode, setMode] = useState<Mode>(() => (prefillFrom || prefillPhone) ? "quick" : "select");
@@ -1132,7 +1133,7 @@ export default function Calculator() {
 
               {/* Distance display from homepage */}
               {(() => {
-                const dist = estimateDistance(prefillFrom, prefillTo);
+                const dist = prefillDist;
                 if (!dist) return null;
                 return (
                   <div className="mb-6 bg-primary/5 border-2 border-primary/20 rounded-xl p-4 flex items-center gap-3">

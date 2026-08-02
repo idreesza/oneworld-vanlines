@@ -22,6 +22,37 @@ build = [ "pnpm", "--filter", "@workspace/oneworld", "run", "build" ]
 publicDir = "artifacts/oneworld/dist/public"
 serve = "static"
 
+[[services.production.responseHeaders]]
+path = "/*"
+name = "Strict-Transport-Security"
+value = "max-age=63072000; includeSubDomains; preload"
+
+[[services.production.responseHeaders]]
+path = "/*"
+name = "X-Content-Type-Options"
+value = "nosniff"
+
+[[services.production.responseHeaders]]
+path = "/*"
+name = "X-Frame-Options"
+value = "SAMEORIGIN"
+
+[[services.production.responseHeaders]]
+path = "/*"
+name = "Referrer-Policy"
+value = "strict-origin-when-cross-origin"
+
+[[services.production.responseHeaders]]
+path = "/*"
+name = "Permissions-Policy"
+value = "camera=(), microphone=(), geolocation=(), payment=()"
+
+[[services.production.responseHeaders]]
+path = "/*"
+name = "Content-Security-Policy"
+value = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://*.clerk.accounts.dev https://clerk.oneworldvanlines.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clerk.accounts.dev https://clerk.oneworldvanlines.net; frame-src https://challenges.cloudflare.com https://*.clerk.accounts.dev https://clerk.oneworldvanlines.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+
+
 [[services.production.rewrites]]
 from = "/about"
 to = "/about.html"

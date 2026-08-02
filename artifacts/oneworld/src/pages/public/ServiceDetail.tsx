@@ -1,8 +1,10 @@
+import { AREA_SERVED_METROS } from "@/data/area-served";
 import { useParams, Link } from "wouter";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import NotFound from "@/pages/not-found";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { serviceBlogLinks } from "@/data/blog-crosslinks";
 
 export const serviceData: Record<string, { title: string; description: string; features: string[]; faqs: Array<{q: string; a: string}> }> = {
   residential: {
@@ -118,7 +120,7 @@ export default function ServiceDetail() {
         "addressCountry": "US"
       }
     },
-    "areaServed": "Dallas-Fort Worth Metroplex and Greater Austin, TX",
+    "areaServed": AREA_SERVED_METROS,
     "url": `https://oneworldvanlines.net${canonical}`
   };
 
@@ -180,6 +182,25 @@ export default function ServiceDetail() {
             </div>
           </div>
         </div>
+
+        {(() => {
+          const guides = (type && serviceBlogLinks[type]) || [];
+          if (guides.length === 0) return null;
+          return (
+            <div className="mb-16">
+              <h2 className="text-2xl font-serif font-bold mb-2">Expert Guides</h2>
+              <p className="text-muted-foreground text-sm mb-6">Deep-dive articles from our crew on this type of move.</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {guides.map(g => (
+                  <Link key={g.slug} href={`/blog/${g.slug}`} className="flex items-start gap-3 border border-border rounded-xl p-4 hover:border-primary/40 hover:bg-muted/40 transition-colors group">
+                    <ArrowRight className="w-4 h-4 mt-0.5 text-muted-foreground group-hover:text-primary shrink-0" />
+                    <span className="font-medium text-sm group-hover:text-primary">{g.title}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
 
         <div className="bg-primary text-primary-foreground rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
