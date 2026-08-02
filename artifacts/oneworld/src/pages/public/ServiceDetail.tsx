@@ -144,7 +144,20 @@ export default function ServiceDetail() {
     ]
   };
 
-  const schemas = [serviceSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])];
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": `https://oneworldvanlines.net${canonical}`,
+    "name": meta.title,
+    "reviewedBy": {
+      "@type": "Person",
+      "name": "Ibrahim Alzaatreh",
+      "jobTitle": "Owner",
+      "worksFor": { "@type": "MovingCompany", "name": "One World Van Lines" }
+    }
+  };
+
+  const schemas = [serviceSchema, breadcrumbSchema, webPageSchema, ...(faqSchema ? [faqSchema] : [])];
 
   return (
     <PublicLayout>
@@ -156,7 +169,10 @@ export default function ServiceDetail() {
           </Link>
         </div>
         <h1 className="text-4xl md:text-5xl font-serif font-bold mb-6">{service.title}</h1>
-        <p className="text-xl text-muted-foreground leading-relaxed mb-12">{service.description}</p>
+        <p className="text-xl text-muted-foreground leading-relaxed mb-4">{service.description}</p>
+        <p className="text-sm text-muted-foreground mb-12">
+          Reviewed by <span className="font-medium text-foreground">Ibrahim Alzaatreh</span>, Owner, One World Van Lines
+        </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
           <div>

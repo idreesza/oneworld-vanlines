@@ -1,3 +1,5 @@
+import { HQ_GEO, OPENING_HOURS_SPEC } from "@/data/company-links";
+import { AGGREGATE_RATING } from "@/data/reviews";
 import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -55,17 +57,22 @@ export default function Contact() {
           "mainEntity": {
             "@type": "LocalBusiness",
             "name": "One World Van Lines",
+            ...(AGGREGATE_RATING ? { "aggregateRating": AGGREGATE_RATING } : {}),
             "telephone": "+1-254-435-5877",
             "email": "Sales@oneworldvanlines.net",
             "address": {
               "@type": "PostalAddress",
+              "streetAddress": "2305 Belt Line Rd #120B",
               "addressLocality": "Carrollton",
               "addressRegion": "TX",
               "postalCode": "75006",
               "addressCountry": "US"
             },
+            "geo": HQ_GEO,
             "areaServed": AREA_SERVED_CITIES,
-            "openingHours": "Mo-Su 07:00-20:00"
+            "foundingDate": "2012",
+            "priceRange": "$$",
+            "openingHoursSpecification": OPENING_HOURS_SPEC
           }
         }}
       />

@@ -116,7 +116,7 @@ Reviewed the current source for the public marketing surface only (homepage, ser
 5. City-page aggregateRating schema without evidence — fixed in source (removed).
 
 **New issues logged in this scan:**
-1. Core indexed pages still publish unsupported trust metrics (`4.9`, `15+ years`, `5430+ moves`) in visible copy. This conflicts with the standing rule to avoid invented numbers and with known verified facts (founded 2013; GBP review count on record = 12).
+1. Core indexed pages still publish unsupported trust metrics (`4.9`, `15+ years`, `5430+ moves`) in visible copy. This conflicts with the standing rule to avoid invented numbers and with known verified facts (founded 2012 (corrected 2026-08-02, was 2013); GBP review count on record = 12).
 2. City and service pages still publish unsupported pricing ranges / flat-fee language that do not match the current pricing model, especially on city FAQs and the packing service page.
 
 **No new crawlability blockers found.** The remaining actionable work is on content accuracy / E-E-A-T, not rendering or indexing infrastructure.
@@ -479,3 +479,77 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
   Guides (all moving-to-X + route guides), Moving Guides & Tips (12 evergreen), Optional.
   Replaced prose paragraphs (service-area sentence, contact sentence) with links + summary line.
 - Files are in public/ so they ship on next Republish.
+
+## 2026-08-02 — AggregateRating schema wired to review sync (audit item #5, batch 3 item 1)
+- Owner-confirmed real data: Google Business Profile 5.0 stars x 12 reviews
+  (https://share.google/N94fBS3S4BYd6KgBH). Yelp has 0 reviews -> EXCLUDED from aggregate (rule:
+  0-review platforms never enter the calculation; will join automatically once it has reviews).
+- NOT hardcoded in components: scripts/review-data.json is source of truth; src/data/reviews.ts
+  computes the weighted aggregate at build time, excluding 0-review platforms; AGGREGATE_RATING
+  spread into LocalBusiness/MovingCompany schema on Home, About, Contact (omitted entirely if no
+  reviews anywhere).
+- Sync process: scripts/sync-reviews.mjs now runs FIRST in the build (every Republish). With
+  GOOGLE_PLACES_API_KEY set it fetches live rating/userRatingCount from Places API (resolves +
+  pins placeId on first run) and rewrites review-data.json; without key or on fetch failure it
+  warns and keeps committed values — build never breaks. Owner can add the key later to make
+  every publish self-updating.
+- Verified in prerendered HTML: ratingValue 5, reviewCount 12 on index/about/contact. Typecheck +
+  build pass. Requires Republish.
+
+## 2026-08-02 — sameAs expansion (audit item #6, batch 3 item 2)
+- New src/data/company-links.ts: SAME_AS = owner-verified Google Business Profile share link,
+  Yelp (yelp.com/biz/one-world-van-lines-carrollton), Facebook (profile.php?id=61576829608339).
+- BBB deliberately EXCLUDED (owner decision: unresolved alert + mismatched Austin address on
+  BBB's listing; do not re-add anywhere in schema until fixed on BBB's end).
+- Removed greatguysmove.com aggregator link from sameAs on Home + About (pointed to a mismatched
+  Addison listing).
+- Fixed footer Facebook link (was facebook.com/61576829608339/ — invalid URL form) to the
+  verified profile.php?id= URL.
+- Verified prerendered HTML: sameAs = 3 verified URLs on index/about, no greatguysmove anywhere
+  in dist. Typecheck + build pass. Requires Republish.
+- Follow-up (review catch): removed the hero "Reviewed on" badges for BBB (owner exclusion), plus
+  yelp/Angi word-marks — Yelp has 0 reviews and Angi is unverified, so "Reviewed on" claims there
+  violated the no-invented-facts rule. Badge row now shows Google only. Restore others when real
+  reviews exist.
+
+## 2026-08-02 — MovingCompany schema streetAddress + address format standardized (audit item #7, batch 3 item 3)
+- Canonical address format (owner): "2305 Belt Line Rd #120B, Carrollton, TX 75006" — "#120B",
+  NO "Suite" prefix. Standing rule for all future content.
+- Added streetAddress to PostalAddress in Home (MovingCompany), About + Contact (LocalBusiness)
+  schemas (previously locality/zip only on those pages).
+- Standardized existing "Suite 120B" occurrences -> "#120B": CityLanding FAQ answer + city-page
+  schema streetAddress, llms.txt summary, sync-reviews.mjs Places query. Footer/BillOfLading/
+  Paperwork/ServiceDetail already used #120B.
+- Verified prerendered HTML: streetAddress "#120B" on index/about/contact/city pages; zero
+  "Suite 120B" in dist. Typecheck + build pass. Requires Republish.
+- Addendum: one blog post (carrollton-tx-local-movers-guide) contained "Suite 120B" in its body —
+  fixed in blog_posts.json (source of truth). NOTE: production DB serves blog content at runtime
+  for client nav; prod needs its own seed run after publish for the in-app view to match the
+  prerendered HTML (see content-seeding memory).
+- geo added: GeoCoordinates 32.95493, -96.87676 for the HQ (geocoded via OpenStreetMap Nominatim
+  2026-08-02, rooftop match on 2305 E Belt Line Rd, Carrollton 75006 — NOT invented). Shared
+  HQ_GEO constant in company-links.ts, applied to Home/About/Contact business schema.
+- openingHoursSpecification: replaced legacy "openingHours": "Mo-Su 07:00-20:00" string with
+  structured OpeningHoursSpecification (all 7 days, opens 07:00, closes 20:00 — owner-confirmed
+  real hours) via shared OPENING_HOURS_SPEC in company-links.ts; applied on Home/About/Contact.
+- priceRange "$$" added to Home/About/Contact business schema (owner-specified).
+- Bug found while adding priceRange: prerender.mjs used String.replace with a string replacement,
+  so "$$" in page HTML/JSON-LD was collapsed to "$" (replacement-pattern escaping). Fixed by using
+  function replacements in prerender.mjs. Verified "$$" now intact in dist on index/about/contact.
+- foundingDate: "2012" added to Home/About/Contact business schema. OWNER CORRECTION (2026-08-02,
+  per business registration): company founded 2012, NOT 2013 — supersedes all prior "since 2013"
+  copy and the earlier standing-rule note. Updated sitewide: Home (badge, stats, hero line),
+  About (story copy x2, AnimatedStat founded + years-in-business calc), CityLanding (Houston intro,
+  footer/trust badges), llms.txt summary, blog_posts.json (56 "since 2013" occurrences), faqs.json
+  (2). Verified zero founding-related "2013" in src or dist (only React-internals numeric constant
+  matches remain in JS bundle). Blog/FAQ fixes are in seed JSON — prod DB needs seed refresh after
+  publish for client-side views to match prerendered HTML.
+
+## 2026-08-02 — Named byline on service pages (audit item #19, batch 3 item 4)
+- All 8 cornerstone service pages (/services/*) now show a visible byline under the intro:
+  "Reviewed by Ibrahim Alzaatreh, Owner, One World Van Lines" — exact name/title per owner,
+  NO additional credentials (rule: real publicly-listed owner, nothing unverified).
+- Matching WebPage schema with reviewedBy Person (name, jobTitle Owner, worksFor MovingCompany)
+  added alongside the existing Service/breadcrumb/FAQ schemas.
+- Verified in prerendered HTML (visible text x2 per page incl. schema; reviewedBy JSON present).
+  Typecheck + build pass. Requires Republish.

@@ -1,3 +1,5 @@
+import { HQ_GEO, OPENING_HOURS_SPEC, SAME_AS } from "@/data/company-links";
+import { AGGREGATE_RATING } from "@/data/reviews";
 import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useEffect, lazy, Suspense } from "react";
@@ -153,20 +155,23 @@ export default function Home() {
           "email": "Sales@oneworldvanlines.net",
           "address": {
             "@type": "PostalAddress",
+            "streetAddress": "2305 Belt Line Rd #120B",
             "addressLocality": "Carrollton",
             "addressRegion": "TX",
             "postalCode": "75006",
             "addressCountry": "US"
           },
+          "geo": HQ_GEO,
           "areaServed": AREA_SERVED_CITIES,
+          ...(AGGREGATE_RATING ? { "aggregateRating": AGGREGATE_RATING } : {}),
           "serviceType": [
             "Local Moving", "Long Distance Moving",
             "Commercial Moving", "Packing Services", "Storage"
           ],
-          "openingHours": "Mo-Su 07:00-20:00",
-          "sameAs": [
-            "https://www.greatguysmove.com/companies/texas/addison/one-world-van-lines"
-          ]
+          "foundingDate": "2012",
+          "priceRange": "$$",
+          "openingHoursSpecification": OPENING_HOURS_SPEC,
+          "sameAs": SAME_AS
         }}
       />
       {/* ─── HERO ─────────────────────────────────────────────── */}
@@ -190,7 +195,7 @@ export default function Home() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full mt-8 mb-10 border border-white/15">
               <MapPin className="w-3.5 h-3.5 shrink-0" />
-              Carrollton, TX · DFW, Austin &amp; Houston Since 2013
+              Carrollton, TX · DFW, Austin &amp; Houston Since 2012
             </div>
 
             {/* Headline */}
@@ -305,9 +310,6 @@ export default function Home() {
                 <span className="font-bold text-[#4285F4] tracking-tight text-sm">
                   G<span className="text-[#EA4335]">o</span><span className="text-[#FBBC05]">o</span><span className="text-[#4285F4]">g</span><span className="text-[#34A853]">l</span><span className="text-[#EA4335]">e</span>
                 </span>
-                <span className="font-bold text-[#d32323] text-sm">yelp</span>
-                <span className="font-bold text-[#003087] text-sm border border-[#003087] px-1.5 py-0.5 rounded text-xs">BBB</span>
-                <span className="font-bold text-[#FF6D2D] text-sm">Angi</span>
               </div>
             </div>
 
@@ -321,7 +323,7 @@ export default function Home() {
                 <p className="text-xs text-muted-foreground">USDOT 2388619 · MC 820945</p>
               </div>
               <div className="ml-auto text-right">
-                <p className="font-bold text-primary text-sm">Founded 2013</p>
+                <p className="font-bold text-primary text-sm">Founded 2012</p>
                 <p className="text-xs text-muted-foreground">TX Licensed Carrier</p>
               </div>
             </div>
@@ -338,7 +340,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              { number: "2013", label: "Founded" },
+              { number: "2012", label: "Founded" },
               { number: "40+", label: "Cities Served" },
               { number: "< 1 hr", label: "Quote Response Time" },
               { number: "48+", label: "States Served" },
@@ -453,7 +455,7 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               {[
-                { label: "Founded", value: "2013" },
+                { label: "Founded", value: "2012" },
                 { label: "Cities Covered", value: "40+" },
                 { label: "States Served", value: "48+" },
                 { label: "Quote Response", value: "< 1 hr" },

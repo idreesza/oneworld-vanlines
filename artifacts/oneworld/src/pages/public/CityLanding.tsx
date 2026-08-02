@@ -80,7 +80,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["75006", "75007", "75010", "75011"],
     faqs: [
       { q: "How much does it cost to move in Carrollton?", a: "Local Carrollton move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
-      { q: "Are you based in Carrollton?", a: "Yes — our headquarters is at 2305 Belt Line Rd, Suite 120B, Carrollton, TX 75006. We're local and respond fast." },
+      { q: "Are you based in Carrollton?", a: "Yes — our headquarters is at 2305 Belt Line Rd #120B, Carrollton, TX 75006. We're local and respond fast." },
     ],
   },
   dallas: {
@@ -1243,7 +1243,7 @@ export const cityData: Record<string, CityData> = {
     metaTitle: "Houston Movers | One World Van Lines",
     metaDesc: "Licensed, bonded & insured movers in Houston, TX. Local, long-distance, apartment, and office moving across Houston. Free estimate — call (254) 435-5877.",
     headline: "Houston's Trusted Moving Company — One World Van Lines",
-    intro: "One World Van Lines serves the entire Houston Metroplex, from downtown high-rises to suburban homes in The Woodlands, Katy, Sugar Land, and beyond. Licensed, insured, and family-owned since 2013.",
+    intro: "One World Van Lines serves the entire Houston Metroplex, from downtown high-rises to suburban homes in The Woodlands, Katy, Sugar Land, and beyond. Licensed, insured, and family-owned since 2012.",
     body: [
       "Houston is the fourth-largest city in America and the heart of the Texas energy corridor. Whether you are moving into a downtown high-rise, a Medical Center condo, or a suburban home in the Energy Corridor, our crews know the Houston metro inside and out.",
       "We handle Houston moves of every size — from studio apartments to multi-bedroom family homes, from local moves within the Houston Metroplex to long-distance relocations from Dallas, Austin, or out of state.",
@@ -1538,7 +1538,7 @@ export default function CityLanding() {
     "telephone": "+1-254-435-5877",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "2305 Belt Line Rd, Suite 120B",
+      "streetAddress": "2305 Belt Line Rd #120B",
       "addressLocality": "Carrollton",
       "addressRegion": "TX",
       "postalCode": "75006",
@@ -1595,7 +1595,7 @@ export default function CityLanding() {
             </div>
             <div className="flex items-center gap-4">
               <div className="flex gap-0.5">{[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-secondary text-secondary" />)}</div>
-              <span className="text-sm text-primary-foreground/70">Founded 2013 · Licensed & Insured</span>
+              <span className="text-sm text-primary-foreground/70">Founded 2012 · Licensed & Insured</span>
             </div>
           </motion.div>
 
@@ -1773,7 +1773,7 @@ export default function CityLanding() {
                 {[
                   { icon: Shield, text: "Licensed, Bonded & Insured in TX" },
                   { icon: CheckCircle2, text: "No hidden fees — ever" },
-                  { icon: Award, text: "Founded 2013 · Direct Carrier" },
+                  { icon: Award, text: "Founded 2012 · Direct Carrier" },
                   { icon: Truck, text: "Direct carrier — not a broker" },
                   { icon: Phone, text: "1-hour response, 7am–8pm daily" },
                 ].map(({ icon: Icon, text }) => (
@@ -1805,7 +1805,7 @@ export default function CityLanding() {
                 <Shield className="w-8 h-8 text-secondary" />
               </div>
               <p className="font-semibold text-sm mb-1">Licensed · Bonded · Insured</p>
-              <p className="text-xs text-primary-foreground/70">Direct carrier · Founded 2013</p>
+              <p className="text-xs text-primary-foreground/70">Direct carrier · Founded 2012</p>
             </div>
           </div>
         </div>

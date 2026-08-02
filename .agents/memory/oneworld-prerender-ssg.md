@@ -76,3 +76,5 @@ or new clean URLs silently fall through the catch-all to the homepage again.
   synchronously during `renderToString` — no live API/DB at build time. New posts in the JSON get
   prerendered automatically on the next build. `routesToPrerender` still excludes blog routes;
   they're appended in the prerender loop.
+
+**String.replace pitfall:** prerender.mjs injects head/body via `.replace()`. String replacements interpret `$` patterns (`$$`→`$`, `$&` etc.), silently corrupting page content like priceRange "$$". Always use function replacements (`.replace(x, () => y)`) when injecting arbitrary HTML.

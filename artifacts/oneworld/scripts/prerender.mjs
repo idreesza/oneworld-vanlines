@@ -254,8 +254,8 @@ function renderPage(url, blogPost, blogArchive, faqs) {
       throw new Error(`prerender: no head tags produced for ${url}`);
     }
     const page = template
-      .replace("<!--SSR_HEAD-->", head)
-      .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+      .replace("<!--SSR_HEAD-->", () => head)
+      .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
 
     // Guard the helmet relocation: the finished page must have exactly one
     // <title> (in <head>, none leaked into <body>) and a per-route canonical.

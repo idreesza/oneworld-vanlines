@@ -183,7 +183,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
               </div>
               <div className="flex items-start gap-2">
                 <Facebook className="w-4 h-4 mt-0.5 shrink-0" />
-                <a href="https://www.facebook.com/61576829608339/" target="_blank" rel="noopener noreferrer" className="hover:text-white">Follow us on Facebook</a>
+                <a href="https://www.facebook.com/profile.php?id=61576829608339" target="_blank" rel="noopener noreferrer" className="hover:text-white">Follow us on Facebook</a>
               </div>
               <div className="flex items-start gap-2">
                 <Clock className="w-4 h-4 mt-0.5 shrink-0" />

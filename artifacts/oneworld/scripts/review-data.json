@@ -1,0 +1,16 @@
+{
+  "_comment": "Source of truth for review schema. Owner-confirmed 2026-08-02 from Google Business Profile (https://share.google/N94fBS3S4BYd6KgBH). Updated automatically by scripts/sync-reviews.mjs during build when GOOGLE_PLACES_API_KEY is set; otherwise edit by hand when counts change. Platforms with reviewCount 0 are excluded from the aggregate automatically.",
+  "fetchedAt": "2026-08-02",
+  "platforms": {
+    "google": {
+      "rating": 5.0,
+      "reviewCount": 12,
+      "url": "https://share.google/N94fBS3S4BYd6KgBH"
+    },
+    "yelp": {
+      "rating": null,
+      "reviewCount": 0,
+      "url": null
+    }
+  }
+}
