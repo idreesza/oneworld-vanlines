@@ -671,30 +671,6 @@ from = "/blog/moving-a-safe-dallas-tx/"
 to = "/blog/moving-a-safe-dallas-tx.html"
 
 [[services.production.rewrites]]
-from = "/blog/moving-to-houston-tx-guide"
-to = "/blog/moving-to-houston-tx-guide.html"
-
-[[services.production.rewrites]]
-from = "/blog/moving-to-houston-tx-guide/"
-to = "/blog/moving-to-houston-tx-guide.html"
-
-[[services.production.rewrites]]
-from = "/blog/moving-to-austin-tx-from-dallas"
-to = "/blog/moving-to-austin-tx-from-dallas.html"
-
-[[services.production.rewrites]]
-from = "/blog/moving-to-austin-tx-from-dallas/"
-to = "/blog/moving-to-austin-tx-from-dallas.html"
-
-[[services.production.rewrites]]
-from = "/blog/moving-to-dallas-tx-neighborhood-guide"
-to = "/blog/moving-to-dallas-tx-neighborhood-guide.html"
-
-[[services.production.rewrites]]
-from = "/blog/moving-to-dallas-tx-neighborhood-guide/"
-to = "/blog/moving-to-dallas-tx-neighborhood-guide.html"
-
-[[services.production.rewrites]]
 from = "/blog/commercial-moving-checklist-dallas-tx"
 to = "/blog/commercial-moving-checklist-dallas-tx.html"
 
@@ -749,14 +725,6 @@ to = "/blog/moving-from-dallas-to-houston-tx.html"
 [[services.production.rewrites]]
 from = "/blog/moving-from-dallas-to-houston-tx/"
 to = "/blog/moving-from-dallas-to-houston-tx.html"
-
-[[services.production.rewrites]]
-from = "/blog/moving-from-dallas-to-austin-tx"
-to = "/blog/moving-from-dallas-to-austin-tx.html"
-
-[[services.production.rewrites]]
-from = "/blog/moving-from-dallas-to-austin-tx/"
-to = "/blog/moving-from-dallas-to-austin-tx.html"
 
 [[services.production.rewrites]]
 from = "/blog/moving-companies-addison-tx"
@@ -925,14 +893,6 @@ to = "/blog/moving-to-the-woodlands-tx-2026-relocation-guide.html"
 [[services.production.rewrites]]
 from = "/blog/moving-to-the-woodlands-tx-2026-relocation-guide/"
 to = "/blog/moving-to-the-woodlands-tx-2026-relocation-guide.html"
-
-[[services.production.rewrites]]
-from = "/blog/packing-unpacking-services"
-to = "/blog/packing-unpacking-services.html"
-
-[[services.production.rewrites]]
-from = "/blog/packing-unpacking-services/"
-to = "/blog/packing-unpacking-services.html"
 
 [[services.production.rewrites]]
 from = "/blog/moving-pianos-safes-specialized-services"
@@ -1255,20 +1215,12 @@ from = "/blog/category/specialty-moving/"
 to = "/blog/category/specialty-moving.html"
 
 [[services.production.rewrites]]
-from = "/blog/category/houston-moving-guides"
-to = "/blog/category/houston-moving-guides.html"
+from = "/blog/category/commercial-moving"
+to = "/blog/category/commercial-moving.html"
 
 [[services.production.rewrites]]
-from = "/blog/category/houston-moving-guides/"
-to = "/blog/category/houston-moving-guides.html"
-
-[[services.production.rewrites]]
-from = "/blog/category/austin-moving-guides"
-to = "/blog/category/austin-moving-guides.html"
-
-[[services.production.rewrites]]
-from = "/blog/category/austin-moving-guides/"
-to = "/blog/category/austin-moving-guides.html"
+from = "/blog/category/commercial-moving/"
+to = "/blog/category/commercial-moving.html"
 
 [[services.production.rewrites]]
 from = "/blog/category/dfw-moving-guides"
@@ -1277,14 +1229,6 @@ to = "/blog/category/dfw-moving-guides.html"
 [[services.production.rewrites]]
 from = "/blog/category/dfw-moving-guides/"
 to = "/blog/category/dfw-moving-guides.html"
-
-[[services.production.rewrites]]
-from = "/blog/category/commercial-moving"
-to = "/blog/category/commercial-moving.html"
-
-[[services.production.rewrites]]
-from = "/blog/category/commercial-moving/"
-to = "/blog/category/commercial-moving.html"
 
 [[services.production.rewrites]]
 from = "/blog/category/long-distance-moving"
@@ -1301,6 +1245,22 @@ to = "/blog/category/packing--prep.html"
 [[services.production.rewrites]]
 from = "/blog/category/packing--prep/"
 to = "/blog/category/packing--prep.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/houston-moving-guides"
+to = "/blog/category/houston-moving-guides.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/houston-moving-guides/"
+to = "/blog/category/houston-moving-guides.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/austin-moving-guides"
+to = "/blog/category/austin-moving-guides.html"
+
+[[services.production.rewrites]]
+from = "/blog/category/austin-moving-guides/"
+to = "/blog/category/austin-moving-guides.html"
 
 [[services.production.rewrites]]
 from = "/blog/category/moving-tips/page/2"
@@ -1325,14 +1285,6 @@ to = "/blog/category/dfw-moving-guides/page/2.html"
 [[services.production.rewrites]]
 from = "/blog/category/dfw-moving-guides/page/2/"
 to = "/blog/category/dfw-moving-guides/page/2.html"
-
-[[services.production.rewrites]]
-from = "/blog/category/dfw-moving-guides/page/3"
-to = "/blog/category/dfw-moving-guides/page/3.html"
-
-[[services.production.rewrites]]
-from = "/blog/category/dfw-moving-guides/page/3/"
-to = "/blog/category/dfw-moving-guides/page/3.html"
 
 [[services.production.rewrites]]
 from = "/blog/page/2"
@@ -1391,14 +1343,6 @@ from = "/blog/page/8/"
 to = "/blog/page/8.html"
 
 [[services.production.rewrites]]
-from = "/blog/page/9"
-to = "/blog/page/9.html"
-
-[[services.production.rewrites]]
-from = "/blog/page/9/"
-to = "/blog/page/9.html"
-
-[[services.production.rewrites]]
 from = "/blog/seasonal-moving-tips--what-to-know-before-you-go"
 to = "/blog/seasonal-moving-tips-for-every-time-of-year.html"
 
@@ -1416,11 +1360,51 @@ to = "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
 
 [[services.production.rewrites]]
 from = "/blog/packing-services-in-frisco--tx--what-to-expect-and-how-to-choose"
-to = "/blog/packing-unpacking-services.html"
+to = "/blog/packing-unpacking-services-dallas-tx.html"
 
 [[services.production.rewrites]]
 from = "/blog/packing-services-in-frisco--tx--what-to-expect-and-how-to-choose/"
-to = "/blog/packing-unpacking-services.html"
+to = "/blog/packing-unpacking-services-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/packing-unpacking-services"
+to = "/blog/packing-unpacking-services-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/packing-unpacking-services/"
+to = "/blog/packing-unpacking-services-dallas-tx.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-houston-tx-guide"
+to = "/blog/moving-to-houston-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-houston-tx-guide/"
+to = "/blog/moving-to-houston-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-from-dallas-to-austin-tx"
+to = "/blog/moving-from-dallas-to-austin-2026-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-from-dallas-to-austin-tx/"
+to = "/blog/moving-from-dallas-to-austin-2026-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-austin-tx-from-dallas"
+to = "/blog/moving-to-austin-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-austin-tx-from-dallas/"
+to = "/blog/moving-to-austin-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-dallas-tx-neighborhood-guide"
+to = "/blog/moving-to-dallas-tx-2026-relocation-guide.html"
+
+[[services.production.rewrites]]
+from = "/blog/moving-to-dallas-tx-neighborhood-guide/"
+to = "/blog/moving-to-dallas-tx-2026-relocation-guide.html"
 
 [[services.production.rewrites]]
 from = "/blog/top-tips-for-a-stress-free-holiday-season-move-in-frisco--tx"

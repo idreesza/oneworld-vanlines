@@ -72,7 +72,7 @@ const values = [
   { icon: Shield, title: "Accountability", desc: "Every move has a dedicated coordinator. Every item tracked. Every promise kept — or we make it right." },
   { icon: Clock, title: "Punctuality", desc: "We show up on time, every time. Your schedule is not a suggestion — it's a commitment we take seriously." },
   { icon: Award, title: "Quality", desc: "Premium materials, trained crews, careful handling. Our standard never drops — move 1 or move 1,000." },
-  { icon: Users, title: "Community", desc: "We live here. Carrollton, DFW, Austin — these are our communities. We treat every customer like a neighbor." },
+  { icon: Users, title: "Community", desc: "We live here. Carrollton, DFW, Austin, Houston — these are our communities. We treat every customer like a neighbor." },
 ];
 
 export default function About() {
@@ -87,8 +87,16 @@ export default function About() {
           "@type": "LocalBusiness",
           "name": "One World Van Lines",
           "url": "https://oneworldvanlines.net",
-          "telephone": "+1-660-667-7770",
+          "telephone": "+1-254-435-5877",
           "email": "Sales@oneworldvanlines.net",
+          "identifier": [
+            { "@type": "PropertyValue", "propertyID": "USDOT", "value": "2388619" },
+            { "@type": "PropertyValue", "propertyID": "MC", "value": "820945" }
+          ],
+          "additionalProperty": [
+            { "@type": "PropertyValue", "name": "USDOT Number", "value": "2388619" },
+            { "@type": "PropertyValue", "name": "MC Number", "value": "820945" }
+          ],
           "description": "Licensed, bonded & insured moving company based in Carrollton, TX. Serving DFW, Greater Austin, and Houston with residential, commercial, and long-distance moving.",
           "address": {
             "@type": "PostalAddress",
@@ -131,7 +139,7 @@ export default function About() {
             <div className="space-y-4 text-muted-foreground leading-relaxed">
               <p>OneWorld Van Lines was founded in Carrollton, TX by a team that saw a clear problem in the moving industry: too many companies over-promised and under-delivered. Customers were getting bait-and-switch pricing, unreliable crews, and zero accountability.</p>
               <p>With over 45 years of combined experience in the moving and logistics industry, our leadership team decided to build something different — a direct carrier, not a broker, where every crew member is our employee, every truck is ours, and every move carries our name.</p>
-              <p>We started with local moves across Carrollton, Plano, and the northern DFW suburbs when we founded the company in 2013. Word spread quickly. We expanded throughout the entire DFW Metroplex, added a dedicated Austin service area, and began handling long-distance moves across Texas and neighboring states.</p>
+              <p>We started with local moves across Carrollton, Plano, and the northern DFW suburbs when we founded the company in 2013. Word spread quickly. We expanded throughout the entire DFW Metroplex, added dedicated Austin and Houston service areas, and began handling long-distance moves across Texas and neighboring states.</p>
               <p>Today, families and businesses across Texas trust us with their most valuable possessions. That trust still means everything to us.</p>
             </div>
           </motion.div>
@@ -156,7 +164,7 @@ export default function About() {
               <div className="flex items-start gap-3 mb-3">
                 <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-medium">(660) 667-7770</div>
+                  <div className="font-medium">(254) 435-5877</div>
                   <div className="text-muted-foreground text-sm">Mon–Sun, 7am–8pm CST</div>
                 </div>
               </div>
@@ -164,7 +172,7 @@ export default function About() {
                 <Truck className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
                   <div className="font-medium">Licensed Direct Carrier</div>
-                  <div className="text-muted-foreground text-sm">TXDOT Motor Carrier · Fully Insured</div>
+                  <div className="text-muted-foreground text-sm">USDOT 2388619 · MC 820945 · Fully Insured</div>
                 </div>
               </div>
             </div>
@@ -217,10 +225,10 @@ export default function About() {
             {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-secondary text-secondary" />)}
           </div>
           <h2 className="text-3xl font-serif font-bold mb-4">Ready to experience the difference?</h2>
-          <p className="text-primary-foreground/70 mb-8">Call us at (660) 667-7770 or get a free price range estimate online.</p>
+          <p className="text-primary-foreground/70 mb-8">Call us at (254) 435-5877 or get a free price range estimate online.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/calculator"><button className="px-8 py-3 bg-secondary text-secondary-foreground rounded font-semibold hover:bg-secondary/90 transition-colors">Get a Free Quote</button></Link>
-            <a href="tel:6606677770"><button className="px-8 py-3 border border-primary-foreground/30 text-primary-foreground rounded font-semibold hover:bg-primary-foreground/10 transition-colors">(660) 667-7770</button></a>
+            <a href="tel:2544355877"><button className="px-8 py-3 border border-primary-foreground/30 text-primary-foreground rounded font-semibold hover:bg-primary-foreground/10 transition-colors">(254) 435-5877</button></a>
           </div>
         </div>
       </div>

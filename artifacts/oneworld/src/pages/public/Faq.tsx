@@ -31,7 +31,7 @@ export default function Faq() {
     <PublicLayout>
       <SeoHead
         title="Moving FAQs | One World Van Lines"
-        description="Answers on pricing, insurance, packing, moving day, service areas and payment from licensed DFW & Austin movers. Call (660) 667-7770."
+        description="Answers on pricing, insurance, packing, moving day, service areas and payment from licensed DFW & Austin movers. Call (254) 435-5877."
         canonical="/faq"
         schema={faqSchema}
       />
@@ -74,8 +74,8 @@ export default function Faq() {
         <div className="mt-16 bg-secondary/40 rounded-xl p-8 text-center">
           <h2 className="font-serif font-bold text-xl mb-2">Still have questions?</h2>
           <p className="text-muted-foreground text-sm mb-4">Call or text us directly — we answer during business hours (7am–8pm CST).</p>
-          <a href="tel:6606677770" className="inline-block bg-primary text-primary-foreground px-6 py-3 rounded font-semibold hover:bg-primary/90 transition-colors">
-            Call (660) 667-7770
+          <a href="tel:2544355877" className="inline-block bg-primary text-primary-foreground px-6 py-3 rounded font-semibold hover:bg-primary/90 transition-colors">
+            Call (254) 435-5877
           </a>
         </div>
       </div>

@@ -225,7 +225,7 @@ const photos = [
   },
   {
     src: "/gallery-images/oneworld-van-lines-long-distance-professional-movers-dfw-austin-texas.webp",
-    alt: "One World Van Lines long distance professional movers — serving Dallas–Fort Worth and Austin, Texas (660) 667-7770",
+    alt: "One World Van Lines long distance professional movers — serving Dallas–Fort Worth and Austin, Texas (254) 435-5877",
     label: "Long-Distance Movers — DFW & Austin",
     category: "Our Fleet",
   },
@@ -316,7 +316,7 @@ const photos = [
   },
   {
     src: "/gallery-images/oneworld-van-lines-long-distance-movers-dfw-austin-tx-seamless-relocation-branding.webp",
-    alt: "One World Van Lines long distance professional movers branding — seamless relocation DFW and Greater Austin TX (660) 667-7770 oneworldvanlines.net",
+    alt: "One World Van Lines long distance professional movers branding — seamless relocation DFW and Greater Austin TX (254) 435-5877 oneworldvanlines.net",
     label: "Long-Distance Movers — DFW & Austin",
     category: "Our Fleet",
   },
@@ -334,8 +334,8 @@ const photos = [
     category: "Our Fleet",
   },
   {
-    src: "/gallery-images/oneworld-van-lines-long-distance-professional-movers-business-card-dfw-texas-660-667-7770.webp",
-    alt: "One World Van Lines business card — Long Distance Professional Movers Dallas–Fort Worth Texas, (660) 667-7770, oneworldvanlines.net",
+    src: "/gallery-images/oneworld-van-lines-long-distance-professional-movers-business-card-dfw-texas-254-435-5877.webp",
+    alt: "One World Van Lines business card — Long Distance Professional Movers Dallas–Fort Worth Texas, (254) 435-5877, oneworldvanlines.net",
     label: "Long Distance Movers — DFW, Texas",
     category: "Our Fleet",
   },
@@ -352,8 +352,8 @@ const photos = [
     category: "Our Fleet",
   },
   {
-    src: "/gallery-images/oneworld-van-lines-branded-vehicle-decal-long-distance-movers-dfw-texas-660-667-7770.webp",
-    alt: "One World Van Lines branded vehicle window decal — Long Distance Professional Movers DFW Texas, (660) 667-7770, oneworldvanlines.net",
+    src: "/gallery-images/oneworld-van-lines-branded-vehicle-decal-long-distance-movers-dfw-texas-254-435-5877.webp",
+    alt: "One World Van Lines branded vehicle window decal — Long Distance Professional Movers DFW Texas, (254) 435-5877, oneworldvanlines.net",
     label: "Branded Fleet Vehicle — DFW, Texas",
     category: "Our Fleet",
   },
@@ -371,7 +371,7 @@ const photos = [
   },
   {
     src: "/gallery-images/oneworld-van-lines-logo-long-distance-professional-movers-dfw-austin-tx-oneworldvanlines.webp",
-    alt: "One World Van Lines logo — Long Distance Professional Movers serving Dallas–Fort Worth and Greater Austin, TX, (660) 667-7770, oneworldvanlines.net",
+    alt: "One World Van Lines logo — Long Distance Professional Movers serving Dallas–Fort Worth and Greater Austin, TX, (254) 435-5877, oneworldvanlines.net",
     label: "Professional Movers — DFW & Austin, TX",
     category: "Our Fleet",
   },
@@ -420,7 +420,7 @@ const photos = [
   },
   {
     src: "/gallery-images/oneworld-van-lines-seamless-relocation-business-card-long-distance-movers-dfw-texas.webp",
-    alt: "One World Van Lines business card — Seamless Relocation, Long Distance Professional Movers, (660) 667-7770, oneworldvanlines.net, DFW Texas",
+    alt: "One World Van Lines business card — Seamless Relocation, Long Distance Professional Movers, (254) 435-5877, oneworldvanlines.net, DFW Texas",
     label: "Seamless Relocation — DFW, Texas",
     category: "Our Fleet",
   },
@@ -528,8 +528,8 @@ const photos = [
     category: "Our Fleet",
   },
   {
-    src: "/gallery-images/oneworld-van-lines-long-distance-movers-branded-globe-trucks-logo-dfw-texas-660-667-7770.jpg",
-    alt: "One World Van Lines Long Distance Professional Movers branded logo with two trucks and globe — DFW Texas, (660) 667-7770, oneworldvanlines.net",
+    src: "/gallery-images/oneworld-van-lines-long-distance-movers-branded-globe-trucks-logo-dfw-texas-254-435-5877.jpg",
+    alt: "One World Van Lines Long Distance Professional Movers branded logo with two trucks and globe — DFW Texas, (254) 435-5877, oneworldvanlines.net",
     label: "Long Distance Movers Logo — DFW, TX",
     category: "Our Fleet",
   },
@@ -553,7 +553,7 @@ const photos = [
   },
   {
     src: "/gallery-images/oneworld-van-lines-dark-logo-globe-dual-trucks-long-distance-movers-dfw-texas-oneworldvanlines.jpg",
-    alt: "One World Van Lines dark background logo with dual trucks and globe — Long Distance Professional Movers DFW Texas, (660) 667-7770, oneworldvanlines.net",
+    alt: "One World Van Lines dark background logo with dual trucks and globe — Long Distance Professional Movers DFW Texas, (254) 435-5877, oneworldvanlines.net",
     label: "Long Distance Logo — DFW & Austin, TX",
     category: "Our Fleet",
   },
@@ -1018,9 +1018,9 @@ export default function Gallery() {
                 Get a Free Quote <ArrowRight className="w-4 h-4" />
               </button>
             </Link>
-            <a href="tel:6606677770">
+            <a href="tel:2544355877">
               <button className="px-8 py-3 border border-primary-foreground/30 text-primary-foreground rounded font-semibold hover:bg-primary-foreground/10 transition-colors">
-                Call (660) 667-7770
+                Call (254) 435-5877
               </button>
             </a>
           </div>

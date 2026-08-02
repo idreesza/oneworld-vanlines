@@ -43,18 +43,18 @@ export default function Contact() {
     <PublicLayout>
       <SeoHead
         title="Contact Us | Free Moving Quote | One World Van Lines"
-        description="Get a free, no-obligation moving quote. Call (660) 667-7770 or send a message — we respond within the hour. Serving DFW and Greater Austin."
+        description="Get a free, no-obligation moving quote. Call (254) 435-5877 or send a message — we respond within the hour. Serving DFW and Greater Austin."
         canonical="/contact"
         schema={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
           "name": "Contact One World Van Lines",
           "url": "https://oneworldvanlines.net/contact",
-          "description": "Contact One World Van Lines for a free, no-obligation moving quote. Call (660) 667-7770 or send a message — we respond within the hour.",
+          "description": "Contact One World Van Lines for a free, no-obligation moving quote. Call (254) 435-5877 or send a message — we respond within the hour.",
           "mainEntity": {
             "@type": "LocalBusiness",
             "name": "One World Van Lines",
-            "telephone": "+1-660-667-7770",
+            "telephone": "+1-254-435-5877",
             "email": "Sales@oneworldvanlines.net",
             "address": {
               "@type": "PostalAddress",
@@ -82,8 +82,8 @@ export default function Contact() {
           <div>
             <div className="space-y-8 mb-10">
               {[
-                { icon: Phone, label: "Call or Text", value: "(660) 667-7770", href: "tel:6606677770" },
-                { icon: MessageCircle, label: "WhatsApp", value: "Message us on WhatsApp", href: "https://wa.me/16606677770" },
+                { icon: Phone, label: "Call or Text", value: "(254) 435-5877", href: "tel:2544355877" },
+                { icon: MessageCircle, label: "WhatsApp", value: "Message us on WhatsApp", href: "https://wa.me/12544355877" },
                 { icon: Mail, label: "Email", value: "Sales@oneworldvanlines.net", href: "mailto:Sales@oneworldvanlines.net" },
                 { icon: MapPin, label: "Service Areas", value: "DFW Metroplex & Greater Austin, TX", href: "/areas" },
               ].map(contact => {

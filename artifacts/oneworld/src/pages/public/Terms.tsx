@@ -35,7 +35,7 @@ export default function Terms() {
         <p>These terms are governed by the laws of the State of Texas. Any disputes shall be resolved in the courts of Dallas County, Texas.</p>
 
         <h2>8. Contact</h2>
-        <p>Questions? Contact us at Sales@oneworldvanlines.net or (660) 667-7770.</p>
+        <p>Questions? Contact us at Sales@oneworldvanlines.net or (254) 435-5877.</p>
       </div>
     </PublicLayout>
   );

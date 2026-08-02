@@ -6,6 +6,7 @@
 // dist/server/entry-server.js for routesToPrerender). Writes:
 //   - artifacts/oneworld/public/sitemap.xml  (source of truth, committed)
 //   - artifacts/oneworld/dist/public/sitemap.xml  (overrides the Vite copy)
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -125,7 +126,95 @@ function urlEntry(loc, lastmod, changefreq, priority) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
-const STATIC_DATE = "2026-06-08";
+
+// ---------------------------------------------------------------------------
+// Per-route lastmod tracking (real content-change dates, not bulk timestamps).
+// A committed manifest maps each route to a hash of the source content that
+// renders it. When the hash changes at build time, lastmod bumps to today;
+// otherwise the previously recorded date is kept. No dates are ever invented.
+// ---------------------------------------------------------------------------
+const manifestPath = path.join(__dirname, "lastmod-manifest.json");
+const manifest = fs.existsSync(manifestPath)
+  ? JSON.parse(fs.readFileSync(manifestPath, "utf-8"))
+  : {};
+
+const pagesDir = path.join(root, "src", "pages", "public");
+const readSrc = (file) => fs.readFileSync(path.join(pagesDir, file), "utf-8");
+
+// Route → source file(s) whose content defines the page. Layout/footer files
+// are deliberately excluded so sitewide chrome tweaks don't bump every page.
+const ROUTE_SOURCES = {
+  "/": ["Home.tsx"],
+  "/about": ["About.tsx"],
+  "/services": ["Services.tsx"],
+  "/areas": ["Areas.tsx"],
+  "/calculator": ["Calculator.tsx"],
+  "/contact": ["Contact.tsx"],
+  "/faq": ["Faq.tsx"],
+  "/blog": ["Blog.tsx"],
+  "/gallery": ["Gallery.tsx"],
+  "/payment": ["Payment.tsx"],
+  "/privacy": ["Privacy.tsx"],
+  "/terms": ["Terms.tsx"],
+  "/legal/cookies": ["Cookies.tsx"],
+  "/moving-checklist": ["MovingChecklist.tsx"],
+  "/paperwork": ["Paperwork.tsx"],
+  "/paperwork/bill-of-lading": ["BillOfLading.tsx"],
+};
+
+// Split CityLanding.tsx into per-city blocks so each /locations/:slug tracks
+// only its own content, and ServiceDetail.tsx per service slug.
+function extractBlocks(source, exportMarker) {
+  const start = source.indexOf(exportMarker);
+  if (start < 0) return {};
+  const body = source.slice(start);
+  const re = /\n  "?([a-z0-9-]+)"?: \{/g;
+  const names = [];
+  const positions = [];
+  let m;
+  while ((m = re.exec(body))) {
+    names.push(m[1]);
+    positions.push(m.index);
+  }
+  positions.push(body.length);
+  const blocks = {};
+  for (let i = 0; i < names.length; i++) {
+    blocks[names[i]] = body.slice(positions[i], positions[i + 1]);
+  }
+  return blocks;
+}
+
+const cityBlocks = extractBlocks(readSrc("CityLanding.tsx"), "export const cityData");
+const serviceSrc = readSrc("ServiceDetail.tsx");
+
+function contentFor(route) {
+  if (route.startsWith("/locations/")) {
+    return cityBlocks[route.slice("/locations/".length)] ?? null;
+  }
+  if (route.startsWith("/services/")) {
+    // Service pages all live in ServiceDetail.tsx; hash the whole file so a
+    // change to any service copy bumps the service pages it can affect.
+    return serviceSrc;
+  }
+  const files = ROUTE_SOURCES[route];
+  if (!files) return null;
+  let content = files.map(readSrc).join("\n");
+  // FAQ page content also comes from the seeded FAQ data.
+  if (route === "/faq") content += fs.readFileSync(path.join(root, "..", "api-server", "src", "data", "faqs.json"), "utf-8");
+  return content;
+}
+
+function lastmodFor(route) {
+  const content = contentFor(route);
+  if (content == null) return manifest[route]?.lastmod ?? today;
+  const hash = crypto.createHash("sha256").update(content).digest("hex").slice(0, 16);
+  const entry = manifest[route];
+  if (!entry || entry.hash !== hash) {
+    manifest[route] = { hash, lastmod: today };
+    return today;
+  }
+  return entry.lastmod;
+}
 
 let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
 xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\n`;
@@ -144,13 +233,7 @@ const locationRoutes = routesToPrerender.filter((r) =>
 xml += `  <!-- Core Pages -->\n`;
 for (const r of coreRoutes) {
   const { priority, changefreq } = metaFor(r);
-  const lastmod =
-    r === "/moving-checklist" ||
-    r === "/paperwork" ||
-    r === "/paperwork/bill-of-lading"
-      ? today
-      : STATIC_DATE;
-  xml += urlEntry(r, lastmod, changefreq, priority);
+  xml += urlEntry(r, lastmodFor(r), changefreq, priority);
 }
 
 xml += `\n  <!-- Blog Posts -->\n`;
@@ -168,19 +251,25 @@ for (const post of blogPosts) {
 xml += `\n  <!-- Blog Category Archives -->\n`;
 for (const r of categoryRoutes) {
   const { priority, changefreq } = metaFor(r);
-  xml += urlEntry(r, today, changefreq, priority);
+  // A category archive last changed when its newest post did.
+  const slug = r.slice("/blog/category/".length);
+  const catPosts = blogPosts.filter((p) => categoryToSlug(p.category) === slug);
+  const lastmod = catPosts.length
+    ? catPosts.map((p) => toDate(p.updated_at ?? p.published_at)).sort().at(-1)
+    : today;
+  xml += urlEntry(r, lastmod, changefreq, priority);
 }
 
 xml += `\n  <!-- Service Pages -->\n`;
 for (const r of serviceRoutes) {
   const { priority, changefreq } = metaFor(r);
-  xml += urlEntry(r, STATIC_DATE, changefreq, priority);
+  xml += urlEntry(r, lastmodFor(r), changefreq, priority);
 }
 
 xml += `\n  <!-- City Landing Pages -->\n`;
 for (const r of locationRoutes) {
   const { priority, changefreq } = metaFor(r);
-  xml += urlEntry(r, STATIC_DATE, changefreq, priority);
+  xml += urlEntry(r, lastmodFor(r), changefreq, priority);
 }
 
 xml += `\n</urlset>\n`;
@@ -190,6 +279,9 @@ const distSitemap = path.join(root, "dist", "public", "sitemap.xml");
 
 fs.writeFileSync(publicSitemap, xml, "utf-8");
 console.log(`gen-sitemap: wrote ${publicSitemap}`);
+
+fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf-8");
+console.log(`gen-sitemap: updated ${manifestPath}`);
 
 if (fs.existsSync(path.dirname(distSitemap))) {
   fs.writeFileSync(distSitemap, xml, "utf-8");

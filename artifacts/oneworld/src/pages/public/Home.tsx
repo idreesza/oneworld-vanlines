@@ -49,7 +49,7 @@ const howItWorks = [
 ];
 
 const serviceCards = [
-  { slug: "residential", icon: Truck, title: "Residential Moving", desc: "Homes, condos, and apartments across Carrollton, DFW, and Austin." },
+  { slug: "residential", icon: Truck, title: "Residential Moving", desc: "Homes, condos, and apartments across Carrollton, DFW, Austin, and Houston." },
   { slug: "commercial", icon: Package, title: "Commercial & Office", desc: "Minimal downtime, after-hours options, and dedicated project management." },
   { slug: "long-distance", icon: MapPin, title: "Long-Distance", desc: "Dedicated trucks, GPS tracking, and fixed delivery windows. No sharing loads." },
   { slug: "packing", icon: CheckCircle2, title: "Packing Services", desc: "Full or partial packing with premium materials. Fragile items hand-wrapped." },
@@ -126,7 +126,7 @@ export default function Home() {
     <PublicLayout>
       <SeoHead
         title="Carrollton & DFW Movers | One World Van Lines"
-        description="Family-run Carrollton, TX movers serving DFW & Austin. Real-time WhatsApp updates, no broker markups. Get a quote in 2 minutes."
+        description="Family-run Carrollton, TX movers serving DFW, Austin & Houston. Real-time WhatsApp updates, no broker markups. Get a quote in 2 minutes."
         canonical="/"
         schema={{
           "@context": "https://schema.org",
@@ -134,8 +134,16 @@ export default function Home() {
           "name": "One World Van Lines",
           "url": "https://oneworldvanlines.net",
           "logo": "https://oneworldvanlines.net/logo.jpg",
-          "description": "Professional moving company serving DFW, Austin, and statewide Texas. Local and long-distance residential and commercial moving with licensed crews, owned trucks, and transparent pricing.",
-          "telephone": "+1-660-667-7770",
+          "description": "Professional moving company serving DFW, Austin, Houston, and statewide Texas. Local and long-distance residential and commercial moving with licensed crews, owned trucks, and transparent pricing.",
+          "telephone": "+1-254-435-5877",
+          "identifier": [
+            { "@type": "PropertyValue", "propertyID": "USDOT", "value": "2388619" },
+            { "@type": "PropertyValue", "propertyID": "MC", "value": "820945" }
+          ],
+          "additionalProperty": [
+            { "@type": "PropertyValue", "name": "USDOT Number", "value": "2388619" },
+            { "@type": "PropertyValue", "name": "MC Number", "value": "820945" }
+          ],
           "email": "Sales@oneworldvanlines.net",
           "address": {
             "@type": "PostalAddress",
@@ -182,7 +190,7 @@ export default function Home() {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full mt-8 mb-10 border border-white/15">
               <MapPin className="w-3.5 h-3.5 shrink-0" />
-              Carrollton, TX · DFW &amp; Austin Since 2013
+              Carrollton, TX · DFW, Austin &amp; Houston Since 2013
             </div>
 
             {/* Headline */}
@@ -279,7 +287,7 @@ export default function Home() {
                 <div className="pt-2">
                   <p className="text-xs text-white/80 text-center">
                     No obligation · We respond within 1 hour · Or call{" "}
-                    <a href="tel:6606677770" className="text-secondary font-medium hover:underline">(660) 667-7770</a>
+                    <a href="tel:2544355877" className="text-secondary font-medium hover:underline">(254) 435-5877</a>
                   </p>
                 </div>
               </form>
@@ -310,7 +318,7 @@ export default function Home() {
               </div>
               <div>
                 <p className="font-bold text-sm text-foreground">Licensed · Bonded · Insured</p>
-                <p className="text-xs text-muted-foreground">TX Licensed Moving Company</p>
+                <p className="text-xs text-muted-foreground">USDOT 2388619 · MC 820945</p>
               </div>
               <div className="ml-auto text-right">
                 <p className="font-bold text-primary text-sm">Founded 2013</p>
@@ -504,7 +512,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground mb-3">Local Expertise</p>
             <h2 className="text-3xl font-serif font-bold">Cities We Serve</h2>
-            <p className="text-muted-foreground mt-3">Headquartered in Carrollton — serving all of DFW and Greater Austin.</p>
+            <p className="text-muted-foreground mt-3">Headquartered in Carrollton — serving all of DFW, Greater Austin, and the Houston metro.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             {cities.map(city => (
@@ -531,9 +539,9 @@ export default function Home() {
           <p className="text-muted-foreground text-lg mb-8">Get a real price range in 2 minutes — or call us directly. We're available 7am to 8pm CST, seven days a week.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/calculator"><Button size="lg" className="px-10 text-base">Use the Calculator <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
-            <a href="tel:6606677770"><Button size="lg" variant="outline" className="px-10 text-base"><Phone className="w-4 h-4 mr-2" /> (660) 667-7770</Button></a>
+            <a href="tel:2544355877"><Button size="lg" variant="outline" className="px-10 text-base"><Phone className="w-4 h-4 mr-2" /> (254) 435-5877</Button></a>
           </div>
-          <p className="text-sm text-muted-foreground mt-6">Based in Carrollton, TX · Serving all of DFW &amp; Greater Austin · Licensed, Bonded &amp; Insured</p>
+          <p className="text-sm text-muted-foreground mt-6">Based in Carrollton, TX · Serving DFW, Greater Austin &amp; Houston · Licensed, Bonded &amp; Insured</p>
         </div>
       </section>
     </PublicLayout>

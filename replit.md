@@ -2,7 +2,7 @@
 
 ## Overview
 
-Production-grade moving company platform for OneWorld Van Lines, Carrollton, TX 75006, phone (660) 667-7770, domain oneworldvanlines.net. Includes a public marketing website, CRM, worker portal, admin dashboard, moving calculator, blog/FAQ engine, and role-based auth.
+Production-grade moving company platform for OneWorld Van Lines, Carrollton, TX 75006, phone (254) 435-5877, domain oneworldvanlines.net. Includes a public marketing website, CRM, worker portal, admin dashboard, moving calculator, blog/FAQ engine, and role-based auth.
 
 ## Recent Major Updates
 - **Hero**: Truck photo (`/public/hero-truck.jpg`) as hero background with glassmorphism quote card (`bg-white/92 backdrop-blur-lg`)
@@ -98,8 +98,8 @@ scripts/             # Utility scripts
 - Primary: Dark Navy `hsl(222 47% 11%)`
 - Background: Cream/Beige `hsl(60 20% 98%)`
 - Fonts: Playfair Display (serif headings) + DM Sans (body)
-- WhatsApp: wa.me/16606677770 (floating button on all public pages)
-- Phone: (660) 667-7770
+- WhatsApp: wa.me/12544355877 (floating button on all public pages)
+- Phone: (254) 435-5877
 
 ## Auth Notes
 

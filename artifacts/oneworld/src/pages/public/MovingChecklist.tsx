@@ -116,7 +116,7 @@ export default function MovingChecklist() {
     <PublicLayout>
       <SeoHead
         title="Moving Checklist | One World Van Lines"
-        description="A free week-by-week moving checklist. Stay organized from 8 weeks out to moving day. Serving DFW and Greater Austin — (660) 667-7770."
+        description="A free week-by-week moving checklist. Stay organized from 8 weeks out to moving day. Serving DFW and Greater Austin — (254) 435-5877."
         canonical="/moving-checklist"
         schema={[
           {
@@ -206,7 +206,7 @@ export default function MovingChecklist() {
           <p className="text-primary-foreground/70 mb-6">Get a free price range from OneWorld Van Lines — based in Carrollton, serving all of DFW and Austin.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/calculator"><button className="px-8 py-3 bg-secondary text-secondary-foreground rounded font-semibold hover:bg-secondary/90 transition-colors flex items-center gap-2">Get a Quote <ArrowRight className="w-4 h-4" /></button></Link>
-            <a href="tel:6606677770"><button className="px-8 py-3 border border-primary-foreground/30 text-primary-foreground rounded font-semibold hover:bg-primary-foreground/10 transition-colors">(660) 667-7770</button></a>
+            <a href="tel:2544355877"><button className="px-8 py-3 border border-primary-foreground/30 text-primary-foreground rounded font-semibold hover:bg-primary-foreground/10 transition-colors">(254) 435-5877</button></a>
           </div>
         </div>
       </div>

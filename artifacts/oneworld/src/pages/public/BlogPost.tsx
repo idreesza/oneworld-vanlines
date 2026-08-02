@@ -307,7 +307,7 @@ export default function BlogPost() {
           <p className="text-muted-foreground text-sm mb-4">Get a free price range estimate or call us directly.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/calculator"><button className="px-6 py-3 bg-primary text-primary-foreground rounded font-semibold text-sm hover:bg-primary/90 transition-colors">Get a Quote</button></Link>
-            <a href="tel:6606677770" className="px-6 py-3 border border-border rounded font-semibold text-sm hover:bg-muted transition-colors">Call (660) 667-7770</a>
+            <a href="tel:2544355877" className="px-6 py-3 border border-border rounded font-semibold text-sm hover:bg-muted transition-colors">Call (254) 435-5877</a>
           </div>
         </div>
       </div>

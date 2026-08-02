@@ -694,7 +694,7 @@ function ResultView({ calc, name, mode, onReset }: {
       </Card>
 
       <div className="grid grid-cols-2 gap-4 mb-6">
-        <a href="tel:6606677770" className="flex items-center justify-center gap-2 py-4 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-colors">
+        <a href="tel:2544355877" className="flex items-center justify-center gap-2 py-4 bg-primary text-primary-foreground rounded-xl font-semibold hover:bg-primary/90 transition-colors">
           <motion.span
             animate={{ rotate: [0, -15, 15, -15, 15, -8, 8, 0] }}
             transition={{ duration: 0.65, repeat: Infinity, repeatDelay: 2.8, ease: "easeInOut" }}
@@ -704,7 +704,7 @@ function ResultView({ calc, name, mode, onReset }: {
           </motion.span>
           Call to Customize
         </a>
-        <a href="https://wa.me/16606677770" className="flex items-center justify-center gap-2 py-4 bg-[#25D366] text-white rounded-xl font-semibold hover:bg-[#20bd5a] transition-colors">
+        <a href="https://wa.me/12544355877" className="flex items-center justify-center gap-2 py-4 bg-[#25D366] text-white rounded-xl font-semibold hover:bg-[#20bd5a] transition-colors">
           <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
           WhatsApp Us
         </a>
@@ -992,7 +992,7 @@ export default function Calculator() {
         });
         toast({ title: "Estimate ready!", description: "A coordinator will contact you within 1 hour." });
       },
-      onError: () => toast({ title: "Error", description: "Please try again or call (660) 667-7770.", variant: "destructive" }),
+      onError: () => toast({ title: "Error", description: "Please try again or call (254) 435-5877.", variant: "destructive" }),
     });
   };
 
@@ -1032,7 +1032,7 @@ export default function Calculator() {
           "provider": {
             "@type": "MovingCompany",
             "name": "One World Van Lines",
-            "telephone": "+1-660-667-7770",
+            "telephone": "+1-254-435-5877",
             "url": "https://oneworldvanlines.net"
           }
         }}
@@ -1116,7 +1116,7 @@ export default function Calculator() {
               </div>
 
               <p className="text-center text-sm text-muted-foreground mt-8">
-                Not sure? <a href="tel:6606677770" className="text-primary font-medium hover:underline">(660) 667-7770</a> — we'll help you pick the right option.
+                Not sure? <a href="tel:2544355877" className="text-primary font-medium hover:underline">(254) 435-5877</a> — we'll help you pick the right option.
               </p>
             </motion.div>
           ) : mode === "quick" ? (
@@ -1284,8 +1284,8 @@ export default function Calculator() {
                       <MaterialsGuide bedrooms={quickBR} />
                     </div>
 
-                    <a href="tel:6606677770" className="flex items-center gap-2 p-4 bg-secondary/30 rounded-xl text-sm font-medium hover:bg-secondary/50 transition-colors">
-                      <Phone className="w-4 h-4 text-primary" /> Prefer to call? (660) 667-7770
+                    <a href="tel:2544355877" className="flex items-center gap-2 p-4 bg-secondary/30 rounded-xl text-sm font-medium hover:bg-secondary/50 transition-colors">
+                      <Phone className="w-4 h-4 text-primary" /> Prefer to call? (254) 435-5877
                     </a>
                   </div>
                 </div>
@@ -1513,8 +1513,8 @@ export default function Calculator() {
                         </div>
                       )}
                     </div>
-                    <a href="tel:6606677770" className="flex items-center gap-2 p-4 bg-secondary/30 rounded-xl text-sm font-medium hover:bg-secondary/50 transition-colors">
-                      <Phone className="w-4 h-4 text-primary" /> Call (660) 667-7770
+                    <a href="tel:2544355877" className="flex items-center gap-2 p-4 bg-secondary/30 rounded-xl text-sm font-medium hover:bg-secondary/50 transition-colors">
+                      <Phone className="w-4 h-4 text-primary" /> Call (254) 435-5877
                     </a>
                   </div>
                 </div>

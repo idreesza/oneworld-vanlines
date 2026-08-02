@@ -1081,7 +1081,7 @@ export default function Paperwork() {
               <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">Carrier Information (One World Van Lines)</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                 <div><span className="text-muted-foreground">Name:</span> One World Van Lines</div>
-                <div><span className="text-muted-foreground">Phone:</span> (660) 667-7770</div>
+                <div><span className="text-muted-foreground">Phone:</span> (254) 435-5877</div>
                 <div><span className="text-muted-foreground">Address:</span> 2305 Belt Line Rd #120B, Carrollton, TX 75006</div>
               </div>
             </div>

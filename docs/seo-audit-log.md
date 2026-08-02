@@ -306,3 +306,85 @@ Added a "Website by Koalas.Social" credit at the bottom of the sitewide footer
 cream chip on the dark footer) wrapped in a dofollow link to https://koalas.social
 (rel="noopener" only — backlink intentionally dofollow per owner request). Also added a
 `## Credits` section to llms.txt. Appears on every public page; requires Republish to go live.
+
+## 2026-08-02 — License numbers added site-wide (external SEO audit, issue 1 of 4)
+Owner supplied real credentials: USDOT 2388619, MC 820945 (first time these numbers exist in the codebase —
+previously the site only said "Licensed, Bonded & Insured" with no numbers; per standing rule, numbers were
+requested from the owner, not invented). Added to:
+- Footer bottom bar (PublicLayout.tsx) — every public page: "Licensed, Bonded & Insured in TX · USDOT 2388619 · MC 820945"
+- Homepage hero trust badge (Home.tsx): replaced "TX Licensed Moving Company" line
+- Homepage MovingCompany JSON-LD + About LocalBusiness JSON-LD: `identifier` PropertyValue entries (USDOT/MC)
+- About page "Licensed Direct Carrier" card: replaced "TXDOT Motor Carrier" with the two numbers
+- llms.txt: summary blockquote + Contact line
+Typecheck passes. Build-time/prerendered content — requires Republish to go live. Issues 2-4 of this audit not yet provided by owner.
+
+## 2026-08-02 (later) — Schema credentials made explicit (audit issue 1, schema placement)
+Per the external audit's schema requirement, both the homepage MovingCompany and About LocalBusiness
+JSON-LD now carry USDOT 2388619 / MC 820945 twice: as `identifier` (propertyID USDOT/MC) and as clearly
+labeled `additionalProperty` PropertyValue entries ("USDOT Number"/"MC Number"). Typecheck passes;
+requires Republish to go live.
+
+## 2026-08-02 — Phone number corrected site-wide (external SEO audit, issue 2 of 4)
+Owner: real public-facing number is (254) 435-5877; old (660) 667-7770 was replaced EVERYWHERE (not kept
+as a secondary line anywhere). 26 files, ~330 occurrences across all formats: "(660) 667-7770",
+"+1-660-667-7770", "660-667-7770", tel:6606677770, WhatsApp wa.me/16606677770 → wa.me/12544355877.
+Covered: header/footer/hero (PublicLayout, Home), all 55 city pages (CityLanding, 121 instances), all
+schema JSON-LD (Home, About, Areas, city pages), meta descriptions, WhatsApp floating widget, llms.txt,
+paperwork/BOL, admin LeadDetail, api-server email templates + blog_posts.json + faqs.json seed data,
+lib/db paperwork schema defaults, seed script, replit.md. Historical audit-log entries left untouched.
+Dev DB re-seeded via API server restart (idempotent upsert). NOTE: production DB gets the corrected
+blog/FAQ content via the same startup seed on Republish. Typechecks pass (oneworld + api-server).
+
+## 2026-08-02 — Houston added to homepage/About/global positioning (external SEO audit, issue 3, part 1)
+Owner confirmed (again) all three metros are real: DFW, Greater Austin, Houston — keep all 55 location
+pages. Fixed positioning mismatch: homepage meta description, MovingCompany schema description, hero
+byline, quote-section footers, residential service card, About story ("added dedicated Austin and
+Houston service areas"), About Community value, header top bar, and footer blurb now all say
+DFW · Austin · Houston instead of just "DFW & Austin". No claims invented — Houston service is already
+documented company fact. Typecheck passes; requires Republish.
+Remaining issue-3 sub-bullets (timestamps/templated look) pending from owner.
+
+## 2026-08-02 — City-page uniqueness pass: HQ distance/route lines + de-duplication (audit issue 3, part 2)
+Audited all 55 CityLanding.tsx entries for template artifacts. Findings & fixes:
+- 52 cities had no distance/drive-time reference to the Carrollton HQ (only Carrollton/Addison/Farmers
+  Branch-adjacent copy mentioned it implicitly). Added one factual, city-specific route sentence per city
+  (real highway + approximate miles/drive time from Carrollton: I-35E, PGBT/SH-161, SH-121, DNT, US-75,
+  I-45 Houston corridor, I-35 Austin corridor, US-290/SH-71/RM 12 Hill Country legs, etc.). Phrasing
+  varied per city — no shared template sentence. Distances are approximate real geography, consistent
+  with the no-invented-numbers rule (they are route facts, not business claims).
+- Duplicate-string scan across all 55 entries found 2 copy-pasted neighborhood notes reused across metros
+  (Lewisville Lake = Lake Conroe; Kyle Six Creeks = Tomball Willow Creek Ranch). Rewrote the Conroe and
+  Tomball notes with city-specific detail (SH-105 marina/lakefront, SH-249 new-builds). Scan now clean:
+  zero duplicated 60+ char strings across cities.
+- Verified all 55 entries already have real neighborhoods (5-10 each) and unique bodies from the earlier
+  Task #36 pass; word range now 288-576 + the new route sentence.
+Typecheck passes; /locations/frisco spot-checked HTTP 200 in preview. Requires Republish.
+NOTE: audit's "identical timestamps" concern maps to sitemap lastmod clustering (76 URLs @ 2026-06-08,
+68 @ 2026-06-07). Not changed this pass — honest fix is deriving lastmod from real content-change dates,
+flagged to owner; do NOT scatter fabricated dates.
+
+## 2026-08-02 — Per-page sitemap lastmod tracking (external SEO audit, issue 3, part 3)
+Replaced the two hardcoded bulk dates in scripts/gen-sitemap.mjs (STATIC_DATE 2026-06-08 for all core/
+service/city pages; today for category archives) with a real content-change tracker:
+- New committed manifest scripts/lastmod-manifest.json maps each route to a SHA-256 hash of the source
+  content that renders it (per-city block of CityLanding.tsx for the 55 location pages; per-page .tsx
+  file for core routes; faqs.json folded into /faq; ServiceDetail.tsx for service pages). On build, a
+  changed hash bumps that route's lastmod to today; unchanged routes keep their recorded date. Layout/
+  footer files deliberately excluded so chrome tweaks don't bump every page.
+- Category archives now use the newest post date in the category instead of always "today".
+- Blog posts unchanged (already used real updated_at/published_at).
+First run: 55 city pages + core pages legitimately show 2026-08-02 (every one of them truly changed
+today — phone number swap + HQ-distance lines + Houston positioning). Dates will diverge naturally from
+here; no dates were fabricated. Verified via full build: sitemap now has 5 distinct real dates, blog
+posts retain per-post dates. Requires Republish.
+
+## 2026-08-02 — Mobile header: phone + CTA reachable without opening menu (external SEO audit, issue 4)
+Previously on mobile (<lg) the header showed only logo + hamburger; phone and quote CTA were buried in
+the menu (top-bar phone link is hidden md:flex, so invisible on phones). Added an always-visible
+tel: icon button (44px tap target, aria-label with full number) and a compact "Get a Quote" button
+next to the hamburger, styled for both transparent-hero and solid header states. Menu contents
+unchanged. Verified at 375px viewport — fits without overflow. Typecheck passes; requires Republish.
+This completes all 4 external-audit critical issues (1 licenses, 2 phone, 3 location pages/positioning/
+sitemap lastmod, 4 mobile header).
+Addendum: review pass flagged a squeeze on 320px-wide phones — wordmark text now hides below 400px
+(logo mark stays), and the menu button gained aria-expanded/aria-controls. Verified at 320px and 375px.

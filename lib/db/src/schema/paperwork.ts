@@ -28,7 +28,7 @@ export const paperworkSubmissionsTable = pgTable("paperwork_submissions", {
   carrierSignedAt: text("carrier_signed_at"),
   carrierName: text("carrier_name").default("One World Van Lines"),
   carrierAddress: text("carrier_address").default("2305 Belt Line Rd #120B, Carrollton, TX 75006"),
-  carrierPhone: text("carrier_phone").default("(660) 667-7770"),
+  carrierPhone: text("carrier_phone").default("(254) 435-5877"),
   carrierDotNumber: text("carrier_dot_number").default("3980000"),
   carrierMcNumber: text("carrier_mc_number").default("1500000"),
   status: text("status").notNull().default("pending"),

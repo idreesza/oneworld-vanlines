@@ -97,7 +97,7 @@ export async function sendLeadNotification(lead: LeadEmailData): Promise<void> {
       <a href="https://oneworldvanlines.net/admin/leads" style="display: inline-block; background: #0f2044; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px;">View in Admin Portal →</a>
     </div>
   </div>
-  <p style="text-align: center; color: #999; font-size: 12px; margin-top: 16px;">OneWorld Van Lines · Carrollton, TX 75006 · (660) 667-7770 · oneworldvanlines.net</p>
+  <p style="text-align: center; color: #999; font-size: 12px; margin-top: 16px;">OneWorld Van Lines · Carrollton, TX 75006 · (254) 435-5877 · oneworldvanlines.net</p>
 </body>
 </html>`;
 
@@ -242,7 +242,7 @@ export async function sendPaperworkNotification(data: PaperworkEmailData): Promi
       <p style="margin: 0; font-size: 14px; color: #555;">✅ <strong>Paperwork submitted</strong> — Submitted on ${data.createdAt.toLocaleString()}</p>
     </div>
   </div>
-  <p style="text-align: center; color: #999; font-size: 12px; margin-top: 16px;">OneWorld Van Lines · Carrollton, TX 75006 · (660) 667-7770 · oneworldvanlines.net</p>
+  <p style="text-align: center; color: #999; font-size: 12px; margin-top: 16px;">OneWorld Van Lines · Carrollton, TX 75006 · (254) 435-5877 · oneworldvanlines.net</p>
 </body>
 </html>`;
 

@@ -378,8 +378,8 @@ export default function AdminLeadDetail() {
                 <p className="text-xs text-muted-foreground mb-3">Send a pre-written message via WhatsApp</p>
                 {[
                   { label: "Initial follow-up", msg: `Hi ${lead.fullName}, I'm reaching out from OneWorld Van Lines about your moving inquiry. We'd love to help! Are you available for a quick call?` },
-                  { label: "Quote ready", msg: `Hi ${lead.fullName}, your moving estimate is ready! Based on your details, your price range is $${lead.priceLow || "TBD"}–$${lead.priceHigh || "TBD"}. Questions? Call us at (660) 667-7770.` },
-                  { label: "Move confirmed", msg: `Hi ${lead.fullName}, just confirming your move with OneWorld Van Lines! Our crew will arrive on time. Contact us at (660) 667-7770 for any changes.` },
+                  { label: "Quote ready", msg: `Hi ${lead.fullName}, your moving estimate is ready! Based on your details, your price range is $${lead.priceLow || "TBD"}–$${lead.priceHigh || "TBD"}. Questions? Call us at (254) 435-5877.` },
+                  { label: "Move confirmed", msg: `Hi ${lead.fullName}, just confirming your move with OneWorld Van Lines! Our crew will arrive on time. Contact us at (254) 435-5877 for any changes.` },
                   { label: "Day-before reminder", msg: `Hi ${lead.fullName}, a friendly reminder that OneWorld Van Lines arrives tomorrow. Make sure paths are clear and your essentials bag is packed. See you tomorrow!` },
                 ].map(tmpl => (
                   <a

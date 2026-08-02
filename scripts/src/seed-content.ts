@@ -13,7 +13,7 @@
 import { db, blogPostsTable, faqsTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
 
-const PHONE = "(660) 667-7770";
+const PHONE = "(254) 435-5877";
 
 function daysAgo(n: number): Date {
   const d = new Date();
@@ -1885,7 +1885,7 @@ One World Van Lines has helped families move smoothly across the Dallas-Fort Wor
     isFeatured: true,
     metaTitle: "Moving to Houston, TX (2026 Guide) | One World Van Lines",
     metaDescription:
-      "Moving to Houston, TX in 2026? Get the full guide to neighborhoods, schools, cost of living and real moving costs from DFW and Austin. Free quote — (660) 667-7770.",
+      "Moving to Houston, TX in 2026? Get the full guide to neighborhoods, schools, cost of living and real moving costs from DFW and Austin. Free quote — (254) 435-5877.",
     content: `Welcome to Houston, where the food is spicy, the people are friendly, and the city sprawls out like a Texas-sized welcome mat. Bayou City is the fourth-largest city in America, and for good reason — booming energy and medical industries, a cost of living that will make Austin transplants weep with joy, and a food scene so diverse you could eat at a different cuisine every night for a month. If you are packing up from Dallas-Fort Worth or Austin and pointing the truck south, this 2026 guide has your back.
 
 ## Why Houston? Because everything is bigger and cheaper
@@ -2033,7 +2033,7 @@ Ready to make Big D home? Get your free estimate with our [[instant quote tool|/
     isFeatured: false,
     metaTitle: "Storage Solutions in Frisco, TX | One World Van Lines",
     metaDescription:
-      "Flexible, secure storage solutions in Frisco, DFW, Austin and Houston. Climate-controlled and vault storage between moves. Free quote — (660) 667-7770.",
+      "Flexible, secure storage solutions in Frisco, DFW, Austin and Houston. Climate-controlled and vault storage between moves. Free quote — (254) 435-5877.",
     content: `Sometimes your move has a gap. Your old place sells faster than expected, your new home is not quite ready, or you are downsizing and just need a little breathing room. Whatever the reason, storage can turn a stressful timing puzzle into a non-event. If you are in Frisco — or anywhere across the [[DFW metroplex|/areas]], Austin, or Houston — here is your cheerful, no-nonsense guide to storing your belongings the smart way.
 
 ## Why you might need storage during a move
@@ -2106,7 +2106,7 @@ Ready to bridge the gap? Explore our [[storage solutions|/services/storage]], re
     isFeatured: false,
     metaTitle: "Top Benefits of AI in Moving (2026) | One World Van Lines",
     metaDescription:
-      "Discover how AI makes moving smarter in 2026 — faster quotes, accurate estimates and better logistics across DFW, Austin and Houston. Free quote — (660) 667-7770.",
+      "Discover how AI makes moving smarter in 2026 — faster quotes, accurate estimates and better logistics across DFW, Austin and Houston. Free quote — (254) 435-5877.",
     content: `Let us be honest: "artificial intelligence" sounds like something out of a sci-fi movie, not something that helps you move your couch. But here is the delightful truth — AI is quietly making moves across DFW, Austin, and Houston faster, more accurate, and a whole lot less stressful. No robots carrying your boxes (yet), but plenty of smart technology working behind the scenes to give you a smoother relocation. Here are the top benefits.
 
 ## 1. Instant, accurate quotes
@@ -2242,7 +2242,7 @@ We are happy to be on your shortlist. Get a [[free, transparent estimate|/calcul
     isFeatured: false,
     metaTitle: "How to Use AI for Accurate Moving Cost Estimation | One World Van Lines",
     metaDescription:
-      "Learn how AI delivers accurate, transparent moving cost estimates across DFW, Austin and Houston. Get a clear quote in minutes. Free estimate — (660) 667-7770.",
+      "Learn how AI delivers accurate, transparent moving cost estimates across DFW, Austin and Houston. Get a clear quote in minutes. Free estimate — (254) 435-5877.",
     content: `Few things in life are more annoying than a moving quote that changes on move day. You budgeted one number, and suddenly the bill is higher, the explanation is fuzzy, and your good mood evaporates. The good news? AI-powered estimating tools are making moving costs far more accurate and transparent across DFW, Austin, and Houston. Here is how to use them to get a quote you can actually trust.
 
 ## Why traditional estimates miss the mark
@@ -2316,7 +2316,7 @@ Questions about your estimate? Get your [[free quote|/calculator]] online or cal
     isFeatured: false,
     metaTitle: "Benefits of a Multi-Step Moving Cost Calculator | One World Van Lines",
     metaDescription:
-      "Why a multi-step moving cost calculator gives you a more accurate, transparent quote across DFW, Austin and Houston. Try it free — (660) 667-7770.",
+      "Why a multi-step moving cost calculator gives you a more accurate, transparent quote across DFW, Austin and Houston. Try it free — (254) 435-5877.",
     content: `Ever filled out a form that asked for everything at once and felt like you were taking a pop quiz you did not study for? Yeah, nobody enjoys that. When it comes to getting a moving quote, the format actually matters — a lot. A multi-step moving cost calculator breaks the process into bite-sized pieces, and the result is a more accurate, less stressful estimate. Here is why we built ours that way, and how it benefits your move across DFW, Austin, or Houston.
 
 ## What is a multi-step calculator, anyway?
@@ -2384,7 +2384,7 @@ Prefer to talk it through? Get your [[free estimate|/calculator]] online or call
     isFeatured: false,
     metaTitle: "Avoid Moving Brokers: Hire a Direct Carrier | One World Van Lines",
     metaDescription:
-      "Learn why hiring a direct moving company beats using a broker across DFW, Austin and Houston. Protect your move and your wallet. Free quote — (660) 667-7770.",
+      "Learn why hiring a direct moving company beats using a broker across DFW, Austin and Houston. Protect your move and your wallet. Free quote — (254) 435-5877.",
     content: `Picture this: you book a mover online, get a great price, and feel like a savings genius. Then move day arrives and a truck shows up with a company name you have never heard of, a crew you did not hire, and a final price that is suddenly much higher than promised. What happened? You probably hired a broker. Let us talk about why avoiding brokers — and hiring a direct moving company instead — can save your sanity, your belongings, and your wallet.
 
 ## What is a moving broker?
@@ -2531,7 +2531,7 @@ One World Van Lines is family-owned, licensed, and insured, serving Texas since 
     isFeatured: false,
     metaTitle: "Packing & Unpacking Services | One World Van Lines",
     metaDescription:
-      "Professional packing and unpacking services across DFW, Austin and Houston. Save time and protect fragile items with expert packers. Free quote — (660) 667-7770.",
+      "Professional packing and unpacking services across DFW, Austin and Houston. Save time and protect fragile items with expert packers. Free quote — (254) 435-5877.",
     content: `Let us be honest about the worst part of moving. It is not the heavy lifting — the movers handle that. It is the packing. The endless wrapping, the box hunting, the realization at 2 a.m. that you still have an entire kitchen to deal with. If just reading that gave you flashbacks, take a deep breath: professional [[packing and unpacking services|/services/packing]] exist precisely so you never have to live that nightmare again. Here is how they work and why they are worth every penny across DFW, Austin, and Houston.
 
 ## Why packing is secretly the hardest part
@@ -3137,7 +3137,7 @@ One World Van Lines is a family-owned, licensed and insured mover (USDOT 2388619
     isFeatured: false,
     metaTitle: "Houston Storage Solutions Guide (2026) | One World Van Lines",
     metaDescription:
-      "Flexible, secure storage solutions in Houston. Climate-controlled and vault storage for moves, renovations, and gaps. Free quote — (660) 667-7770.",
+      "Flexible, secure storage solutions in Houston. Climate-controlled and vault storage for moves, renovations, and gaps. Free quote — (254) 435-5877.",
     content: `Houston humidity is not just a talking point — it is a real factor when you are storing your belongings. Whether you are between homes, renovating, downsizing, or waiting for a new build to finish, storage can turn a stressful timing puzzle into a non-event. Here is your Houston storage guide.
 
 ## Why you might need storage during a Houston move
@@ -3755,7 +3755,7 @@ Heading out of the metroplex? A move from McKinney to Austin or Houston is a lon
 
 ## Move McKinney with a crew you can trust
 
-One World Van Lines is a family-owned, licensed and insured moving company (USDOT 2388619, MC 820945) serving McKinney and the entire DFW metroplex, plus Austin and Houston. We bring transparent pricing, background-checked crews, and the kind of care that treats your belongings like our own. Call us at (660) 667-7770 or [[get a free quote|/]] online and let's plan your McKinney move.`,
+One World Van Lines is a family-owned, licensed and insured moving company (USDOT 2388619, MC 820945) serving McKinney and the entire DFW metroplex, plus Austin and Houston. We bring transparent pricing, background-checked crews, and the kind of care that treats your belongings like our own. Call us at (254) 435-5877 or [[get a free quote|/]] online and let's plan your McKinney move.`,
     publishedAt: daysAgo(60),
   },
   {
@@ -3861,7 +3861,7 @@ Packing services are not just a Dallas thing for us. We pack and unpack across t
 
 ## Let the pros handle the boxes
 
-One World Van Lines is a family-owned, licensed and insured moving company (USDOT 2388619, MC 820945) offering full-service packing and unpacking across Dallas, DFW, Austin, and Houston. Transparent pricing, professional materials, and background-checked crews who treat your things like their own. Call (660) 667-7770 or [[get a free quote|/]] online and we'll take packing off your plate.`,
+One World Van Lines is a family-owned, licensed and insured moving company (USDOT 2388619, MC 820945) offering full-service packing and unpacking across Dallas, DFW, Austin, and Houston. Transparent pricing, professional materials, and background-checked crews who treat your things like their own. Call (254) 435-5877 or [[get a free quote|/]] online and we'll take packing off your plate.`,
     publishedAt: daysAgo(63),
   },
   {
@@ -3985,7 +3985,7 @@ Check the company's USDOT and MC numbers on the FMCSA website (fmcsa.dot.gov), c
 
 ## Move long-distance with confidence
 
-One World Van Lines is a family-owned, licensed and insured long-distance mover (USDOT 2388619, MC 820945) serving Texas and beyond from our base in the DFW metroplex, with strong coverage across Austin and Houston. Transparent, binding pricing, dedicated trucks, and crews who treat your belongings like their own. Call (660) 667-7770 or [[get a free quote|/]] online to plan your long-distance Texas move.`,
+One World Van Lines is a family-owned, licensed and insured long-distance mover (USDOT 2388619, MC 820945) serving Texas and beyond from our base in the DFW metroplex, with strong coverage across Austin and Houston. Transparent, binding pricing, dedicated trucks, and crews who treat your belongings like their own. Call (254) 435-5877 or [[get a free quote|/]] online to plan your long-distance Texas move.`,
     publishedAt: daysAgo(66),
   },
   {
@@ -4078,7 +4078,7 @@ We handle commercial relocations across the entire DFW metroplex, and we move bu
 
 ## Keep your business moving
 
-One World Van Lines is a family-owned, licensed and insured commercial mover (USDOT 2388619, MC 820945) serving Dallas, DFW, Austin, and Houston. Transparent pricing, after-hours scheduling, dedicated move coordinators, and crews who protect your equipment like it's their own. Call (660) 667-7770 or [[get a free quote|/]] online and let's plan an office move that keeps you open for business.`,
+One World Van Lines is a family-owned, licensed and insured commercial mover (USDOT 2388619, MC 820945) serving Dallas, DFW, Austin, and Houston. Transparent pricing, after-hours scheduling, dedicated move coordinators, and crews who protect your equipment like it's their own. Call (254) 435-5877 or [[get a free quote|/]] online and let's plan an office move that keeps you open for business.`,
     publishedAt: daysAgo(69),
   },
   {
@@ -4181,7 +4181,7 @@ We move pianos and specialty items across the entire DFW metroplex, plus the Aus
 
 ## Move your piano with specialists who care
 
-One World Van Lines is a family-owned, licensed and insured specialty mover (USDOT 2388619, MC 820945) serving Dallas, DFW, Austin, and Houston. Proper equipment, experienced crews, transparent pricing, and the kind of care a treasured instrument deserves. Call (660) 667-7770 or [[get a free quote|/]] online and let's move your piano the right way.`,
+One World Van Lines is a family-owned, licensed and insured specialty mover (USDOT 2388619, MC 820945) serving Dallas, DFW, Austin, and Houston. Proper equipment, experienced crews, transparent pricing, and the kind of care a treasured instrument deserves. Call (254) 435-5877 or [[get a free quote|/]] online and let's move your piano the right way.`,
     publishedAt: daysAgo(72),
   },
   {
@@ -5154,7 +5154,7 @@ A move from DFW to Austin is a long-distance move — roughly 195 miles down I-3
 
 ## Ready to make the move to Austin?
 
-One World Van Lines is a family-owned, licensed and insured carrier (USDOT 2388619, MC 820945) that has run the Dallas–Austin corridor since 2013. We also move families across the Houston Metroplex — Houston, The Woodlands, Sugar Land, Katy, Cypress, and Pearland — so wherever Texas takes you next, we have a truck for it. Browse our [[service areas|/areas]], then [[get a free quote|/]] online or call (660) 667-7770 to talk to a real person about your Austin move.`,
+One World Van Lines is a family-owned, licensed and insured carrier (USDOT 2388619, MC 820945) that has run the Dallas–Austin corridor since 2013. We also move families across the Houston Metroplex — Houston, The Woodlands, Sugar Land, Katy, Cypress, and Pearland — so wherever Texas takes you next, we have a truck for it. Browse our [[service areas|/areas]], then [[get a free quote|/]] online or call (254) 435-5877 to talk to a real person about your Austin move.`,
     publishedAt: daysAgo(1),
   },
   {
@@ -5252,7 +5252,7 @@ Moving from Dallas to Houston (about 240 miles) or Austin to Houston (about 165 
 
 ## Move to Houston with a crew that knows the city
 
-One World Van Lines is a family-owned, licensed and insured carrier (USDOT 2388619, MC 820945) serving the Houston Metroplex — Houston, The Woodlands, Sugar Land, Katy, Cypress, Pearland, Spring, League City, Conroe, and Tomball — along with DFW and Austin since 2013. We run the I-45 and I-10 corridors constantly, so Bayou City is second nature to us. Check our [[service areas|/areas]], then [[get a free quote|/]] online or call (660) 667-7770 to plan your Houston move.`,
+One World Van Lines is a family-owned, licensed and insured carrier (USDOT 2388619, MC 820945) serving the Houston Metroplex — Houston, The Woodlands, Sugar Land, Katy, Cypress, Pearland, Spring, League City, Conroe, and Tomball — along with DFW and Austin since 2013. We run the I-45 and I-10 corridors constantly, so Bayou City is second nature to us. Check our [[service areas|/areas]], then [[get a free quote|/]] online or call (254) 435-5877 to plan your Houston move.`,
     publishedAt: daysAgo(3),
   },
   {
@@ -5346,7 +5346,7 @@ If a company cannot answer these confidently, that is your sign to look elsewher
 
 ## Move your safe the right way
 
-One World Van Lines is a family-owned, licensed and insured carrier (USDOT 2388619, MC 820945) with the equipment and trained crews to move safes, pianos, and heavy specialty items across Dallas-Fort Worth, Austin, and the Houston Metroplex — Houston, Sugar Land, Katy, and beyond. We have moved thousands of heavy, awkward, valuable items since 2013, and we treat every one like it is our own. [[Get a free quote|/]] online or call (660) 667-7770 to schedule your safe move with people who do it right.`,
+One World Van Lines is a family-owned, licensed and insured carrier (USDOT 2388619, MC 820945) with the equipment and trained crews to move safes, pianos, and heavy specialty items across Dallas-Fort Worth, Austin, and the Houston Metroplex — Houston, Sugar Land, Katy, and beyond. We have moved thousands of heavy, awkward, valuable items since 2013, and we treat every one like it is our own. [[Get a free quote|/]] online or call (254) 435-5877 to schedule your safe move with people who do it right.`,
     publishedAt: daysAgo(5),
   },
   {
@@ -5429,7 +5429,7 @@ If your timeline is flexible, moving between September and March can save you a 
 
 ## Plan your summer move with pros who know the heat
 
-One World Van Lines is a family-owned, licensed and insured carrier (USDOT 2388619, MC 820945) that has handled Texas summer moves since 2013 across Dallas-Fort Worth, Austin, and Houston, The Woodlands, Sugar Land, and Katy. We know how to beat the heat, protect your belongings, and keep move day on schedule. Run the numbers with [[our moving cost calculator|/calculator]], explore [[our moving services|/services]], then [[get a free quote|/]] online or call (660) 667-7770 to lock in your summer date before the calendar fills.`,
+One World Van Lines is a family-owned, licensed and insured carrier (USDOT 2388619, MC 820945) that has handled Texas summer moves since 2013 across Dallas-Fort Worth, Austin, and Houston, The Woodlands, Sugar Land, and Katy. We know how to beat the heat, protect your belongings, and keep move day on schedule. Run the numbers with [[our moving cost calculator|/calculator]], explore [[our moving services|/services]], then [[get a free quote|/]] online or call (254) 435-5877 to lock in your summer date before the calendar fills.`,
     publishedAt: daysAgo(7),
   },
   {
@@ -5521,7 +5521,7 @@ If it happens to you, act fast and document everything:
 
 When you hire a properly licensed, bonded, and insured carrier, you get accountability at every step. There is a real company with a verifiable USDOT number, a real address, valuation coverage on your belongings, and a regulated process if anything goes wrong. The price you are quoted is the price you pay, because reputable movers stake their reputation on transparency. That peace of mind is the entire point.
 
-One World Van Lines is a family-owned, licensed and insured carrier (USDOT 2388619, MC 820945) serving Dallas-Fort Worth, Austin, and the Houston Metroplex — Houston, The Woodlands, Sugar Land, Katy, and Pearland — since 2013. We are a direct carrier, not a broker, with transparent pricing and no hidden fees. Verify us yourself, then [[get a free quote|/]] online or call (660) 667-7770 to move with a company you can actually trust.`,
+One World Van Lines is a family-owned, licensed and insured carrier (USDOT 2388619, MC 820945) serving Dallas-Fort Worth, Austin, and the Houston Metroplex — Houston, The Woodlands, Sugar Land, Katy, and Pearland — since 2013. We are a direct carrier, not a broker, with transparent pricing and no hidden fees. Verify us yourself, then [[get a free quote|/]] online or call (254) 435-5877 to move with a company you can actually trust.`,
     publishedAt: daysAgo(9),
   }];
 
@@ -5543,7 +5543,7 @@ const faqs: FaqSeed[] = [
   {
     question: "How much does it cost to hire movers in DFW or Austin?",
     answer:
-      "Local moves within the DFW or Austin metroplex are billed hourly, with crew rates ranging from $159 to $225 per hour depending on the size of the crew and truck, plus a fuel surcharge. The total depends on your home size, how much you are moving, stairs or elevators, and any add-ons like packing. Long-distance moves are priced differently — by the volume of your shipment and the distance. Call (660) 667-7770 for a free, no-obligation estimate.",
+      "Local moves within the DFW or Austin metroplex are billed hourly, with crew rates ranging from $159 to $225 per hour depending on the size of the crew and truck, plus a fuel surcharge. The total depends on your home size, how much you are moving, stairs or elevators, and any add-ons like packing. Long-distance moves are priced differently — by the volume of your shipment and the distance. Call (254) 435-5877 for a free, no-obligation estimate.",
     category: FAQ_CATEGORIES.PRICING,
     sortOrder: 1,
   },
@@ -5756,7 +5756,7 @@ const faqs: FaqSeed[] = [
   {
     question: "Are you based locally?",
     answer:
-      "Yes. One World Van Lines is a family-owned, locally operated company based in Carrollton, TX, serving the DFW and Austin metroplexes since 2013. When you call (660) 667-7770, you reach real local people who know these areas.",
+      "Yes. One World Van Lines is a family-owned, locally operated company based in Carrollton, TX, serving the DFW and Austin metroplexes since 2013. When you call (254) 435-5877, you reach real local people who know these areas.",
     category: FAQ_CATEGORIES.AREAS,
     sortOrder: 103,
   },

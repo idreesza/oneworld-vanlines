@@ -73,7 +73,7 @@ export default function Services() {
     <PublicLayout>
       <SeoHead
         title="Moving Services DFW & Austin | One World Van Lines"
-        description="Residential, apartment, commercial, long-distance, packing, storage & specialty moving across DFW and Greater Austin. Free estimate — (660) 667-7770."
+        description="Residential, apartment, commercial, long-distance, packing, storage & specialty moving across DFW and Greater Austin. Free estimate — (254) 435-5877."
         canonical="/services"
         schema={{
           "@context": "https://schema.org",
@@ -86,7 +86,7 @@ export default function Services() {
               "provider": {
                 "@type": "MovingCompany",
                 "name": "One World Van Lines",
-                "telephone": "+1-660-667-7770",
+                "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
               "areaServed": "Dallas, TX"
@@ -98,7 +98,7 @@ export default function Services() {
               "provider": {
                 "@type": "MovingCompany",
                 "name": "One World Van Lines",
-                "telephone": "+1-660-667-7770",
+                "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
               "areaServed": "Dallas, TX"
@@ -110,7 +110,7 @@ export default function Services() {
               "provider": {
                 "@type": "MovingCompany",
                 "name": "One World Van Lines",
-                "telephone": "+1-660-667-7770",
+                "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
               "areaServed": "Dallas, TX"
@@ -122,7 +122,7 @@ export default function Services() {
               "provider": {
                 "@type": "MovingCompany",
                 "name": "One World Van Lines",
-                "telephone": "+1-660-667-7770",
+                "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
               "areaServed": "Texas"
@@ -134,7 +134,7 @@ export default function Services() {
               "provider": {
                 "@type": "MovingCompany",
                 "name": "One World Van Lines",
-                "telephone": "+1-660-667-7770",
+                "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
               "areaServed": "Dallas, TX"
@@ -146,7 +146,7 @@ export default function Services() {
               "provider": {
                 "@type": "MovingCompany",
                 "name": "One World Van Lines",
-                "telephone": "+1-660-667-7770",
+                "telephone": "+1-254-435-5877",
                 "url": "https://oneworldvanlines.net"
               },
               "areaServed": "Dallas, TX"
@@ -265,8 +265,8 @@ export default function Services() {
                 Get a Price Range
               </button>
             </Link>
-            <a href="tel:6606677770" className="px-8 py-3 border border-primary-foreground/30 text-primary-foreground rounded-lg font-semibold hover:bg-primary-foreground/10 transition-colors">
-              Call (660) 667-7770
+            <a href="tel:2544355877" className="px-8 py-3 border border-primary-foreground/30 text-primary-foreground rounded-lg font-semibold hover:bg-primary-foreground/10 transition-colors">
+              Call (254) 435-5877
             </a>
           </div>
         </div>

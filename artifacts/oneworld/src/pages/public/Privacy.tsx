@@ -35,7 +35,7 @@ export default function Privacy() {
         <p>You may request access to, correction of, or deletion of your personal data at any time. Contact us at Sales@oneworldvanlines.net to submit a data request.</p>
 
         <h2>8. Contact</h2>
-        <p>Questions about this policy? Reach us at Sales@oneworldvanlines.net or call (660) 667-7770.</p>
+        <p>Questions about this policy? Reach us at Sales@oneworldvanlines.net or call (254) 435-5877.</p>
       </div>
     </PublicLayout>
   );
