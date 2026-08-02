@@ -728,3 +728,18 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
   deindexed the old URLs naturally (they 200 with new content + new self-canonical, so
   Google will update them anyway). No further action needed unless old URLs reappear in
   GSC coverage report after 2–3 weeks.
+
+## 2026-08-02 — Sitemap auto-generation verified (Task: sitemap never drifts)
+- Confirmed sitemap is NO LONGER hand-maintained: `scripts/gen-sitemap.mjs` runs as the final
+  build step and derives every URL from the real sources — `routesToPrerender` (entry-server,
+  which itself derives location routes from cityData's citySlugs), blog_posts.json (published,
+  non-redirected posts only), and derived category archives. New blog posts/cities appear in the
+  sitemap automatically on the next build; no manual edit possible to drift.
+- Verified on a fresh build: 151 URLs (24 static, 69 blog, 8 categories, 50 locations), zero
+  duplicates, EVERY sitemap URL has a matching prerendered dist/public HTML file, and the
+  committed public/sitemap.xml is byte-identical to the generated output. robots.txt still
+  points at https://oneworldvanlines.net/sitemap.xml.
+- Per-route lastmod uses the committed content-hash manifest (scripts/lastmod-manifest.json) —
+  real change dates, no invented bulk timestamps.
+- Cleanup: removed the retired `cypress` and `spring` slugs from the REGIONAL_CITIES priority
+  set in gen-sitemap.mjs (dead entries after the 2026-08-02 city removals; output unchanged).

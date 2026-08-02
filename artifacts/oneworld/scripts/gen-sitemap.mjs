@@ -88,9 +88,7 @@ const REGIONAL_CITIES = new Set([
   "the-woodlands",
   "katy",
   "sugar-land",
-  "cypress",
   "pearland",
-  "spring",
 ]);
 
 function metaFor(route) {
