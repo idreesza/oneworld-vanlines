@@ -710,3 +710,21 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
 - Mechanism confirmed: production static rewrite serves target page's prerendered HTML
   (with its self-canonical) directly; client-side <Redirect> in App.tsx moves browser URL
   to the target on page load. Both layers working correctly on published site.
+
+## 2026-08-02 — GSC URL Removal + Recrawl requests for retired Houston-metro cities
+- Submitted 5 retired city URLs as Temporary Removals in Google Search Console
+  (Removals → Temporarily remove URL):
+  - https://oneworldvanlines.net/locations/tomball
+  - https://oneworldvanlines.net/locations/spring
+  - https://oneworldvanlines.net/locations/conroe
+  - https://oneworldvanlines.net/locations/league-city
+  - https://oneworldvanlines.net/locations/cypress
+- Requested recrawl of the 3 consolidation target pages via GSC URL Inspection tool
+  (so Google indexes the updated canonical destinations faster):
+  - https://oneworldvanlines.net/locations/the-woodlands  (absorbs tomball, spring, conroe)
+  - https://oneworldvanlines.net/locations/pearland       (absorbs league-city)
+  - https://oneworldvanlines.net/locations/houston        (absorbs cypress)
+- Temporary removals expire after ~6 months; by then Google will have recrawled and
+  deindexed the old URLs naturally (they 200 with new content + new self-canonical, so
+  Google will update them anyway). No further action needed unless old URLs reappear in
+  GSC coverage report after 2–3 weeks.
