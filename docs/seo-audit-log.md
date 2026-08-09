@@ -837,3 +837,6 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
 - Hero overlay lightened (primary/95→70, /80→45, /40→15; bottom /85→55, /20→10) so the photo shows through.
 - Expanded wizard box + result card now full width (matches summary bar, no width jump between steps).
 - Verified: typecheck + build clean, Playwright e2e passed both single-date and flexible-range flows (201s, correct payloads), desktop screenshot good.
+
+## 2026-08-09 — Owner request: fix blurry patches on new hero image
+- The earlier text-removal inpaint left ghost-shadow smudges (under "ONE WORLD" on the truck, under "oneworld" and the quote line on the box). Rebuilt the cleanup from the original source with texture-clone patches; smudges gone. Asset renamed hero-dfw-team.webp → hero-dfw-team-v2.webp (cache-bust); HeroBackdrop + Home preload updated.

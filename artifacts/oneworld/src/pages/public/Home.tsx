@@ -135,7 +135,7 @@ export default function Home() {
         {/* Static hero collage backdrop */}
         {/* Preload the LCP hero image so mobile paints it ASAP */}
         <Helmet>
-          <link rel="preload" as="image" href="/hero-dfw-team.webp" fetchPriority="high" />
+          <link rel="preload" as="image" href="/hero-dfw-team-v2.webp" fetchPriority="high" />
         </Helmet>
         <HeroBackdrop />
         {/* Contrast overlays for readability */}
