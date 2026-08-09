@@ -135,7 +135,7 @@ export default function Home() {
         {/* Static hero collage backdrop */}
         {/* Preload the LCP hero image so mobile paints it ASAP */}
         <Helmet>
-          <link rel="preload" as="image" href="/hero-collage-real-moves.webp" fetchPriority="high" />
+          <link rel="preload" as="image" href="/hero-dfw-team.webp" fetchPriority="high" />
         </Helmet>
         <HeroBackdrop />
         {/* Contrast overlays for readability */}
@@ -148,10 +148,10 @@ export default function Home() {
           </Suspense>
         )}
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-16 lg:py-24">
 
-          {/* LEFT — headline + form */}
-          <div className="order-2 lg:order-1 animate-in fade-in slide-in-from-bottom-6 duration-700">
+          {/* Headline + form */}
+          <div className="animate-in fade-in slide-in-from-bottom-6 duration-700">
             {/* Badge */}
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full mt-8 mb-10 border border-white/15">
               <MapPin className="w-3.5 h-3.5 shrink-0" />
@@ -181,7 +181,10 @@ export default function Home() {
               <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-secondary shrink-0" /> Fixed delivery windows</span>
             </p>
 
-            {/* ─── INLINE MULTI-STEP QUOTE CALCULATOR ─── */}
+          </div>
+
+          {/* ─── INLINE MULTI-STEP QUOTE CALCULATOR — full-width bar ─── */}
+          <div className="animate-in fade-in slide-in-from-bottom-6 duration-700">
             <HeroQuoteWizard />
 
             {/* Review Badges */}
@@ -222,9 +225,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-
-          {/* RIGHT — empty spacer to keep grid balanced */}
-          <div className="order-1 lg:order-2 hidden lg:block" />
 
         </div>
       </section>
