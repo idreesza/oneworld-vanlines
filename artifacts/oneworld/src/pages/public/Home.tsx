@@ -1,29 +1,18 @@
 import { COMPANY_IMAGE, HQ_GEO, OPENING_HOURS_SPEC, SAME_AS } from "@/data/company-links";
 import { AGGREGATE_RATING, GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from "@/data/reviews";
 import { AREA_SERVED_CITIES } from "@/data/area-served";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useState, useEffect, lazy, Suspense } from "react";
-import { useForm } from "react-hook-form";
-import * as z from "zod";
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { ArrowRight, CheckCircle2, Shield, Star, Award, MapPin, Phone, Clock, Truck, Package, ChevronRight, Users, TrendingUp, ThumbsUp } from "lucide-react";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import HeroBackdrop from "@/components/HeroBackdrop";
+import HeroQuoteWizard from "@/components/HeroQuoteWizard";
 import { Helmet } from "react-helmet-async";
-import { trackEvent } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { estimateDistance } from "@/lib/distance";
 
 const KineticGrid = lazy(() => import("@/components/interactive-grid/KineticGrid"));
 
-
-const heroSchema = z.object({
-  moveFromAddress: z.string().min(3, "Enter city or zip"),
-  moveToAddress: z.string().min(3, "Enter city or zip"),
-  phone: z.string().min(10, "Enter a valid phone number"),
-});
 
 const testimonials = [
   { name: "Rachel T.", location: "Carrollton, TX", rating: 5, text: "OneWorld handled our 4-bedroom home move from Carrollton to Plano without a single scratch. The crew was professional, fast, and respectful of our space. Best moving experience we've ever had." },
@@ -82,7 +71,6 @@ const HERO_PHOTOS = [
 ];
 
 export default function Home() {
-  const [, navigate] = useLocation();
   const [showAllReviews, setShowAllReviews] = useState(false);
   const visibleTestimonials = showAllReviews ? [...testimonials, ...moreTestimonials] : testimonials;
   // Guard lazy/Suspense from the SSR prerender path. `import.meta.env.SSR` is
@@ -96,42 +84,6 @@ export default function Home() {
   useEffect(() => { setClientMounted(true); }, []);
   const showKineticGrid = !import.meta.env.SSR && clientMounted;
 
-  const form = useForm<z.infer<typeof heroSchema>>({
-    resolver: zodResolver(heroSchema),
-    defaultValues: { moveFromAddress: "", moveToAddress: "", phone: "" },
-  });
-
-  const [distanceInfo, setDistanceInfo] = useState<{miles: number; category: string} | null>(null);
-
-  // Auto-calculate distance whenever both fields have values, debounced so
-  // the lookup doesn't run on every keystroke.
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const subscription = form.watch((values) => {
-      const from = values.moveFromAddress;
-      const to = values.moveToAddress;
-      if (timer) clearTimeout(timer);
-      if (from && to && from.length >= 3 && to.length >= 3) {
-        timer = setTimeout(() => setDistanceInfo(estimateDistance(from, to)), 300);
-      }
-    });
-    return () => {
-      if (timer) clearTimeout(timer);
-      subscription.unsubscribe();
-    };
-  }, [form]);
-
-  function onSubmit(values: z.infer<typeof heroSchema>) {
-    trackEvent("form_submit", { form_id: "hero_quote", form_destination: "/calculator" });
-    const dist = estimateDistance(values.moveFromAddress, values.moveToAddress);
-    const qs = new URLSearchParams({
-      from: values.moveFromAddress,
-      to: values.moveToAddress,
-      phone: values.phone,
-      ...(dist ? { dist: dist.miles.toString(), zone: dist.category } : {}),
-    }).toString();
-    navigate(`/calculator?${qs}`);
-  }
 
   return (
     <PublicLayout>
@@ -180,10 +132,10 @@ export default function Home() {
       />
       {/* ─── HERO ─────────────────────────────────────────────── */}
       <section className="relative -mt-28 min-h-[100dvh] bg-primary text-primary-foreground overflow-hidden">
-        {/* Cinematic gallery slideshow */}
+        {/* Static hero collage backdrop */}
         {/* Preload the LCP hero image so mobile paints it ASAP */}
         <Helmet>
-          <link rel="preload" as="image" href="/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp" fetchPriority="high" />
+          <link rel="preload" as="image" href="/hero-collage-real-moves.webp" fetchPriority="high" />
         </Helmet>
         <HeroBackdrop />
         {/* Contrast overlays for readability */}
@@ -229,90 +181,8 @@ export default function Home() {
               <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-secondary shrink-0" /> Fixed delivery windows</span>
             </p>
 
-            {/* ─── QUOTE FORM (transparent — photos show through) ─── */}
-            <div className="rounded-2xl p-5 md:p-6 shadow-2xl border border-white/25">
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-sm font-medium text-white mb-1.5">
-                      Moving out address <span className="text-secondary">*</span>
-                    </label>
-                    <div className="relative">
-                      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70 pointer-events-none" />
-                      <Input
-                        className="pl-9 h-12 bg-white/20 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:bg-white/25"
-                        placeholder="City or zip code"
-                        {...form.register("moveFromAddress")}
-                      />
-                    </div>
-                    {form.formState.errors.moveFromAddress && (
-                      <p className="text-xs text-red-500 mt-1">{form.formState.errors.moveFromAddress.message}</p>
-                    )}
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-white mb-1.5">
-                      Moving in address <span className="text-secondary">*</span>
-                    </label>
-                    <div className="relative">
-                      <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70 pointer-events-none" />
-                      <Input
-                        className="pl-9 h-12 bg-white/20 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:bg-white/25"
-                        placeholder="City or zip code"
-                        {...form.register("moveToAddress")}
-                      />
-                    </div>
-                    {form.formState.errors.moveToAddress && (
-                      <p className="text-xs text-red-500 mt-1">{form.formState.errors.moveToAddress.message}</p>
-                    )}
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-white mb-1.5">
-                    Your phone number <span className="text-secondary">*</span>
-                  </label>
-                  <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/70 pointer-events-none" />
-                    <Input
-                      className="pl-9 h-12 bg-white/20 border-white/30 text-white placeholder:text-white/60 focus:border-white focus:bg-white/25"
-                      placeholder="(214) 555-0100"
-                      type="tel"
-                      {...form.register("phone")}
-                    />
-                  </div>
-                  {form.formState.errors.phone && (
-                    <p className="text-xs text-red-500 mt-1">{form.formState.errors.phone.message}</p>
-                  )}
-                </div>
-
-                {/* Live distance estimate */}
-                <div className="min-h-[2.5rem]">
-                  {distanceInfo && (
-                    <div className="bg-amber-500 border-2 border-amber-400 rounded-lg px-4 py-2 text-center animate-pulse">
-                      <p className="text-sm font-bold text-white">
-                        Estimated distance: ~{distanceInfo.miles.toLocaleString()} miles
-                        <span className="text-xs font-medium text-white ml-2 capitalize">({distanceInfo.category.replace("_", " ")})</span>
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                <button
-                  type="submit"
-                  aria-label="Get your quote"
-                  className="w-full flex justify-center appearance-none bg-transparent border-0 p-0 m-0 cursor-pointer active:scale-[.98] transition-transform rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-                >
-                  <span className="w-full inline-flex items-center justify-center gap-2 h-14 rounded-full bg-primary text-primary-foreground font-semibold text-base shadow-lg">
-                    GET YOUR QUOTE <ArrowRight className="w-4 h-4" />
-                  </span>
-                </button>
-                <div className="pt-2">
-                  <p className="text-xs text-white/80 text-center">
-                    No obligation · We respond within 1 hour · Or call{" "}
-                    <a href="tel:2544355877" className="text-secondary font-medium hover:underline">(254) 435-5877</a>
-                  </p>
-                </div>
-              </form>
-            </div>
+            {/* ─── INLINE MULTI-STEP QUOTE CALCULATOR ─── */}
+            <HeroQuoteWizard />
 
             {/* Review Badges */}
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">

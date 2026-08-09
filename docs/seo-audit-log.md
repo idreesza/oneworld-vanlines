@@ -810,3 +810,17 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
   createLead onSuccess so a failed lead API call is never counted as a conversion. Re-typechecked
   (web + api) and rebuilt. NOTE: existing DB rows created with the old default keep "#120B" until
   edited — schema default only affects new rows.
+
+## 2026-08-09 — Homepage update #1: inline multi-step quote wizard in hero
+- Replaced the hero 3-field quote form (which navigated to /calculator) with an inline 4-step wizard that stays on the homepage: 1) from/to/phone (+live distance banner), 2) move size (studio–5BR), 3) extras (packing, unpacking, stairs counter), 4) name/email/move date/zips → in-card price range result with Call Now / WhatsApp / Detailed Estimate CTAs.
+- New shared pricing engine `src/lib/quote-engine.ts` (BEDROOM_DATA, crew options, long-distance bands, calcHourly/calcLongDist) — Calculator.tsx now imports from it, so homepage and /calculator can't drift on pricing. LD band auto-picked from estimated miles; crew auto-picked from bedroom count (0–1→2 men, 2–3→3, 4+→4).
+- GA4 preserved: form_submit (form_id hero_quote, destination inline_calculator) at step 1→2; generate_lead (form_id calculator_quick, lead_source hero_inline, distance_zone) fires only after lead saves. Estimate + lead POST to same API as calculator (source "calculator").
+- Result labeled non-binding; coordinator-callback note uses Mon–Sat 7am–9pm CST hours.
+- Verified: typecheck clean; build cross-links OK; step-1 form present in prerendered HTML (SSR-safe); Playwright e2e passed full flow (estimates+leads both 201, result card in place, no redirect); mobile screenshot OK.
+- Homepage update #2 not yet received (owner's message cut off) — pending.
+
+## 2026-08-09 — Homepage update #2: static hero collage, slideshow removed
+- Replaced the 5-slide rotating/Ken Burns hero background with ONE static composite: `public/hero-collage-real-moves.webp` (1920×1080, ~130KB, ImageMagick 4-panel strip). HeroBackdrop.tsx is now a plain static <img> — no timers, state, or effects; 4 extra image downloads eliminated.
+- IMPORTANT FINDING: 3 of the 5 old hero slides were AI-generated (two watermarked "AI-generated content"; one showed old 660 number + garbled lettering). Per owner rule (real photos only), the collage uses only genuine job photos: bastrop blue branded truck open doors, fully-loaded truck w/ blue blankets (DFW), blanket-wrapped furniture in-home, forney long-distance semi-trailer. Also skipped floor-protection photo (shows competitor "Hughes Relocation" boxes).
+- LCP preload link in Home.tsx updated to the new asset. AI-generated files remain in gallery-images/ (may be referenced by gallery page) — flagged for owner: consider removing them from the public gallery too.
+- Verified: typecheck clean, build cross-links OK, desktop + mobile screenshots good (dark overlay keeps text legible).

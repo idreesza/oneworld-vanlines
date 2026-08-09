@@ -5,3 +5,4 @@
 - [SEO slug/data coupling](seo-slug-data-coupling.md) — city/service pages must have a data entry per sitemap URL; unknown slugs must 404+noindex, never fall back to a default (caused mass deindexing).
 - [Framer component vendoring](framer-component-vendoring.md) — framer.com/m URL re-exports a framerusercontent module; vendor it, stub the `framer` import (editor-only), add a .d.ts since allowJs is off.
 - [OneWorld prerender/SSG](oneworld-prerender-ssg.md) — public routes + blog/:slug prerendered to FLAT <route>.html + explicit per-route rewrites (catch-all LAST); Replit static won't resolve dir index; blog from bundled JSON (no DB); helmet@3 fork leaks head into body; SeoHead canonical is a path.
+- [OneWorld gallery AI images](oneworld-gallery-ai-images.md) — several gallery photos are AI-generated (watermarked/garbled); never use them where owner requires real photos; list inside.
