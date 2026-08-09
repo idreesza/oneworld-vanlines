@@ -139,8 +139,8 @@ export default function Home() {
         </Helmet>
         <HeroBackdrop />
         {/* Contrast overlays for readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-transparent to-primary/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/70 via-primary/45 to-primary/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/55 via-transparent to-primary/10" />
         {/* Mouse-reactive kinetic grid — client-only; skipped during prerender */}
         {showKineticGrid && (
           <Suspense fallback={null}>

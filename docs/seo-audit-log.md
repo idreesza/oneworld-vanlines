@@ -830,3 +830,10 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
 - Cleanup done before use (OpenCV inpaint + clone patches): removed third-party "TX MOVERS" marks (mover's shirt + box), garbled AI text ("VAAR LINEE", "rellest poucs", "MOA'NG AECOVERS"); Lanczos-upscaled 1584→2560 wide. Image bakes in the tagline "STRESS-FREE MOVES GUARANTEED" — flag for owner: our site copy deliberately avoids "guaranteed" (BOL only guarantees dates with optional PGS); baked into the image, unremoved for now.
 - Hero quote wizard restyled to a wide horizontal white bar (3 segments + gold GET YOUR QUOTE pill, like reference limo-site bar). After step 1 a white summary bar (route, phone, distance chip, Edit link) stays on top and steps 2–4 + result expand in a white box below it. Hero layout changed from 2-col grid to single column; wizard now full-width (max-w-5xl). All logic/GA4 events unchanged.
 - Verified: typecheck + build clean, prerender OK, Playwright e2e full flow passed (201s, Edit link preserves values), desktop/mobile screenshots good.
+
+## 2026-08-09 — Owner request: 4 wizard/hero refinements
+- Step 2 size cards: 6 equal squares in a single row (grid-cols-6 desktop; 3×2 on narrow phones for tap-target size), spanning the full box/progress-bar width.
+- Move date (step 4): calendar popover button + checkbox "I have a flexible date range instead of an exact date". Unchecked = single-date calendar; checked = Kayak-style range picker (start day → end day, in-between days highlighted). Range saved as "YYYY-MM-DD to YYYY-MM-DD" in lead.moveDate with flexibleDates:true; estimate isFlexibleDates set accordingly. Reused existing MoveDatePicker (added controlled-mode props; Calculator/CityLanding usage unchanged).
+- Hero overlay lightened (primary/95→70, /80→45, /40→15; bottom /85→55, /20→10) so the photo shows through.
+- Expanded wizard box + result card now full width (matches summary bar, no width jump between steps).
+- Verified: typecheck + build clean, Playwright e2e passed both single-date and flexible-range flows (201s, correct payloads), desktop screenshot good.

@@ -13,6 +13,12 @@ type Props = {
   value: string;
   onChange: (val: string) => void;
   error?: string;
+  /** Controlled mode — when provided, the internal radio selector is hidden and the parent decides single vs range. */
+  mode?: Mode;
+  /** Override the field label (default "Move Date"); pass null to hide it. */
+  label?: string | null;
+  /** Extra classes for the trigger button (e.g. to match sibling input heights). */
+  triggerClassName?: string;
 };
 
 const CALENDAR_CLASSNAMES = {
@@ -26,9 +32,10 @@ const CALENDAR_CLASSNAMES = {
   day_button: "w-full h-full min-w-0",
 };
 
-export default function MoveDatePicker({ value, onChange, error }: Props) {
+export default function MoveDatePicker({ value, onChange, error, mode: controlledMode, label = "Move Date", triggerClassName }: Props) {
   const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<Mode>("specific");
+  const [internalMode, setInternalMode] = useState<Mode>("specific");
+  const mode = controlledMode ?? internalMode;
   const [coords, setCoords] = useState({ top: 0, left: 0, width: 0 });
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -120,7 +127,7 @@ export default function MoveDatePicker({ value, onChange, error }: Props) {
   };
 
   const switchMode = (next: Mode) => {
-    setMode(next);
+    setInternalMode(next);
     onChange("");
   };
 
@@ -146,8 +153,8 @@ export default function MoveDatePicker({ value, onChange, error }: Props) {
           }}
           className="rounded-xl border bg-white text-popover-foreground shadow-xl overflow-hidden"
         >
-          {/* Radio mode selector — stacked vertically */}
-          <div className="px-3 pt-3 pb-2 space-y-1.5">
+          {/* Radio mode selector — hidden when the parent controls the mode */}
+          <div className={cn("px-3 pt-3 pb-2 space-y-1.5", controlledMode !== undefined && "hidden")}>
             {(["specific", "range"] as Mode[]).map((m) => (
               <button
                 key={m}
@@ -220,7 +227,7 @@ export default function MoveDatePicker({ value, onChange, error }: Props) {
 
   return (
     <div className="space-y-1.5">
-      <Label>Move Date</Label>
+      {label !== null && <Label>{label}</Label>}
 
       <button
         ref={triggerRef}
@@ -229,7 +236,8 @@ export default function MoveDatePicker({ value, onChange, error }: Props) {
         className={cn(
           "flex h-9 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors",
           "hover:bg-accent/40 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
-          !value ? "text-muted-foreground" : "text-foreground"
+          !value ? "text-muted-foreground" : "text-foreground",
+          triggerClassName
         )}
       >
         <span className="truncate">{displayLabel()}</span>

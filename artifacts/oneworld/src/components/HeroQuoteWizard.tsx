@@ -11,6 +11,7 @@ import {
   BEDROOM_DATA, BOX_CUFT, bandForMiles, defaultCrewForBedrooms,
   calcHourly, calcLongDist,
 } from "@/lib/quote-engine";
+import MoveDatePicker from "@/components/ui/MoveDatePicker";
 
 // ─── Schemas ──────────────────────────────────────────────────────────────────
 const routeSchema = z.object({
@@ -19,10 +20,16 @@ const routeSchema = z.object({
   phone: z.string().min(10, "Enter a valid phone number"),
 });
 
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const RANGE_RE = /^\d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}$/;
+
 const contactSchema = z.object({
   name: z.string().min(2, "Name required"),
   email: z.string().email("Valid email required"),
-  moveDate: z.string().min(1, "Date required"),
+  moveDate: z.string().min(1, "Date required").refine(
+    v => DATE_RE.test(v) || RANGE_RE.test(v),
+    "Pick a date (or finish selecting your range)"
+  ),
   moveFromZip: z.string().min(5, "Zip required"),
   moveToZip: z.string().min(5, "Zip required"),
 });
@@ -67,6 +74,7 @@ export default function HeroQuoteWizard() {
   const [hasPacking, setHasPacking] = useState(false);
   const [hasUnpacking, setHasUnpacking] = useState(false);
   const [stairsFlights, setStairsFlights] = useState(0);
+  const [flexibleDates, setFlexibleDates] = useState(false);
   const [result, setResult] = useState<{ low: number; high: number; noMax: boolean; zone: string; hoursLo?: number; hoursHi?: number; name: string } | null>(null);
 
   const createEstimate = useCreateEstimate();
@@ -123,7 +131,7 @@ export default function HeroQuoteWizard() {
         hasPackingService: hasPacking,
         hasStairs: stairsFlights > 0,
         distanceZone: zone as "local" | "mid_range" | "long_distance",
-        isFlexibleDates: false,
+        isFlexibleDates: flexibleDates,
         inventoryItems: [],
         specialItems: [],
         customerName: values.name,
@@ -140,6 +148,7 @@ export default function HeroQuoteWizard() {
             moveFromZip: values.moveFromZip,
             moveToZip: values.moveToZip,
             moveDate: values.moveDate,
+            flexibleDates,
             bedroomCount: bedrooms,
             moveType: "residential",
             source: "calculator",
@@ -203,7 +212,7 @@ export default function HeroQuoteWizard() {
     return (
       <div className="w-full max-w-5xl space-y-3">
         {summaryBar}
-        <div className="bg-white rounded-2xl p-6 md:p-8 shadow-2xl border border-black/5 text-center max-w-2xl">
+        <div className="w-full bg-white rounded-2xl p-6 md:p-8 shadow-2xl border border-black/5 text-center">
           <CheckCircle2 className="w-10 h-10 text-secondary mx-auto mb-2" />
           <p className="text-sm text-muted-foreground mb-1">Thanks {result.name.split(" ")[0]} — your estimated price range:</p>
           <p className="text-4xl font-serif font-bold text-primary mb-1">
@@ -278,24 +287,24 @@ export default function HeroQuoteWizard() {
   return (
     <div className="w-full max-w-5xl space-y-3">
       {summaryBar}
-      <div className="bg-white rounded-2xl p-5 md:p-6 shadow-2xl border border-black/5 max-w-2xl animate-in fade-in slide-in-from-top-2 duration-300">
+      <div className="w-full bg-white rounded-2xl p-5 md:p-6 shadow-2xl border border-black/5 animate-in fade-in slide-in-from-top-2 duration-300">
         <Progress step={step} />
 
         {/* STEP 2: move size */}
         {step === 2 && (
           <div className="space-y-3">
             <p className="text-foreground font-semibold">How big is your move?</p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 md:gap-3">
               {BEDROOM_DATA.map(d => (
                 <button
                   key={d.bedrooms}
                   type="button"
                   onClick={() => { setBedrooms(d.bedrooms); setStep(3); }}
-                  className={`rounded-xl border px-3 py-3 text-left transition-colors ${bedrooms === d.bedrooms ? "border-secondary bg-secondary/10" : "border-border bg-muted/40 hover:bg-muted"}`}
+                  className={`aspect-square w-full rounded-xl border flex flex-col items-center justify-center text-center gap-1 px-1 transition-colors ${bedrooms === d.bedrooms ? "border-secondary bg-secondary/10" : "border-border bg-muted/40 hover:bg-muted"}`}
                 >
-                  <span className="block text-lg leading-none mb-1">{d.emoji}</span>
-                  <span className="block text-sm font-semibold text-foreground">{d.label}</span>
-                  <span className="block text-[11px] text-muted-foreground">~{d.avgCuft.toLocaleString()} cu ft</span>
+                  <span className="block text-xl md:text-2xl leading-none">{d.emoji}</span>
+                  <span className="block text-xs md:text-sm font-semibold text-foreground leading-tight">{d.label}</span>
+                  <span className="block text-[10px] md:text-[11px] text-muted-foreground leading-tight">~{d.avgCuft.toLocaleString()} cu ft</span>
                 </button>
               ))}
             </div>
@@ -353,8 +362,26 @@ export default function HeroQuoteWizard() {
             <div className="grid sm:grid-cols-3 gap-3">
               <div>
                 <label className={boxLabelCls}>Move date <span className="text-secondary">*</span></label>
-                <input className={boxInputCls} type="date" {...contactForm.register("moveDate")} />
+                <MoveDatePicker
+                  label={null}
+                  mode={flexibleDates ? "range" : "specific"}
+                  triggerClassName="h-11 rounded-lg"
+                  value={contactForm.watch("moveDate")}
+                  onChange={v => contactForm.setValue("moveDate", v, { shouldValidate: contactForm.formState.isSubmitted })}
+                />
                 {contactForm.formState.errors.moveDate && <p className="text-xs text-red-500 mt-1">{contactForm.formState.errors.moveDate.message}</p>}
+                <label className="mt-2 flex items-start gap-2 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={flexibleDates}
+                    onChange={e => {
+                      setFlexibleDates(e.target.checked);
+                      contactForm.setValue("moveDate", "", { shouldValidate: false });
+                    }}
+                    className="accent-[hsl(var(--secondary))] w-4 h-4 mt-0.5 shrink-0"
+                  />
+                  <span className="text-xs text-muted-foreground leading-snug">I have a flexible date range instead of an exact date</span>
+                </label>
               </div>
               <div>
                 <label className={boxLabelCls}>From zip <span className="text-secondary">*</span></label>
