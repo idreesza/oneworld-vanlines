@@ -113,7 +113,7 @@ export default function ServiceDetail() {
       "url": "https://oneworldvanlines.net",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "2305 Belt Line Rd #120B",
+        "streetAddress": "2305 Belt Line Rd Ste 120B",
         "addressLocality": "Carrollton",
         "addressRegion": "TX",
         "postalCode": "75006",

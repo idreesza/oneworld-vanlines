@@ -10,6 +10,8 @@ import { ArrowRight, CheckCircle2, Shield, Star, Award, MapPin, Phone, Clock, Tr
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import HeroBackdrop from "@/components/HeroBackdrop";
+import { Helmet } from "react-helmet-async";
+import { trackEvent } from "@/lib/analytics";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { estimateDistance } from "@/lib/distance";
@@ -120,6 +122,7 @@ export default function Home() {
   }, [form]);
 
   function onSubmit(values: z.infer<typeof heroSchema>) {
+    trackEvent("form_submit", { form_id: "hero_quote", form_destination: "/calculator" });
     const dist = estimateDistance(values.moveFromAddress, values.moveToAddress);
     const qs = new URLSearchParams({
       from: values.moveFromAddress,
@@ -155,7 +158,7 @@ export default function Home() {
           "email": "Sales@oneworldvanlines.net",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "2305 Belt Line Rd #120B",
+            "streetAddress": "2305 Belt Line Rd Ste 120B",
             "addressLocality": "Carrollton",
             "addressRegion": "TX",
             "postalCode": "75006",
@@ -178,6 +181,10 @@ export default function Home() {
       {/* ─── HERO ─────────────────────────────────────────────── */}
       <section className="relative -mt-28 min-h-[100dvh] bg-primary text-primary-foreground overflow-hidden">
         {/* Cinematic gallery slideshow */}
+        {/* Preload the LCP hero image so mobile paints it ASAP */}
+        <Helmet>
+          <link rel="preload" as="image" href="/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp" fetchPriority="high" />
+        </Helmet>
         <HeroBackdrop />
         {/* Contrast overlays for readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40" />
@@ -555,7 +562,7 @@ export default function Home() {
       <section className="py-20 bg-secondary/30 border-t border-border">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <h2 className="text-4xl font-serif font-bold mb-4">Ready to Plan Your Move?</h2>
-          <p className="text-muted-foreground text-lg mb-8">Get a real price range in 2 minutes — or call us directly. We're available 7am to 8pm CST, seven days a week.</p>
+          <p className="text-muted-foreground text-lg mb-8">Get a real price range in 2 minutes — or call us directly. We're available 7am to 9pm CST, Monday through Saturday.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/calculator"><Button size="lg" className="px-10 text-base">Use the Calculator <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
             <a href="tel:2544355877"><Button size="lg" variant="outline" className="px-10 text-base"><Phone className="w-4 h-4 mr-2" /> (254) 435-5877</Button></a>

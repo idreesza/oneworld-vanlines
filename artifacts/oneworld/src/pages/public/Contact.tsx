@@ -14,6 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Phone, Mail, MessageCircle, MapPin, CheckCircle } from "lucide-react";
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 const schema = z.object({
   fullName: z.string().min(2, "Name required"),
@@ -35,6 +36,7 @@ export default function Contact() {
   const onSubmit = (values: z.infer<typeof schema>) => {
     createLead.mutate({ data: { ...values, source: "website_form" } }, {
       onSuccess: () => {
+        trackEvent("generate_lead", { form_id: "contact_form", lead_source: "website_form" });
         setSubmitted(true);
         toast({ title: "Message sent!", description: "We'll reach out within 1 business hour." });
       },
@@ -62,7 +64,7 @@ export default function Contact() {
             "email": "Sales@oneworldvanlines.net",
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "2305 Belt Line Rd #120B",
+              "streetAddress": "2305 Belt Line Rd Ste 120B",
               "addressLocality": "Carrollton",
               "addressRegion": "TX",
               "postalCode": "75006",
@@ -80,7 +82,7 @@ export default function Contact() {
       <div className="max-w-6xl mx-auto px-4 pt-10 md:pt-12 pb-20">
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-serif font-bold mb-4">Contact One World Van Lines — Free Moving Quote</h1>
-          <p className="text-muted-foreground text-lg">We respond to all inquiries within 1 business hour during operating hours (7am–8pm CST).</p>
+          <p className="text-muted-foreground text-lg">We respond to all inquiries within 1 business hour during operating hours (Mon–Sat, 7am–9pm CST).</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
@@ -110,7 +112,7 @@ export default function Contact() {
             <div className="mb-10 rounded-xl overflow-hidden border border-border shadow-sm">
               <iframe
                 src={MAPS_EMBED_URL}
-                title="One World Van Lines — 2305 Belt Line Rd #120B, Carrollton, TX 75006"
+                title="One World Van Lines — 2305 Belt Line Rd Ste 120B, Carrollton, TX 75006"
                 className="w-full h-64 block"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

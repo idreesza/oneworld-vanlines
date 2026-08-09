@@ -104,7 +104,7 @@ export default function About() {
           "description": "Licensed, bonded & insured moving company based in Carrollton, TX. Serving DFW, Greater Austin, and Houston with residential, commercial, and long-distance moving.",
           "address": {
             "@type": "PostalAddress",
-            "streetAddress": "2305 Belt Line Rd #120B",
+            "streetAddress": "2305 Belt Line Rd Ste 120B",
             "addressLocality": "Carrollton",
             "addressRegion": "TX",
             "postalCode": "75006",
@@ -167,7 +167,7 @@ export default function About() {
                 <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
                   <div className="font-medium">(254) 435-5877</div>
-                  <div className="text-muted-foreground text-sm">Mon–Sun, 7am–8pm CST</div>
+                  <div className="text-muted-foreground text-sm">Mon–Sat, 7am–9pm CST · Closed Sunday</div>
                 </div>
               </div>
               <div className="flex items-start gap-3">

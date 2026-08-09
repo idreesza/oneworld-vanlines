@@ -237,7 +237,9 @@ function extractHelmetTags(body) {
     tags.push(...(stripped.match(re) ?? []).map(stampRh));
     stripped = stripped.replace(re, "");
   }
-  return { headTags: tags.join("\n    "), body: stripped };
+  // Dedupe byte-identical tags (helmet can emit the same inline tag twice,
+  // e.g. a preload <link> rendered by a nested Helmet instance).
+  return { headTags: [...new Set(tags)].join("\n    "), body: stripped };
 }
 
 // Renders one route, relocates helmet head tags, asserts head invariants, and

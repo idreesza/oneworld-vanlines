@@ -73,7 +73,7 @@ export default function Faq() {
 
         <div className="mt-16 bg-secondary/40 rounded-xl p-8 text-center">
           <h2 className="font-serif font-bold text-xl mb-2">Still have questions?</h2>
-          <p className="text-muted-foreground text-sm mb-4">Call or text us directly — we answer during business hours (7am–8pm CST).</p>
+          <p className="text-muted-foreground text-sm mb-4">Call or text us directly — we answer during business hours (Mon–Sat, 7am–9pm CST).</p>
           <a href="tel:2544355877" className="inline-block bg-primary text-primary-foreground px-6 py-3 rounded font-semibold hover:bg-primary/90 transition-colors">
             Call (254) 435-5877
           </a>

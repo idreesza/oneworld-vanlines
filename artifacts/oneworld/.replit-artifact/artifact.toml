@@ -53,6 +53,46 @@ name = "Content-Security-Policy"
 value = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com https://*.clerk.accounts.dev https://clerk.oneworldvanlines.net https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.clerk.accounts.dev https://clerk.oneworldvanlines.net; frame-src https://www.google.com https://maps.google.com https://challenges.cloudflare.com https://*.clerk.accounts.dev https://clerk.oneworldvanlines.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 
 
+[[services.production.responseHeaders]]
+path = "/assets/*"
+name = "Cache-Control"
+value = "public, max-age=31536000, immutable"
+
+[[services.production.responseHeaders]]
+path = "/gallery-images/*"
+name = "Cache-Control"
+value = "public, max-age=2592000"
+
+[[services.production.responseHeaders]]
+path = "/gallery-custom/*"
+name = "Cache-Control"
+value = "public, max-age=2592000"
+
+[[services.production.responseHeaders]]
+path = "/services/*.webp"
+name = "Cache-Control"
+value = "public, max-age=2592000"
+
+[[services.production.responseHeaders]]
+path = "/materials/*"
+name = "Cache-Control"
+value = "public, max-age=2592000"
+
+[[services.production.responseHeaders]]
+path = "/*.jpg"
+name = "Cache-Control"
+value = "public, max-age=2592000"
+
+[[services.production.responseHeaders]]
+path = "/*.png"
+name = "Cache-Control"
+value = "public, max-age=2592000"
+
+[[services.production.responseHeaders]]
+path = "/*.svg"
+name = "Cache-Control"
+value = "public, max-age=2592000"
+
 [[services.production.rewrites]]
 from = "/about"
 to = "/about.html"

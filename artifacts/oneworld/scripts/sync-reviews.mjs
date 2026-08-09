@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.join(__dirname, "review-data.json");
-const QUERY = "One World Van Lines, 2305 Belt Line Rd #120B, Carrollton, TX 75006";
+const QUERY = "One World Van Lines, 2305 Belt Line Rd Ste 120B, Carrollton, TX 75006";
 
 const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf-8"));
 const key = process.env.GOOGLE_PLACES_API_KEY;

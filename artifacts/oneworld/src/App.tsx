@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { queryClient } from "@/lib/queryClient";
+import { initLinkClickTracking } from "@/lib/analytics";
 import { lazy, Suspense, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 // Public pages — all lazy for code-splitting; Home no longer eager
@@ -75,6 +76,11 @@ const clerkAppearance = {
   },
 };
 
+function AnalyticsClickTracking() {
+  useEffect(() => initLinkClickTracking(), []);
+  return null;
+}
+
 function ClerkQueryClientCacheInvalidator() {
   const { addListener } = useClerk();
   const qc = useQueryClient();
@@ -135,6 +141,7 @@ function AppRoutes() {
     >
       <QueryClientProvider client={queryClient}>
         <ClerkQueryClientCacheInvalidator />
+      <AnalyticsClickTracking />
         <TrailingSlashNormalizer />
         <TooltipProvider>
           <Suspense fallback={<div className="min-h-screen" />}>

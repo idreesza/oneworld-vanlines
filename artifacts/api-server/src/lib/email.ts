@@ -91,7 +91,7 @@ export async function sendLeadNotification(lead: LeadEmailData): Promise<void> {
       ${lead.additionalNotes ? `<tr><td style="padding: 10px 0; color: #666; font-size: 14px;"><strong>Notes</strong></td><td style="padding: 10px 0; font-size: 14px;">${lead.additionalNotes}</td></tr>` : ""}
     </table>
     <div style="margin-top: 20px; padding: 16px; background: #fff8e7; border-radius: 6px; border-left: 4px solid #d4af7a;">
-      <p style="margin: 0; font-size: 14px; color: #555;">⚡ <strong>Respond within 1 hour</strong> — this lead expects contact during business hours (7am–8pm CST).</p>
+      <p style="margin: 0; font-size: 14px; color: #555;">⚡ <strong>Respond within 1 hour</strong> — this lead expects contact during business hours (Mon–Sat, 7am–9pm CST).</p>
     </div>
     <div style="margin-top: 16px; text-align: center;">
       <a href="https://oneworldvanlines.net/admin/leads" style="display: inline-block; background: #0f2044; color: white; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 14px;">View in Admin Portal →</a>

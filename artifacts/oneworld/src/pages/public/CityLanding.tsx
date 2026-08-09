@@ -80,7 +80,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["75006", "75007", "75010", "75011"],
     faqs: [
       { q: "How much does it cost to move in Carrollton?", a: "Local Carrollton move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
-      { q: "Are you based in Carrollton?", a: "Yes — our headquarters is at 2305 Belt Line Rd #120B, Carrollton, TX 75006. We're local and respond fast." },
+      { q: "Are you based in Carrollton?", a: "Yes — our headquarters is at 2305 Belt Line Rd Ste 120B, Carrollton, TX 75006. We're local and respond fast." },
     ],
   },
   dallas: {
@@ -1411,7 +1411,7 @@ export default function CityLanding() {
     "telephone": "+1-254-435-5877",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "2305 Belt Line Rd #120B",
+      "streetAddress": "2305 Belt Line Rd Ste 120B",
       "addressLocality": "Carrollton",
       "addressRegion": "TX",
       "postalCode": "75006",
@@ -1426,7 +1426,7 @@ export default function CityLanding() {
   // is the only per-page variable, so nothing city-specific can be invented.
   const licensedFaq = {
     q: `Is One World Van Lines a licensed mover in ${city.name}, TX?`,
-    a: `Yes. One World Van Lines is a licensed, bonded, and insured moving company (USDOT 2388619, MC 820945) serving ${city.name} and the surrounding area. We are a direct carrier — not a broker — founded in 2012 and headquartered at 2305 Belt Line Rd #120B, Carrollton, TX 75006. Crews are available Monday through Sunday, 7:00 AM to 8:00 PM.`,
+    a: `Yes. One World Van Lines is a licensed, bonded, and insured moving company (USDOT 2388619, MC 820945) serving ${city.name} and the surrounding area. We are a direct carrier — not a broker — founded in 2012 and headquartered at 2305 Belt Line Rd Ste 120B, Carrollton, TX 75006. Crews are available Monday through Saturday, 7:00 AM to 9:00 PM.`,
   };
   const cityFaqs = [...(city.faqs ?? []), licensedFaq];
 
@@ -1487,7 +1487,7 @@ export default function CityLanding() {
               <div className="text-center py-8">
                 <CheckCircle2 className="w-12 h-12 text-green-500 mx-auto mb-3" />
                 <h3 className="text-xl font-serif font-bold mb-2">Request Received</h3>
-                <p className="text-muted-foreground text-sm">A coordinator will call you within 1 hour (7am–8pm CST).</p>
+                <p className="text-muted-foreground text-sm">A coordinator will call you within 1 hour (Mon–Sat, 7am–9pm CST).</p>
               </div>
             ) : (
               <>
@@ -1657,7 +1657,7 @@ export default function CityLanding() {
                   { icon: CheckCircle2, text: "No hidden fees — ever" },
                   { icon: Award, text: "Founded 2012 · Direct Carrier" },
                   { icon: Truck, text: "Direct carrier — not a broker" },
-                  { icon: Phone, text: "1-hour response, 7am–8pm daily" },
+                  { icon: Phone, text: "1-hour response, Mon–Sat 7am–9pm" },
                 ].map(({ icon: Icon, text }) => (
                   <div key={text} className="flex items-center gap-2 text-muted-foreground">
                     <Icon className="w-4 h-4 text-primary shrink-0" />

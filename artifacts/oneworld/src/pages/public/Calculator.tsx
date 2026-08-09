@@ -19,6 +19,7 @@ import {
 import MoveDatePicker from "@/components/ui/MoveDatePicker";
 import { useSearch } from "wouter";
 import { estimateDistance } from "@/lib/distance";
+import { trackEvent } from "@/lib/analytics";
 
 // ─── BEDROOM PRESETS ──────────────────────────────────────────────────────────
 const BEDROOM_DATA = [
@@ -970,7 +971,15 @@ export default function Calculator() {
             priceLow: displayCalc.totalLow,
             priceHigh: displayCalc.totalHigh,
           }
-        }, { onSuccess: () => { }, onError: () => { } });
+        }, {
+          onSuccess: () => {
+            trackEvent("generate_lead", {
+              form_id: isQuick ? "calculator_quick" : "calculator_detailed",
+              lead_source: "calculator",
+              distance_zone: dist,
+            });
+          }, onError: () => { }
+        });
 
         setResult({
           ...displayCalc,

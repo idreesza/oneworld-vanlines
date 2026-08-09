@@ -760,3 +760,53 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
 - No writes performed (prod DB is read-only from workspace anyway; sync happens via deploy-time startup seed).
 - Note: earlier belief that FAQs required a manual prod seed run is outdated — seedFaqs now runs at
   API-server startup alongside seedBlogPosts.
+
+## 2026-08-09 — NAP address format + business hours updated site-wide (new audit items 1–2)
+- OWNER REVERSED two earlier decisions (confirmed via form 2026-08-09):
+  1. Address format is now "2305 Belt Line Rd Ste 120B, Carrollton, TX 75006" — "Ste 120B"
+     REPLACES the old "#120B" standing rule. Updated in 13 files: PublicLayout footer (text +
+     directions URL), BillOfLading, Paperwork, CityLanding (FAQ answers + city schema), About/
+     ServiceDetail/Home/Contact schemas + map title, company-links.ts (HQ_ADDRESS/comments/embed
+     URL), llms.txt, sync-reviews.mjs Places query, api-server paperwork route default,
+     blog_posts.json (1 body mention). Zero "#120B"/"%23120B" remain in code.
+  2. Hours are now Monday–Saturday 7:00 AM–9:00 PM CST, CLOSED SUNDAY (replaces Mon–Sun 7–8pm).
+     OPENING_HOURS_SPEC (schema): dayOfWeek Mon–Sat, opens 07:00, closes 21:00. Displayed text
+     updated: header top bar, footer, Contact, FAQ, About, Home CTA ("Monday through Saturday"),
+     CityLanding (licensed-mover FAQ answer on all 50 pages, quote-confirmation note, trust
+     bullet), llms.txt.
+- Phone confirmed staying (254) 435-5877 (site was already 100% on it; the audit's claim of
+  mixed 660/254 was stale — 660 was eliminated in the 2026-08-02 round).
+- Typecheck + build pass; verified "Ste 120B" + new hours in prerendered dist. Requires
+  Republish. NOTE: prod DB blog content needs its own seed refresh for the one blog body mention
+  (prerendered HTML already correct).
+
+## 2026-08-09 — Page speed, GA4 events, schema verification (new audit items 3–5)
+- Item 3 (CWV): (a) Cache-Control added to artifact.toml static headers — /assets/* (hashed
+  bundles) 1yr immutable; gallery-images/gallery-custom/services/materials + root jpg/png/svg
+  30 days. (b) Render-blocking already handled (fonts async via print-media swap, GA async);
+  no further changes. (c) LCP hero: first slide already webp/eager/fetchpriority=high; ADDED
+  <link rel=preload as=image fetchPriority=high> for it via Helmet on Home (prerendered into
+  index.html head). Slides 2–5 stay mounted only after window load (no LCP impact). Prerender
+  now dedupes byte-identical relocated head tags (nested Helmet emitted the preload twice).
+  (d) Unused JS: routes already code-split (Home lazy, admin separate); homepage JS ~137KB gz
+  incl. Clerk provider — deeper Clerk split judged too risky for the win; noted as possible
+  future work. PSI 58/LCP 11s was measured pre-publish of earlier optimizations; retest after
+  Republish.
+- Item 4 (GA4): tracking ID G-YZEQ97R7V4 already installed; added event layer
+  (src/lib/analytics.ts): generate_lead fires on Contact form success (form_id contact_form)
+  and Calculator lead creation (form_id calculator_quick|calculator_detailed, distance_zone);
+  form_submit fires on homepage hero quote form (form_id hero_quote); global capture-phase
+  click listener (App.tsx) fires phone_call on any tel: link and whatsapp_click on any wa.me
+  link, site-wide. All events carry page_path. OWNER TODO: mark generate_lead (and optionally
+  phone_call/whatsapp_click) as Key Events in GA4 Admin — cannot be done from code.
+- Item 5 (schema): verified in built homepage HTML — MovingCompany JSON-LD has NAP (254 number,
+  "2305 Belt Line Rd Ste 120B"), geo 32.95493/-96.87676, priceRange "$$", aggregateRating
+  5.0×12 (synced from real GBP), openingHours Mon–Sat 07:00–21:00. Matches GBP per owner's
+  2026-08-09 answers. REMINDER: GBP itself must show Mon–Sat 7am–9pm + "Ste 120B" for
+  consistency — owner to verify on Google.
+- Typecheck + build pass. All changes require Republish.
+- Review round fixes (2026-08-09): lib/db paperwork schema carrierAddress default -> "Ste 120B";
+  api-server lead-email hours line -> Mon–Sat 7am–9pm; Calculator generate_lead moved into the
+  createLead onSuccess so a failed lead API call is never counted as a conversion. Re-typechecked
+  (web + api) and rebuilt. NOTE: existing DB rows created with the old default keep "#120B" until
+  edited — schema default only affects new rows.

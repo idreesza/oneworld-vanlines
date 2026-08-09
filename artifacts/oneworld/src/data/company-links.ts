@@ -13,7 +13,7 @@ export const SAME_AS = [
   FACEBOOK_URL,
 ];
 
-// HQ geocoordinates for 2305 Belt Line Rd #120B, Carrollton, TX 75006
+// HQ geocoordinates for 2305 Belt Line Rd Ste 120B, Carrollton, TX 75006
 // (geocoded via OpenStreetMap Nominatim, 2026-08-02).
 export const HQ_GEO = {
   "@type": "GeoCoordinates" as const,
@@ -21,7 +21,7 @@ export const HQ_GEO = {
   longitude: -96.87676,
 };
 
-// Real hours (owner-confirmed 2026-08-02): Monday–Sunday, 7:00 AM – 8:00 PM CT.
+// Real hours (owner-confirmed 2026-08-09): Monday–Saturday, 7:00 AM – 9:00 PM CT. Closed Sunday.
 export const OPENING_HOURS_SPEC = [
   {
     "@type": "OpeningHoursSpecification" as const,
@@ -32,10 +32,9 @@ export const OPENING_HOURS_SPEC = [
       "Thursday",
       "Friday",
       "Saturday",
-      "Sunday",
     ],
     opens: "07:00",
-    closes: "20:00",
+    closes: "21:00",
   },
 ];
 
@@ -44,7 +43,7 @@ export const COMPANY_IMAGE =
   "https://oneworldvanlines.net/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp";
 
 // Real address links (owner-confirmed). Keyless embed — no API key required.
-export const HQ_ADDRESS = "2305 Belt Line Rd #120B, Carrollton, TX 75006";
+export const HQ_ADDRESS = "2305 Belt Line Rd Ste 120B, Carrollton, TX 75006";
 export const MAPS_EMBED_URL =
   "https://www.google.com/maps?q=" + encodeURIComponent(HQ_ADDRESS) + "&output=embed";
 export const DIRECTIONS_URL =
