@@ -216,8 +216,8 @@ export default function MoveDatePicker({ value, onChange, error, mode: controlle
 
           {/* Range in-progress hint */}
           {mode === "range" && range?.from && !range?.to && (
-            <p className="px-3 pb-3 text-xs text-primary font-medium">
-              Now tap your latest possible date.
+            <p className="px-3 pb-3 text-xs text-red-500 font-medium">
+              * Now tap your latest possible date.
             </p>
           )}
         </div>,

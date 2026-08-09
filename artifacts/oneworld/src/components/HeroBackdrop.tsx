@@ -8,7 +8,7 @@ export default function HeroBackdrop() {
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
       <img
-        src="/hero-dfw-team-v2.webp"
+        src="/hero-dfw-team-v3.webp"
         alt=""
         width={2560}
         height={1086}

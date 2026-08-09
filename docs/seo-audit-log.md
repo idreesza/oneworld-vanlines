@@ -840,3 +840,7 @@ check browser console on live site for CSP violations (esp. sign-in flow and GA 
 
 ## 2026-08-09 — Owner request: fix blurry patches on new hero image
 - The earlier text-removal inpaint left ghost-shadow smudges (under "ONE WORLD" on the truck, under "oneworld" and the quote line on the box). Rebuilt the cleanup from the original source with texture-clone patches; smudges gone. Asset renamed hero-dfw-team.webp → hero-dfw-team-v2.webp (cache-bust); HeroBackdrop + Home preload updated.
+
+## 2026-08-09 — Owner request: red range-picker note + hero image v3
+- MoveDatePicker range hint restyled: "* Now tap your latest possible date." now red (text-red-500), asterisk prefix added.
+- Hero background replaced with owner's second Gemini image variant; same cleanup applied (removed "TX MOVERS" shirt logo + Texas icon/text on right box via gradient rebuild + inpaint; garbled small text "VAAR LINEE"/"rellest poucs"/"MOA'NG AECOVERS" inpainted). Upscaled to 2560×1086, ~210KB. Asset: hero-dfw-team-v3.webp (v2 deleted, refs updated). Still bakes in "STRESS-FREE MOVES GUARANTEED" — same wording caveat as before.
