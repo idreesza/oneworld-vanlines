@@ -1,17 +1,15 @@
 /**
- * Static hero background: owner-supplied brand image (Austin capitol + Dallas
- * skyline + crew), cleaned up (third-party "TX MOVERS" marks and garbled AI
- * text inpainted out) and upscaled to 2560px. Single optimized webp — no
- * slideshow, timers, or extra downloads.
+ * Static hero background: owner-supplied fleet and building photo.
+ * Optimized WebP, with the original image content preserved.
  */
 export default function HeroBackdrop() {
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
       <img
-        src="/hero-dfw-team-v3.webp"
+        src="/hero-fleet-building.webp"
         alt=""
-        width={2560}
-        height={1086}
+        width={1066}
+        height={852}
         loading="eager"
         fetchPriority="high"
         decoding="async"
