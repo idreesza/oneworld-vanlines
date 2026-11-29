@@ -7,7 +7,8 @@
 //
 // Behavior:
 //   - GOOGLE_PLACES_API_KEY set   -> fetch live rating/userRatingCount, rewrite JSON.
-//   - key missing or fetch fails  -> WARN and keep the committed values (build never breaks).
+//   - key missing, fetch fails, or anything else goes wrong -> WARN and keep the
+//     committed values. This script ALWAYS exits 0 so it can never break a build.
 //
 // The Place is resolved once by text query and then pinned via placeId in the
 // JSON to avoid matching a different business later.
@@ -20,18 +21,31 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.join(__dirname, "review-data.json");
 const QUERY = "One World Van Lines, 2305 Belt Line Rd Ste 120B, Carrollton, TX 75006";
 
-const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf-8"));
-const key = process.env.GOOGLE_PLACES_API_KEY;
+// Safety net: any unexpected error (including an unhandled rejection) is
+// reported as a warning and the process still exits 0.
+process.on("uncaughtException", (err) => {
+  console.warn(`sync-reviews: skipped (${err?.message ?? err}) — keeping committed values.`);
+  process.exit(0);
+});
+process.on("unhandledRejection", (err) => {
+  console.warn(`sync-reviews: skipped (${err?.message ?? err}) — keeping committed values.`);
+  process.exit(0);
+});
+
+const key = (process.env.GOOGLE_PLACES_API_KEY ?? "").trim();
 
 if (!key) {
-  console.warn(
-    `sync-reviews: GOOGLE_PLACES_API_KEY not set — using committed values ` +
-      `(google: ${data.platforms.google.rating}★ × ${data.platforms.google.reviewCount}, fetched ${data.fetchedAt}).`,
-  );
+  let summary = "";
+  try {
+    const d = JSON.parse(fs.readFileSync(DATA_PATH, "utf-8"));
+    summary = ` (google: ${d.platforms?.google?.rating}★ × ${d.platforms?.google?.reviewCount}, fetched ${d.fetchedAt})`;
+  } catch {}
+  console.warn(`sync-reviews: GOOGLE_PLACES_API_KEY not set — using committed values${summary}.`);
   process.exit(0);
 }
 
 try {
+  const data = JSON.parse(fs.readFileSync(DATA_PATH, "utf-8"));
   let placeId = data.platforms.google.placeId;
   if (!placeId) {
     const search = await fetch("https://places.googleapis.com/v1/places:searchText", {
@@ -42,6 +56,7 @@ try {
         "X-Goog-FieldMask": "places.id,places.displayName",
       },
       body: JSON.stringify({ textQuery: QUERY }),
+      signal: AbortSignal.timeout(15000),
     });
     if (!search.ok) throw new Error(`searchText HTTP ${search.status}: ${await search.text()}`);
     const found = (await search.json()).places?.[0];
@@ -52,6 +67,7 @@ try {
 
   const res = await fetch(`https://places.googleapis.com/v1/places/${placeId}`, {
     headers: { "X-Goog-Api-Key": key, "X-Goog-FieldMask": "rating,userRatingCount" },
+    signal: AbortSignal.timeout(15000),
   });
   if (!res.ok) throw new Error(`place details HTTP ${res.status}: ${await res.text()}`);
   const place = await res.json();
@@ -66,5 +82,6 @@ try {
   fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2) + "\n");
   console.log(`sync-reviews: updated google to ${place.rating}★ × ${place.userRatingCount} reviews.`);
 } catch (err) {
-  console.warn(`sync-reviews: fetch failed (${err.message}) — keeping committed values.`);
+  console.warn(`sync-reviews: fetch failed (${err?.message ?? err}) — keeping committed values.`);
 }
+process.exit(0);

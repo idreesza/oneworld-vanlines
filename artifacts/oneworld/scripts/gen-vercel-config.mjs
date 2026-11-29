@@ -5,8 +5,14 @@
 // Vercel reads vercel.json from the commit BEFORE the build runs, so the file
 // must be committed. Behaviour:
 //   - Locally (no CI/VERCEL env): rewrites vercel.json if it changed. Commit it.
-//   - On Vercel or CI: only checks; the build FAILS if the committed file is
-//     out of date (e.g. a new blog post was added without regenerating).
+//   - On Vercel or CI: only checks and WARNS if the committed file differs
+//     (e.g. a new blog post was added without regenerating). It never fails
+//     the build; the deploy just uses the committed routing until it is
+//     regenerated locally and committed.
+//
+// The output is deterministic: it depends only on the route list, the blog
+// JSON and the redirect map (all sorted), never on dates, review counts or
+// file-system order, so a local build and a Vercel build produce the same file.
 //
 // Routing model (all sources use path-to-regexp syntax, no regex groups):
 //   - Each prerendered page is a flat <route>.html file. Both /route and
@@ -29,13 +35,16 @@ const { routesToPrerender } = await import(entryServerPath);
 
 const blogPosts = loadBlogPosts();
 const { categoryRoutes, categoryPageRoutes, pageRoutes } = blogArchiveRoutes(blogPosts);
+const byPath = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const routes = [
-  ...routesToPrerender.filter((r) => r !== "/"),
-  ...blogPosts.map((p) => `/blog/${p.slug}`),
-  ...categoryRoutes,
-  ...categoryPageRoutes,
-  ...pageRoutes,
-];
+  ...new Set([
+    ...routesToPrerender.filter((r) => r !== "/"),
+    ...blogPosts.map((p) => `/blog/${p.slug}`),
+    ...categoryRoutes,
+    ...categoryPageRoutes,
+    ...pageRoutes,
+  ]),
+].sort(byPath);
 
 for (const r of routes) {
   if (!/^\/[a-z0-9\-/]+$/.test(r)) {
@@ -62,7 +71,7 @@ Object.assign(redirectMap, {
 });
 const routeSet = new Set(["/", ...routes]);
 const redirects = [];
-for (const [from, to] of Object.entries(redirectMap)) {
+for (const [from, to] of Object.entries(redirectMap).sort(([a], [b]) => byPath(a, b))) {
   if (!routeSet.has(to)) throw new Error(`gen-vercel-config: redirect ${from} -> ${to} targets a page that is not built`);
   if (routeSet.has(from)) throw new Error(`gen-vercel-config: redirect source ${from} is also a live page`);
   redirects.push({ source: from, destination: to, statusCode: 301 });
@@ -141,11 +150,12 @@ const summary = `${routes.length} pages (${rewrites.length} rewrites), ${redirec
 if (current === text) {
   console.log(`gen-vercel-config: vercel.json is up to date — ${summary}`);
 } else if (process.env.VERCEL || process.env.CI) {
-  console.error(
-    "gen-vercel-config: vercel.json is out of date with the site's pages.\n" +
-      "Run `pnpm run build` locally and commit the updated vercel.json.",
+  // Warn only: Vercel already read the committed vercel.json before the build,
+  // so failing here would block the deploy without fixing anything.
+  console.warn(
+    `gen-vercel-config: WARNING — the committed vercel.json differs from the generated one (${summary}).\n` +
+      "The deploy will use the committed file. Run `pnpm run build` locally and commit vercel.json to update routing.",
   );
-  process.exit(1);
 } else {
   fs.writeFileSync(vercelJsonPath, text, "utf-8");
   console.log(`gen-vercel-config: wrote vercel.json — ${summary}. Commit it.`);
