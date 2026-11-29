@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Link, useParams } from "wouter";
-import { useListBlogPosts, getListBlogPostsQueryKey, useListBlogCategories, getListBlogCategoriesQueryKey } from "@workspace/api-client-react";
+import { useListBlogPosts, getListBlogPostsQueryKey, useListBlogCategories, getListBlogCategoriesQueryKey } from "@/lib/content";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import NotFound from "@/pages/not-found";

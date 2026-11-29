@@ -15,14 +15,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const DOMAIN = "https://oneworldvanlines.net";
 
-const blogJsonPath = path.resolve(
-  root,
-  "..",
-  "api-server",
-  "src",
-  "data",
-  "blog_posts.json",
-);
+import { blogJsonPath, faqJsonPath } from "./content-lib.mjs";
 
 const entryServerPath = path.join(root, "dist", "server", "entry-server.js");
 if (!fs.existsSync(entryServerPath)) {
@@ -198,7 +191,7 @@ function contentFor(route) {
   if (!files) return null;
   let content = files.map(readSrc).join("\n");
   // FAQ page content also comes from the seeded FAQ data.
-  if (route === "/faq") content += fs.readFileSync(path.join(root, "..", "api-server", "src", "data", "faqs.json"), "utf-8");
+  if (route === "/faq") content += fs.readFileSync(faqJsonPath, "utf-8");
   return content;
 }
 

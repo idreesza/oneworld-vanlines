@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --config vite.config.ts --host 0.0.0.0",
-    "build": "node scripts/sync-reviews.mjs && vite build --config vite.config.ts && pnpm run build:server && node scripts/prerender.mjs && node scripts/gen-rewrites.mjs && node scripts/gen-sitemap.mjs",
+    "dev": "node scripts/gen-content.mjs && vite --config vite.config.ts --host 0.0.0.0",
+    "build": "node scripts/sync-reviews.mjs && node scripts/gen-content.mjs && vite build --config vite.config.ts && pnpm run build:server && node scripts/prerender.mjs && node scripts/gen-sitemap.mjs && node scripts/gen-vercel-config.mjs",
     "build:server": "PRERENDER_SSR=true vite build --config vite.config.ts --ssr src/entry-server.tsx --outDir dist/server --emptyOutDir",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "indexnow": "node scripts/indexnow-submit.mjs",
@@ -50,7 +50,6 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "@workspace/api-client-react": "workspace:*",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "cmdk": "^1.1.1",
@@ -77,7 +76,6 @@
     "zod": "catalog:"
   },
   "dependencies": {
-    "@clerk/react": "^6.5.0",
     "react-helmet-async": "^3.0.0"
   }
 }

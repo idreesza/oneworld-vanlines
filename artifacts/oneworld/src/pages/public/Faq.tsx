@@ -1,4 +1,4 @@
-import { useListFaqs, getListFaqsQueryKey } from "@workspace/api-client-react";
+import { useListFaqs, getListFaqsQueryKey } from "@/lib/content";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";

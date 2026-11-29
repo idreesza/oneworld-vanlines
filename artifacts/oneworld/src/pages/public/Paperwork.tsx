@@ -8,6 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import SeoHead from "@/components/SeoHead";
+import { sendForm, paperworkSubmission } from "@/lib/send-form";
+import { useHoneypot } from "@/components/Honeypot";
 import SignatureCanvas from "@/components/paperwork/SignatureCanvas";
 import {
   FileText, ClipboardList, Package, Wrench, Shield, DollarSign, Truck,
@@ -191,6 +193,7 @@ export default function Paperwork() {
   const [carrierSignature, setCarrierSignature] = useState("");
   const [carrierSignatureType, setCarrierSignatureType] = useState<"drawn" | "typed">("drawn");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const honeypot = useHoneypot();
   const [showSuccess, setShowSuccess] = useState(false);
   const { toast } = useToast();
 
@@ -311,13 +314,7 @@ export default function Paperwork() {
         carrierSignedAt: carrierSignature ? new Date().toISOString() : null,
       };
 
-      const response = await fetch("/api/paperwork", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) throw new Error("Failed to submit");
+      await sendForm(paperworkSubmission(payload, selectedFormData.title, honeypot.getValue()));
 
       setShowSuccess(true);
       toast({ title: "Paperwork submitted!", description: "A copy has been emailed to you and our sales team." });
@@ -1140,6 +1137,7 @@ export default function Paperwork() {
 
           <DialogFooter className="gap-3">
             <Button variant="outline" onClick={() => setSelectedForm(null)}>Cancel</Button>
+            {honeypot.field}
             <Button onClick={handleSubmit} disabled={isSubmitting} className="gap-2">
               <Send className="w-4 h-4" />
               {isSubmitting ? "Submitting..." : "Submit Paperwork"}

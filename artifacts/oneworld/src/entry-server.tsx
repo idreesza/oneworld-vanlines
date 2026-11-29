@@ -19,7 +19,7 @@ import {
   type BlogCategory,
   type ListBlogPosts200,
   type Faq as FaqModel,
-} from "@workspace/api-client-react";
+} from "@/lib/content";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import Home from "@/pages/public/Home";
@@ -41,6 +41,7 @@ import BlogPost from "@/pages/public/BlogPost";
 import CityLanding, { citySlugs } from "@/pages/public/CityLanding";
 import Paperwork from "@/pages/public/Paperwork";
 import BillOfLading from "@/pages/public/BillOfLading";
+import NotFound from "@/pages/not-found";
 
 const basePath = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
 
@@ -157,6 +158,8 @@ export async function render(
               <Route path="/locations/:city" component={CityLanding} />
               <Route path="/paperwork" component={Paperwork} />
               <Route path="/paperwork/bill-of-lading" component={BillOfLading} />
+              {/* Fallback: rendered for the static 404.html page */}
+              <Route component={NotFound} />
             </Switch>
           </TooltipProvider>
         </QueryClientProvider>

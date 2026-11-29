@@ -5,7 +5,8 @@ import SeoHead from "@/components/SeoHead";
 import NotFound from "@/pages/not-found";
 import { MapPin, Phone, CheckCircle2, ArrowRight, Star, Truck, Shield, Award } from "lucide-react";
 import MoveDatePicker from "@/components/ui/MoveDatePicker";
-import { useCreateLead } from "@workspace/api-client-react";
+import { useSendForm } from "@/lib/send-form";
+import { useHoneypot } from "@/components/Honeypot";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -1387,7 +1388,8 @@ export default function CityLanding() {
   const relatedGuides = (citySlug && cityBlogLinks[citySlug]) || [];
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
-  const createLead = useCreateLead();
+  const sendForm = useSendForm();
+  const honeypot = useHoneypot();
 
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
@@ -1395,7 +1397,20 @@ export default function CityLanding() {
   });
 
   const onSubmit = (values: z.infer<typeof schema>) => {
-    createLead.mutate({ data: { ...values, moveFromAddress: (city?.name ?? "") + ", TX", source: "website_form" } }, {
+    sendForm.mutate({
+      formType: "city_quote",
+      formLabel: `${city?.name ?? "City"} page quote`,
+      name: values.fullName,
+      email: values.email,
+      phone: values.phone,
+      website: honeypot.getValue(),
+      fields: {
+        city: `${city?.name ?? ""}, TX`,
+        moveDate: values.moveDate,
+        bedrooms: values.bedroomCount,
+        moveType: values.moveType,
+      },
+    }, {
       onSuccess: () => { setSubmitted(true); toast({ title: "Request received!", description: "We'll call you within 1 hour." }); },
       onError: () => toast({ title: "Error", description: "Please call us at (254) 435-5877.", variant: "destructive" }),
     });
@@ -1495,6 +1510,7 @@ export default function CityLanding() {
                 <p className="text-sm text-muted-foreground mb-4">We respond within 1 hour · No obligation</p>
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    {honeypot.field}
                     <FormField control={form.control} name="fullName" render={({ field }) => (
                       <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                     )} />
@@ -1537,8 +1553,8 @@ export default function CityLanding() {
                         </FormItem>
                       )} />
                     </div>
-                    <Button type="submit" className="w-full" disabled={createLead.isPending}>
-                      {createLead.isPending ? "Submitting..." : `Get My ${city.name} Moving Quote`}
+                    <Button type="submit" className="w-full" disabled={sendForm.isPending}>
+                      {sendForm.isPending ? "Submitting..." : `Get My ${city.name} Moving Quote`}
                     </Button>
                   </form>
                 </Form>

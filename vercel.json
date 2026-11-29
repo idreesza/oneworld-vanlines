@@ -1,0 +1,1838 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm run build",
+  "outputDirectory": "artifacts/oneworld/dist/public",
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.google.com https://maps.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/assets/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/gallery-images/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/gallery-custom/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/services/:path*.webp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/materials/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/:path*.jpg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/:path*.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/:path*.svg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/seasonal-moving-tips--what-to-know-before-you-go",
+      "destination": "/blog/seasonal-moving-tips-for-every-time-of-year",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/seasonal-moving-tips--what-to-know-before-you-go/",
+      "destination": "/blog/seasonal-moving-tips-for-every-time-of-year",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-use-a-moving-cost-estimation-tool-for-accurate-quotes/",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/packing-services-in-frisco--tx--what-to-expect-and-how-to-choose",
+      "destination": "/blog/packing-unpacking-services-dallas-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/packing-services-in-frisco--tx--what-to-expect-and-how-to-choose/",
+      "destination": "/blog/packing-unpacking-services-dallas-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/packing-unpacking-services",
+      "destination": "/blog/packing-unpacking-services-dallas-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/packing-unpacking-services/",
+      "destination": "/blog/packing-unpacking-services-dallas-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-to-houston-tx-guide",
+      "destination": "/blog/moving-to-houston-tx-2026-relocation-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-to-houston-tx-guide/",
+      "destination": "/blog/moving-to-houston-tx-2026-relocation-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-from-dallas-to-austin-tx",
+      "destination": "/blog/moving-from-dallas-to-austin-2026-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-from-dallas-to-austin-tx/",
+      "destination": "/blog/moving-from-dallas-to-austin-2026-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-to-austin-tx-from-dallas",
+      "destination": "/blog/moving-to-austin-tx-2026-relocation-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-to-austin-tx-from-dallas/",
+      "destination": "/blog/moving-to-austin-tx-2026-relocation-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-to-dallas-tx-neighborhood-guide",
+      "destination": "/blog/moving-to-dallas-tx-2026-relocation-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-to-dallas-tx-neighborhood-guide/",
+      "destination": "/blog/moving-to-dallas-tx-2026-relocation-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/top-tips-for-a-stress-free-holiday-season-move-in-frisco--tx",
+      "destination": "/blog/best-time-of-year-to-move-in-texas-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/top-tips-for-a-stress-free-holiday-season-move-in-frisco--tx/",
+      "destination": "/blog/best-time-of-year-to-move-in-texas-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/comparing-local-moving-companies-in-austin--what-sets-one-world-van-lines-apart",
+      "destination": "/blog/comparing-moving-companies-one-world",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/comparing-local-moving-companies-in-austin--what-sets-one-world-van-lines-apart/",
+      "destination": "/blog/comparing-moving-companies-one-world",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/comparing-moving-companies-in-dallas--what-sets-one-world-van-lines-apart",
+      "destination": "/blog/comparing-moving-companies-one-world",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/comparing-moving-companies-in-dallas--what-sets-one-world-van-lines-apart/",
+      "destination": "/blog/comparing-moving-companies-one-world",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/top-5-benefits-of-using-ai-for-your-next-move",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/top-5-benefits-of-using-ai-for-your-next-move/",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/long-distance-moving-across-the-usa--expert-advice-and-tips",
+      "destination": "/blog/long-distance-moving-from-texas-what-to-expect-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/long-distance-moving-across-the-usa--expert-advice-and-tips/",
+      "destination": "/blog/long-distance-moving-from-texas-what-to-expect-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/the-ultimate-guide-to-long-distance-moving-from-texas",
+      "destination": "/blog/long-distance-moving-from-texas-what-to-expect-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/the-ultimate-guide-to-long-distance-moving-from-texas/",
+      "destination": "/blog/long-distance-moving-from-texas-what-to-expect-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-pianos-and-safes--specialized-services-explained",
+      "destination": "/blog/moving-pianos-safes-specialized-services",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-pianos-and-safes--specialized-services-explained/",
+      "destination": "/blog/moving-pianos-safes-specialized-services",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/top-10-tips-for-moving-a-piano-safely-in-austin",
+      "destination": "/blog/moving-pianos-safes-specialized-services",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/top-10-tips-for-moving-a-piano-safely-in-austin/",
+      "destination": "/blog/moving-pianos-safes-specialized-services",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/expert-tips-for-safe-and-efficient-piano-moving",
+      "destination": "/blog/moving-pianos-safes-specialized-services",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/expert-tips-for-safe-and-efficient-piano-moving/",
+      "destination": "/blog/moving-pianos-safes-specialized-services",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-decide-the-right-tip-for-your-movers",
+      "destination": "/blog/tipping-movers-in-texas-etiquette-guide-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-decide-the-right-tip-for-your-movers/",
+      "destination": "/blog/tipping-movers-in-texas-etiquette-guide-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-much-should-you-tip-your-movers",
+      "destination": "/blog/tipping-movers-in-texas-etiquette-guide-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-much-should-you-tip-your-movers/",
+      "destination": "/blog/tipping-movers-in-texas-etiquette-guide-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/seasonal-moving-tips--preparing-for-a-summer-move-in-fort-worth",
+      "destination": "/blog/seasonal-moving-tips-for-every-time-of-year",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/seasonal-moving-tips--preparing-for-a-summer-move-in-fort-worth/",
+      "destination": "/blog/seasonal-moving-tips-for-every-time-of-year",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/seasonal-moving-tips--best-times-to-move-in-texas",
+      "destination": "/blog/seasonal-moving-tips-for-every-time-of-year",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/seasonal-moving-tips--best-times-to-move-in-texas/",
+      "destination": "/blog/seasonal-moving-tips-for-every-time-of-year",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/your-essential-guide-to-moving-preparation",
+      "destination": "/blog/ultimate-moving-checklist-8-week-timeline-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/your-essential-guide-to-moving-preparation/",
+      "destination": "/blog/ultimate-moving-checklist-8-week-timeline-2026",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/comprehensive-storage-solutions-in-frisco--texas--what-you-need-to-know",
+      "destination": "/blog/comprehensive-storage-solutions-frisco-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/comprehensive-storage-solutions-in-frisco--texas--what-you-need-to-know/",
+      "destination": "/blog/comprehensive-storage-solutions-frisco-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/storage-solutions-for-moving--what-to-consider-when-storing-your-belongings",
+      "destination": "/blog/storage-and-moving-dallas-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/storage-solutions-for-moving--what-to-consider-when-storing-your-belongings/",
+      "destination": "/blog/storage-and-moving-dallas-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/why-choose-local-moving-companies-in-texas-over-brokers",
+      "destination": "/blog/avoid-brokers-moving-company",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/why-choose-local-moving-companies-in-texas-over-brokers/",
+      "destination": "/blog/avoid-brokers-moving-company",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/leveraging-dynamic-maps-for-accurate-moving-quotes",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/leveraging-dynamic-maps-for-accurate-moving-quotes/",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/frisco-tx-moving-services--what-to-expect-and-how-to-choose",
+      "destination": "/blog/moving-companies-frisco-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/frisco-tx-moving-services--what-to-expect-and-how-to-choose/",
+      "destination": "/blog/moving-companies-frisco-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/using-ai-powered-moving-tools-for-a-stress-free-relocation",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/using-ai-powered-moving-tools-for-a-stress-free-relocation/",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/lead-capture-strategies-for-moving-services--using-ai-for-better-results",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/lead-capture-strategies-for-moving-services--using-ai-for-better-results/",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/relocating-with-pets--tips-for-a-smooth-transition",
+      "destination": "/blog/moving-with-pets-complete-guide-happy-furry-friends",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/relocating-with-pets--tips-for-a-smooth-transition/",
+      "destination": "/blog/moving-with-pets-complete-guide-happy-furry-friends",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-much-does-it-cost-to-move-in-dallas-2025-guide",
+      "destination": "/blog/how-much-does-it-cost-to-move-in-dallas-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-much-does-it-cost-to-move-in-dallas-2025-guide/",
+      "destination": "/blog/how-much-does-it-cost-to-move-in-dallas-tx",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-pianos-safes-antiques-specialty-guide-2026",
+      "destination": "/blog/moving-pianos-safes-specialized-services",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/moving-pianos-safes-antiques-specialty-guide-2026/",
+      "destination": "/blog/moving-pianos-safes-specialized-services",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-accurately-estimate-moving-costs-with-ai",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/how-to-accurately-estimate-moving-costs-with-ai/",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/top-benefits-ai-moving",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/top-benefits-ai-moving/",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/dynamic-maps-the-future-of-accurate-moving-quotes",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/dynamic-maps-the-future-of-accurate-moving-quotes/",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/benefits-multistep-moving-cost-calculator",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/benefits-multistep-moving-cost-calculator/",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/tomball",
+      "destination": "/locations/the-woodlands",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/tomball/",
+      "destination": "/locations/the-woodlands",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/spring",
+      "destination": "/locations/the-woodlands",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/spring/",
+      "destination": "/locations/the-woodlands",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/conroe",
+      "destination": "/locations/the-woodlands",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/conroe/",
+      "destination": "/locations/the-woodlands",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/league-city",
+      "destination": "/locations/pearland",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/league-city/",
+      "destination": "/locations/pearland",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/cypress",
+      "destination": "/locations/houston",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/cypress/",
+      "destination": "/locations/houston",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery-of-our-works",
+      "destination": "/gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/gallery-of-our-works/",
+      "destination": "/gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-gallery",
+      "destination": "/gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-gallery/",
+      "destination": "/gallery",
+      "statusCode": 301
+    },
+    {
+      "source": "/instant-moving-cost-estimates",
+      "destination": "/calculator",
+      "statusCode": 301
+    },
+    {
+      "source": "/instant-moving-cost-estimates/",
+      "destination": "/calculator",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/services/",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/areas",
+      "destination": "/areas.html"
+    },
+    {
+      "source": "/areas/",
+      "destination": "/areas.html"
+    },
+    {
+      "source": "/calculator",
+      "destination": "/calculator.html"
+    },
+    {
+      "source": "/calculator/",
+      "destination": "/calculator.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html"
+    },
+    {
+      "source": "/faq/",
+      "destination": "/faq.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/gallery",
+      "destination": "/gallery.html"
+    },
+    {
+      "source": "/gallery/",
+      "destination": "/gallery.html"
+    },
+    {
+      "source": "/payment",
+      "destination": "/payment.html"
+    },
+    {
+      "source": "/payment/",
+      "destination": "/payment.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/terms/",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/legal/cookies",
+      "destination": "/legal/cookies.html"
+    },
+    {
+      "source": "/legal/cookies/",
+      "destination": "/legal/cookies.html"
+    },
+    {
+      "source": "/moving-checklist",
+      "destination": "/moving-checklist.html"
+    },
+    {
+      "source": "/moving-checklist/",
+      "destination": "/moving-checklist.html"
+    },
+    {
+      "source": "/paperwork",
+      "destination": "/paperwork.html"
+    },
+    {
+      "source": "/paperwork/",
+      "destination": "/paperwork.html"
+    },
+    {
+      "source": "/paperwork/bill-of-lading",
+      "destination": "/paperwork/bill-of-lading.html"
+    },
+    {
+      "source": "/paperwork/bill-of-lading/",
+      "destination": "/paperwork/bill-of-lading.html"
+    },
+    {
+      "source": "/services/residential",
+      "destination": "/services/residential.html"
+    },
+    {
+      "source": "/services/residential/",
+      "destination": "/services/residential.html"
+    },
+    {
+      "source": "/services/apartment",
+      "destination": "/services/apartment.html"
+    },
+    {
+      "source": "/services/apartment/",
+      "destination": "/services/apartment.html"
+    },
+    {
+      "source": "/services/commercial",
+      "destination": "/services/commercial.html"
+    },
+    {
+      "source": "/services/commercial/",
+      "destination": "/services/commercial.html"
+    },
+    {
+      "source": "/services/local",
+      "destination": "/services/local.html"
+    },
+    {
+      "source": "/services/local/",
+      "destination": "/services/local.html"
+    },
+    {
+      "source": "/services/long-distance",
+      "destination": "/services/long-distance.html"
+    },
+    {
+      "source": "/services/long-distance/",
+      "destination": "/services/long-distance.html"
+    },
+    {
+      "source": "/services/packing",
+      "destination": "/services/packing.html"
+    },
+    {
+      "source": "/services/packing/",
+      "destination": "/services/packing.html"
+    },
+    {
+      "source": "/services/storage",
+      "destination": "/services/storage.html"
+    },
+    {
+      "source": "/services/storage/",
+      "destination": "/services/storage.html"
+    },
+    {
+      "source": "/services/specialty",
+      "destination": "/services/specialty.html"
+    },
+    {
+      "source": "/services/specialty/",
+      "destination": "/services/specialty.html"
+    },
+    {
+      "source": "/locations/carrollton",
+      "destination": "/locations/carrollton.html"
+    },
+    {
+      "source": "/locations/carrollton/",
+      "destination": "/locations/carrollton.html"
+    },
+    {
+      "source": "/locations/dallas",
+      "destination": "/locations/dallas.html"
+    },
+    {
+      "source": "/locations/dallas/",
+      "destination": "/locations/dallas.html"
+    },
+    {
+      "source": "/locations/plano",
+      "destination": "/locations/plano.html"
+    },
+    {
+      "source": "/locations/plano/",
+      "destination": "/locations/plano.html"
+    },
+    {
+      "source": "/locations/frisco",
+      "destination": "/locations/frisco.html"
+    },
+    {
+      "source": "/locations/frisco/",
+      "destination": "/locations/frisco.html"
+    },
+    {
+      "source": "/locations/mckinney",
+      "destination": "/locations/mckinney.html"
+    },
+    {
+      "source": "/locations/mckinney/",
+      "destination": "/locations/mckinney.html"
+    },
+    {
+      "source": "/locations/allen",
+      "destination": "/locations/allen.html"
+    },
+    {
+      "source": "/locations/allen/",
+      "destination": "/locations/allen.html"
+    },
+    {
+      "source": "/locations/irving",
+      "destination": "/locations/irving.html"
+    },
+    {
+      "source": "/locations/irving/",
+      "destination": "/locations/irving.html"
+    },
+    {
+      "source": "/locations/fort-worth",
+      "destination": "/locations/fort-worth.html"
+    },
+    {
+      "source": "/locations/fort-worth/",
+      "destination": "/locations/fort-worth.html"
+    },
+    {
+      "source": "/locations/arlington",
+      "destination": "/locations/arlington.html"
+    },
+    {
+      "source": "/locations/arlington/",
+      "destination": "/locations/arlington.html"
+    },
+    {
+      "source": "/locations/richardson",
+      "destination": "/locations/richardson.html"
+    },
+    {
+      "source": "/locations/richardson/",
+      "destination": "/locations/richardson.html"
+    },
+    {
+      "source": "/locations/garland",
+      "destination": "/locations/garland.html"
+    },
+    {
+      "source": "/locations/garland/",
+      "destination": "/locations/garland.html"
+    },
+    {
+      "source": "/locations/mesquite",
+      "destination": "/locations/mesquite.html"
+    },
+    {
+      "source": "/locations/mesquite/",
+      "destination": "/locations/mesquite.html"
+    },
+    {
+      "source": "/locations/denton",
+      "destination": "/locations/denton.html"
+    },
+    {
+      "source": "/locations/denton/",
+      "destination": "/locations/denton.html"
+    },
+    {
+      "source": "/locations/lewisville",
+      "destination": "/locations/lewisville.html"
+    },
+    {
+      "source": "/locations/lewisville/",
+      "destination": "/locations/lewisville.html"
+    },
+    {
+      "source": "/locations/flower-mound",
+      "destination": "/locations/flower-mound.html"
+    },
+    {
+      "source": "/locations/flower-mound/",
+      "destination": "/locations/flower-mound.html"
+    },
+    {
+      "source": "/locations/grapevine",
+      "destination": "/locations/grapevine.html"
+    },
+    {
+      "source": "/locations/grapevine/",
+      "destination": "/locations/grapevine.html"
+    },
+    {
+      "source": "/locations/southlake",
+      "destination": "/locations/southlake.html"
+    },
+    {
+      "source": "/locations/southlake/",
+      "destination": "/locations/southlake.html"
+    },
+    {
+      "source": "/locations/grand-prairie",
+      "destination": "/locations/grand-prairie.html"
+    },
+    {
+      "source": "/locations/grand-prairie/",
+      "destination": "/locations/grand-prairie.html"
+    },
+    {
+      "source": "/locations/austin",
+      "destination": "/locations/austin.html"
+    },
+    {
+      "source": "/locations/austin/",
+      "destination": "/locations/austin.html"
+    },
+    {
+      "source": "/locations/round-rock",
+      "destination": "/locations/round-rock.html"
+    },
+    {
+      "source": "/locations/round-rock/",
+      "destination": "/locations/round-rock.html"
+    },
+    {
+      "source": "/locations/cedar-park",
+      "destination": "/locations/cedar-park.html"
+    },
+    {
+      "source": "/locations/cedar-park/",
+      "destination": "/locations/cedar-park.html"
+    },
+    {
+      "source": "/locations/pflugerville",
+      "destination": "/locations/pflugerville.html"
+    },
+    {
+      "source": "/locations/pflugerville/",
+      "destination": "/locations/pflugerville.html"
+    },
+    {
+      "source": "/locations/georgetown",
+      "destination": "/locations/georgetown.html"
+    },
+    {
+      "source": "/locations/georgetown/",
+      "destination": "/locations/georgetown.html"
+    },
+    {
+      "source": "/locations/kyle",
+      "destination": "/locations/kyle.html"
+    },
+    {
+      "source": "/locations/kyle/",
+      "destination": "/locations/kyle.html"
+    },
+    {
+      "source": "/locations/buda",
+      "destination": "/locations/buda.html"
+    },
+    {
+      "source": "/locations/buda/",
+      "destination": "/locations/buda.html"
+    },
+    {
+      "source": "/locations/leander",
+      "destination": "/locations/leander.html"
+    },
+    {
+      "source": "/locations/leander/",
+      "destination": "/locations/leander.html"
+    },
+    {
+      "source": "/locations/euless",
+      "destination": "/locations/euless.html"
+    },
+    {
+      "source": "/locations/euless/",
+      "destination": "/locations/euless.html"
+    },
+    {
+      "source": "/locations/bedford",
+      "destination": "/locations/bedford.html"
+    },
+    {
+      "source": "/locations/bedford/",
+      "destination": "/locations/bedford.html"
+    },
+    {
+      "source": "/locations/mansfield",
+      "destination": "/locations/mansfield.html"
+    },
+    {
+      "source": "/locations/mansfield/",
+      "destination": "/locations/mansfield.html"
+    },
+    {
+      "source": "/locations/coppell",
+      "destination": "/locations/coppell.html"
+    },
+    {
+      "source": "/locations/coppell/",
+      "destination": "/locations/coppell.html"
+    },
+    {
+      "source": "/locations/addison",
+      "destination": "/locations/addison.html"
+    },
+    {
+      "source": "/locations/addison/",
+      "destination": "/locations/addison.html"
+    },
+    {
+      "source": "/locations/san-marcos",
+      "destination": "/locations/san-marcos.html"
+    },
+    {
+      "source": "/locations/san-marcos/",
+      "destination": "/locations/san-marcos.html"
+    },
+    {
+      "source": "/locations/new-braunfels",
+      "destination": "/locations/new-braunfels.html"
+    },
+    {
+      "source": "/locations/new-braunfels/",
+      "destination": "/locations/new-braunfels.html"
+    },
+    {
+      "source": "/locations/colleyville",
+      "destination": "/locations/colleyville.html"
+    },
+    {
+      "source": "/locations/colleyville/",
+      "destination": "/locations/colleyville.html"
+    },
+    {
+      "source": "/locations/keller",
+      "destination": "/locations/keller.html"
+    },
+    {
+      "source": "/locations/keller/",
+      "destination": "/locations/keller.html"
+    },
+    {
+      "source": "/locations/hurst",
+      "destination": "/locations/hurst.html"
+    },
+    {
+      "source": "/locations/hurst/",
+      "destination": "/locations/hurst.html"
+    },
+    {
+      "source": "/locations/desoto",
+      "destination": "/locations/desoto.html"
+    },
+    {
+      "source": "/locations/desoto/",
+      "destination": "/locations/desoto.html"
+    },
+    {
+      "source": "/locations/cedar-hill",
+      "destination": "/locations/cedar-hill.html"
+    },
+    {
+      "source": "/locations/cedar-hill/",
+      "destination": "/locations/cedar-hill.html"
+    },
+    {
+      "source": "/locations/duncanville",
+      "destination": "/locations/duncanville.html"
+    },
+    {
+      "source": "/locations/duncanville/",
+      "destination": "/locations/duncanville.html"
+    },
+    {
+      "source": "/locations/manor",
+      "destination": "/locations/manor.html"
+    },
+    {
+      "source": "/locations/manor/",
+      "destination": "/locations/manor.html"
+    },
+    {
+      "source": "/locations/bastrop",
+      "destination": "/locations/bastrop.html"
+    },
+    {
+      "source": "/locations/bastrop/",
+      "destination": "/locations/bastrop.html"
+    },
+    {
+      "source": "/locations/lakeway",
+      "destination": "/locations/lakeway.html"
+    },
+    {
+      "source": "/locations/lakeway/",
+      "destination": "/locations/lakeway.html"
+    },
+    {
+      "source": "/locations/bee-cave",
+      "destination": "/locations/bee-cave.html"
+    },
+    {
+      "source": "/locations/bee-cave/",
+      "destination": "/locations/bee-cave.html"
+    },
+    {
+      "source": "/locations/dripping-springs",
+      "destination": "/locations/dripping-springs.html"
+    },
+    {
+      "source": "/locations/dripping-springs/",
+      "destination": "/locations/dripping-springs.html"
+    },
+    {
+      "source": "/locations/wimberley",
+      "destination": "/locations/wimberley.html"
+    },
+    {
+      "source": "/locations/wimberley/",
+      "destination": "/locations/wimberley.html"
+    },
+    {
+      "source": "/locations/houston",
+      "destination": "/locations/houston.html"
+    },
+    {
+      "source": "/locations/houston/",
+      "destination": "/locations/houston.html"
+    },
+    {
+      "source": "/locations/the-woodlands",
+      "destination": "/locations/the-woodlands.html"
+    },
+    {
+      "source": "/locations/the-woodlands/",
+      "destination": "/locations/the-woodlands.html"
+    },
+    {
+      "source": "/locations/katy",
+      "destination": "/locations/katy.html"
+    },
+    {
+      "source": "/locations/katy/",
+      "destination": "/locations/katy.html"
+    },
+    {
+      "source": "/locations/sugar-land",
+      "destination": "/locations/sugar-land.html"
+    },
+    {
+      "source": "/locations/sugar-land/",
+      "destination": "/locations/sugar-land.html"
+    },
+    {
+      "source": "/locations/pearland",
+      "destination": "/locations/pearland.html"
+    },
+    {
+      "source": "/locations/pearland/",
+      "destination": "/locations/pearland.html"
+    },
+    {
+      "source": "/blog/moving-company-scams-texas",
+      "destination": "/blog/moving-company-scams-texas.html"
+    },
+    {
+      "source": "/blog/moving-company-scams-texas/",
+      "destination": "/blog/moving-company-scams-texas.html"
+    },
+    {
+      "source": "/blog/summer-moving-tips-dallas-tx",
+      "destination": "/blog/summer-moving-tips-dallas-tx.html"
+    },
+    {
+      "source": "/blog/summer-moving-tips-dallas-tx/",
+      "destination": "/blog/summer-moving-tips-dallas-tx.html"
+    },
+    {
+      "source": "/blog/moving-a-safe-dallas-tx",
+      "destination": "/blog/moving-a-safe-dallas-tx.html"
+    },
+    {
+      "source": "/blog/moving-a-safe-dallas-tx/",
+      "destination": "/blog/moving-a-safe-dallas-tx.html"
+    },
+    {
+      "source": "/blog/commercial-moving-checklist-dallas-tx",
+      "destination": "/blog/commercial-moving-checklist-dallas-tx.html"
+    },
+    {
+      "source": "/blog/commercial-moving-checklist-dallas-tx/",
+      "destination": "/blog/commercial-moving-checklist-dallas-tx.html"
+    },
+    {
+      "source": "/blog/moving-with-kids-dallas-tx",
+      "destination": "/blog/moving-with-kids-dallas-tx.html"
+    },
+    {
+      "source": "/blog/moving-with-kids-dallas-tx/",
+      "destination": "/blog/moving-with-kids-dallas-tx.html"
+    },
+    {
+      "source": "/blog/same-day-movers-dallas-tx",
+      "destination": "/blog/same-day-movers-dallas-tx.html"
+    },
+    {
+      "source": "/blog/same-day-movers-dallas-tx/",
+      "destination": "/blog/same-day-movers-dallas-tx.html"
+    },
+    {
+      "source": "/blog/storage-and-moving-dallas-tx",
+      "destination": "/blog/storage-and-moving-dallas-tx.html"
+    },
+    {
+      "source": "/blog/storage-and-moving-dallas-tx/",
+      "destination": "/blog/storage-and-moving-dallas-tx.html"
+    },
+    {
+      "source": "/blog/how-to-choose-a-moving-company-dallas",
+      "destination": "/blog/how-to-choose-a-moving-company-dallas.html"
+    },
+    {
+      "source": "/blog/how-to-choose-a-moving-company-dallas/",
+      "destination": "/blog/how-to-choose-a-moving-company-dallas.html"
+    },
+    {
+      "source": "/blog/moving-tips-first-time-renters-dallas",
+      "destination": "/blog/moving-tips-first-time-renters-dallas.html"
+    },
+    {
+      "source": "/blog/moving-tips-first-time-renters-dallas/",
+      "destination": "/blog/moving-tips-first-time-renters-dallas.html"
+    },
+    {
+      "source": "/blog/moving-from-dallas-to-houston-tx",
+      "destination": "/blog/moving-from-dallas-to-houston-tx.html"
+    },
+    {
+      "source": "/blog/moving-from-dallas-to-houston-tx/",
+      "destination": "/blog/moving-from-dallas-to-houston-tx.html"
+    },
+    {
+      "source": "/blog/moving-companies-addison-tx",
+      "destination": "/blog/moving-companies-addison-tx.html"
+    },
+    {
+      "source": "/blog/moving-companies-addison-tx/",
+      "destination": "/blog/moving-companies-addison-tx.html"
+    },
+    {
+      "source": "/blog/piano-movers-dallas-tx",
+      "destination": "/blog/piano-movers-dallas-tx.html"
+    },
+    {
+      "source": "/blog/piano-movers-dallas-tx/",
+      "destination": "/blog/piano-movers-dallas-tx.html"
+    },
+    {
+      "source": "/blog/office-movers-dallas-tx",
+      "destination": "/blog/office-movers-dallas-tx.html"
+    },
+    {
+      "source": "/blog/office-movers-dallas-tx/",
+      "destination": "/blog/office-movers-dallas-tx.html"
+    },
+    {
+      "source": "/blog/long-distance-moving-company-texas",
+      "destination": "/blog/long-distance-moving-company-texas.html"
+    },
+    {
+      "source": "/blog/long-distance-moving-company-texas/",
+      "destination": "/blog/long-distance-moving-company-texas.html"
+    },
+    {
+      "source": "/blog/packing-unpacking-services-dallas-tx",
+      "destination": "/blog/packing-unpacking-services-dallas-tx.html"
+    },
+    {
+      "source": "/blog/packing-unpacking-services-dallas-tx/",
+      "destination": "/blog/packing-unpacking-services-dallas-tx.html"
+    },
+    {
+      "source": "/blog/moving-companies-mckinney-tx",
+      "destination": "/blog/moving-companies-mckinney-tx.html"
+    },
+    {
+      "source": "/blog/moving-companies-mckinney-tx/",
+      "destination": "/blog/moving-companies-mckinney-tx.html"
+    },
+    {
+      "source": "/blog/moving-companies-plano-tx",
+      "destination": "/blog/moving-companies-plano-tx.html"
+    },
+    {
+      "source": "/blog/moving-companies-plano-tx/",
+      "destination": "/blog/moving-companies-plano-tx.html"
+    },
+    {
+      "source": "/blog/moving-companies-frisco-tx",
+      "destination": "/blog/moving-companies-frisco-tx.html"
+    },
+    {
+      "source": "/blog/moving-companies-frisco-tx/",
+      "destination": "/blog/moving-companies-frisco-tx.html"
+    },
+    {
+      "source": "/blog/apartment-movers-dallas-tx",
+      "destination": "/blog/apartment-movers-dallas-tx.html"
+    },
+    {
+      "source": "/blog/apartment-movers-dallas-tx/",
+      "destination": "/blog/apartment-movers-dallas-tx.html"
+    },
+    {
+      "source": "/blog/best-moving-companies-dallas-tx",
+      "destination": "/blog/best-moving-companies-dallas-tx.html"
+    },
+    {
+      "source": "/blog/best-moving-companies-dallas-tx/",
+      "destination": "/blog/best-moving-companies-dallas-tx.html"
+    },
+    {
+      "source": "/blog/how-much-does-it-cost-to-move-in-dallas-tx",
+      "destination": "/blog/how-much-does-it-cost-to-move-in-dallas-tx.html"
+    },
+    {
+      "source": "/blog/how-much-does-it-cost-to-move-in-dallas-tx/",
+      "destination": "/blog/how-much-does-it-cost-to-move-in-dallas-tx.html"
+    },
+    {
+      "source": "/blog/houston-storage-solutions-guide-2026",
+      "destination": "/blog/houston-storage-solutions-guide-2026.html"
+    },
+    {
+      "source": "/blog/houston-storage-solutions-guide-2026/",
+      "destination": "/blog/houston-storage-solutions-guide-2026.html"
+    },
+    {
+      "source": "/blog/moving-to-spring-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-spring-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-spring-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-spring-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-pearland-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-pearland-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-pearland-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-pearland-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/houston-office-commercial-moving-guide-2026",
+      "destination": "/blog/houston-office-commercial-moving-guide-2026.html"
+    },
+    {
+      "source": "/blog/houston-office-commercial-moving-guide-2026/",
+      "destination": "/blog/houston-office-commercial-moving-guide-2026.html"
+    },
+    {
+      "source": "/blog/houston-apartment-moving-guide-2026",
+      "destination": "/blog/houston-apartment-moving-guide-2026.html"
+    },
+    {
+      "source": "/blog/houston-apartment-moving-guide-2026/",
+      "destination": "/blog/houston-apartment-moving-guide-2026.html"
+    },
+    {
+      "source": "/blog/moving-from-houston-to-dallas-2026-guide",
+      "destination": "/blog/moving-from-houston-to-dallas-2026-guide.html"
+    },
+    {
+      "source": "/blog/moving-from-houston-to-dallas-2026-guide/",
+      "destination": "/blog/moving-from-houston-to-dallas-2026-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-cypress-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-cypress-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-cypress-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-cypress-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-sugar-land-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-sugar-land-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-sugar-land-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-sugar-land-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-katy-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-katy-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-katy-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-katy-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-the-woodlands-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-the-woodlands-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-the-woodlands-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-the-woodlands-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-pianos-safes-specialized-services",
+      "destination": "/blog/moving-pianos-safes-specialized-services.html"
+    },
+    {
+      "source": "/blog/moving-pianos-safes-specialized-services/",
+      "destination": "/blog/moving-pianos-safes-specialized-services.html"
+    },
+    {
+      "source": "/blog/avoid-brokers-moving-company",
+      "destination": "/blog/avoid-brokers-moving-company.html"
+    },
+    {
+      "source": "/blog/avoid-brokers-moving-company/",
+      "destination": "/blog/avoid-brokers-moving-company.html"
+    },
+    {
+      "source": "/blog/how-to-use-ai-accurate-moving-cost-estimation",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+    },
+    {
+      "source": "/blog/how-to-use-ai-accurate-moving-cost-estimation/",
+      "destination": "/blog/how-to-use-ai-accurate-moving-cost-estimation.html"
+    },
+    {
+      "source": "/blog/comparing-moving-companies-one-world",
+      "destination": "/blog/comparing-moving-companies-one-world.html"
+    },
+    {
+      "source": "/blog/comparing-moving-companies-one-world/",
+      "destination": "/blog/comparing-moving-companies-one-world.html"
+    },
+    {
+      "source": "/blog/comprehensive-storage-solutions-frisco-tx",
+      "destination": "/blog/comprehensive-storage-solutions-frisco-tx.html"
+    },
+    {
+      "source": "/blog/comprehensive-storage-solutions-frisco-tx/",
+      "destination": "/blog/comprehensive-storage-solutions-frisco-tx.html"
+    },
+    {
+      "source": "/blog/moving-to-dallas-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-dallas-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-dallas-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-dallas-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-houston-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-houston-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-houston-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-houston-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-day-essentials-the-survival-kit-you-didnt-know-you-needed",
+      "destination": "/blog/moving-day-essentials-the-survival-kit-you-didnt-know-you-needed.html"
+    },
+    {
+      "source": "/blog/moving-day-essentials-the-survival-kit-you-didnt-know-you-needed/",
+      "destination": "/blog/moving-day-essentials-the-survival-kit-you-didnt-know-you-needed.html"
+    },
+    {
+      "source": "/blog/eco-friendly-moving-how-to-go-green-on-moving-day",
+      "destination": "/blog/eco-friendly-moving-how-to-go-green-on-moving-day.html"
+    },
+    {
+      "source": "/blog/eco-friendly-moving-how-to-go-green-on-moving-day/",
+      "destination": "/blog/eco-friendly-moving-how-to-go-green-on-moving-day.html"
+    },
+    {
+      "source": "/blog/tips-for-moving-in-the-rain-dont-let-water-ruin-your-day",
+      "destination": "/blog/tips-for-moving-in-the-rain-dont-let-water-ruin-your-day.html"
+    },
+    {
+      "source": "/blog/tips-for-moving-in-the-rain-dont-let-water-ruin-your-day/",
+      "destination": "/blog/tips-for-moving-in-the-rain-dont-let-water-ruin-your-day.html"
+    },
+    {
+      "source": "/blog/the-art-of-stress-free-moving-yes-it-exists",
+      "destination": "/blog/the-art-of-stress-free-moving-yes-it-exists.html"
+    },
+    {
+      "source": "/blog/the-art-of-stress-free-moving-yes-it-exists/",
+      "destination": "/blog/the-art-of-stress-free-moving-yes-it-exists.html"
+    },
+    {
+      "source": "/blog/understanding-your-moving-estimate-no-sticker-shock",
+      "destination": "/blog/understanding-your-moving-estimate-no-sticker-shock.html"
+    },
+    {
+      "source": "/blog/understanding-your-moving-estimate-no-sticker-shock/",
+      "destination": "/blog/understanding-your-moving-estimate-no-sticker-shock.html"
+    },
+    {
+      "source": "/blog/moving-with-pets-complete-guide-happy-furry-friends",
+      "destination": "/blog/moving-with-pets-complete-guide-happy-furry-friends.html"
+    },
+    {
+      "source": "/blog/moving-with-pets-complete-guide-happy-furry-friends/",
+      "destination": "/blog/moving-with-pets-complete-guide-happy-furry-friends.html"
+    },
+    {
+      "source": "/blog/how-to-pack-fragile-items-without-losing-your-mind",
+      "destination": "/blog/how-to-pack-fragile-items-without-losing-your-mind.html"
+    },
+    {
+      "source": "/blog/how-to-pack-fragile-items-without-losing-your-mind/",
+      "destination": "/blog/how-to-pack-fragile-items-without-losing-your-mind.html"
+    },
+    {
+      "source": "/blog/commercial-moves-made-easy-office-relocation-playbook",
+      "destination": "/blog/commercial-moves-made-easy-office-relocation-playbook.html"
+    },
+    {
+      "source": "/blog/commercial-moves-made-easy-office-relocation-playbook/",
+      "destination": "/blog/commercial-moves-made-easy-office-relocation-playbook.html"
+    },
+    {
+      "source": "/blog/seasonal-moving-tips-for-every-time-of-year",
+      "destination": "/blog/seasonal-moving-tips-for-every-time-of-year.html"
+    },
+    {
+      "source": "/blog/seasonal-moving-tips-for-every-time-of-year/",
+      "destination": "/blog/seasonal-moving-tips-for-every-time-of-year.html"
+    },
+    {
+      "source": "/blog/tipping-movers-in-texas-etiquette-guide-2026",
+      "destination": "/blog/tipping-movers-in-texas-etiquette-guide-2026.html"
+    },
+    {
+      "source": "/blog/tipping-movers-in-texas-etiquette-guide-2026/",
+      "destination": "/blog/tipping-movers-in-texas-etiquette-guide-2026.html"
+    },
+    {
+      "source": "/blog/moving-with-kids-and-pets-in-texas-2026",
+      "destination": "/blog/moving-with-kids-and-pets-in-texas-2026.html"
+    },
+    {
+      "source": "/blog/moving-with-kids-and-pets-in-texas-2026/",
+      "destination": "/blog/moving-with-kids-and-pets-in-texas-2026.html"
+    },
+    {
+      "source": "/blog/office-and-commercial-moving-dfw-austin-guide-2026",
+      "destination": "/blog/office-and-commercial-moving-dfw-austin-guide-2026.html"
+    },
+    {
+      "source": "/blog/office-and-commercial-moving-dfw-austin-guide-2026/",
+      "destination": "/blog/office-and-commercial-moving-dfw-austin-guide-2026.html"
+    },
+    {
+      "source": "/blog/best-time-of-year-to-move-in-texas-2026",
+      "destination": "/blog/best-time-of-year-to-move-in-texas-2026.html"
+    },
+    {
+      "source": "/blog/best-time-of-year-to-move-in-texas-2026/",
+      "destination": "/blog/best-time-of-year-to-move-in-texas-2026.html"
+    },
+    {
+      "source": "/blog/how-to-pack-a-house-room-by-room-2026",
+      "destination": "/blog/how-to-pack-a-house-room-by-room-2026.html"
+    },
+    {
+      "source": "/blog/how-to-pack-a-house-room-by-room-2026/",
+      "destination": "/blog/how-to-pack-a-house-room-by-room-2026.html"
+    },
+    {
+      "source": "/blog/ultimate-moving-checklist-8-week-timeline-2026",
+      "destination": "/blog/ultimate-moving-checklist-8-week-timeline-2026.html"
+    },
+    {
+      "source": "/blog/ultimate-moving-checklist-8-week-timeline-2026/",
+      "destination": "/blog/ultimate-moving-checklist-8-week-timeline-2026.html"
+    },
+    {
+      "source": "/blog/long-distance-moving-from-texas-what-to-expect-2026",
+      "destination": "/blog/long-distance-moving-from-texas-what-to-expect-2026.html"
+    },
+    {
+      "source": "/blog/long-distance-moving-from-texas-what-to-expect-2026/",
+      "destination": "/blog/long-distance-moving-from-texas-what-to-expect-2026.html"
+    },
+    {
+      "source": "/blog/moving-from-dallas-to-austin-2026-guide",
+      "destination": "/blog/moving-from-dallas-to-austin-2026-guide.html"
+    },
+    {
+      "source": "/blog/moving-from-dallas-to-austin-2026-guide/",
+      "destination": "/blog/moving-from-dallas-to-austin-2026-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-georgetown-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-georgetown-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-georgetown-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-georgetown-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-cedar-park-leander-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-cedar-park-leander-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-cedar-park-leander-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-cedar-park-leander-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-round-rock-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-round-rock-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-round-rock-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-round-rock-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-austin-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-austin-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-austin-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-austin-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/dallas-high-rise-and-apartment-moving-guide-2026",
+      "destination": "/blog/dallas-high-rise-and-apartment-moving-guide-2026.html"
+    },
+    {
+      "source": "/blog/dallas-high-rise-and-apartment-moving-guide-2026/",
+      "destination": "/blog/dallas-high-rise-and-apartment-moving-guide-2026.html"
+    },
+    {
+      "source": "/blog/moving-to-arlington-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-arlington-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-arlington-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-arlington-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-fort-worth-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-fort-worth-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-fort-worth-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-fort-worth-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-mckinney-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-mckinney-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-mckinney-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-mckinney-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-plano-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-plano-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-plano-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-plano-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-frisco-tx-2026-relocation-guide",
+      "destination": "/blog/moving-to-frisco-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/moving-to-frisco-tx-2026-relocation-guide/",
+      "destination": "/blog/moving-to-frisco-tx-2026-relocation-guide.html"
+    },
+    {
+      "source": "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know",
+      "destination": "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know.html"
+    },
+    {
+      "source": "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know/",
+      "destination": "/blog/navigating-moving-regulations-in-texas--what-you-need-to-know.html"
+    },
+    {
+      "source": "/blog/piano-safe-antique-movers-dfw",
+      "destination": "/blog/piano-safe-antique-movers-dfw.html"
+    },
+    {
+      "source": "/blog/piano-safe-antique-movers-dfw/",
+      "destination": "/blog/piano-safe-antique-movers-dfw.html"
+    },
+    {
+      "source": "/blog/carrollton-tx-local-movers-guide",
+      "destination": "/blog/carrollton-tx-local-movers-guide.html"
+    },
+    {
+      "source": "/blog/carrollton-tx-local-movers-guide/",
+      "destination": "/blog/carrollton-tx-local-movers-guide.html"
+    },
+    {
+      "source": "/blog/movers-who-show-up-dfw-reliability-guide",
+      "destination": "/blog/movers-who-show-up-dfw-reliability-guide.html"
+    },
+    {
+      "source": "/blog/movers-who-show-up-dfw-reliability-guide/",
+      "destination": "/blog/movers-who-show-up-dfw-reliability-guide.html"
+    },
+    {
+      "source": "/blog/category/moving-tips",
+      "destination": "/blog/category/moving-tips.html"
+    },
+    {
+      "source": "/blog/category/moving-tips/",
+      "destination": "/blog/category/moving-tips.html"
+    },
+    {
+      "source": "/blog/category/dfw-moving-guides",
+      "destination": "/blog/category/dfw-moving-guides.html"
+    },
+    {
+      "source": "/blog/category/dfw-moving-guides/",
+      "destination": "/blog/category/dfw-moving-guides.html"
+    },
+    {
+      "source": "/blog/category/houston-moving-guides",
+      "destination": "/blog/category/houston-moving-guides.html"
+    },
+    {
+      "source": "/blog/category/houston-moving-guides/",
+      "destination": "/blog/category/houston-moving-guides.html"
+    },
+    {
+      "source": "/blog/category/commercial-moving",
+      "destination": "/blog/category/commercial-moving.html"
+    },
+    {
+      "source": "/blog/category/commercial-moving/",
+      "destination": "/blog/category/commercial-moving.html"
+    },
+    {
+      "source": "/blog/category/long-distance-moving",
+      "destination": "/blog/category/long-distance-moving.html"
+    },
+    {
+      "source": "/blog/category/long-distance-moving/",
+      "destination": "/blog/category/long-distance-moving.html"
+    },
+    {
+      "source": "/blog/category/specialty-moving",
+      "destination": "/blog/category/specialty-moving.html"
+    },
+    {
+      "source": "/blog/category/specialty-moving/",
+      "destination": "/blog/category/specialty-moving.html"
+    },
+    {
+      "source": "/blog/category/austin-moving-guides",
+      "destination": "/blog/category/austin-moving-guides.html"
+    },
+    {
+      "source": "/blog/category/austin-moving-guides/",
+      "destination": "/blog/category/austin-moving-guides.html"
+    },
+    {
+      "source": "/blog/category/packing--prep",
+      "destination": "/blog/category/packing--prep.html"
+    },
+    {
+      "source": "/blog/category/packing--prep/",
+      "destination": "/blog/category/packing--prep.html"
+    },
+    {
+      "source": "/blog/category/moving-tips/page/2",
+      "destination": "/blog/category/moving-tips/page/2.html"
+    },
+    {
+      "source": "/blog/category/moving-tips/page/2/",
+      "destination": "/blog/category/moving-tips/page/2.html"
+    },
+    {
+      "source": "/blog/category/moving-tips/page/3",
+      "destination": "/blog/category/moving-tips/page/3.html"
+    },
+    {
+      "source": "/blog/category/moving-tips/page/3/",
+      "destination": "/blog/category/moving-tips/page/3.html"
+    },
+    {
+      "source": "/blog/category/dfw-moving-guides/page/2",
+      "destination": "/blog/category/dfw-moving-guides/page/2.html"
+    },
+    {
+      "source": "/blog/category/dfw-moving-guides/page/2/",
+      "destination": "/blog/category/dfw-moving-guides/page/2.html"
+    },
+    {
+      "source": "/blog/page/2",
+      "destination": "/blog/page/2.html"
+    },
+    {
+      "source": "/blog/page/2/",
+      "destination": "/blog/page/2.html"
+    },
+    {
+      "source": "/blog/page/3",
+      "destination": "/blog/page/3.html"
+    },
+    {
+      "source": "/blog/page/3/",
+      "destination": "/blog/page/3.html"
+    },
+    {
+      "source": "/blog/page/4",
+      "destination": "/blog/page/4.html"
+    },
+    {
+      "source": "/blog/page/4/",
+      "destination": "/blog/page/4.html"
+    },
+    {
+      "source": "/blog/page/5",
+      "destination": "/blog/page/5.html"
+    },
+    {
+      "source": "/blog/page/5/",
+      "destination": "/blog/page/5.html"
+    },
+    {
+      "source": "/blog/page/6",
+      "destination": "/blog/page/6.html"
+    },
+    {
+      "source": "/blog/page/6/",
+      "destination": "/blog/page/6.html"
+    },
+    {
+      "source": "/blog/page/7",
+      "destination": "/blog/page/7.html"
+    },
+    {
+      "source": "/blog/page/7/",
+      "destination": "/blog/page/7.html"
+    },
+    {
+      "source": "/blog/page/8",
+      "destination": "/blog/page/8.html"
+    },
+    {
+      "source": "/blog/page/8/",
+      "destination": "/blog/page/8.html"
+    },
+    {
+      "source": "/gallery/:file+",
+      "destination": "/gallery-images/:file+"
+    }
+  ]
+}

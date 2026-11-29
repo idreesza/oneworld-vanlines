@@ -4,7 +4,8 @@ import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { useCreateLead } from "@workspace/api-client-react";
+import { useSendForm } from "@/lib/send-form";
+import { useHoneypot } from "@/components/Honeypot";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,8 @@ const schema = z.object({
 export default function Contact() {
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
-  const createLead = useCreateLead();
+  const sendForm = useSendForm();
+  const honeypot = useHoneypot();
 
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
@@ -34,7 +36,15 @@ export default function Contact() {
   });
 
   const onSubmit = (values: z.infer<typeof schema>) => {
-    createLead.mutate({ data: { ...values, source: "website_form" } }, {
+    sendForm.mutate({
+      formType: "contact",
+      formLabel: "Contact form",
+      name: values.fullName,
+      email: values.email,
+      phone: values.phone,
+      website: honeypot.getValue(),
+      fields: { message: values.additionalNotes ?? "" },
+    }, {
       onSuccess: () => {
         trackEvent("generate_lead", { form_id: "contact_form", lead_source: "website_form" });
         setSubmitted(true);
@@ -143,6 +153,7 @@ export default function Contact() {
             ) : (
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  {honeypot.field}
                   <FormField control={form.control} name="fullName" render={({ field }) => (
                     <FormItem><FormLabel>Full Name</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
@@ -155,8 +166,8 @@ export default function Contact() {
                   <FormField control={form.control} name="additionalNotes" render={({ field }) => (
                     <FormItem><FormLabel>Message (optional)</FormLabel><FormControl><Textarea rows={4} placeholder="Tell us about your move..." {...field} /></FormControl><FormMessage /></FormItem>
                   )} />
-                  <Button type="submit" className="w-full" disabled={createLead.isPending}>
-                    {createLead.isPending ? "Sending..." : "Send Message"}
+                  <Button type="submit" className="w-full" disabled={sendForm.isPending}>
+                    {sendForm.isPending ? "Sending..." : "Send Message"}
                   </Button>
                 </form>
               </Form>
