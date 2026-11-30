@@ -1,6 +1,6 @@
 import { useParams, Link } from "wouter";
 import { relatedPagesForPost } from "@/data/blog-crosslinks";
-import { useGetBlogPost, getGetBlogPostQueryKey } from "@workspace/api-client-react";
+import { useGetBlogPost, getGetBlogPostQueryKey } from "@/lib/content";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import { Skeleton } from "@/components/ui/skeleton";

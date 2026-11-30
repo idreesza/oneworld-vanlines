@@ -47,3 +47,6 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Generated at build/dev time from src/data/content (scripts/gen-content.mjs)
+artifacts/oneworld/public/content/

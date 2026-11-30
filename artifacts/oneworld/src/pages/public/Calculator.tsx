@@ -3,7 +3,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion, AnimatePresence } from "framer-motion";
-import { useCreateEstimate, useCreateLead } from "@workspace/api-client-react";
+import { useSendForm } from "@/lib/send-form";
+import { useHoneypot } from "@/components/Honeypot";
 import { BEDROOM_DATA, BOX_CUFT, CREW_OPTIONS, LONG_DIST_BANDS, calcHourly, calcLongDist } from "@/lib/quote-engine";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
@@ -621,14 +622,16 @@ function ResultView({ calc, name, mode, onReset }: {
 }
 
 // ─── CONTACT FORM STEP ────────────────────────────────────────────────────────
-function ContactStep({ onSubmit, isPending, defaults }: { onSubmit: (v: z.infer<typeof contactSchema>) => void; isPending: boolean; defaults?: { phone?: string; moveFromZip?: string; moveToZip?: string } }) {
+function ContactStep({ onSubmit, isPending, defaults }: { onSubmit: (v: z.infer<typeof contactSchema>, honeypot: string) => void; isPending: boolean; defaults?: { phone?: string; moveFromZip?: string; moveToZip?: string } }) {
   const form = useForm<z.infer<typeof contactSchema>>({
     resolver: zodResolver(contactSchema),
     defaultValues: { name: "", email: "", phone: defaults?.phone ?? "", moveDate: "", moveFromZip: defaults?.moveFromZip ?? "", moveToZip: defaults?.moveToZip ?? "" },
   });
+  const honeypot = useHoneypot();
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(v => onSubmit(v, honeypot.getValue()))} className="space-y-4">
+        {honeypot.field}
         {/* Row 1: Full Name | Phone */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormField control={form.control} name="name" render={({ field }) => (
@@ -754,8 +757,7 @@ export default function Calculator() {
   const [hasUnpacking, setHasUnpacking] = useState(false);
   const [result, setResult] = useState<any>(null);
 
-  const createEstimate = useCreateEstimate();
-  const createLead = useCreateLead();
+  const sendForm = useSendForm();
 
   // Auto-update boxes when bedrooms change
   useEffect(() => {
@@ -822,7 +824,7 @@ export default function Calculator() {
 
   const totalDetailSteps = ROOMS.length + 3; // 0=basic, 1..6=rooms, 7=addons, 8=contact
 
-  const handleSubmit = (values: z.infer<typeof contactSchema>, isQuick: boolean) => {
+  const handleSubmit = (values: z.infer<typeof contactSchema>, isQuick: boolean, honeypot: string) => {
     const inventoryList = isQuick ? [] : Object.entries(inventory)
       .filter(([, qty]) => qty > 0)
       .flatMap(([name, qty]) => {
@@ -843,45 +845,36 @@ export default function Calculator() {
       : detailCalc;
     const brLabel = isQuick ? quickBRData.label : detailBRData.label;
 
-    createEstimate.mutate({
-      data: {
-        bedroomCount: br,
+    sendForm.mutate({
+      formType: "calculator",
+      formLabel: isQuick ? "Moving calculator (quick estimate)" : "Moving calculator (detailed estimate)",
+      name: values.name,
+      email: values.email,
+      phone: values.phone,
+      website: honeypot,
+      fields: {
+        moveFromZip: values.moveFromZip,
+        moveToZip: values.moveToZip,
+        moveDate: values.moveDate,
+        bedrooms: brLabel,
         boxCount: boxes,
-        hasPackingService: hasPacking,
-        hasStairs: stairs > 0,
-        distanceZone: dist as "local" | "mid_range" | "long_distance",
-        isFlexibleDates: false,
-        inventoryItems: inventoryList,
-        specialItems: [],
-        customerName: values.name,
-        customerEmail: values.email,
-        customerPhone: values.phone,
-      }
+        distanceZone: dist,
+        ...(isLongDist ? { distanceBand: isQuick ? quickLdBandObj.label : detailLdBandObj.label } : {}),
+        packingService: hasPacking,
+        unpackingService: hasUnpacking,
+        stairsOrElevatorFlights: stairs,
+        ...(isQuick && !isLongDist ? { crew: quickCrewOption.label } : {}),
+        estimatedCubicFeet: displayCalc.totalCuft,
+        priceLow: displayCalc.totalLow,
+        priceHigh: displayCalc.totalHigh,
+        inventory: inventoryList.map(i => `${i.quantity} x ${i.name} (${i.category})`),
+      },
     }, {
       onSuccess: () => {
-        createLead.mutate({
-          data: {
-            fullName: values.name,
-            phone: values.phone,
-            email: values.email,
-            moveFromZip: values.moveFromZip,
-            moveToZip: values.moveToZip,
-            moveDate: values.moveDate,
-            bedroomCount: br,
-            moveType: "residential",
-            source: "calculator",
-            estimatedCubicFeet: displayCalc.totalCuft,
-            priceLow: displayCalc.totalLow,
-            priceHigh: displayCalc.totalHigh,
-          }
-        }, {
-          onSuccess: () => {
-            trackEvent("generate_lead", {
-              form_id: isQuick ? "calculator_quick" : "calculator_detailed",
-              lead_source: "calculator",
-              distance_zone: dist,
-            });
-          }, onError: () => { }
+        trackEvent("generate_lead", {
+          form_id: isQuick ? "calculator_quick" : "calculator_detailed",
+          lead_source: "calculator",
+          distance_zone: dist,
         });
 
         setResult({
@@ -1152,7 +1145,7 @@ export default function Calculator() {
                   <div ref={contactRef}>
                     <h3 className="text-lg font-serif font-bold mb-4">Your Contact Info</h3>
                     <p className="text-sm text-muted-foreground mb-4">We'll send your full estimate and have a coordinator call you within 1 hour.</p>
-                    <ContactStep onSubmit={v => handleSubmit(v, true)} isPending={createEstimate.isPending || createLead.isPending} defaults={{ phone: prefillPhone, moveFromZip: prefillFrom, moveToZip: prefillTo }} />
+                    <ContactStep onSubmit={(v, hp) => handleSubmit(v, true, hp)} isPending={sendForm.isPending} defaults={{ phone: prefillPhone, moveFromZip: prefillFrom, moveToZip: prefillTo }} />
                   </div>
                 </div>
 
@@ -1398,7 +1391,7 @@ export default function Calculator() {
                       <motion.div key="contact" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
                         <h2 className="text-2xl font-serif font-bold mb-2">Your Contact Info</h2>
                         <p className="text-muted-foreground mb-6">We'll send your detailed estimate and have a coordinator call you within 1 hour.</p>
-                        <ContactStep onSubmit={v => handleSubmit(v, false)} isPending={createEstimate.isPending || createLead.isPending} />
+                        <ContactStep onSubmit={(v, hp) => handleSubmit(v, false, hp)} isPending={sendForm.isPending} />
                       </motion.div>
                     )}
                   </AnimatePresence>

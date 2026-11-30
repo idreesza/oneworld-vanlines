@@ -4,7 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Link } from "wouter";
 import { MapPin, Phone, ArrowRight, ArrowLeft, CheckCircle2, Loader2, Pencil } from "lucide-react";
-import { useCreateEstimate, useCreateLead } from "@workspace/api-client-react";
+import { useSendForm } from "@/lib/send-form";
+import { useHoneypot } from "@/components/Honeypot";
 import { estimateDistance } from "@/lib/distance";
 import { trackEvent } from "@/lib/analytics";
 import {
@@ -77,9 +78,9 @@ export default function HeroQuoteWizard() {
   const [flexibleDates, setFlexibleDates] = useState(false);
   const [result, setResult] = useState<{ low: number; high: number; noMax: boolean; zone: string; hoursLo?: number; hoursHi?: number; name: string } | null>(null);
 
-  const createEstimate = useCreateEstimate();
-  const createLead = useCreateLead();
-  const isPending = createEstimate.isPending || createLead.isPending;
+  const sendForm = useSendForm();
+  const isPending = sendForm.isPending;
+  const honeypot = useHoneypot();
   const [submitError, setSubmitError] = useState(false);
 
   // ── Step 1 form (route + phone) ──
@@ -124,47 +125,35 @@ export default function HeroQuoteWizard() {
     if (!route || bedrooms === null) return;
     setSubmitError(false);
     const { calc, zone, hourly, brData } = computeQuote();
-    createEstimate.mutate({
-      data: {
-        bedroomCount: bedrooms,
-        boxCount: brData.avgBoxes,
-        hasPackingService: hasPacking,
-        hasStairs: stairsFlights > 0,
-        distanceZone: zone as "local" | "mid_range" | "long_distance",
-        isFlexibleDates: flexibleDates,
-        inventoryItems: [],
-        specialItems: [],
-        customerName: values.name,
-        customerEmail: values.email,
-        customerPhone: route.phone,
-      }
+    sendForm.mutate({
+      formType: "hero_quote",
+      formLabel: "Homepage quote",
+      name: values.name,
+      email: values.email,
+      phone: route.phone,
+      website: honeypot.getValue(),
+      fields: {
+        moveFromAddress: route.moveFromAddress,
+        moveToAddress: route.moveToAddress,
+        moveFromZip: values.moveFromZip,
+        moveToZip: values.moveToZip,
+        moveDate: values.moveDate,
+        flexibleDates,
+        bedrooms: brData.label,
+        distanceZone: zone,
+        packingService: hasPacking,
+        unpackingService: hasUnpacking,
+        stairsFlights,
+        estimatedCubicFeet: calc.totalCuft,
+        priceLow: calc.totalLow,
+        priceHigh: calc.totalHigh,
+      },
     }, {
       onSuccess: () => {
-        createLead.mutate({
-          data: {
-            fullName: values.name,
-            phone: route.phone,
-            email: values.email,
-            moveFromZip: values.moveFromZip,
-            moveToZip: values.moveToZip,
-            moveDate: values.moveDate,
-            flexibleDates,
-            bedroomCount: bedrooms,
-            moveType: "residential",
-            source: "calculator",
-            estimatedCubicFeet: calc.totalCuft,
-            priceLow: calc.totalLow,
-            priceHigh: calc.totalHigh,
-          }
-        }, {
-          onSuccess: () => {
-            trackEvent("generate_lead", {
-              form_id: "calculator_quick",
-              lead_source: "hero_inline",
-              distance_zone: zone,
-            });
-          },
-          onError: () => { },
+        trackEvent("generate_lead", {
+          form_id: "calculator_quick",
+          lead_source: "hero_inline",
+          distance_zone: zone,
         });
         setResult({
           low: calc.totalLow,
@@ -346,6 +335,7 @@ export default function HeroQuoteWizard() {
         {/* STEP 4: contact + date */}
         {step === 4 && (
           <form onSubmit={contactForm.handleSubmit(submitContact)} className="space-y-3">
+            {honeypot.field}
             <p className="text-foreground font-semibold">Almost done — where do we send your quote?</p>
             <div className="grid sm:grid-cols-2 gap-3">
               <div>

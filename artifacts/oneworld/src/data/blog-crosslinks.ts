@@ -1,6 +1,6 @@
 // AUTO-CURATED cross-links between blog posts and location/service pages.
 // Every slug here MUST be a real published post slug in
-// artifacts/api-server/src/data/blog_posts.json (validated at generation time).
+// artifacts/oneworld/src/data/content/blog_posts.json (validated at generation time).
 export type BlogLink = { slug: string; title: string };
 
 export const cityBlogLinks: Record<string, BlogLink[]> = {

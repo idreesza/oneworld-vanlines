@@ -1,14 +1,13 @@
 import { Switch, Route, Router as WouterRouter, Redirect } from 'wouter';
 import BLOG_REDIRECTS_JSON from "@/data/blog-redirects.json";
-import { ClerkProvider, Show, useClerk } from '@clerk/react';
-import { QueryClientProvider, useQueryClient } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import { queryClient } from "@/lib/queryClient";
 import { initLinkClickTracking } from "@/lib/analytics";
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useLocation } from "wouter";
 // Public pages — all lazy for code-splitting; Home no longer eager
 const Home = lazy(() => import("@/pages/public/Home"));
@@ -31,87 +30,18 @@ const CityLanding = lazy(() => import("@/pages/public/CityLanding"));
 const Paperwork = lazy(() => import("@/pages/public/Paperwork"));
 const BillOfLading = lazy(() => import("@/pages/public/BillOfLading"));
 
-// Auth pages
-const SignInPage = lazy(() => import("@/pages/auth/SignIn"));
-const SignUpPage = lazy(() => import("@/pages/auth/SignUp"));
-
-// Admin pages
-const AdminDashboard = lazy(() => import("@/pages/admin/Dashboard"));
-const AdminLeads = lazy(() => import("@/pages/admin/LeadsList"));
-const AdminLeadDetail = lazy(() => import("@/pages/admin/LeadDetail"));
-const AdminWorkers = lazy(() => import("@/pages/admin/WorkersList"));
-const AdminJobs = lazy(() => import("@/pages/admin/JobsList"));
-const BlogManager = lazy(() => import("@/pages/admin/BlogManager"));
-const FaqManager = lazy(() => import("@/pages/admin/FaqManager"));
-const PricingRules = lazy(() => import("@/pages/admin/PricingRules"));
-const PaperworkList = lazy(() => import("@/pages/admin/PaperworkList"));
-
-// Worker portal
-const WorkerDashboard = lazy(() => import("@/pages/worker/WorkerDashboard"));
-
-const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
-const clerkProxyUrl = import.meta.env.VITE_CLERK_PROXY_URL;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-
-function stripBase(path: string): string {
-  return basePath && path.startsWith(basePath)
-    ? path.slice(basePath.length) || "/"
-    : path;
-}
-
-if (!clerkPubKey) {
-  throw new Error('Missing VITE_CLERK_PUBLISHABLE_KEY');
-}
-
-const clerkAppearance = {
-  cssLayerName: "clerk",
-  variables: {
-    colorPrimary: "hsl(222 47% 11%)",
-    colorBackground: "white",
-    fontFamily: "'DM Sans', sans-serif",
-  },
-  elements: {
-    rootBox: "w-full flex justify-center",
-    cardBox: "bg-white rounded-xl shadow-lg border border-border w-[440px] max-w-full overflow-hidden",
-  },
-};
 
 function AnalyticsClickTracking() {
   useEffect(() => initLinkClickTracking(), []);
   return null;
 }
 
-function ClerkQueryClientCacheInvalidator() {
-  const { addListener } = useClerk();
-  const qc = useQueryClient();
-  const prevUserIdRef = useRef<string | null | undefined>(undefined);
-  useEffect(() => {
-    const unsubscribe = addListener(({ user }) => {
-      const userId = user?.id ?? null;
-      if (prevUserIdRef.current !== undefined && prevUserIdRef.current !== userId) {
-        qc.clear();
-      }
-      prevUserIdRef.current = userId;
-    });
-    return unsubscribe;
-  }, [addListener, qc]);
-  return null;
-}
-
-function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <Show when="signed-in">{children}</Show>
-      <Show when="signed-out"><Redirect to="/sign-in" /></Show>
-    </>
-  );
-}
-
 // Old blog slugs from previous site versions → closest current published post.
 // Fixes GSC "Crawled – currently not indexed" entries for URLs that no longer exist.
-// Every value MUST be a real published slug in artifacts/api-server/src/data/blog_posts.json.
+// Every value MUST be a real published slug in artifacts/oneworld/src/data/content/blog_posts.json.
 // Source of truth: artifacts/oneworld/src/data/blog-redirects.json (also consumed by
-// gen-rewrites.mjs to emit production-level server rewrites for these aliases).
+// gen-vercel-config.mjs to emit server-side 301 redirects for these aliases).
 const BLOG_REDIRECTS: Record<string, string> = BLOG_REDIRECTS_JSON;
 
 // Site-wide convention: NO trailing slash (canonicals, sitemap, and internal
@@ -128,20 +58,9 @@ function TrailingSlashNormalizer() {
 }
 
 function AppRoutes() {
-  const [, setLocation] = useLocation();
   return (
-    <ClerkProvider
-      publishableKey={clerkPubKey}
-      proxyUrl={clerkProxyUrl}
-      appearance={clerkAppearance}
-      signInUrl={`${basePath}/sign-in`}
-      signUpUrl={`${basePath}/sign-up`}
-      routerPush={(to) => setLocation(stripBase(to))}
-      routerReplace={(to) => setLocation(stripBase(to), { replace: true })}
-    >
       <QueryClientProvider client={queryClient}>
-        <ClerkQueryClientCacheInvalidator />
-      <AnalyticsClickTracking />
+        <AnalyticsClickTracking />
         <TrailingSlashNormalizer />
         <TooltipProvider>
           <Suspense fallback={<div className="min-h-screen" />}>
@@ -194,51 +113,12 @@ function AppRoutes() {
             <Route path="/gallery-of-our-works"><Redirect to="/gallery" /></Route>
             <Route path="/unpublished" component={NotFound} />
 
-            {/* Auth */}
-            <Route path="/sign-in/*?" component={SignInPage} />
-            <Route path="/sign-up/*?" component={SignUpPage} />
-
-            {/* Worker portal */}
-            <Route path="/worker">
-              <ProtectedRoute><WorkerDashboard /></ProtectedRoute>
-            </Route>
-
-            {/* Admin */}
-            <Route path="/admin">
-              <ProtectedRoute><AdminDashboard /></ProtectedRoute>
-            </Route>
-            <Route path="/admin/leads">
-              <ProtectedRoute><AdminLeads /></ProtectedRoute>
-            </Route>
-            <Route path="/admin/leads/:id">
-              <ProtectedRoute><AdminLeadDetail /></ProtectedRoute>
-            </Route>
-            <Route path="/admin/workers">
-              <ProtectedRoute><AdminWorkers /></ProtectedRoute>
-            </Route>
-            <Route path="/admin/jobs">
-              <ProtectedRoute><AdminJobs /></ProtectedRoute>
-            </Route>
-            <Route path="/admin/blog">
-              <ProtectedRoute><BlogManager /></ProtectedRoute>
-            </Route>
-            <Route path="/admin/faqs">
-              <ProtectedRoute><FaqManager /></ProtectedRoute>
-            </Route>
-            <Route path="/admin/pricing">
-              <ProtectedRoute><PricingRules /></ProtectedRoute>
-            </Route>
-            <Route path="/admin/paperwork">
-              <ProtectedRoute><PaperworkList /></ProtectedRoute>
-            </Route>
-
             <Route component={NotFound} />
           </Switch>
           </Suspense>
           <Toaster />
         </TooltipProvider>
       </QueryClientProvider>
-    </ClerkProvider>
   );
 }
 

@@ -1,11 +1,9 @@
 import { Link, useLocation } from "wouter";
-import { UserButton, useUser } from "@clerk/react";
 import { MessageCircle, Phone, ArrowRight, Clock, Facebook, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
-  const { isSignedIn } = useUser();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [location] = useLocation();
   const [scrolled, setScrolled] = useState(false);
@@ -63,9 +61,6 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         <div className="flex items-center gap-4 ml-auto min-w-0">
           <span className="text-primary-foreground/60 hidden sm:inline">oneworldvanlines.net · Carrollton, TX · DFW · Austin · Houston</span>
           <span className="text-primary-foreground/60 sm:hidden">Carrollton, TX</span>
-          <Link href={isSignedIn ? "/admin" : "/sign-in"} className="hover:text-secondary transition-colors underline-offset-2 hover:underline">
-            {isSignedIn ? "Portal" : "Sign In"}
-          </Link>
         </div>
       </div>
 
@@ -106,7 +101,6 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             <a href="tel:2544355877" className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${transparent ? "text-white hover:text-secondary" : "text-muted-foreground hover:text-primary"}`}>
               <Phone className="w-4 h-4" /> (254) 435-5877
             </a>
-            {isSignedIn && <UserButton />}
             <Button asChild className="font-semibold">
               <Link href="/calculator">Get a Quote <ArrowRight className="w-4 h-4 ml-1.5" /></Link>
             </Button>
@@ -142,7 +136,6 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
               <a href="tel:2544355877" className="flex items-center gap-2 px-3 py-2.5 text-base font-medium text-foreground">
                 <Phone className="w-5 h-5" /> (254) 435-5877
               </a>
-              {isSignedIn && <div className="px-3"><UserButton /></div>}
               <Button asChild className="mx-3" onClick={() => setMobileMenuOpen(false)}>
                 <Link href="/calculator">Get a Free Quote <ArrowRight className="w-4 h-4 ml-2" /></Link>
               </Button>

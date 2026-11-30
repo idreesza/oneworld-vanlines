@@ -7,6 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import SeoHead from "@/components/SeoHead";
+import { sendForm, paperworkSubmission } from "@/lib/send-form";
+import { useHoneypot } from "@/components/Honeypot";
 import SignatureCanvas from "@/components/paperwork/SignatureCanvas";
 import { ArrowLeft, Send, CheckCircle } from "lucide-react";
 
@@ -23,6 +25,7 @@ export default function BillOfLading() {
   const { toast } = useToast();
   const [showSuccess, setShowSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const honeypot = useHoneypot();
 
   // Common fields
   const [commonFields, setCommonFields] = useState({
@@ -161,13 +164,7 @@ export default function BillOfLading() {
         carrierSignedAt: carrierSignature ? new Date().toISOString() : null,
       };
 
-      const response = await fetch("/api/paperwork", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) throw new Error("Failed to submit");
+      await sendForm(paperworkSubmission(payload, "Bill of Lading", honeypot.getValue()));
 
       setShowSuccess(true);
       toast({ title: "Paperwork submitted!", description: "A copy has been emailed to you and our sales team." });
@@ -744,6 +741,7 @@ export default function BillOfLading() {
             <Button variant="outline" className="flex-1" asChild>
               <Link href="/paperwork">Cancel</Link>
             </Button>
+            {honeypot.field}
             <Button onClick={handleSubmit} disabled={isSubmitting} className="flex-1 gap-2">
               <Send className="w-4 h-4" />
               {isSubmitting ? "Submitting..." : "Submit Bill of Lading"}
