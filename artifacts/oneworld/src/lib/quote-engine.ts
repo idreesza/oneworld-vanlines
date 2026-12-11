@@ -29,6 +29,42 @@ export const LONG_DIST_BANDS = [
   { id: "ld_1300plus",  label: "1,300+ mi",       rateLo: 7.50, rateHi: 9.00, noMax: true  },
 ];
 
+// ─── MID-RANGE (50–300 mi) DRIVE TIME ────────────────────────────────────────
+// Mid-range moves are billed hourly, warehouse to warehouse, so the round-trip
+// drive is billable crew time. BEDROOM_HOURS only covers load/unload, so we
+// add round-trip drive hours at an average highway speed.
+export const DRIVE_MPH = 50;
+
+export const MID_RANGE_BANDS = [
+  { id: "mr_50_100",  label: "50–100 mi",  milesLo: 50,  milesHi: 100 },
+  { id: "mr_100_200", label: "100–200 mi", milesLo: 100, milesHi: 200 },
+  { id: "mr_200_300", label: "200–300 mi", milesLo: 200, milesHi: 300 },
+];
+
+/** Round-trip drive hours for a one-way distance, rounded up to the half hour. */
+export function roundTripDriveHours(miles: number) {
+  return Math.ceil(((miles * 2) / DRIVE_MPH) * 2) / 2;
+}
+
+export function midRangeBandForMiles(miles: number) {
+  if (miles < 100) return MID_RANGE_BANDS[0];
+  if (miles < 200) return MID_RANGE_BANDS[1];
+  return MID_RANGE_BANDS[2];
+}
+
+/**
+ * Drive hours [lo, hi] for a mid-range move: exact when the one-way mileage
+ * is known (from addresses), otherwise the band's min/max mileage.
+ */
+export function midRangeDrive(bandId: string, knownMiles?: number | null): [number, number] {
+  if (knownMiles && knownMiles >= 50 && knownMiles < 300) {
+    const h = roundTripDriveHours(knownMiles);
+    return [h, h];
+  }
+  const band = MID_RANGE_BANDS.find(b => b.id === bandId) ?? MID_RANGE_BANDS[1];
+  return [roundTripDriveHours(band.milesLo), roundTripDriveHours(band.milesHi)];
+}
+
 // Fixed hour ranges per bedroom count — same for all crew sizes
 export const BEDROOM_HOURS: Record<number, [number, number]> = {
   0: [3,  5],   // Studio
@@ -54,13 +90,18 @@ export function defaultCrewForBedrooms(br: number) {
 }
 
 // Hourly engine — local + mid-range
-// Formula: max(minCharge, hours × rate) + 10% fuel + stairs + packing
+// Formula: max(minCharge, (hours + drive) × rate) + 10% fuel + stairs + packing
+// `drive` = round-trip drive hours [lo, hi] for mid-range moves; [0, 0] local.
 export function calcHourly(
   br: number,
   rate: number, minCharge: number,
   packing: boolean, unpacking: boolean, stairs: number,
+  drive: [number, number] = [0, 0],
 ) {
-  const [hoursLo, hoursHi] = BEDROOM_HOURS[Math.min(br, 5)] ?? [6, 10];
+  const [workLo, workHi] = BEDROOM_HOURS[Math.min(br, 5)] ?? [6, 10];
+  const [driveLo, driveHi] = drive;
+  const hoursLo = workLo + driveLo;
+  const hoursHi = workHi + driveHi;
   const laborLow  = Math.max(minCharge, hoursLo * rate);
   const laborHigh = Math.max(minCharge, hoursHi * rate);
   const fuelLow   = Math.round(laborLow  * 0.10);
@@ -76,7 +117,8 @@ export function calcHourly(
   const totalLow  = laborLow  + fuelLow  + stairsCost + packLow  + unpackLow;
   const totalHigh = laborHigh + fuelHigh + stairsCost + packHigh + unpackHigh;
   return {
-    hoursLo, hoursHi, laborLow, laborHigh, fuelLow, fuelHigh,
+    hoursLo, hoursHi, workLo, workHi, driveLo, driveHi,
+    laborLow, laborHigh, fuelLow, fuelHigh,
     stairsCost, packLow, packHigh, unpackLow, unpackHigh,
     totalLow, totalHigh,
     cuft, totalCuft: cuft, noMax: false as const,

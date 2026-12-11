@@ -5,7 +5,7 @@ import * as z from "zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSendForm } from "@/lib/send-form";
 import { useHoneypot } from "@/components/Honeypot";
-import { BEDROOM_DATA, BOX_CUFT, CREW_OPTIONS, LONG_DIST_BANDS, calcHourly, calcLongDist } from "@/lib/quote-engine";
+import { BEDROOM_DATA, BOX_CUFT, CREW_OPTIONS, LONG_DIST_BANDS, MID_RANGE_BANDS, calcHourly, calcLongDist, midRangeBandForMiles, midRangeDrive } from "@/lib/quote-engine";
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import { Button } from "@/components/ui/button";
@@ -295,6 +295,12 @@ function HourlyPriceSummary({ calc, crewOption }: {
             <span>{crewOption.label}</span>
             <span>{rateLabel} · min ${crewOption.minCharge}</span>
           </div>
+          {calc.driveHi > 0 && (
+            <div className="flex justify-between text-primary-foreground/60 text-xs">
+              <span>Includes round-trip drive</span>
+              <span>{calc.driveLo === calc.driveHi ? `${calc.driveLo}` : `${calc.driveLo}–${calc.driveHi}`} hrs</span>
+            </div>
+          )}
           <div className="flex justify-between text-yellow-300 text-xs">
             <span>Fuel Surcharge (10%)</span>
             <span>+${calc.fuelLow.toLocaleString()} – +${calc.fuelHigh.toLocaleString()}</span>
@@ -557,6 +563,12 @@ function ResultView({ calc, name, mode, onReset }: {
               <span>{rateRange}</span>
             </div>
           )}
+          {isHourly && calc.driveHi > 0 && (
+            <div className="flex justify-between text-xs text-muted-foreground pb-1 border-b border-border">
+              <span>Includes round-trip drive time</span>
+              <span>{calc.driveLo === calc.driveHi ? `${calc.driveLo}` : `${calc.driveLo}–${calc.driveHi}`} hrs</span>
+            </div>
+          )}
           {calc.fuelLow > 0 && (
             <div className="flex justify-between text-sm py-2 border-b border-border">
               <span className="text-muted-foreground">
@@ -712,6 +724,9 @@ export default function Calculator() {
     }
     return LONG_DIST_BANDS[0].id;
   });
+  const [quickMrBand, setQuickMrBand] = useState(() =>
+    prefillDist?.category === "mid_range" ? midRangeBandForMiles(prefillDist.miles).id : MID_RANGE_BANDS[1].id,
+  );
   const [quickAccessType, setQuickAccessType] = useState<AccessType>("none");
   const [quickAccessQty, setQuickAccessQty] = useState(1);
   const [quickElevatorDedicated, setQuickElevatorDedicated] = useState(true);
@@ -747,6 +762,7 @@ export default function Calculator() {
     return "local";
   });
   const [detailLdBand, setDetailLdBand] = useState(LONG_DIST_BANDS[0].id);
+  const [detailMrBand, setDetailMrBand] = useState(MID_RANGE_BANDS[1].id);
   const [detailAccessType, setDetailAccessType] = useState<AccessType>("none");
   const [detailAccessQty, setDetailAccessQty] = useState(1);
   const [detailElevatorDedicated, setDetailElevatorDedicated] = useState(true);
@@ -790,10 +806,15 @@ export default function Calculator() {
 
   const quickBRData = BEDROOM_DATA.find(b => b.bedrooms === quickBR) ?? BEDROOM_DATA[2];
   const quickCrewOption = CREW_OPTIONS.find(c => c.men === quickCrew) ?? CREW_OPTIONS[0];
+  // Mid-range (50–300 mi) adds round-trip drive time; exact when the homepage
+  // addresses gave us a mileage, otherwise the selected mileage band.
+  const knownMidMiles = prefillDist?.category === "mid_range" ? prefillDist.miles : null;
+  const quickDrive: [number, number] = quickDist === "mid_range" ? midRangeDrive(quickMrBand, knownMidMiles) : [0, 0];
+  const detailDrive: [number, number] = detailDist === "mid_range" ? midRangeDrive(detailMrBand) : [0, 0];
   const quickHourlyCalc = calcHourly(
     quickBR,
     quickCrewOption.rate, quickCrewOption.minCharge,
-    hasPacking, hasUnpacking, quickStairs,
+    hasPacking, hasUnpacking, quickStairs, quickDrive,
   );
   const quickLdBandObj = LONG_DIST_BANDS.find(b => b.id === quickLdBand) ?? LONG_DIST_BANDS[0];
   const quickLdCalc = calcLongDist(
@@ -815,7 +836,7 @@ export default function Calculator() {
   const detailHourlyCalc = calcHourly(
     detailBR,
     CREW_OPTIONS[0].rate, CREW_OPTIONS[0].minCharge,
-    hasPacking, hasUnpacking, detailStairs,
+    hasPacking, hasUnpacking, detailStairs, detailDrive,
   );
   const detailLdCalc = calcLongDist(
     detailTotalCuft, detailLdBandObj, hasPacking, hasUnpacking, detailStairs,
@@ -860,6 +881,12 @@ export default function Calculator() {
         boxCount: boxes,
         distanceZone: dist,
         ...(isLongDist ? { distanceBand: isQuick ? quickLdBandObj.label : detailLdBandObj.label } : {}),
+        ...(dist === "mid_range" ? {
+          distanceBand: isQuick && knownMidMiles
+            ? `~${knownMidMiles} mi (from addresses)`
+            : (MID_RANGE_BANDS.find(b => b.id === (isQuick ? quickMrBand : detailMrBand))?.label ?? ""),
+          roundTripDriveHours: `${(isQuick ? quickDrive : detailDrive)[0]}–${(isQuick ? quickDrive : detailDrive)[1]}`,
+        } : {}),
         packingService: hasPacking,
         unpackingService: hasUnpacking,
         stairsOrElevatorFlights: stairs,
@@ -1090,7 +1117,7 @@ export default function Calculator() {
                     <p className="text-sm text-muted-foreground mb-4">All crew sizes work the same estimated hours — more crew means more hands on the job. Choose based on your budget.</p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {CREW_OPTIONS.map(crew => {
-                        const crewCalc = calcHourly(quickBR, crew.rate, crew.minCharge, hasPacking, hasUnpacking, quickStairs);
+                        const crewCalc = calcHourly(quickBR, crew.rate, crew.minCharge, hasPacking, hasUnpacking, quickStairs, quickDrive);
                         const isSelected = quickCrew === crew.men;
                         const rateLabel = `$${crew.rate}/hr`;
                         return (
@@ -1109,6 +1136,28 @@ export default function Calculator() {
                               <div className="text-xs font-semibold text-primary">≈ ${crewCalc.totalLow.toLocaleString()}–${crewCalc.totalHigh.toLocaleString()}</div>
                               <div className="text-[10px] text-muted-foreground">Incl. 10% fuel surcharge</div>
                             </div>
+                            {isSelected && <div className="mt-2 text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full inline-block">Selected</div>}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  )}
+
+                  {/* Mid-Range Band Selector — drive time is billable (hidden when miles known) */}
+                  {quickDist === "mid_range" && !knownMidMiles && (
+                  <div>
+                    <h3 className="text-lg font-serif font-bold mb-1">About how many miles?</h3>
+                    <p className="text-sm text-muted-foreground mb-4">Mid-range moves are billed hourly, including the crew's round-trip drive.</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {MID_RANGE_BANDS.map(band => {
+                        const [dLo, dHi] = midRangeDrive(band.id);
+                        const isSelected = quickMrBand === band.id;
+                        return (
+                          <button key={band.id} type="button" onClick={() => setQuickMrBand(band.id)}
+                            className={`p-4 rounded-xl border-2 text-left transition-all ${isSelected ? "border-primary bg-primary/5 shadow-md" : "border-border hover:border-primary/40"}`}>
+                            <div className="font-bold text-sm">{band.label}</div>
+                            <div className="text-xs text-muted-foreground mt-1">+{dLo}–{dHi} hrs round-trip drive</div>
                             {isSelected && <div className="mt-2 text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full inline-block">Selected</div>}
                           </button>
                         );
@@ -1357,6 +1406,26 @@ export default function Calculator() {
                           <div className="p-5 rounded-xl border border-orange-200 bg-orange-50 text-sm text-orange-800">
                             <span className="font-semibold">☀️ Peak Season Notice (June–August):</span> Summer is our busiest time. Rates may be higher during peak season — contact us for an exact summer quote.
                           </div>
+
+                          {/* Mid-Range Band — drive time is billable */}
+                          {detailDist === "mid_range" && (
+                            <div className="p-5 rounded-xl border-2 border-secondary/50 bg-secondary/5">
+                              <div className="font-semibold mb-1">Distance</div>
+                              <div className="text-sm text-muted-foreground mb-3">Mid-range moves are billed hourly, including the crew's round-trip drive.</div>
+                              <div className="grid grid-cols-3 gap-2">
+                                {MID_RANGE_BANDS.map(band => {
+                                  const [dLo, dHi] = midRangeDrive(band.id);
+                                  return (
+                                    <button key={band.id} type="button" onClick={() => setDetailMrBand(band.id)}
+                                      className={`p-3 rounded-lg border-2 text-left transition-all text-sm ${detailMrBand === band.id ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"}`}>
+                                      <div className="font-medium">{band.label}</div>
+                                      <div className="text-xs text-muted-foreground">+{dLo}–{dHi} hrs drive</div>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
 
                           {/* Long Distance Band — only when LD selected in setup */}
                           {detailDist === "long_distance" && (

@@ -3,10 +3,10 @@
 // Targets searches like "dallas to austin movers" / "dallas to houston moving
 // cost", which previously only had blog guides.
 //
-// PRICING: deliberately no dollar figures and no statement of hourly vs.
-// cubic-foot billing. The calculator treats 50–300 mi as hourly, while the
-// blog guides say these routes are priced by volume — the owner needs to
-// decide which is right before route pages state a method.
+// PRICING (owner decision 2026-12-10): moves of 50–300 mi are billed hourly,
+// warehouse to warehouse, including the crew's round-trip drive — the same
+// rule the calculator applies via midRangeDrive() in src/lib/quote-engine.ts.
+// No dollar figures here; the calculator renders those.
 
 export type MovingRoute = {
   from: string;
@@ -46,7 +46,7 @@ export const movingRoutes: Record<string, MovingRoute> = {
       {
         heading: "What It Costs to Move From Dallas to Austin",
         paragraphs: [
-          "Your price depends mostly on how much you're moving, plus packing, stairs or elevators at either end, and specialty items like pianos or safes. Use our calculator for a price range in about two minutes, then we confirm the number in a written estimate before you book. A binding estimate is available, so the price you sign is the price you pay unless you add items or services.",
+          "A Dallas to Austin move is billed by the hour, warehouse to warehouse, at the same crew rates as a local move. That means your total covers loading, unloading, and the crew's round-trip drive — about 8 hours for the roughly 390-mile round trip. Packing, stairs or elevators, and specialty items like pianos or safes add to it. Pick the 100–200 or 200–300 mile option in our calculator (or enter both addresses on the homepage) for a price range that includes the drive, and we confirm it in a written estimate before you book.",
           "The cheapest dates are mid-week and mid-month, and September through April is noticeably easier to book than summer, when leases turn over and university moves fill up Austin's calendar.",
         ],
       },
@@ -99,7 +99,7 @@ export const movingRoutes: Record<string, MovingRoute> = {
       {
         heading: "What It Costs to Move From Dallas to Houston",
         paragraphs: [
-          "The biggest factor is how much you're moving. Packing, stairs, elevator buildings and specialty items add to that. Get a price range from our calculator in about two minutes, then a written estimate before you book. Ask for a binding estimate if you want the price locked to your inventory.",
+          "A Dallas to Houston move is billed by the hour, warehouse to warehouse, at our standard crew rates. Your total covers loading, unloading, and the crew's round-trip drive — about 10 hours for the roughly 480-mile round trip. Packing, stairs, elevator buildings and specialty items add to that. Choose the 200–300 mile option in our calculator (or enter both addresses on the homepage) for a price range that includes the drive, and we confirm it in a written estimate before you book.",
           "Houston's heat and humidity are hard on furniture and electronics sitting in a truck, which is one more reason a direct, dedicated truck beats a consolidated load that waits in a warehouse.",
         ],
       },
@@ -151,7 +151,7 @@ export const movingRoutes: Record<string, MovingRoute> = {
       {
         heading: "What It Costs to Move From Dallas to San Antonio",
         paragraphs: [
-          "As with any long move, the price is driven by how much you're moving, plus packing, stairs or elevators, and specialty items. Get a range from our calculator in about two minutes and a written estimate before you book. A binding estimate is available if you want the price locked to your inventory.",
+          "A Dallas to San Antonio move is billed by the hour, warehouse to warehouse, at our standard crew rates. Your total covers loading, unloading, and the crew's round-trip drive — about 11 hours for the roughly 550-mile round trip. Packing, stairs or elevators, and specialty items add to that. Choose the 200–300 mile option in our calculator for a price range that includes the drive, and we confirm it in a written estimate before you book.",
           "Many San Antonio moves are tied to military and medical jobs with fixed report dates. Tell us your deadline up front and we'll schedule backward from it.",
         ],
       },
@@ -203,7 +203,7 @@ export const movingRoutes: Record<string, MovingRoute> = {
       {
         heading: "What It Costs to Move From Fort Worth to Houston",
         paragraphs: [
-          "Your price depends on how much you're moving, plus packing, stairs or elevators, and specialty items. Get a range from our calculator in about two minutes, then a written estimate before you book — binding if you want it locked to your inventory.",
+          "A Fort Worth to Houston move is billed by the hour, warehouse to warehouse, at our standard crew rates. Your total covers loading, unloading, and the crew's round-trip drive — about 11 hours for the roughly 530-mile round trip. Packing, stairs or elevators, and specialty items add to that. Choose the 200–300 mile option in our calculator for a price range that includes the drive, and we confirm it in a written estimate before you book.",
           "Many Fort Worth homes have large garages and workshops. Tools, yard equipment and gym gear add up quickly, so include them in your inventory to keep the estimate accurate.",
         ],
       },

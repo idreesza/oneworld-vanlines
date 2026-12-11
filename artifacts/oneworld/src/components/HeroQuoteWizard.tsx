@@ -11,6 +11,7 @@ import { trackEvent } from "@/lib/analytics";
 import {
   BEDROOM_DATA, BOX_CUFT, bandForMiles, defaultCrewForBedrooms,
   calcHourly, calcLongDist,
+  midRangeBandForMiles, midRangeDrive,
 } from "@/lib/quote-engine";
 import MoveDatePicker from "@/components/ui/MoveDatePicker";
 
@@ -117,7 +118,9 @@ export default function HeroQuoteWizard() {
       return { calc, zone, hourly: false as const, brData };
     }
     const crew = defaultCrewForBedrooms(br);
-    const calc = calcHourly(br, crew.rate, crew.minCharge, hasPacking, hasUnpacking, stairsFlights);
+    // Mid-range (50–300 mi): bill the crew's round-trip drive (warehouse to warehouse).
+    const drive: [number, number] = zone === "mid_range" ? midRangeDrive(midRangeBandForMiles(dist?.miles ?? 150).id, dist?.miles) : [0, 0];
+    const calc = calcHourly(br, crew.rate, crew.minCharge, hasPacking, hasUnpacking, stairsFlights, drive);
     return { calc, zone, hourly: true as const, brData };
   }
 
