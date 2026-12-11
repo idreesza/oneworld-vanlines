@@ -1,5 +1,5 @@
 import { COMPANY_IMAGE, HQ_GEO, OPENING_HOURS_SPEC, SAME_AS } from "@/data/company-links";
-import { AGGREGATE_RATING, GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from "@/data/reviews";
+import { GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from "@/data/reviews";
 import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { useState, useEffect, lazy, Suspense } from "react";
 import { Link } from "wouter";
@@ -118,7 +118,6 @@ export default function Home() {
           },
           "geo": HQ_GEO,
           "areaServed": AREA_SERVED_CITIES,
-          ...(AGGREGATE_RATING ? { "aggregateRating": AGGREGATE_RATING } : {}),
           "serviceType": [
             "Local Moving", "Long Distance Moving",
             "Commercial Moving", "Packing Services", "Storage"
@@ -159,10 +158,10 @@ export default function Home() {
             </div>
 
             {/* Headline */}
-            <h1 className="font-serif leading-tight mb-6 drop-shadow-lg">
-              <span className="block text-4xl md:text-5xl lg:text-6xl font-bold text-white">
+            <div className="font-serif leading-tight mb-6 drop-shadow-lg tracking-tight">
+              <h1 className="block text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
                 Trusted Movers in Carrollton, DFW &amp; Austin
-              </span>
+              </h1>
               <span className="block text-3xl md:text-4xl lg:text-5xl font-bold mt-2">
                 <span className="text-[hsl(38,92%,55%)]">Your move, our family promise.</span>
               </span>
@@ -171,7 +170,7 @@ export default function Home() {
                   One World Van Lines
                 </span>
               </span>
-            </h1>
+            </div>
 
             {/* Long-distance differentiator — key for Austin/long-distance customers */}
             <p className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-6 text-sm md:text-base text-white/90 font-medium [text-shadow:0_1px_8px_rgba(0,0,0,0.7)]">

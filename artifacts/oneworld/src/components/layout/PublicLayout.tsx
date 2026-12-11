@@ -69,7 +69,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-20">
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <div className="h-14 w-14 rounded-full overflow-hidden shadow-sm shrink-0">
-              <img src="/logo.jpg" alt="OneWorld Van Lines" width={56} height={56} className="h-full w-full object-cover scale-125 group-hover:opacity-90 transition-opacity" />
+              <img src="/logo-112.webp" alt="OneWorld Van Lines" width={56} height={56} className="h-full w-full object-cover scale-125 group-hover:opacity-90 transition-opacity" />
             </div>
             <div className={`hidden min-[400px]:flex flex-col leading-tight ${transparent ? "text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]" : ""}`}>
               <span className="font-serif font-bold text-xl tracking-tight">One World</span>
@@ -152,7 +152,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           <div className="sm:col-span-2">
             <div className="flex items-center gap-3 mb-4">
               <div className="h-14 w-14 rounded-full overflow-hidden shadow-md shrink-0">
-                <img src="/logo.jpg" alt="OneWorld Van Lines" width={56} height={56} className="h-full w-full object-cover scale-125" />
+                <img src="/logo-112.webp" alt="OneWorld Van Lines" width={56} height={56} className="h-full w-full object-cover scale-125" />
               </div>
               <div className="flex flex-col leading-tight">
                 <span className="font-serif font-bold text-lg tracking-tight text-primary-foreground">One World</span>

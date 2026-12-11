@@ -4,7 +4,90 @@ import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import NotFound from "@/pages/not-found";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { serviceBlogLinks } from "@/data/blog-crosslinks";
+import { serviceBlogLinks, CITY_NAMES } from "@/data/blog-crosslinks";
+import { serviceContent, type PricingMode } from "@/data/service-content";
+import { BEDROOM_DATA, BOX_CUFT, CREW_OPTIONS, LONG_DIST_BANDS, calcHourly, calcLongDist, defaultCrewForBedrooms } from "@/lib/quote-engine";
+
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+/** Price table rendered from the calculator's pricing engine (never hardcoded). */
+function PriceTable({ mode }: { mode: PricingMode }) {
+  if (mode === "custom") return null;
+  const homes = BEDROOM_DATA.filter(b => b.bedrooms <= 4);
+  if (mode === "long-distance") {
+    const bands = [LONG_DIST_BANDS[0], LONG_DIST_BANDS[2]];
+    return (
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm border border-border rounded-lg">
+          <thead className="bg-muted/60">
+            <tr>
+              <th className="text-left p-3">Home size</th>
+              {bands.map(b => <th key={b.id} className="text-left p-3">{b.label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {homes.map(h => (
+              <tr key={h.bedrooms} className="border-t border-border">
+                <td className="p-3 font-medium">{h.label} <span className="text-muted-foreground">(~{h.avgCuft.toLocaleString("en-US")} cu ft)</span></td>
+                {bands.map(b => {
+                  const c = calcLongDist(h.avgCuft + h.avgBoxes * BOX_CUFT, b, false, false, 0);
+                  return <td key={b.id} className="p-3">{usd(c.totalLow)}–{usd(c.totalHigh)}</td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  const packing = mode === "packing";
+  return (
+    <div className="space-y-4">
+      {!packing && (
+        <div className="grid grid-cols-3 gap-3">
+          {CREW_OPTIONS.map(c => (
+            <div key={c.men} className="border border-border rounded-lg p-4 text-center">
+              <div className="text-sm text-muted-foreground">{c.label}</div>
+              <div className="text-xl font-serif font-bold text-primary">{usd(c.rate)}/hr</div>
+              <div className="text-xs text-muted-foreground">min {usd(c.minCharge)}</div>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm border border-border rounded-lg">
+          <thead className="bg-muted/60">
+            <tr>
+              <th className="text-left p-3">Home size</th>
+              {!packing && <th className="text-left p-3">Typical crew</th>}
+              {!packing && <th className="text-left p-3">Hours</th>}
+              <th className="text-left p-3">{packing ? "Full-home packing" : "Typical local total"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {homes.map(h => {
+              const crew = defaultCrewForBedrooms(h.bedrooms);
+              const c = calcHourly(h.bedrooms, crew.rate, crew.minCharge, packing, false, 0);
+              return (
+                <tr key={h.bedrooms} className="border-t border-border">
+                  <td className="p-3 font-medium">{h.label}</td>
+                  {!packing && <td className="p-3">{crew.label}</td>}
+                  {!packing && <td className="p-3">{c.hoursLo}–{c.hoursHi} hrs</td>}
+                  <td className="p-3">{packing ? `${usd(c.packLow)}–${usd(c.packHigh)}` : `${usd(c.totalLow)}–${usd(c.totalHigh)}`}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs text-muted-foreground">
+        {packing
+          ? "Packing labor and materials only — add it to your moving estimate."
+          : "Includes labor and the 10% fuel/travel charge. Excludes stairs, packing, and specialty items."}
+      </p>
+    </div>
+  );
+}
 
 export const serviceData: Record<string, { title: string; description: string; features: string[]; faqs: Array<{q: string; a: string}> }> = {
   residential: {
@@ -39,7 +122,7 @@ export const serviceData: Record<string, { title: string; description: string; f
     description: "Local moves in DFW and Austin deserve the same level of professionalism as long-distance. We don't rush, we don't cut corners, and we show up on time — every time. Hourly or flat-rate pricing available.",
     features: ["Same-day availability", "Hourly and flat-rate options", "Experienced local crews", "Climate-aware scheduling", "Short-notice moves accommodated"],
     faqs: [
-      { q: "Is there a minimum number of hours?", a: "Our local moves have a 2-hour minimum. Most studio and 1-bedroom moves complete in 2–4 hours; 3–4 bedroom homes typically take 5–8 hours." },
+      { q: "Is there a minimum number of hours?", a: "Yes, local moves have a 3-hour minimum. Our calculator plans 3–5 hours for a studio, 4–6 for a 1-bedroom, and 8–14 for a 3-bedroom home, depending on crew size, stairs, and how much is packed." },
       { q: "Do you serve all DFW cities?", a: "Yes. We serve Dallas, Fort Worth, Plano, Frisco, McKinney, Allen, Richardson, Irving, Arlington, Garland, and all surrounding cities." },
     ],
   },
@@ -82,14 +165,14 @@ export const serviceData: Record<string, { title: string; description: string; f
 };
 
 const serviceMeta: Record<string, { title: string; desc: string }> = {
-  residential: { title: "Residential Movers in DFW & Austin", desc: "Full-service home moves across Carrollton, Dallas, Plano & Greater Austin. Transparent pricing, no surprise fees on move day." },
+  residential: { title: "Residential Movers Dallas–Fort Worth | One World Van Lines", desc: "Full-service home moves across Carrollton, Dallas, Plano & Greater Austin. Transparent pricing, no surprise fees on move day." },
   apartment: { title: "Apartment Movers Dallas TX | One World Van Lines", desc: "Expert apartment and high-rise moving in DFW and Austin. Elevator coordination, COI paperwork, narrow hallways. Licensed & insured. Call (254) 435-5877." },
-  commercial: { title: "Commercial & Office Movers DFW", desc: "Office relocations with minimal downtime across Carrollton, Addison & DFW. Licensed crews, flexible after-hours scheduling." },
+  commercial: { title: "Office & Commercial Movers Dallas TX | One World Van Lines", desc: "Office relocations with minimal downtime across Carrollton, Addison & DFW. Licensed crews, flexible after-hours scheduling." },
   local: { title: "Local Movers Dallas & DFW TX | One World Van Lines", desc: "Local moving company in Dallas-Fort Worth and Austin. Same-day availability, hourly and flat-rate pricing. Licensed & insured. (254) 435-5877." },
-  "long-distance": { title: "Long-Distance Movers Texas | One World Van Lines", desc: "Dedicated long-distance moving trucks from Texas. No shared loads, GPS tracking, binding estimates. Licensed & insured. Call (254) 435-5877." },
-  packing: { title: "Packing Services DFW & Austin | OneWorld", desc: "Full and partial packing services in Dallas-Fort Worth and Austin. Premium materials, fragile item specialists. Call (254) 435-5877." },
-  storage: { title: "Climate-Controlled Storage | DFW Movers", desc: "Short or long-term climate-controlled storage paired with your DFW move. No gaps in your timeline." },
-  specialty: { title: "Piano, Safe & Antique Movers DFW", desc: "Specialty-trained crews for pianos, safes, and antiques across DFW. Insured handling for items other movers won't take on." },
+  "long-distance": { title: "Long-Distance Movers Dallas TX | Dedicated Truck", desc: "Dedicated long-distance moving trucks from Texas. No shared loads, GPS tracking, binding estimates. Licensed & insured. Call (254) 435-5877." },
+  packing: { title: "Packing Services Dallas TX | One World Van Lines", desc: "Full and partial packing services in Dallas-Fort Worth and Austin. Premium materials, fragile item specialists. Call (254) 435-5877." },
+  storage: { title: "Moving & Storage Dallas TX | Climate-Controlled", desc: "Short or long-term climate-controlled storage paired with your DFW move. No gaps in your timeline." },
+  specialty: { title: "Piano & Safe Movers Dallas TX | One World Van Lines", desc: "Specialty-trained crews for pianos, safes, and antiques across DFW. Insured handling for items other movers won't take on." },
 };
 
 export const serviceTypes = Object.keys(serviceData);
@@ -100,6 +183,8 @@ export default function ServiceDetail() {
   const meta = type ? serviceMeta[type] : undefined;
   if (!service || !meta) return <NotFound />;
   const canonical = `/services/${type}`;
+  const extra = type ? serviceContent[type] : undefined;
+  const faqs = [...service.faqs, ...(extra?.faqs ?? [])];
 
   const serviceSchema = {
     "@context": "https://schema.org",
@@ -124,10 +209,10 @@ export default function ServiceDetail() {
     "url": `https://oneworldvanlines.net${canonical}`
   };
 
-  const faqSchema = service.faqs.length > 0 ? {
+  const faqSchema = faqs.length > 0 ? {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": service.faqs.map(f => ({
+    "mainEntity": faqs.map(f => ({
       "@type": "Question",
       "name": f.q,
       "acceptedAnswer": { "@type": "Answer", "text": f.a }
@@ -174,6 +259,46 @@ export default function ServiceDetail() {
           Reviewed by <span className="font-medium text-foreground">Ibrahim Alzaatreh</span>, Owner, One World Van Lines
         </p>
 
+        {extra && (
+          <>
+            {extra.sections.slice(0, 1).map(s => (
+              <section key={s.heading} className="mb-12">
+                <h2 className="text-2xl md:text-3xl font-serif font-bold mb-4">{s.heading}</h2>
+                {s.paragraphs.map((p, i) => <p key={i} className="text-foreground/90 leading-relaxed mb-4">{p}</p>)}
+              </section>
+            ))}
+
+            <section className="mb-12">
+              <h2 className="text-2xl md:text-3xl font-serif font-bold mb-6">How It Works</h2>
+              <ol className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {extra.process.map((step, i) => (
+                  <li key={step.title} className="border border-border rounded-xl p-5">
+                    <div className="text-secondary font-bold text-sm mb-1">Step {i + 1}</div>
+                    <h3 className="font-semibold mb-1">{step.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{step.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section className="mb-12">
+              <h2 className="text-2xl md:text-3xl font-serif font-bold mb-4">{service.title} Cost</h2>
+              <p className="text-foreground/90 leading-relaxed mb-6">{extra.pricingNote}</p>
+              <PriceTable mode={extra.pricing} />
+              <p className="mt-4 text-sm">
+                <Link href="/calculator" className="text-primary font-semibold hover:underline">Get your exact price range in the calculator →</Link>
+              </p>
+            </section>
+
+            {extra.sections.slice(1).map(s => (
+              <section key={s.heading} className="mb-12">
+                <h2 className="text-2xl md:text-3xl font-serif font-bold mb-4">{s.heading}</h2>
+                {s.paragraphs.map((p, i) => <p key={i} className="text-foreground/90 leading-relaxed mb-4">{p}</p>)}
+              </section>
+            ))}
+          </>
+        )}
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
           <div>
             <h2 className="text-2xl font-serif font-bold mb-6">What's Included</h2>
@@ -189,7 +314,7 @@ export default function ServiceDetail() {
           <div>
             <h2 className="text-2xl font-serif font-bold mb-6">Common Questions</h2>
             <div className="space-y-6">
-              {service.faqs.map(faq => (
+              {faqs.map(faq => (
                 <div key={faq.q}>
                   <h4 className="font-medium mb-2">{faq.q}</h4>
                   <p className="text-muted-foreground text-sm leading-relaxed">{faq.a}</p>
@@ -198,6 +323,19 @@ export default function ServiceDetail() {
             </div>
           </div>
         </div>
+
+        {extra && extra.cities.length > 0 && (
+          <div className="mb-16">
+            <h2 className="text-2xl font-serif font-bold mb-4">Where We Offer {service.title}</h2>
+            <div className="flex flex-wrap gap-2">
+              {extra.cities.map(slug => (
+                <Link key={slug} href={`/locations/${slug}`} className="px-4 py-2 rounded-full border border-border text-sm hover:border-primary/40 hover:text-primary transition-colors">
+                  Movers in {CITY_NAMES[slug] ?? slug}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         {(() => {
           const guides = (type && serviceBlogLinks[type]) || [];

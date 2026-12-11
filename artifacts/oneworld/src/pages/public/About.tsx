@@ -1,5 +1,4 @@
 import { COMPANY_IMAGE, HQ_GEO, OPENING_HOURS_SPEC, SAME_AS } from "@/data/company-links";
-import { AGGREGATE_RATING } from "@/data/reviews";
 import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -90,7 +89,6 @@ export default function About() {
           "@type": "LocalBusiness",
           "name": "One World Van Lines",
           "url": "https://oneworldvanlines.net",
-          ...(AGGREGATE_RATING ? { "aggregateRating": AGGREGATE_RATING } : {}),
           "telephone": "+1-254-435-5877",
           "email": "Sales@oneworldvanlines.net",
           "identifier": [

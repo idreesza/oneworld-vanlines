@@ -1,5 +1,4 @@
 import { COMPANY_IMAGE, DIRECTIONS_URL, HQ_ADDRESS, HQ_GEO, MAPS_EMBED_URL, OPENING_HOURS_SPEC, SAME_AS } from "@/data/company-links";
-import { AGGREGATE_RATING } from "@/data/reviews";
 import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -69,7 +68,6 @@ export default function Contact() {
           "mainEntity": {
             "@type": "LocalBusiness",
             "name": "One World Van Lines",
-            ...(AGGREGATE_RATING ? { "aggregateRating": AGGREGATE_RATING } : {}),
             "telephone": "+1-254-435-5877",
             "email": "Sales@oneworldvanlines.net",
             "address": {
