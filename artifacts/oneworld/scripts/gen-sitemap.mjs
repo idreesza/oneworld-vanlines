@@ -9,7 +9,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -24,7 +24,7 @@ if (!fs.existsSync(entryServerPath)) {
   );
 }
 
-const { routesToPrerender } = await import(entryServerPath);
+const { routesToPrerender } = await import(pathToFileURL(entryServerPath).href);
 
 const blogPosts = JSON.parse(fs.readFileSync(blogJsonPath, "utf-8")).filter(
   (p) => p.published_at && !p._redirect_to,
@@ -198,7 +198,9 @@ function contentFor(route) {
 function lastmodFor(route) {
   const content = contentFor(route);
   if (content == null) return manifest[route]?.lastmod ?? today;
-  const hash = crypto.createHash("sha256").update(content).digest("hex").slice(0, 16);
+  // Normalize line endings so a Windows checkout (CRLF) hashes the same as
+  // Linux/Vercel (LF) and doesn't falsely bump every page's lastmod.
+  const hash = crypto.createHash("sha256").update(content.replace(/\r\n/g, "\n")).digest("hex").slice(0, 16);
   const entry = manifest[route];
   if (!entry || entry.hash !== hash) {
     manifest[route] = { hash, lastmod: today };

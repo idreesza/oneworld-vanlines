@@ -7,7 +7,7 @@
 // path that matches no file or route.
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { loadBlogPosts, loadFaqs, buildCategories, PAGE_SIZE } from "./content-lib.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -100,7 +100,7 @@ if (!template.includes('<div id="root"></div>')) {
 }
 
 const { render, routesToPrerender } = await import(
-  path.join(root, "dist", "server", "entry-server.js")
+  pathToFileURL(path.join(root, "dist", "server", "entry-server.js")).href
 );
 
 // react-helmet-async@3 (the fork pinned here) renders the head tags it manages

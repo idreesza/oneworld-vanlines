@@ -27,6 +27,7 @@ const Terms = lazy(() => import("@/pages/public/Terms"));
 const Cookies = lazy(() => import("@/pages/public/Cookies"));
 const MovingChecklist = lazy(() => import("@/pages/public/MovingChecklist"));
 const CityLanding = lazy(() => import("@/pages/public/CityLanding"));
+const MovingRoute = lazy(() => import("@/pages/public/MovingRoute"));
 const Paperwork = lazy(() => import("@/pages/public/Paperwork"));
 const BillOfLading = lazy(() => import("@/pages/public/BillOfLading"));
 
@@ -102,6 +103,7 @@ function AppRoutes() {
             <Route path="/locations/league-city"><Redirect to="/locations/pearland" /></Route>
             <Route path="/locations/cypress"><Redirect to="/locations/houston" /></Route>
             <Route path="/locations/:city" component={CityLanding} />
+            <Route path="/routes/:slug" component={MovingRoute} />
             <Route path="/paperwork" component={Paperwork} />
             <Route path="/paperwork/bill-of-lading" component={BillOfLading} />
 

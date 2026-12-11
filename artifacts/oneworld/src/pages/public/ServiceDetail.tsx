@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { serviceBlogLinks, CITY_NAMES } from "@/data/blog-crosslinks";
 import { serviceContent, type PricingMode } from "@/data/service-content";
+import { movingRoutes } from "@/data/moving-routes";
 import { BEDROOM_DATA, BOX_CUFT, CREW_OPTIONS, LONG_DIST_BANDS, calcHourly, calcLongDist, defaultCrewForBedrooms } from "@/lib/quote-engine";
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
@@ -323,6 +324,20 @@ export default function ServiceDetail() {
             </div>
           </div>
         </div>
+
+        {type === "long-distance" && (
+          <div className="mb-16">
+            <h2 className="text-2xl font-serif font-bold mb-4">Popular Texas Moving Routes</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {Object.entries(movingRoutes).map(([slug, r]) => (
+                <Link key={slug} href={`/routes/${slug}`} className="flex items-center justify-between border border-border rounded-xl p-4 hover:border-primary/40 hover:bg-muted/40 transition-colors group">
+                  <span className="font-medium group-hover:text-primary">{r.from} to {r.to} Movers</span>
+                  <span className="text-sm text-muted-foreground">~{r.miles} mi</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         {extra && extra.cities.length > 0 && (
           <div className="mb-16">

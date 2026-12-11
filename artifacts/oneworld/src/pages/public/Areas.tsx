@@ -36,6 +36,11 @@ const dfwCities: City[] = [
   { name: "Cedar Hill", slug: "cedar-hill" },
   { name: "Duncanville", slug: "duncanville" },
   { name: "Addison", slug: "addison" },
+  { name: "Farmers Branch", slug: "farmers-branch" },
+  { name: "The Colony", slug: "the-colony" },
+  { name: "Little Elm", slug: "little-elm" },
+  { name: "Prosper", slug: "prosper" },
+  { name: "Rockwall", slug: "rockwall" },
 ];
 
 const houstonCities: City[] = [

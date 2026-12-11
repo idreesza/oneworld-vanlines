@@ -23,6 +23,7 @@
 //     with a real 404 status.
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { root, loadBlogPosts, loadBlogRedirects, blogArchiveRoutes } from "./content-lib.mjs";
 
 const repoRoot = path.resolve(root, "..", "..");
@@ -31,7 +32,7 @@ const entryServerPath = path.join(root, "dist", "server", "entry-server.js");
 if (!fs.existsSync(entryServerPath)) {
   throw new Error(`gen-vercel-config: ${entryServerPath} not found — run the oneworld build first`);
 }
-const { routesToPrerender } = await import(entryServerPath);
+const { routesToPrerender } = await import(pathToFileURL(entryServerPath).href);
 
 const blogPosts = loadBlogPosts();
 const { categoryRoutes, categoryPageRoutes, pageRoutes } = blogArchiveRoutes(blogPosts);

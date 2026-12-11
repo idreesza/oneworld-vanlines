@@ -175,7 +175,7 @@ export const serviceContent: Record<string, ServiceContent> = {
         heading: "How Long-Distance Pricing Works",
         paragraphs: [
           "Moves over about 300 miles are priced by the volume of your shipment (cubic feet) and the distance, plus a fuel charge — not by the hour. That's why an accurate inventory matters: the more precise your list, the tighter your estimate. Our calculator's room-by-room mode adds up the cubic footage of your actual furniture.",
-          "Texas moves between about 50 and 300 miles — Dallas to Austin, Dallas to Houston, Fort Worth to San Antonio — are quoted by crew and hours, like a local move, because the truck is there and back within a day or two.",
+          "In-state moves like Dallas to Austin, Dallas to Houston, or Fort Worth to San Antonio are quoted from your inventory as well. The calculator gives you a range in about two minutes, and we confirm it with a written estimate before you book.",
           "We offer binding estimates: once your inventory is confirmed, the price is locked unless you add items or services. Always get any estimate in writing — from us or anyone else.",
         ],
       },
@@ -189,7 +189,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     pricing: "long-distance",
     pricingNote: "For moves over 300 miles, the table below shows typical ranges for each home size, calculated with the same cubic-foot rates and 15% fuel charge as our calculator. Your exact price depends on your inventory, so use the room-by-room calculator or call for a binding estimate.",
     faqs: [
-      { q: "How is a Dallas to Austin or Houston move priced?", a: "Moves between about 50 and 300 miles are billed by crew size and hours, plus fuel — the same hourly rates as a local move, with drive time included. Use the calculator's mid-range option for a price range." },
+      { q: "How is a Dallas to Austin or Houston move priced?", a: "It's quoted from your inventory and the distance, plus fuel. Use the calculator for a price range, then we confirm the price in a written estimate before you book — no surprises on delivery day." },
       { q: "What is a binding estimate?", a: "A written price based on your confirmed inventory. If you don't add items or services, that's what you pay — no adjustment on delivery day." },
       { q: "Are you licensed for interstate moves?", a: "Yes. One World Van Lines is registered with the FMCSA under USDOT 2388619 and MC 820945. You can verify both numbers on the FMCSA website." },
     ],

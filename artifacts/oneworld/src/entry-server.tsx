@@ -39,6 +39,7 @@ import Cookies from "@/pages/public/Cookies";
 import MovingChecklist from "@/pages/public/MovingChecklist";
 import BlogPost from "@/pages/public/BlogPost";
 import CityLanding, { citySlugs } from "@/pages/public/CityLanding";
+import MovingRoute, { routeSlugs } from "@/pages/public/MovingRoute";
 import Paperwork from "@/pages/public/Paperwork";
 import BillOfLading from "@/pages/public/BillOfLading";
 import NotFound from "@/pages/not-found";
@@ -64,6 +65,7 @@ export const routesToPrerender: string[] = [
   "/paperwork/bill-of-lading",
   ...serviceTypes.map((t) => `/services/${t}`),
   ...citySlugs.map((c) => `/locations/${c}`),
+  ...routeSlugs.map((r) => `/routes/${r}`),
 ];
 
 interface BlogArchive {
@@ -156,6 +158,7 @@ export async function render(
               <Route path="/legal/cookies" component={Cookies} />
               <Route path="/moving-checklist" component={MovingChecklist} />
               <Route path="/locations/:city" component={CityLanding} />
+              <Route path="/routes/:slug" component={MovingRoute} />
               <Route path="/paperwork" component={Paperwork} />
               <Route path="/paperwork/bill-of-lading" component={BillOfLading} />
               {/* Fallback: rendered for the static 404.html page */}
