@@ -7,7 +7,7 @@ import { ArrowRight, CheckCircle2, Shield, Star, Award, MapPin, Phone, Clock, Tr
 import PublicLayout from "@/components/layout/PublicLayout";
 import SeoHead from "@/components/SeoHead";
 import HeroBackdrop from "@/components/HeroBackdrop";
-import HeroQuoteWizard from "@/components/HeroQuoteWizard";
+import HeroQuoteBar, { GOLD } from "@/components/HeroQuoteBar";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 
@@ -62,6 +62,12 @@ const cities = [
   { name: "Fort Worth", slug: "fort-worth" },
   { name: "Arlington", slug: "arlington" },
   { name: "Austin", slug: "austin" },
+];
+
+const metroCards = [
+  { name: "Dallas-Fort Worth", href: "/locations/dallas", img: "/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp", alt: "One World Van Lines moving truck in Dallas, TX" },
+  { name: "Austin", href: "/locations/austin", img: "/gallery-images/one-world-van-lines-austin-tx-moving-company.jpg", alt: "One World Van Lines crew on a move in Austin, TX" },
+  { name: "Houston", href: "/locations/houston", img: "/gallery-images/moving-truck-fleet-one-world-van-lines-texas.jpg", alt: "One World Van Lines truck fleet in Texas" },
 ];
 
 const HERO_PHOTOS = [
@@ -129,121 +135,114 @@ export default function Home() {
           "sameAs": SAME_AS
         }}
       />
-      {/* ─── HERO ─────────────────────────────────────────────── */}
-      <section className="relative -mt-28 min-h-[100dvh] bg-primary text-primary-foreground overflow-hidden">
-        {/* Static hero collage backdrop */}
+      {/* ─── HERO (design B: call-first, navy + gold) ───────────── */}
+      <section className="relative -mt-28 min-h-[100dvh] bg-[#0B1530] text-white overflow-hidden flex flex-col">
         {/* Preload the LCP hero image so mobile paints it ASAP */}
         <Helmet>
           <link rel="preload" as="image" href="/hero-fleet-building.webp" fetchPriority="high" />
         </Helmet>
         <HeroBackdrop />
-        {/* Contrast overlays for readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/70 via-primary/45 to-primary/15" />
-        <div className="absolute inset-0 bg-gradient-to-t from-primary/55 via-transparent to-primary/10" />
-        {/* Mouse-reactive kinetic grid — client-only; skipped during prerender */}
-        {showKineticGrid && (
-          <Suspense fallback={null}>
-            <KineticGrid baseOpacity={0.1} gridSize={56} radius={240} dotSize={1.6} />
-          </Suspense>
-        )}
+        {/* Navy overlay: solid on the left for the headline, lighter on the right */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1530] via-[#0B1530]/85 to-[#0B1530]/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1530] via-transparent to-[#0B1530]/40" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-16 lg:py-24">
-
-          {/* Headline + form */}
-          <div className="animate-in fade-in slide-in-from-bottom-6 duration-700">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white text-xs font-semibold uppercase tracking-widest px-3 py-1.5 rounded-full mt-8 mb-10 border border-white/15">
-              <MapPin className="w-3.5 h-3.5 shrink-0" />
-              Carrollton, TX · DFW, Austin &amp; Houston Since 2012
-            </div>
-
-            {/* Headline */}
-            <div className="font-serif leading-tight mb-6 drop-shadow-lg tracking-tight">
-              <h1 className="block text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                Trusted Movers in Carrollton, DFW &amp; Austin
-              </h1>
-              <span className="block text-3xl md:text-4xl lg:text-5xl font-bold mt-2">
-                <span className="text-[hsl(38,92%,55%)]">Your move, our family promise.</span>
+        <div className="relative z-10 flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 md:px-8 pt-36 md:pt-40 pb-8 md:pb-10">
+          <div className="max-w-3xl animate-in fade-in slide-in-from-bottom-6 duration-700">
+            <h1 className="font-display uppercase tracking-tight leading-[0.95]">
+              <span className="block text-base md:text-lg font-bold tracking-[0.2em] mb-4" style={{ color: GOLD }}>
+                Trusted movers in Carrollton, TX
               </span>
-              <span className="block mt-3">
-                <span className="inline-block text-secondary text-3xl md:text-4xl lg:text-5xl font-bold whitespace-nowrap [text-shadow:0_2px_12px_rgba(0,0,0,0.8)]">
-                  One World Van Lines
-                </span>
+              <span className="block text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">
+                Moving in DFW, Austin or Houston?
               </span>
-            </div>
-
-            {/* Long-distance differentiator — key for Austin/long-distance customers */}
-            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-6 text-sm md:text-base text-white/90 font-medium [text-shadow:0_1px_8px_rgba(0,0,0,0.7)]">
-              <span className="text-secondary font-semibold">Long-distance to Austin or Houston?</span>
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-secondary shrink-0" /> Dedicated truck</span>
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-secondary shrink-0" /> No shared loads</span>
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-secondary shrink-0" /> Fixed delivery windows</span>
+            </h1>
+            <p className="mt-5 text-lg md:text-2xl text-white/90 font-medium">
+              Talk to a real mover now. Free quote in minutes.
             </p>
 
-          </div>
-
-          {/* ─── INLINE MULTI-STEP QUOTE CALCULATOR — full-width bar ─── */}
-          <div className="animate-in fade-in slide-in-from-bottom-6 duration-700">
-            <HeroQuoteWizard />
-
-            {/* Review Badges */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <div className="flex items-center gap-1.5">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                ))}
-                <span className="text-sm font-semibold text-white ml-1 drop-shadow">
-                  {GOOGLE_REVIEWS.rating?.toFixed(1)} on
-                </span>
-              </div>
+            {/* Primary CTA: call. Secondary: jump to the quote bar */}
+            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:items-center">
               <a
-                href={GOOGLE_REVIEWS_URL ?? undefined}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 flex-wrap bg-white/90 backdrop-blur-sm rounded-lg px-3 py-1.5 shadow hover:bg-white transition-colors"
+                href="tel:2544355877"
+                className="inline-flex items-center justify-center gap-3 h-16 md:h-[72px] px-8 md:px-10 rounded-full text-[#0B1530] font-display font-extrabold text-2xl md:text-3xl tracking-wide shadow-[0_10px_30px_rgba(255,198,41,0.35)] hover:brightness-95 active:scale-[.98] transition"
+                style={{ backgroundColor: GOLD }}
               >
-                <span className="font-bold text-[#4285F4] tracking-tight text-sm">
-                  G<span className="text-[#EA4335]">o</span><span className="text-[#FBBC05]">o</span><span className="text-[#4285F4]">g</span><span className="text-[#34A853]">l</span><span className="text-[#EA4335]">e</span>
-                </span>
-                <span className="text-xs font-medium text-gray-600">{GOOGLE_REVIEWS.count} reviews</span>
+                <Phone className="w-7 h-7" /> Call (254) 435-5877
+              </a>
+              <a
+                href="#quote"
+                className="inline-flex items-center justify-center gap-2 h-14 px-7 rounded-full border-2 border-white/80 text-white font-bold text-base md:text-lg hover:bg-white/10 transition"
+              >
+                Get a quote online <ArrowRight className="w-5 h-5" />
               </a>
             </div>
 
-            {/* Trust badge — moved under review badges */}
-            <div className="mt-4 bg-white/95 backdrop-blur-sm rounded-xl p-3 flex items-center gap-3 shadow-2xl w-full max-w-sm">
-              <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center shrink-0">
-                <Truck className="w-5 h-5 text-primary-foreground" />
-              </div>
-              <div>
-                <p className="font-bold text-sm text-foreground">Licensed · Bonded · Insured</p>
-                <p className="text-xs text-muted-foreground">USDOT 2388619 · MC 820945</p>
-              </div>
-              <div className="ml-auto text-right">
-                <p className="font-bold text-primary text-sm">Founded 2012</p>
-                <p className="text-xs text-muted-foreground">TX Licensed Carrier</p>
-              </div>
+            {/* Trust badges (real facts only) */}
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
+              <a href={GOOGLE_REVIEWS_URL ?? undefined} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
+                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" style={{ color: GOLD }} />)}
+                <span className="ml-1">{GOOGLE_REVIEWS.rating?.toFixed(1)} on Google · {GOOGLE_REVIEWS.count} reviews</span>
+              </a>
+              <span className="inline-flex items-center gap-1.5"><Shield className="w-4 h-4" style={{ color: GOLD }} /> Licensed, Bonded &amp; Insured</span>
+              <span className="inline-flex items-center gap-1.5 text-white/75">USDOT 2388619 · MC 820945</span>
             </div>
+            <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/80">
+              <span className="font-semibold" style={{ color: GOLD }}>Long-distance?</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4" style={{ color: GOLD }} /> Dedicated truck</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4" style={{ color: GOLD }} /> No shared loads</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4" style={{ color: GOLD }} /> Fixed delivery windows</span>
+            </p>
           </div>
 
+          {/* Flat quote bar along the bottom of the hero */}
+          <div className="mt-auto pt-10 animate-in fade-in slide-in-from-bottom-6 duration-700">
+            <p className="font-display uppercase font-bold tracking-wider text-lg mb-2 text-white">Or get your free quote online</p>
+            <HeroQuoteBar />
+          </div>
         </div>
       </section>
 
-      {/* Stats Bar */}
-      <section className="bg-secondary py-8 border-y border-secondary-foreground/10">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            {[
-              { number: "2012", label: "Founded" },
-              { number: "40+", label: "Cities Served" },
-              { number: "< 1 hr", label: "Quote Response Time" },
-              { number: "48+", label: "States Served" },
-            ].map(stat => (
-              <div key={stat.label}>
-                <div className="text-3xl font-serif font-bold text-primary">{stat.number}</div>
-                <div className="text-sm text-secondary-foreground/70 mt-1">{stat.label}</div>
+      {/* ─── CITY CARDS ───────────────────────────────────────── */}
+      <section className="py-16 md:py-20 bg-slate-100">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <h2 className="font-display uppercase font-extrabold text-3xl md:text-4xl text-[#0B1530] text-center mb-10 tracking-tight">
+            Local movers in three Texas metros
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {metroCards.map(m => (
+              <div key={m.name} className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow flex flex-col">
+                <Link href={m.href} className="block relative h-52 overflow-hidden">
+                  <img src={m.img} alt={m.alt} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1530]/85 via-[#0B1530]/20 to-transparent" />
+                  <span className="absolute bottom-4 left-5 font-display uppercase font-extrabold text-3xl text-white tracking-tight">{m.name}</span>
+                </Link>
+                <div className="p-5 flex items-center justify-between gap-3 mt-auto">
+                  <Link href={m.href} className="text-sm font-semibold text-[#0B1530] hover:underline inline-flex items-center gap-1">
+                    {m.name} movers <ChevronRight className="w-4 h-4" />
+                  </Link>
+                  <a href="tel:2544355877" className="inline-flex items-center gap-1.5 text-sm font-bold rounded-full px-4 py-2 text-[#0B1530] hover:brightness-95" style={{ backgroundColor: GOLD }}>
+                    <Phone className="w-4 h-4" /> Call for a quote
+                  </a>
+                </div>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ─── NUMBERS BAND ─────────────────────────────────────── */}
+      <section className="bg-[#0B1530] text-white py-12">
+        <div className="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 text-center">
+          {[
+            { big: "40+", label: "Cities served across Texas" },
+            { big: "< 1 hr", label: "Quote reply, Mon–Sat 7am–9pm" },
+            { big: "Dedicated truck", label: "No shared loads on long-distance moves" },
+          ].map(item => (
+            <div key={item.label}>
+              <div className="font-display uppercase font-extrabold text-4xl md:text-5xl tracking-tight" style={{ color: GOLD }}>{item.big}</div>
+              <div className="mt-1 text-white/75">{item.label}</div>
+            </div>
+          ))}
         </div>
       </section>
 

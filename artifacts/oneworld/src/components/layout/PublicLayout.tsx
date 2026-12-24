@@ -48,7 +48,17 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
 
   return (
     <div className="min-h-[100dvh] flex flex-col bg-background text-foreground font-sans overflow-x-hidden">
-      {/* Top bar */}
+      {/* Top bar — gold call bar on the homepage (design B), navy elsewhere */}
+      {location === "/" ? (
+        <div className="bg-[#FFC629] text-[#0B1530] py-2 px-4 md:px-8 text-xs md:text-sm font-semibold flex justify-center sm:justify-between items-center gap-4">
+          <span className="hidden sm:flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5" /> Open Mon–Sat 7am–9pm CST
+          </span>
+          <a href="tel:2544355877" className="flex items-center gap-1.5 font-bold hover:underline">
+            <Phone className="w-3.5 h-3.5" /> Call now (254) 435-5877
+          </a>
+        </div>
+      ) : (
       <div className="bg-primary text-primary-foreground py-2 px-4 md:px-8 text-xs font-medium flex justify-between items-center gap-4">
         <div className="hidden md:flex items-center gap-6">
           <a href="tel:2544355877" className="flex items-center gap-1.5 hover:text-secondary transition-colors">
@@ -63,6 +73,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           <span className="text-primary-foreground/60 sm:hidden">Carrollton, TX</span>
         </div>
       </div>
+      )}
 
       {/* Navigation */}
       <header className={`sticky top-0 z-50 transition-colors duration-300 ${transparent ? "bg-transparent border-b border-white/10" : "bg-background border-b border-border shadow-sm"}`}>
