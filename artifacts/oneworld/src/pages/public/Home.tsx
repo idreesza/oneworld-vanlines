@@ -1,5 +1,5 @@
 import { COMPANY_IMAGE, HQ_GEO, OPENING_HOURS_SPEC, SAME_AS } from "@/data/company-links";
-import { GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from "@/data/reviews";
+import { GOOGLE_REVIEWS_URL } from "@/data/reviews";
 import { AREA_SERVED_CITIES } from "@/data/area-served";
 import { useState, useEffect, lazy, Suspense } from "react";
 import { Link } from "wouter";
@@ -14,26 +14,28 @@ import { Button } from "@/components/ui/button";
 const KineticGrid = lazy(() => import("@/components/interactive-grid/KineticGrid"));
 
 
+// Real Google reviews from the company's Google Business Profile (all 5 stars),
+// copied Dec 23, 2026. Text is verbatim; long reviews are cut at a sentence end.
+// Do not add reviews that are not on the Google profile.
 const testimonials = [
-  { name: "Rachel T.", location: "Carrollton, TX", rating: 5, text: "OneWorld handled our 4-bedroom home move from Carrollton to Plano without a single scratch. The crew was professional, fast, and respectful of our space. Best moving experience we've ever had." },
-  { name: "Marcus D.", location: "Frisco, TX", rating: 5, text: "From the initial quote to the last box unloaded, the process was completely smooth. They wrapped all our furniture carefully and reassembled everything at the new house. Highly recommend." },
-  { name: "Lisa & Tom K.", location: "Irving, TX", rating: 5, text: "We moved from Irving to Austin — a full long-distance move. OneWorld assigned us a dedicated coordinator who checked in at every stage. Worth every penny." },
-  { name: "James R.", location: "McKinney, TX", rating: 5, text: "Moved my office from McKinney to downtown Dallas on a tight deadline. The team completed the job 2 hours faster than quoted. Zero downtime for our business." },
-  { name: "Priya S.", location: "Austin, TX", rating: 5, text: "Last-minute move, called on a Wednesday, they were there Friday morning. Packed everything perfectly. The WhatsApp updates throughout the move were reassuring." },
-  { name: "Carlos M.", location: "Arlington, TX", rating: 5, text: "Very transparent pricing — what they quoted is exactly what I paid. They moved a baby grand piano without a single issue. These guys know what they're doing." },
+  { name: "Joseph K.", text: "This is the third time we\u2019ve hired One World Van Lines for moving our household and we have been extremely please with the professionalism, efficiency, honesty and value for money. We highly recommend them." },
+  { name: "Samuel M.", text: "Excellent service from start to finish. Communication was clear, the team was professional, and everything was handled with care. The move went smoothly, and my items arrived safely and on time." },
+  { name: "Alex", text: "I had a really good experience with One World Van Lines. They arrived on time and handled all my stuff very carefully. The team was polite and made the whole moving process easy and stressfree." },
+  { name: "A2Z Moving", text: "Excellent moving company! The team was professional, friendly, and very careful with all of my belongings. They arrived on time, worked efficiently, and made the whole moving process easy and stress-free." },
+  { name: "Jorge O.", text: "Amazing service from One World Van Lines! The entire experience was smooth and stress free from beginning to end. Everyone I dealt with was professional, friendly, helpful, and made the moving process so much easier." },
+  { name: "Rocket Mail", text: "I had a great experience with One World Van Lines! From start to finish, they were professional, reliable, and handled everything with care. The team made the moving process feel so much easier and less stressful." },
 ];
 
 const moreTestimonials = [
-  { name: "Brian W.", location: "Addison, TX", rating: 5, text: "I needed trusted movers in Addison TX fast and they showed up the next morning. Local crew that knew the area, no runaround. Couldn't ask for more on short notice." },
-  { name: "Danielle H.", location: "Dallas, TX", rating: 5, text: "Booked their packing and unpacking services in Dallas and it was the best decision. They boxed up the whole kitchen, labeled everything, and unpacked at the new place. I didn't lift a finger." },
-  { name: "Kevin O.", location: "Dallas, TX", rating: 5, text: "As apartment movers in Dallas TX they handled a narrow third-floor walk-up and a tiny elevator like pros. Nothing got dinged and they stayed on budget the whole way." },
-  { name: "Sandra P.", location: "Dallas, TX", rating: 5, text: "We hired them as office movers in Dallas over a weekend so our business never missed a beat. Desks, servers, and files moved with zero downtime — back up and running Monday." },
-  { name: "Anthony G.", location: "Frisco, TX", rating: 5, text: "One of the few moving companies in Frisco TX that actually knew our neighborhood and HOA rules. Smooth, fast, and friendly. Felt like a local company, not a faceless chain." },
-  { name: "Megan F.", location: "Dallas, TX", rating: 5, text: "Their furniture movers in Dallas TX wrapped my antique dining set and a heavy sectional with so much care. I was worried about damage to expensive pieces, but everything arrived flawless." },
-  { name: "Robert L.", location: "Plano, TX", rating: 5, text: "Wanted a local mover over a national chain and these moving companies in Plano TX delivered. Honest crew, fair price, and they treated my home like their own." },
-  { name: "Tina C.", location: "Dallas, TX", rating: 5, text: "Needed a storage and moving company in Dallas because our closing dates didn't line up. They stored everything safely for three weeks and redelivered right on schedule." },
-  { name: "Greg N.", location: "Dallas, TX", rating: 5, text: "These are the specialty item movers in Dallas you call for a piano. They moved my upright down a flight of stairs without a scratch. True specialists — terrifying job done easy." },
-  { name: "Olivia B.", location: "McKinney, TX", rating: 5, text: "Finally a moving company in McKinney TX that actually covers our area. Quick to quote, on time, and careful with everything. So glad I found a mover who serves McKinney." },
+  { name: "Oswaldo O.", text: "I had a great experience with One World Van Lines! Moving can be extremely stressful, and I definitely had a lot on my mind throughout the process, but their team made everything so much easier for me." },
+  { name: "360 Elegant Photo Booth", text: "Excellent service from start to finish! The team was quick, efficient, and handled everything with great care." },
+  { name: "Saif A.", text: "had an incredible experience! Moving is usually so stressful, but these guys made it look easy. They arrived exactly on time and were extremely professional from the jump." },
+  { name: "Maureen R.", text: "Excellent service! I would recommend One World Van Lines. My moving was very smooth and they were very professional. Thank you" },
+  { name: "Amir B.", text: "Great company and service, I highly recommend! To check them out if you\u2019re moving and want to reduce the stress of moving." },
+  { name: "Tawfiq A.", text: "Really great and professional team! Helped me move and you can tell these guys are experts" },
+  { name: "Lisa E.", text: "Ray and his team were extremely careful and very polite. Highly recommend" },
+  { name: "Mohamed G.", text: "The best moving company i ever worked with" },
+  { name: "Yaya", text: "Amazing service and price and people to work with, highly recommended" },
 ];
 
 const howItWorks = [
@@ -179,10 +181,6 @@ export default function Home() {
 
             {/* Trust badges (real facts only) */}
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
-              <a href={GOOGLE_REVIEWS_URL ?? undefined} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
-                {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current" style={{ color: GOLD }} />)}
-                <span className="ml-1">{GOOGLE_REVIEWS.rating?.toFixed(1)} on Google · {GOOGLE_REVIEWS.count} reviews</span>
-              </a>
               <span className="inline-flex items-center gap-1.5"><Shield className="w-4 h-4" style={{ color: GOLD }} /> Licensed, Bonded &amp; Insured</span>
               <span className="inline-flex items-center gap-1.5 text-white/75">USDOT 2388619 · MC 820945</span>
             </div>
@@ -377,14 +375,14 @@ export default function Home() {
             {visibleTestimonials.map((t, i) => (
               <div key={i} className="bg-muted/40 border border-border rounded-xl p-6 flex flex-col">
                 <div className="flex items-center gap-1 mb-4">
-                  {[...Array(t.rating)].map((_, j) => <Star key={j} className="w-4 h-4 fill-amber-400 text-amber-400" />)}
+                  {[...Array(5)].map((_, j) => <Star key={j} className="w-4 h-4 fill-amber-400 text-amber-400" />)}
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4">"{t.text}"</p>
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-serif font-bold text-sm">{t.name[0]}</div>
                   <div>
                     <div className="font-medium text-sm">{t.name}</div>
-                    <div className="text-xs text-muted-foreground">{t.location}</div>
+                    <div className="text-xs text-muted-foreground">Google review</div>
                   </div>
                 </div>
               </div>
@@ -396,6 +394,13 @@ export default function Home() {
                 Load More Reviews <ChevronRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
+          )}
+          {GOOGLE_REVIEWS_URL && (
+            <p className="text-center mt-6">
+              <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-primary hover:underline">
+                Read all our reviews on Google
+              </a>
+            </p>
           )}
         </div>
       </section>
