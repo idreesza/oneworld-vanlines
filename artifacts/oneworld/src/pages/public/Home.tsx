@@ -136,7 +136,7 @@ export default function Home() {
         }}
       />
       {/* ─── HERO (design B: call-first, navy + gold) ───────────── */}
-      <section className="relative -mt-28 min-h-[100dvh] bg-[#0B1530] text-white overflow-hidden flex flex-col">
+      <section className="relative -mt-20 min-h-[calc(100dvh-2rem)] bg-[#0B1530] text-white overflow-hidden flex flex-col">
         {/* Preload the LCP hero image so mobile paints it ASAP */}
         <Helmet>
           <link rel="preload" as="image" href="/hero-fleet-building.webp" fetchPriority="high" />
@@ -146,7 +146,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B1530] via-[#0B1530]/85 to-[#0B1530]/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B1530] via-transparent to-[#0B1530]/40" />
 
-        <div className="relative z-10 flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 md:px-8 pt-36 md:pt-40 pb-8 md:pb-10">
+        <div className="relative z-10 flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 md:px-8 pt-28 md:pt-32 pb-8 md:pb-10">
           <div className="max-w-3xl animate-in fade-in slide-in-from-bottom-6 duration-700">
             <h1 className="font-display uppercase tracking-tight leading-[0.95]">
               <span className="block text-base md:text-lg font-bold tracking-[0.2em] mb-4" style={{ color: GOLD }}>
