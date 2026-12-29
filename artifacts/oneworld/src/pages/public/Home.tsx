@@ -67,7 +67,7 @@ const cities = [
 ];
 
 const metroCards = [
-  { name: "Dallas-Fort Worth", href: "/locations/dallas", img: "/gallery-images/one-world-van-lines-moving-truck-dallas-tx.webp", alt: "One World Van Lines moving truck in Dallas, TX" },
+  { name: "Dallas-Fort Worth", href: "/locations/dallas", img: "/gallery-images/one-world-van-lines-dallas-fort-worth-movers-truck-home.webp", alt: "Movers loading a sofa and boxes into a One World Van Lines truck outside a brick and stone home" },
   { name: "Austin", href: "/locations/austin", img: "/gallery-images/one-world-van-lines-austin-tx-moving-company.jpg", alt: "One World Van Lines crew on a move in Austin, TX" },
   { name: "Houston", href: "/locations/houston", img: "/gallery-images/moving-truck-fleet-one-world-van-lines-texas.jpg", alt: "One World Van Lines truck fleet in Texas" },
 ];
@@ -138,32 +138,30 @@ export default function Home() {
         }}
       />
       {/* ─── HERO (design B: call-first, navy + gold) ───────────── */}
-      <section className="relative -mt-20 min-h-[calc(100dvh-2rem)] bg-[#0B1530] text-white overflow-hidden flex flex-col">
+      <section className="relative -mt-20 bg-[#0B1530] text-white overflow-hidden flex flex-col">
         {/* Preload the LCP hero image so mobile paints it ASAP */}
         <Helmet>
-          <link rel="preload" as="image" href="/hero-fleet-building.webp" fetchPriority="high" />
+          <link rel="preload" as="image" href="/hero-three-trucks.webp" fetchPriority="high" />
         </Helmet>
-        <HeroBackdrop />
-        {/* Navy overlay: solid on the left for the headline, lighter on the right */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1530] via-[#0B1530]/85 to-[#0B1530]/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1530] via-transparent to-[#0B1530]/40" />
 
-        <div className="relative z-10 flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 md:px-8 pt-28 md:pt-32 pb-8 md:pb-10">
-          <div className="max-w-3xl animate-in fade-in slide-in-from-bottom-6 duration-700">
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 md:px-8 pt-28 md:pt-32 pb-4 grid lg:grid-cols-[1.25fr_1fr] gap-x-10 gap-y-6 lg:items-end animate-in fade-in slide-in-from-bottom-6 duration-700">
+          <div>
             <h1 className="font-display uppercase tracking-tight leading-[0.95]">
               <span className="block text-base md:text-lg font-bold tracking-[0.2em] mb-4" style={{ color: GOLD }}>
                 Trusted movers in Carrollton, TX
               </span>
-              <span className="block text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.5)]">
+              <span className="block text-5xl sm:text-6xl xl:text-7xl font-extrabold text-white">
                 Moving in DFW, Austin or Houston?
               </span>
             </h1>
             <p className="mt-5 text-lg md:text-2xl text-white/90 font-medium">
               Talk to a real mover now. Free quote in minutes.
             </p>
+          </div>
 
+          <div>
             {/* Primary CTA: call. Secondary: jump to the quote bar */}
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:items-center">
+            <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
               <a
                 href="tel:2544355877"
                 className="inline-flex items-center justify-center gap-3 h-16 md:h-[72px] px-8 md:px-10 rounded-full text-[#0B1530] font-display font-extrabold text-2xl md:text-3xl tracking-wide shadow-[0_10px_30px_rgba(255,198,41,0.35)] hover:brightness-95 active:scale-[.98] transition"
@@ -192,11 +190,14 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Flat quote bar along the bottom of the hero */}
-          <div className="mt-auto pt-10 animate-in fade-in slide-in-from-bottom-6 duration-700">
-            <p className="font-display uppercase font-bold tracking-wider text-lg mb-2 text-white">Or get your free quote online</p>
-            <HeroQuoteBar />
-          </div>
+        </div>
+
+        <HeroBackdrop />
+
+        {/* Flat quote bar along the bottom of the hero, overlapping the pavement on desktop */}
+        <div className="relative z-10 max-w-7xl w-full mx-auto px-4 md:px-8 pt-4 lg:pt-0 lg:-mt-20 pb-8 md:pb-10 animate-in fade-in slide-in-from-bottom-6 duration-700">
+          <p className="font-display uppercase font-bold tracking-wider text-lg mb-2 text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.7)]">Or get your free quote online</p>
+          <HeroQuoteBar />
         </div>
       </section>
 
