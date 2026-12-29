@@ -1,10 +1,11 @@
 /**
- * Hero photo: owner-supplied picture of the three company trucks.
- * Shown as its own band so all three trucks stay visible on phones and desktop.
+ * Hero background: owner-supplied picture of the three company trucks.
+ * It fills the space between the hero writing and the quote form and fades
+ * up behind the writing, so the trucks sit just above the form on any screen.
  */
 export default function HeroBackdrop() {
   return (
-    <div className="relative">
+    <div className="relative flex-1 min-h-[19vw] lg:min-h-[2rem]">
       <img
         src="/hero-three-trucks.webp"
         alt="Three black One World Van Lines moving trucks parked side by side"
@@ -13,11 +14,8 @@ export default function HeroBackdrop() {
         loading="eager"
         fetchPriority="high"
         decoding="async"
-        className="block w-full h-auto lg:aspect-[1280/500] lg:object-cover lg:object-[50%_55%]"
+        className="absolute left-0 bottom-0 w-full max-w-none h-auto translate-y-[37.4%] pointer-events-none [mask-image:linear-gradient(to_bottom,transparent_0%,black_34%,black_72%,transparent_100%)]"
       />
-      {/* Soft edges into the navy above and below */}
-      <div className="absolute inset-x-0 top-0 h-10 lg:h-24 bg-gradient-to-b from-[#0B1530] to-transparent" aria-hidden="true" />
-      <div className="absolute inset-x-0 bottom-0 h-10 lg:h-32 bg-gradient-to-t from-[#0B1530] to-transparent" aria-hidden="true" />
     </div>
   );
 }
