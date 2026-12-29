@@ -188,6 +188,8 @@ export default function Home() {
         </div>
 
         <HeroBackdrop />
+        {/* Short laptop screens: the writing sits over the trucks, so shade the left side */}
+        <div aria-hidden="true" className="hidden [@media(min-width:1024px)_and_(max-height:820px)]:block absolute inset-y-0 left-0 w-3/5 bg-gradient-to-r from-[#0B1530]/90 via-[#0B1530]/70 to-transparent pointer-events-none" />
 
         {/* Flat quote bar along the bottom of the hero */}
         <div className="relative z-10 max-w-7xl w-full mx-auto px-4 md:px-8 pt-3 pb-4 animate-in fade-in slide-in-from-bottom-6 duration-700">
