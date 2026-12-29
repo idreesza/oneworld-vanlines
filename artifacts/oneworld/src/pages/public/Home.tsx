@@ -161,17 +161,17 @@ export default function Home() {
 
           <div>
             {/* Primary CTA: call. Secondary: jump to the quote bar */}
-            <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:items-center">
               <a
                 href="tel:2544355877"
-                className="inline-flex items-center justify-center gap-3 h-16 md:h-[72px] px-8 md:px-10 rounded-full text-[#0B1530] font-display font-extrabold text-2xl md:text-3xl tracking-wide shadow-[0_10px_30px_rgba(255,198,41,0.35)] hover:brightness-95 active:scale-[.98] transition"
+                className="inline-flex items-center justify-center whitespace-nowrap gap-3 h-16 md:h-[72px] px-8 md:px-10 rounded-full text-[#0B1530] font-display font-extrabold text-2xl md:text-3xl tracking-wide shadow-[0_10px_30px_rgba(255,198,41,0.35)] hover:brightness-95 active:scale-[.98] transition"
                 style={{ backgroundColor: GOLD }}
               >
                 <Phone className="w-7 h-7" /> Call (254) 435-5877
               </a>
               <a
                 href="#quote"
-                className="inline-flex items-center justify-center gap-2 h-14 px-7 rounded-full border-2 border-white/80 text-white font-bold text-base md:text-lg hover:bg-white/10 transition"
+                className="inline-flex items-center justify-center whitespace-nowrap gap-2 h-14 px-7 rounded-full border-2 border-white/80 text-white font-bold text-base md:text-lg hover:bg-white/10 transition"
               >
                 Get a quote online <ArrowRight className="w-5 h-5" />
               </a>
