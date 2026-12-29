@@ -208,7 +208,7 @@ export default function Areas() {
             We serve many additional communities across North Texas, Central Texas, and the Houston Metroplex, including long-distance routes to neighboring states. Call to confirm your route.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:2544355877" className="inline-block bg-secondary text-secondary-foreground px-8 py-3 rounded font-semibold hover:bg-secondary/90 transition-colors">(254) 435-5877</a>
+            <a href="tel:9728844666" className="inline-block bg-secondary text-secondary-foreground px-8 py-3 rounded font-semibold hover:bg-secondary/90 transition-colors">(972) 884-4666</a>
             <Link href="/calculator"><button className="px-8 py-3 border border-primary-foreground/30 text-primary-foreground rounded font-semibold hover:bg-primary-foreground/10 transition-colors">Get a Quote Online</button></Link>
           </div>
         </div>

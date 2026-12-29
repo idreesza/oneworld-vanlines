@@ -141,7 +141,7 @@ export const serviceData: Record<string, { title: string; description: string; f
     description: "Professional packing saves time, reduces stress, and significantly lowers the risk of damage. Our packers are trained to protect even the most fragile belongings using premium materials and proven techniques.",
     features: ["Full-home packing service", "Room-by-room partial packing", "Specialty packing for fragile items", "Custom crating for art and antiques", "Wardrobe boxes included", "Unpacking service available"],
     faqs: [
-      { q: "How much does packing service cost?", a: "Packing cost depends on your home size, how much needs to be wrapped, and whether you choose full or partial service. Use our moving calculator for a ballpark, or call (254) 435-5877 for a free, itemized packing estimate." },
+      { q: "How much does packing service cost?", a: "Packing cost depends on your home size, how much needs to be wrapped, and whether you choose full or partial service. Use our moving calculator for a ballpark, or call (972) 884-4666 for a free, itemized packing estimate." },
       { q: "Do I need to provide packing supplies?", a: "No. We bring all boxes, paper, bubble wrap, tape, and specialty materials. You don't need to source anything." },
     ],
   },
@@ -167,11 +167,11 @@ export const serviceData: Record<string, { title: string; description: string; f
 
 const serviceMeta: Record<string, { title: string; desc: string }> = {
   residential: { title: "Residential Movers Dallas–Fort Worth | One World Van Lines", desc: "Full-service home moves across Carrollton, Dallas, Plano & Greater Austin. Transparent pricing, no surprise fees on move day." },
-  apartment: { title: "Apartment Movers Dallas TX | One World Van Lines", desc: "Expert apartment and high-rise moving in DFW and Austin. Elevator coordination, COI paperwork, narrow hallways. Licensed & insured. Call (254) 435-5877." },
+  apartment: { title: "Apartment Movers Dallas TX | One World Van Lines", desc: "Expert apartment and high-rise moving in DFW and Austin. Elevator coordination, COI paperwork, narrow hallways. Licensed & insured. Call (972) 884-4666." },
   commercial: { title: "Office & Commercial Movers Dallas TX | One World Van Lines", desc: "Office relocations with minimal downtime across Carrollton, Addison & DFW. Licensed crews, flexible after-hours scheduling." },
-  local: { title: "Local Movers Dallas & DFW TX | One World Van Lines", desc: "Local moving company in Dallas-Fort Worth and Austin. Same-day availability, hourly and flat-rate pricing. Licensed & insured. (254) 435-5877." },
-  "long-distance": { title: "Long-Distance Movers Dallas TX | Dedicated Truck", desc: "Dedicated long-distance moving trucks from Texas. No shared loads, GPS tracking, binding estimates. Licensed & insured. Call (254) 435-5877." },
-  packing: { title: "Packing Services Dallas TX | One World Van Lines", desc: "Full and partial packing services in Dallas-Fort Worth and Austin. Premium materials, fragile item specialists. Call (254) 435-5877." },
+  local: { title: "Local Movers Dallas & DFW TX | One World Van Lines", desc: "Local moving company in Dallas-Fort Worth and Austin. Same-day availability, hourly and flat-rate pricing. Licensed & insured. (972) 884-4666." },
+  "long-distance": { title: "Long-Distance Movers Dallas TX | Dedicated Truck", desc: "Dedicated long-distance moving trucks from Texas. No shared loads, GPS tracking, binding estimates. Licensed & insured. Call (972) 884-4666." },
+  packing: { title: "Packing Services Dallas TX | One World Van Lines", desc: "Full and partial packing services in Dallas-Fort Worth and Austin. Premium materials, fragile item specialists. Call (972) 884-4666." },
   storage: { title: "Moving & Storage Dallas TX | Climate-Controlled", desc: "Short or long-term climate-controlled storage paired with your DFW move. No gaps in your timeline." },
   specialty: { title: "Piano & Safe Movers Dallas TX | One World Van Lines", desc: "Specialty-trained crews for pianos, safes, and antiques across DFW. Insured handling for items other movers won't take on." },
 };
@@ -195,7 +195,7 @@ export default function ServiceDetail() {
     "provider": {
       "@type": "MovingCompany",
       "name": "One World Van Lines",
-      "telephone": "+1-254-435-5877",
+      "telephone": "+1-972-884-4666",
       "url": "https://oneworldvanlines.net",
       "address": {
         "@type": "PostalAddress",
@@ -382,7 +382,7 @@ export default function ServiceDetail() {
                 Get a Quote <ArrowRight className="w-4 h-4" />
               </button>
             </Link>
-            <a href="tel:2544355877" className="px-6 py-3 border border-primary-foreground/30 rounded font-semibold hover:bg-primary-foreground/10 transition-colors">
+            <a href="tel:9728844666" className="px-6 py-3 border border-primary-foreground/30 rounded font-semibold hover:bg-primary-foreground/10 transition-colors">
               Call Us
             </a>
           </div>

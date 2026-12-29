@@ -68,7 +68,7 @@ const cities = [
 
 const metroCards = [
   { name: "Dallas-Fort Worth", href: "/locations/dallas", img: "/gallery-images/one-world-van-lines-dallas-fort-worth-movers-truck-home.webp", alt: "Movers loading a sofa and boxes into a One World Van Lines truck outside a brick and stone home" },
-  { name: "Austin", href: "/locations/austin", img: "/gallery-images/one-world-van-lines-austin-tx-moving-company.jpg", alt: "One World Van Lines crew on a move in Austin, TX" },
+  { name: "Austin", href: "/locations/austin", img: "/gallery-images/one-world-van-lines-austin-warehouse-moving-truck.webp", alt: "Blue One World Van Lines moving truck beside a warehouse with the company sign" },
   { name: "Houston", href: "/locations/houston", img: "/gallery-images/moving-truck-fleet-one-world-van-lines-texas.jpg", alt: "One World Van Lines truck fleet in Texas" },
 ];
 
@@ -106,7 +106,7 @@ export default function Home() {
           "url": "https://oneworldvanlines.net",
           "logo": "https://oneworldvanlines.net/logo.jpg",
           "description": "Professional moving company serving DFW, Austin, Houston, and statewide Texas. Local and long-distance residential and commercial moving with licensed crews, owned trucks, and transparent pricing.",
-          "telephone": "+1-254-435-5877",
+          "telephone": "+1-972-884-4666",
           "identifier": [
             { "@type": "PropertyValue", "propertyID": "USDOT", "value": "2388619" },
             { "@type": "PropertyValue", "propertyID": "MC", "value": "820945" }
@@ -163,11 +163,11 @@ export default function Home() {
             {/* Primary CTA: call. Secondary: jump to the quote bar */}
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:items-center">
               <a
-                href="tel:2544355877"
+                href="tel:9728844666"
                 className="inline-flex items-center justify-center whitespace-nowrap gap-3 h-16 md:h-[72px] px-8 md:px-10 rounded-full text-[#0B1530] font-display font-extrabold text-2xl md:text-3xl tracking-wide shadow-[0_10px_30px_rgba(255,198,41,0.35)] hover:brightness-95 active:scale-[.98] transition"
                 style={{ backgroundColor: GOLD }}
               >
-                <Phone className="w-7 h-7" /> Call (254) 435-5877
+                <Phone className="w-7 h-7" /> Call (972) 884-4666
               </a>
               <a
                 href="#quote"
@@ -219,7 +219,7 @@ export default function Home() {
                   <Link href={m.href} className="text-sm font-semibold text-[#0B1530] hover:underline inline-flex items-center gap-1">
                     {m.name} movers <ChevronRight className="w-4 h-4" />
                   </Link>
-                  <a href="tel:2544355877" className="inline-flex items-center gap-1.5 text-sm font-bold rounded-full px-4 py-2 text-[#0B1530] hover:brightness-95" style={{ backgroundColor: GOLD }}>
+                  <a href="tel:9728844666" className="inline-flex items-center gap-1.5 text-sm font-bold rounded-full px-4 py-2 text-[#0B1530] hover:brightness-95" style={{ backgroundColor: GOLD }}>
                     <Phone className="w-4 h-4" /> Call for a quote
                   </a>
                 </div>
@@ -439,7 +439,7 @@ export default function Home() {
           <p className="text-muted-foreground text-lg mb-8">Get a real price range in 2 minutes — or call us directly. We're available 7am to 9pm CST, Monday through Saturday.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/calculator"><Button size="lg" className="px-10 text-base">Use the Calculator <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
-            <a href="tel:2544355877"><Button size="lg" variant="outline" className="px-10 text-base"><Phone className="w-4 h-4 mr-2" /> (254) 435-5877</Button></a>
+            <a href="tel:9728844666"><Button size="lg" variant="outline" className="px-10 text-base"><Phone className="w-4 h-4 mr-2" /> (972) 884-4666</Button></a>
           </div>
           <p className="text-sm text-muted-foreground mt-6">Based in Carrollton, TX · Serving DFW, Greater Austin &amp; Houston · Licensed, Bonded &amp; Insured</p>
         </div>

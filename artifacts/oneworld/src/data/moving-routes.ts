@@ -32,7 +32,7 @@ export const movingRoutes: Record<string, MovingRoute> = {
     from: "Dallas", to: "Austin", fromSlug: "dallas", toSlug: "austin",
     miles: 195, highway: "I-35", driveTime: "3–4 hours",
     metaTitle: "Dallas to Austin Movers | One World Van Lines",
-    metaDesc: "Moving from Dallas to Austin? Dedicated truck, same crew from load to delivery, written estimate. Licensed & insured Texas movers. Call (254) 435-5877.",
+    metaDesc: "Moving from Dallas to Austin? Dedicated truck, same crew from load to delivery, written estimate. Licensed & insured Texas movers. Call (972) 884-4666.",
     headline: "Dallas to Austin Movers — One Truck, One Crew, Door to Door",
     intro: "Dallas to Austin is one of the most common long moves in Texas. It's about 195 miles down I-35, and your belongings ride on a dedicated truck with the same crew that loaded them — no transfers to another truck and no stops for other customers along the way.",
     sections: [
@@ -85,7 +85,7 @@ export const movingRoutes: Record<string, MovingRoute> = {
     from: "Dallas", to: "Houston", fromSlug: "dallas", toSlug: "houston",
     miles: 240, highway: "I-45", driveTime: "3.5–4 hours",
     metaTitle: "Dallas to Houston Movers | One World Van Lines",
-    metaDesc: "Moving from Dallas to Houston? Dedicated truck down I-45, same crew start to finish, written estimate. Licensed & insured. Call (254) 435-5877.",
+    metaDesc: "Moving from Dallas to Houston? Dedicated truck down I-45, same crew start to finish, written estimate. Licensed & insured. Call (972) 884-4666.",
     headline: "Dallas to Houston Movers — Straight Down I-45 on a Dedicated Truck",
     intro: "Dallas to Houston is about 240 miles down I-45 through Corsicana and Huntsville. We load in DFW, drive your belongings straight to Houston on a dedicated truck, and the same crew unloads at your new home.",
     sections: [
@@ -137,7 +137,7 @@ export const movingRoutes: Record<string, MovingRoute> = {
     from: "Dallas", to: "San Antonio", fromSlug: "dallas",
     miles: 275, highway: "I-35", driveTime: "4–4.5 hours",
     metaTitle: "Dallas to San Antonio Movers | One World Van Lines",
-    metaDesc: "Moving from Dallas to San Antonio? Dedicated truck down I-35, same crew door to door, written estimate. Licensed & insured Texas movers. Call (254) 435-5877.",
+    metaDesc: "Moving from Dallas to San Antonio? Dedicated truck down I-35, same crew door to door, written estimate. Licensed & insured Texas movers. Call (972) 884-4666.",
     headline: "Dallas to San Antonio Movers — Dedicated Truck Down I-35",
     intro: "Dallas to San Antonio is about 275 miles down I-35 through Waco, Austin and New Braunfels. We load in DFW and drive your belongings straight there on a dedicated truck, with the same crew from your old front door to your new one.",
     sections: [
@@ -189,7 +189,7 @@ export const movingRoutes: Record<string, MovingRoute> = {
     from: "Fort Worth", to: "Houston", fromSlug: "fort-worth", toSlug: "houston",
     miles: 265, highway: "I-45", driveTime: "4–4.5 hours",
     metaTitle: "Fort Worth to Houston Movers | One World Van Lines",
-    metaDesc: "Moving from Fort Worth to Houston? Dedicated truck, same crew start to finish, written estimate. Licensed & insured Texas movers. Call (254) 435-5877.",
+    metaDesc: "Moving from Fort Worth to Houston? Dedicated truck, same crew start to finish, written estimate. Licensed & insured Texas movers. Call (972) 884-4666.",
     headline: "Fort Worth to Houston Movers — Tarrant County to the Gulf Coast",
     intro: "Fort Worth to Houston is about 265 miles. We load anywhere in Tarrant County — Fort Worth, Arlington, Keller, Mansfield and the Mid-Cities — and drive your belongings to Houston on a dedicated truck, delivered by the same crew.",
     sections: [

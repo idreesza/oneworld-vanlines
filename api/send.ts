@@ -22,7 +22,7 @@ const MAX_STRING = 5_000;
 const MAX_FIELDS = 400;
 const MAX_DEPTH = 5;
 
-const COMPANY_PHONE = "(254) 435-5877";
+const COMPANY_PHONE = "(972) 884-4666";
 
 const FORM_TYPES = {
   contact: "Contact form",
@@ -242,7 +242,7 @@ function visitorEmail(s: Submission): { subject: string; html: string; text: str
     `<div style="font-family:Arial,sans-serif;color:#111;max-width:640px">` +
     `<p>Hi ${escapeHtml(firstName)},</p><p>${escapeHtml(intro)}</p>` +
     (isPaperwork ? fieldsTableHtml(s.fields) : "") +
-    `<p>If you need anything sooner, call or text us at <a href="tel:+12544355877">${COMPANY_PHONE}</a>.</p>` +
+    `<p>If you need anything sooner, call or text us at <a href="tel:+19728844666">${COMPANY_PHONE}</a>.</p>` +
     `<p>One World Van Lines<br>Carrollton, TX</p></div>`;
   const text =
     `Hi ${firstName},\n\n${intro}\n\n` +

@@ -89,7 +89,7 @@ export default function About() {
           "@type": "LocalBusiness",
           "name": "One World Van Lines",
           "url": "https://oneworldvanlines.net",
-          "telephone": "+1-254-435-5877",
+          "telephone": "+1-972-884-4666",
           "email": "Sales@oneworldvanlines.net",
           "identifier": [
             { "@type": "PropertyValue", "propertyID": "USDOT", "value": "2388619" },
@@ -164,7 +164,7 @@ export default function About() {
               <div className="flex items-start gap-3 mb-3">
                 <Phone className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-medium">(254) 435-5877</div>
+                  <div className="font-medium">(972) 884-4666</div>
                   <div className="text-muted-foreground text-sm">Mon–Sat, 7am–9pm CST · Closed Sunday</div>
                 </div>
               </div>
@@ -225,10 +225,10 @@ export default function About() {
             {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-secondary text-secondary" />)}
           </div>
           <h2 className="text-3xl font-serif font-bold mb-4">Ready to experience the difference?</h2>
-          <p className="text-primary-foreground/70 mb-8">Call us at (254) 435-5877 or get a free price range estimate online.</p>
+          <p className="text-primary-foreground/70 mb-8">Call us at (972) 884-4666 or get a free price range estimate online.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/calculator"><button className="px-8 py-3 bg-secondary text-secondary-foreground rounded font-semibold hover:bg-secondary/90 transition-colors">Get a Free Quote</button></Link>
-            <a href="tel:2544355877"><button className="px-8 py-3 border border-primary-foreground/30 text-primary-foreground rounded font-semibold hover:bg-primary-foreground/10 transition-colors">(254) 435-5877</button></a>
+            <a href="tel:9728844666"><button className="px-8 py-3 border border-primary-foreground/30 text-primary-foreground rounded font-semibold hover:bg-primary-foreground/10 transition-colors">(972) 884-4666</button></a>
           </div>
         </div>
       </div>

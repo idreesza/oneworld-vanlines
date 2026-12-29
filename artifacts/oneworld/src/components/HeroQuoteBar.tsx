@@ -108,7 +108,7 @@ export default function HeroQuoteBar() {
           A coordinator will call you within 1 hour (Mon–Sat, 7am–9pm CST) to confirm the exact price.
         </p>
         <a
-          href="tel:2544355877"
+          href="tel:9728844666"
           className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full font-bold text-slate-900 shadow-lg hover:brightness-95 transition whitespace-nowrap"
           style={{ backgroundColor: GOLD }}
         >
@@ -163,7 +163,7 @@ export default function HeroQuoteBar() {
         {errors.phone && <span className="text-red-300">{errors.phone.message}</span>}
         {errors.email && <span className="text-red-300">{errors.email.message}</span>}
         {submitError && (
-          <span className="text-red-300">Something went wrong. Please try again or call <a href="tel:2544355877" className="underline">(254) 435-5877</a>.</span>
+          <span className="text-red-300">Something went wrong. Please try again or call <a href="tel:9728844666" className="underline">(972) 884-4666</a>.</span>
         )}
         {!Object.keys(errors).length && !submitError && (
           <span className="text-white/80">Free and no obligation. A coordinator replies within 1 hour.</span>

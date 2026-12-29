@@ -120,7 +120,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { title: "Ready to work", text: "Desks, furniture, and labeled equipment placed per the floor plan." },
     ],
     pricing: "custom",
-    pricingNote: "Commercial moves are quoted per project after a walkthrough, because the cost depends on headcount, furniture systems, IT equipment, and whether the move happens after hours or in phases. Call (254) 435-5877 to schedule a free site survey.",
+    pricingNote: "Commercial moves are quoted per project after a walkthrough, because the cost depends on headcount, furniture systems, IT equipment, and whether the move happens after hours or in phases. Call (972) 884-4666 to schedule a free site survey.",
     faqs: [
       { q: "Can you move our office on a weekend?", a: "Yes. Most of our office moves happen evenings or weekends so your business doesn't lose working days." },
       { q: "Do you provide a certificate of insurance for our building?", a: "Yes. We provide COIs for both the old and new buildings, issued to your property manager's requirements." },
@@ -155,8 +155,8 @@ export const serviceContent: Record<string, ServiceContent> = {
     pricing: "hourly",
     pricingNote: "Hourly rates below come from our live pricing engine — the same numbers the calculator uses. Every local move has a 3-hour minimum and a 10% fuel/travel charge. Stairs, packing, and long carries add to the total.",
     faqs: [
-      { q: "Do you do labor-only moves?", a: "Yes. If you've rented a truck or container, our crew can load or unload it for you. Call (254) 435-5877 to book labor-only help." },
-      { q: "Can you move me today or tomorrow?", a: "Often, yes — it depends on the schedule. Call (254) 435-5877 rather than filling in the form for same-day or next-day moves so we can check crew availability right away." },
+      { q: "Do you do labor-only moves?", a: "Yes. If you've rented a truck or container, our crew can load or unload it for you. Call (972) 884-4666 to book labor-only help." },
+      { q: "Can you move me today or tomorrow?", a: "Often, yes — it depends on the schedule. Call (972) 884-4666 rather than filling in the form for same-day or next-day moves so we can check crew availability right away." },
       { q: "Is a 3-person crew more expensive than 2?", a: "Per hour, yes, but it often costs less overall. A 3-mover crew typically finishes a 2–3 bedroom home much faster, so fewer billed hours can offset the higher rate." },
     ],
     cities: ["carrollton", "dallas", "fort-worth", "lewisville", "coppell", "addison", "denton", "arlington"],
@@ -253,7 +253,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { title: "Deliver", text: "Unloaded and placed in your new home, checked against the inventory." },
     ],
     pricing: "custom",
-    pricingNote: "Storage is quoted with your move, based on how much you're storing and for how long. Call (254) 435-5877 or request a quote and mention storage, and we'll price the move-in, storage, and delivery together.",
+    pricingNote: "Storage is quoted with your move, based on how much you're storing and for how long. Call (972) 884-4666 or request a quote and mention storage, and we'll price the move-in, storage, and delivery together.",
     faqs: [
       { q: "How long can I store my things?", a: "As short as a few days or as long as you need. Short gaps between closing dates are the most common, but long-term storage is available too." },
       { q: "Is the storage climate-controlled?", a: "Yes. Our storage is climate-controlled to protect wood furniture, electronics, and documents from Texas heat and humidity." },
@@ -286,7 +286,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       { title: "Place and reassemble", text: "Set where you want it; pianos and pool tables reassembled." },
     ],
     pricing: "custom",
-    pricingNote: "Specialty items are quoted per item, because the cost depends on weight, stairs, and how tight the route is. Add them to your move estimate or book them on their own — call (254) 435-5877 with the item's details.",
+    pricingNote: "Specialty items are quoted per item, because the cost depends on weight, stairs, and how tight the route is. Add them to your move estimate or book them on their own — call (972) 884-4666 with the item's details.",
     faqs: [
       { q: "Can you move just a piano or safe on its own?", a: "Yes. We move specialty items as part of a full move or as a standalone job." },
       { q: "Can you move a safe up or down stairs?", a: "Usually, yes. Tell us the safe's weight and the number of steps when you request a quote so we bring the right stair-climbing equipment and crew size." },

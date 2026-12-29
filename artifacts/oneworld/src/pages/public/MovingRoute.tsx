@@ -26,7 +26,7 @@ export default function MovingRoute() {
       "provider": {
         "@type": "MovingCompany",
         "name": "One World Van Lines",
-        "telephone": "+1-254-435-5877",
+        "telephone": "+1-972-884-4666",
         "url": SITE,
         "address": {
           "@type": "PostalAddress",
@@ -96,8 +96,8 @@ export default function MovingRoute() {
               Get a {route.from} to {route.to} price range <ArrowRight className="w-4 h-4" />
             </button>
           </Link>
-          <a href="tel:2544355877" className="px-6 py-3 border border-border rounded font-semibold hover:bg-muted transition-colors text-center">
-            Call (254) 435-5877
+          <a href="tel:9728844666" className="px-6 py-3 border border-border rounded font-semibold hover:bg-muted transition-colors text-center">
+            Call (972) 884-4666
           </a>
         </div>
 
@@ -177,7 +177,7 @@ export default function MovingRoute() {
                 Get a Quote <ArrowRight className="w-4 h-4" />
               </button>
             </Link>
-            <a href="tel:2544355877" className="px-6 py-3 border border-primary-foreground/30 rounded font-semibold hover:bg-primary-foreground/10 transition-colors">
+            <a href="tel:9728844666" className="px-6 py-3 border border-primary-foreground/30 rounded font-semibold hover:bg-primary-foreground/10 transition-colors">
               Call Us
             </a>
           </div>

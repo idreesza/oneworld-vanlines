@@ -61,13 +61,13 @@ export const cityData: Record<string, CityData> = {
   carrollton: {
     name: "Carrollton", state: "TX", isHQ: true,
     metaTitle: "Carrollton Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers headquartered in Carrollton, TX. We know every neighborhood. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers headquartered in Carrollton, TX. We know every neighborhood. Free estimate — call (972) 884-4666.",
     headline: "Carrollton's Licensed Moving Company — Headquartered Here",
     intro: "One World Van Lines is headquartered right here in Carrollton, TX. We know every neighborhood in this city — from Josey Ranch to Old Carrollton — and our crews move families and businesses throughout Carrollton every week.",
     body: [
       "Carrollton is a diverse, fast-growing city at the crossroads of Dallas, Denton, and Collin counties. Whether you're moving within Carrollton, relocating to another DFW city, or heading long-distance, our crews are based right here and ready to go.",
       "We serve every ZIP code in Carrollton: 75006, 75007, 75010, and 75011. Apartments near the DART Green Line? High-rise condos near I-35? Single-family homes in Prestonwood? We've moved them all.",
-      "Our Carrollton customers get priority scheduling and some of our fastest response times. Call us at (254) 435-5877 and a coordinator will get back to you within the hour."
+      "Our Carrollton customers get priority scheduling and some of our fastest response times. Call us at (972) 884-4666 and a coordinator will get back to you within the hour."
     ],
     neighborhoods: [
       { name: "Josey Ranch", note: "Master-planned community with strict HOA move-in rules — we handle the coordination." },
@@ -80,20 +80,20 @@ export const cityData: Record<string, CityData> = {
     services: ["Local moves within Carrollton", "Moves to or from any DFW city", "Long-distance moves from Carrollton", "Apartment and condo moves", "Office and commercial relocation", "Full packing and unpacking service", "Piano and specialty item moving", "Labor-only moving (loading/unloading)"],
     zipCodes: ["75006", "75007", "75010", "75011"],
     faqs: [
-      { q: "How much does it cost to move in Carrollton?", a: "Local Carrollton move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much does it cost to move in Carrollton?", a: "Local Carrollton move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Are you based in Carrollton?", a: "Yes — our headquarters is at 2305 Belt Line Rd Ste 120B, Carrollton, TX 75006. We're local and respond fast." },
     ],
   },
   dallas: {
     name: "Dallas", state: "TX",
     metaTitle: "Dallas Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Dallas, TX. Serving Uptown, Downtown, Oak Lawn, Deep Ellum, Lakewood & more. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Dallas, TX. Serving Uptown, Downtown, Oak Lawn, Deep Ellum, Lakewood & more. Free estimate — call (972) 884-4666.",
     headline: "Dallas Moving Company — All Neighborhoods, Every Zip Code",
     intro: "One World Van Lines serves every corner of Dallas — from Uptown high-rises and Deep Ellum lofts to Lakewood bungalows, Preston Hollow estates, and Oak Cliff homes. Licensed, bonded, insured, and transparent on pricing.",
     body: [
       "Moving in Dallas requires knowing the city — which buildings require elevator reservations and COI paperwork, which streets have parking restrictions, and how to navigate peak-hour traffic. Our Dallas-area crews have the local knowledge to handle every block.",
       "We've moved customers in Uptown, Highland Park, University Park, M Streets, Lakewood, Bishop Arts District, Oak Cliff, South Dallas, Lake Highlands, Deep Ellum, Knox-Henderson, Oak Lawn, Greenville Avenue, and everywhere in between.",
-      "Whether you need local Dallas movers, a high-rise apartment move, a commercial office relocation, or a long-distance move from Dallas to Austin or Houston — call (254) 435-5877 for a same-day estimate.",
+      "Whether you need local Dallas movers, a high-rise apartment move, a commercial office relocation, or a long-distance move from Dallas to Austin or Houston — call (972) 884-4666 for a same-day estimate.",
       "From our Carrollton headquarters, downtown Dallas is roughly an 18-mile run straight down I-35E — close enough that our crews are often at Uptown and Oak Lawn buildings within half an hour of dispatch."
     ],
     neighborhoods: [
@@ -122,15 +122,15 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["75201","75202","75204","75205","75206","75207","75208","75209","75214","75215","75216","75218","75219","75220","75223","75224","75225","75226","75227","75228","75229","75230","75231","75232","75233","75235","75238","75240","75243","75244","75248","75251","75252"],
     faqs: [
       { q: "Who are the best movers in Dallas TX?", a: "One World Van Lines is a licensed, bonded, and insured direct carrier serving the Dallas area. We offer transparent pricing with no hidden fees and a dedicated coordinator assigned to every move." },
-      { q: "How much does it cost to hire movers in Dallas?", a: "Local Dallas move costs vary by crew size, hours worked, and home size. Long-distance moves are quoted with binding estimates. We never charge hidden fees — call (254) 435-5877 for a free itemized quote." },
+      { q: "How much does it cost to hire movers in Dallas?", a: "Local Dallas move costs vary by crew size, hours worked, and home size. Long-distance moves are quoted with binding estimates. We never charge hidden fees — call (972) 884-4666 for a free itemized quote." },
       { q: "Do you move high-rise apartments in Uptown Dallas?", a: "Yes — Uptown, Victory Park, and Downtown high-rises are a specialty. We handle elevator reservations, COI documentation, and loading dock scheduling as part of every move." },
-      { q: "Do you move pianos in Dallas?", a: "Yes. We move upright pianos, baby grands, and concert grands throughout DFW using trained specialists and proper equipment. Call (254) 435-5877 for a piano moving quote." },
+      { q: "Do you move pianos in Dallas?", a: "Yes. We move upright pianos, baby grands, and concert grands throughout DFW using trained specialists and proper equipment. Call (972) 884-4666 for a piano moving quote." },
     ],
   },
   plano: {
     name: "Plano", state: "TX",
     metaTitle: "Plano Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Plano, TX. Local and long-distance moving in West Plano, Legacy, and all ZIP codes. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Plano, TX. Local and long-distance moving in West Plano, Legacy, and all ZIP codes. Free estimate — call (972) 884-4666.",
     headline: "Professional Movers in Plano, TX — Local & Long-Distance",
     intro: "One World Van Lines serves all of Plano — from the Legacy business corridor to West Plano master-planned communities to the apartment complexes near US-75. Fast response, transparent pricing, trained crews.",
     body: [
@@ -149,20 +149,20 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Plano moves", "Apartment moves near Plano Parkway", "Office moves in the Legacy corridor", "Long-distance moves from Plano", "Piano and specialty item moving", "Full packing service"],
     zipCodes: ["75023", "75024", "75025", "75026", "75074", "75075", "75093", "75094"],
     faqs: [
-      { q: "How much do movers cost in Plano TX?", a: "Plano local move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Plano TX?", a: "Plano local move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (972) 884-4666 or get a quote online." },
       { q: "Do you move offices in the Legacy West corporate campus?", a: "Yes — Legacy West office relocations are a regular part of our commercial schedule, and we work evenings and weekends to avoid disrupting business hours." },
     ],
   },
   frisco: {
     name: "Frisco", state: "TX",
     metaTitle: "Frisco Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Frisco, TX. Local and long-distance moves throughout Frisco. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Frisco, TX. Local and long-distance moves throughout Frisco. Free estimate — call (972) 884-4666.",
     headline: "Moving Company in Frisco, TX — Fast, Reliable, Transparent",
     intro: "One World Van Lines is licensed, bonded, and insured to serve Frisco. America's fastest-growing city deserves movers who can keep up — and we do.",
     body: [
       "Frisco has exploded over the past decade, bringing thousands of new families and businesses to master-planned communities throughout the city. Demand for moving services is constant and high.",
       "We serve all of Frisco — from Starwood and Stonebriar to the new developments along DNT and Fields at Panther Creek. Our crews know the HOA move-in requirements, gate codes, and elevator protocols of Frisco's top communities.",
-      "Whether you're arriving in Frisco from another state or relocating within the city, call (254) 435-5877 for a same-day quote.",
+      "Whether you're arriving in Frisco from another state or relocating within the city, call (972) 884-4666 for a same-day quote.",
       "Our Carrollton headquarters is only about 15 miles down the Dallas North Tollway from Frisco, so crews routinely make the run north in under 25 minutes outside rush hour."
     ],
     neighborhoods: [
@@ -175,14 +175,14 @@ export const cityData: Record<string, CityData> = {
     services: ["Local moves within Frisco", "Moves from Frisco to any DFW city", "Long-distance moves to/from Frisco", "New construction move-in setup", "Commercial office moves in Frisco", "Full packing service"],
     zipCodes: ["75033", "75034", "75035", "75036"],
     faqs: [
-      { q: "How much do movers cost in Frisco, TX?", a: "Frisco move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get an instant quote online." },
+      { q: "How much do movers cost in Frisco, TX?", a: "Frisco move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get an instant quote online." },
       { q: "Do you handle new-construction move-ins in Frisco?", a: "Yes — new-construction move-ins are one of our most common Frisco jobs, and we coordinate with builder walk-through and closing schedules to keep move day on track." },
     ],
   },
   mckinney: {
     name: "McKinney", state: "TX",
     metaTitle: "McKinney Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in McKinney, TX. Downtown McKinney, Craig Ranch, Tucker Hill & all ZIP codes. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in McKinney, TX. Downtown McKinney, Craig Ranch, Tucker Hill & all ZIP codes. Free estimate — call (972) 884-4666.",
     headline: "McKinney, TX Moving Company — Historic Downtown to New Build",
     intro: "One World Van Lines moves McKinney families and businesses throughout the city — from historic downtown lofts and Adriatica Village to Craig Ranch, Tucker Hill, and new construction all over Collin County.",
     body: [
@@ -209,7 +209,7 @@ export const cityData: Record<string, CityData> = {
   allen: {
     name: "Allen", state: "TX",
     metaTitle: "Allen Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Allen, TX. Local and long-distance moving throughout Allen. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Allen, TX. Local and long-distance moving throughout Allen. Free estimate — call (972) 884-4666.",
     headline: "Movers in Allen, TX — Collin County Specialists",
     intro: "One World Van Lines serves Allen with the same quality crew and transparent pricing we're known for across DFW. Quick response, trained movers, real estimates.",
     body: [
@@ -235,14 +235,14 @@ export const cityData: Record<string, CityData> = {
     ],
     zipCodes: ["75002", "75013"],
     faqs: [
-      { q: "How much do movers cost in Allen, TX?", a: "Allen move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (254) 435-5877 or get an instant quote online." },
+      { q: "How much do movers cost in Allen, TX?", a: "Allen move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (972) 884-4666 or get an instant quote online." },
       { q: "How long does an Allen to Plano or Frisco move take?", a: "Allen to Plano is about 10 minutes south on US-75 and Allen to Frisco about 15 minutes west on SH-121, so most are same-day moves — typically 3–6 hours depending on home size and access." },
     ],
   },
   irving: {
     name: "Irving", state: "TX",
     metaTitle: "Irving Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Irving, TX. Las Colinas, DFW Airport area & beyond. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Irving, TX. Las Colinas, DFW Airport area & beyond. Free estimate — call (972) 884-4666.",
     headline: "Irving TX Moving Company — Las Colinas & Corporate Relocation",
     intro: "Irving is one of DFW's most connected cities — corporate headquarters, international airport access, and the Las Colinas urban center. One World Van Lines handles corporate and residential moves throughout.",
     body: [
@@ -269,14 +269,14 @@ export const cityData: Record<string, CityData> = {
     ],
     zipCodes: ["75038", "75039", "75061", "75062", "75063"],
     faqs: [
-      { q: "Do you handle corporate office moves in Las Colinas?", a: "Yes — office relocation in Las Colinas and along the SH-114 corridor is a specialty. We schedule evenings and weekends to minimize downtime and handle everything from small suites to full-floor moves. Call (254) 435-5877." },
-      { q: "How much do movers cost in Irving, TX?", a: "Irving move costs vary by crew size, hours worked, and home size. We give free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "Do you handle corporate office moves in Las Colinas?", a: "Yes — office relocation in Las Colinas and along the SH-114 corridor is a specialty. We schedule evenings and weekends to minimize downtime and handle everything from small suites to full-floor moves. Call (972) 884-4666." },
+      { q: "How much do movers cost in Irving, TX?", a: "Irving move costs vary by crew size, hours worked, and home size. We give free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
     ],
   },
   "fort-worth": {
     name: "Fort Worth", state: "TX",
     metaTitle: "Fort Worth Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Fort Worth, TX. Serving Cultural District, Sundance Square, TCU area & more. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Fort Worth, TX. Serving Cultural District, Sundance Square, TCU area & more. Free estimate — call (972) 884-4666.",
     headline: "Fort Worth Movers — Licensed, Insured & Local to DFW",
     intro: "One World Van Lines brings the same premium moving experience to Fort Worth. From the Cultural District to Sundance Square to Magnolia Avenue — trained crews, honest pricing, no surprises.",
     body: [
@@ -295,13 +295,13 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Fort Worth moves", "Cultural District area moves", "TCU / near-campus moves", "Suburban home moving", "Commercial moves in Fort Worth", "Long-distance from Fort Worth"],
     faqs: [
       { q: "Do you move condos and lofts in downtown Fort Worth?", a: "Yes — Sundance Square and the surrounding downtown lofts are a regular part of our schedule. We coordinate freight elevator reservations and building COI requirements in advance." },
-      { q: "How much does it cost to hire movers in Fort Worth?", a: "Fort Worth move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Fort Worth?", a: "Fort Worth move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
     ],
   },
   arlington: {
     name: "Arlington", state: "TX",
     metaTitle: "Arlington Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Arlington, TX. AT&T Stadium area, UT Arlington & beyond. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Arlington, TX. AT&T Stadium area, UT Arlington & beyond. Free estimate — call (972) 884-4666.",
     headline: "Arlington TX Moving Company — Between Dallas and Fort Worth",
     intro: "One World Van Lines serves Arlington with reliable, professional crews. Midway between Dallas and Fort Worth, we cover all of Arlington's neighborhoods — from Globe Life Field to UT Arlington to the quiet eastern suburbs.",
     body: [
@@ -320,13 +320,13 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Arlington moves", "Apartment moves near UT Arlington", "Long-distance moves from Arlington", "Commercial office moves", "Sports district area moves"],
     faqs: [
       { q: "Can you move around Cowboys or Rangers game days?", a: "Yes — we plan Entertainment District moves around the event schedule so trucks and crews aren't caught in stadium traffic. Let us know your address when you book so we can route around game days." },
-      { q: "How much does it cost to hire movers in Arlington, TX?", a: "Arlington move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Arlington, TX?", a: "Arlington move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
     ],
   },
   richardson: {
     name: "Richardson", state: "TX",
     metaTitle: "Richardson Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Richardson, TX. Telecom Corridor, UTD area & all neighborhoods. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Richardson, TX. Telecom Corridor, UTD area & all neighborhoods. Free estimate — call (972) 884-4666.",
     headline: "Richardson TX Movers — Telecom Corridor & Beyond",
     intro: "One World Van Lines serves all of Richardson — from the Telecom Corridor tech campuses to UTD student housing to established neighborhoods like Arapaho Estates and Sherrill Park.",
     body: [
@@ -351,7 +351,7 @@ export const cityData: Record<string, CityData> = {
   garland: {
     name: "Garland", state: "TX",
     metaTitle: "Garland Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Garland, TX. Residential, apartment & commercial moving throughout Garland. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Garland, TX. Residential, apartment & commercial moving throughout Garland. Free estimate — call (972) 884-4666.",
     headline: "Garland TX Moving Company — Local & Long-Distance Movers",
     intro: "One World Van Lines serves all of Garland with professional, transparent moving services. Whether you're moving within Garland or heading to another DFW city, our trained crews are ready.",
     body: [
@@ -369,14 +369,14 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["75040", "75041", "75042", "75043", "75044"],
     faqs: [
       { q: "Do you move apartments in Garland?", a: "Yes — apartment moves are one of the most common jobs we do in Garland. We coordinate elevator reservations and building move-in windows in advance so nothing gets delayed." },
-      { q: "How much does it cost to hire movers in Garland, TX?", a: "Garland move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Garland, TX?", a: "Garland move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
       { q: "Do you move families relocating to newer subdivisions near Rowlett or Sachse?", a: "Yes — we regularly handle moves into Garland's newer subdivisions toward Rowlett and Sachse, coordinating around builder and HOA schedules." },
     ],
   },
   mesquite: {
     name: "Mesquite", state: "TX",
     metaTitle: "Mesquite Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Mesquite, TX. Local and long-distance moving throughout Mesquite. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Mesquite, TX. Local and long-distance moving throughout Mesquite. Free estimate — call (972) 884-4666.",
     headline: "Mesquite TX Moving Company — Trusted Local Movers",
     intro: "One World Van Lines serves Mesquite with the same quality and transparency we bring to all of DFW. Fast response, no hidden fees, trained crews.",
     body: [
@@ -394,14 +394,14 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Mesquite moves", "Apartment moves", "Long-distance from Mesquite", "Office relocation"],
     zipCodes: ["75149", "75150", "75181", "75185"],
     faqs: [
-      { q: "How much does it cost to hire movers in Mesquite, TX?", a: "Mesquite move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Mesquite, TX?", a: "Mesquite move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
       { q: "Do you move from Mesquite to other DFW suburbs?", a: "Yes — Mesquite to Garland, Rowlett, or Dallas moves are common same-day jobs for our crews thanks to quick access via I-635 and I-30." },
     ],
   },
   denton: {
     name: "Denton", state: "TX",
     metaTitle: "Denton Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Denton, TX. UNT, TWU & all Denton neighborhoods. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Denton, TX. UNT, TWU & all Denton neighborhoods. Free estimate — call (972) 884-4666.",
     headline: "Denton TX Moving Company — UNT Area & Beyond",
     intro: "One World Van Lines serves all of Denton — from university housing near UNT and TWU to Robson Ranch and growing suburban developments on the south side.",
     body: [
@@ -419,14 +419,14 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["76201", "76205", "76207", "76208", "76210"],
     faqs: [
       { q: "Do you handle move-in/move-out for UNT or TWU students?", a: "Yes — semester turnover is one of our busiest times in Denton. We work around tight dorm and apartment move-out windows and can handle small loads as well as full households." },
-      { q: "How much does it cost to hire movers in Denton, TX?", a: "Denton move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Denton, TX?", a: "Denton move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
       { q: "Do you move seniors into Robson Ranch or other active-adult communities?", a: "Yes — we coordinate senior move management for Robson Ranch and similar communities, including HOA move-in rules and careful handling of downsizing moves." },
     ],
   },
   lewisville: {
     name: "Lewisville", state: "TX",
     metaTitle: "Lewisville Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Lewisville, TX. Local and long-distance moving in Lewisville and nearby cities. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Lewisville, TX. Local and long-distance moving in Lewisville and nearby cities. Free estimate — call (972) 884-4666.",
     headline: "Lewisville TX Movers — Local & Long-Distance Moving",
     intro: "One World Van Lines serves all of Lewisville with professional, transparent moving services. A quick trip from Carrollton — we know Lewisville neighborhoods inside and out.",
     body: [
@@ -443,7 +443,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["75019", "75029", "75057", "75067"],
     faqs: [
       { q: "Do you move homes near Lewisville Lake?", a: "Yes — lakeside properties are a regular part of our Lewisville schedule. Our crews plan for narrower access roads and dock/boathouse storage items when needed." },
-      { q: "How much does it cost to hire movers in Lewisville, TX?", a: "Lewisville move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Lewisville, TX?", a: "Lewisville move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
       { q: "Do you move apartments near Vista Ridge Mall?", a: "Yes — apartment moves near Vista Ridge are a common job for us, and we coordinate parking and elevator access ahead of move day." },
       { q: "Do you move between Lewisville and Flower Mound or Carrollton?", a: "Yes — these neighboring cities are close together, so moves between them are short, common jobs for our crews." },
     ],
@@ -451,7 +451,7 @@ export const cityData: Record<string, CityData> = {
   "flower-mound": {
     name: "Flower Mound", state: "TX",
     metaTitle: "Flower Mound Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Flower Mound, TX. Local and long-distance moving in all Flower Mound communities. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Flower Mound, TX. Local and long-distance moving in all Flower Mound communities. Free estimate — call (972) 884-4666.",
     headline: "Flower Mound TX Moving Company — Trusted by Local Families",
     intro: "One World Van Lines serves Flower Mound with professional, white-glove service. One of DFW's most affluent suburbs, Flower Mound moves require experienced movers who handle high-value homes with care.",
     body: [
@@ -469,14 +469,14 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["75022", "75028"],
     faqs: [
       { q: "Do you handle high-value or estate home moves in Flower Mound?", a: "Yes — Flower Mound's larger custom homes are a regular part of our schedule. We bring extra padding, crating for art and fragile items, and an experienced crew sized to the home." },
-      { q: "How much does it cost to hire movers in Flower Mound, TX?", a: "Flower Mound move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Flower Mound, TX?", a: "Flower Mound move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
       { q: "Do you move between Flower Mound and Lewisville or Grapevine?", a: "Yes — these neighboring cities along FM 2499 are short, frequent moves for our crews." },
     ],
   },
   grapevine: {
     name: "Grapevine", state: "TX",
     metaTitle: "Grapevine Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Grapevine, TX. Near DFW Airport & Main Street. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Grapevine, TX. Near DFW Airport & Main Street. Free estimate — call (972) 884-4666.",
     headline: "Grapevine TX Moving Company — Near DFW Airport",
     intro: "One World Van Lines serves Grapevine with reliable, professional moving services. Near DFW International Airport with a charming historic district — we know every part of this city.",
     body: [
@@ -494,7 +494,7 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["76051", "76092"],
     faqs: [
       { q: "Do you move corporate relocations near DFW Airport?", a: "Yes — Grapevine's proximity to DFW Airport means we regularly handle corporate transfers, including tight timelines and coordination with relocation companies." },
-      { q: "How much does it cost to hire movers in Grapevine, TX?", a: "Grapevine move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Grapevine, TX?", a: "Grapevine move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
       { q: "Can you move around Main Street event weekends?", a: "Yes — we plan Grapevine moves around GrapeFest and other Main Street events so trucks and crews avoid the downtown tourist traffic." },
       { q: "Do you move waterfront homes near Lake Grapevine?", a: "Yes — we plan ahead for dock access and boat-storage items common at Lake Grapevine properties." },
     ],
@@ -502,7 +502,7 @@ export const cityData: Record<string, CityData> = {
   southlake: {
     name: "Southlake", state: "TX",
     metaTitle: "Southlake Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Southlake, TX. High-value home moving near Southlake Town Square and beyond. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Southlake, TX. High-value home moving near Southlake Town Square and beyond. Free estimate — call (972) 884-4666.",
     headline: "Southlake TX Moving Company — White-Glove Movers for Luxury Homes",
     intro: "One World Van Lines specializes in the high-value home moves that Southlake requires. With custom estates, luxury furnishings, and premium finishes throughout, every Southlake move demands our white-glove treatment.",
     body: [
@@ -520,14 +520,14 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["76092"],
     faqs: [
       { q: "Do you provide white-glove service for high-value homes?", a: "Yes — Southlake estate moves are a specialty. We bring crating for art and antiques, extra padding for fine furniture, and a crew experienced with custom homes and premium finishes." },
-      { q: "How much does it cost to hire movers in Southlake, TX?", a: "Southlake move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Southlake, TX?", a: "Southlake move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
       { q: "Do you coordinate gated community access in Southlake?", a: "Yes — we coordinate gate codes, HOA move-in paperwork, and access windows in advance for Southlake's gated estate communities." },
     ],
   },
   "grand-prairie": {
     name: "Grand Prairie", state: "TX",
     metaTitle: "Grand Prairie Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Grand Prairie, TX. Local and long-distance moving throughout Grand Prairie. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Grand Prairie, TX. Local and long-distance moving throughout Grand Prairie. Free estimate — call (972) 884-4666.",
     headline: "Grand Prairie TX Moving Company — Dallas–Fort Worth Corridor",
     intro: "One World Van Lines serves all of Grand Prairie — from the entertainment district near South Grand Prairie to the growing residential neighborhoods throughout the city.",
     body: [
@@ -552,14 +552,14 @@ export const cityData: Record<string, CityData> = {
     ],
     zipCodes: ["75050", "75051", "75052", "75054"],
     faqs: [
-      { q: "How much do movers cost in Grand Prairie, TX?", a: "Grand Prairie move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Grand Prairie, TX?", a: "Grand Prairie move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (972) 884-4666 or get a quote online." },
       { q: "Do you move between Grand Prairie, Arlington, and Dallas?", a: "Yes — Grand Prairie sits right between Arlington and Dallas along I-30, so these are short same-day moves we handle constantly." },
     ],
   },
   austin: {
     name: "Austin", state: "TX",
     metaTitle: "Austin Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Austin, TX. Licensed Austin movers backed by a direct-carrier Texas moving company. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Austin, TX. Licensed Austin movers backed by a direct-carrier Texas moving company. Free estimate — call (972) 884-4666.",
     headline: "Austin Moving Company — Local & Long-Distance from DFW",
     intro: "One World Van Lines serves Greater Austin locally and handles the DFW-to-Austin corridor — one of the most common long-distance routes in Texas.",
     body: [
@@ -579,14 +579,14 @@ export const cityData: Record<string, CityData> = {
     nearbyAreas: ["Round Rock", "Cedar Park", "Pflugerville", "Georgetown", "Kyle", "Buda", "Leander"],
     services: ["DFW-to-Austin long-distance moves (dedicated truck, no shared loads)", "Local Austin moves", "Austin apartment and condo moves", "Domain and North Austin moves", "South Austin and SoCo moves", "Corporate relocation to Austin", "Piano and specialty item moving in Austin"],
     faqs: [
-      { q: "Do you move from Dallas to Austin?", a: "Yes — the DFW-to-Austin route is one of our most common. We use dedicated trucks (no shared loads) with GPS tracking and guaranteed delivery windows. Call (254) 435-5877." },
+      { q: "Do you move from Dallas to Austin?", a: "Yes — the DFW-to-Austin route is one of our most common. We use dedicated trucks (no shared loads) with GPS tracking and guaranteed delivery windows. Call (972) 884-4666." },
       { q: "How long does a Dallas to Austin move take?", a: "The DFW-to-Austin move is typically a 1-day move. Our crew loads in DFW in the morning and delivers to Austin the same day in most cases." },
     ],
   },
   "round-rock": {
     name: "Round Rock", state: "TX",
     metaTitle: "Round Rock Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Round Rock, TX. Local and long-distance moving in Round Rock and Greater Austin. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Round Rock, TX. Local and long-distance moving in Round Rock and Greater Austin. Free estimate — call (972) 884-4666.",
     headline: "Round Rock TX Moving Company — Greater Austin Movers",
     intro: "One World Van Lines serves Round Rock as part of our Greater Austin coverage. Whether you're moving locally in Round Rock or heading to DFW or beyond, our crews are ready.",
     body: [
@@ -605,13 +605,13 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["78664", "78665", "78681"],
     faqs: [
       { q: "Do you handle corporate relocations to Round Rock for Dell employees?", a: "Yes — Round Rock corporate relocations are common for us given the Dell headquarters and surrounding tech employers. We coordinate directly with relocation companies when needed." },
-      { q: "How much does it cost to hire movers in Round Rock, TX?", a: "Round Rock move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Round Rock, TX?", a: "Round Rock move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
     ],
   },
   "cedar-park": {
     name: "Cedar Park", state: "TX",
     metaTitle: "Cedar Park Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Cedar Park, TX. Local and long-distance moving throughout Cedar Park. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Cedar Park, TX. Local and long-distance moving throughout Cedar Park. Free estimate — call (972) 884-4666.",
     headline: "Cedar Park TX Moving Company — Northwest Austin Movers",
     intro: "One World Van Lines serves Cedar Park and the entire northwest Austin corridor. One of the fastest-growing suburbs in the country, Cedar Park sees constant moving activity.",
     body: [
@@ -636,14 +636,14 @@ export const cityData: Record<string, CityData> = {
     ],
     zipCodes: ["78613", "78630"],
     faqs: [
-      { q: "Do you move from Dallas to Cedar Park?", a: "Yes — the DFW-to-Cedar Park route is one of our regular long-distance runs. We use dedicated trucks (no shared loads) with guaranteed delivery windows. Call (254) 435-5877." },
-      { q: "How much do movers cost in Cedar Park, TX?", a: "Cedar Park move costs vary by crew size, hours worked, and home size. We give free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "Do you move from Dallas to Cedar Park?", a: "Yes — the DFW-to-Cedar Park route is one of our regular long-distance runs. We use dedicated trucks (no shared loads) with guaranteed delivery windows. Call (972) 884-4666." },
+      { q: "How much do movers cost in Cedar Park, TX?", a: "Cedar Park move costs vary by crew size, hours worked, and home size. We give free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
     ],
   },
   pflugerville: {
     name: "Pflugerville", state: "TX",
     metaTitle: "Pflugerville Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Pflugerville, TX. Local and long-distance moving in Pflugerville and Greater Austin. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Pflugerville, TX. Local and long-distance moving in Pflugerville and Greater Austin. Free estimate — call (972) 884-4666.",
     headline: "Pflugerville TX Moving Company — Northeast Austin Suburb Movers",
     intro: "One World Van Lines serves Pflugerville with professional moving services. Convenient location northeast of Austin with growing master-planned communities.",
     body: [
@@ -668,7 +668,7 @@ export const cityData: Record<string, CityData> = {
     ],
     zipCodes: ["78660", "78691"],
     faqs: [
-      { q: "How much do movers cost in Pflugerville, TX?", a: "Pflugerville move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Pflugerville, TX?", a: "Pflugerville move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees. Call (972) 884-4666 or get a quote online." },
       { q: "Do you move from Dallas to Pflugerville?", a: "Yes — we run the DFW-to-Pflugerville route regularly using dedicated trucks (no shared loads) with guaranteed delivery windows." },
       { q: "Do you handle moves near Lake Pflugerville?", a: "Yes — the neighborhoods growing up around Lake Pflugerville are a regular part of our schedule, and we plan ahead for the larger lots common in that area." },
     ],
@@ -676,7 +676,7 @@ export const cityData: Record<string, CityData> = {
   georgetown: {
     name: "Georgetown", state: "TX",
     metaTitle: "Georgetown Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Georgetown, TX. Historic square & Sun City. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Georgetown, TX. Historic square & Sun City. Free estimate — call (972) 884-4666.",
     headline: "Georgetown TX Moving Company — Historic Square to Sun City",
     intro: "One World Van Lines serves all of Georgetown — from the historic courthouse square to Sun City Texas and the growing northern communities near I-35.",
     body: [
@@ -695,13 +695,13 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["78626", "78628", "78633"],
     faqs: [
       { q: "Do you handle downsizing moves for Sun City residents?", a: "Yes — we regularly help Sun City Texas residents downsize, offering careful packing, donation/removal coordination, and scheduling that respects the community's access rules." },
-      { q: "How much does it cost to hire movers in Georgetown, TX?", a: "Georgetown move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Georgetown, TX?", a: "Georgetown move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
     ],
   },
   kyle: {
     name: "Kyle", state: "TX",
     metaTitle: "Kyle Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Kyle, TX. Local and long-distance moving in Kyle and all of Hays County. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Kyle, TX. Local and long-distance moving in Kyle and all of Hays County. Free estimate — call (972) 884-4666.",
     headline: "Kyle TX Moving Company — South Austin Suburb Movers",
     intro: "One World Van Lines serves Kyle and the entire south Austin corridor. Rapid growth south of Austin along I-35 makes Kyle one of our busiest Greater Austin destinations.",
     body: [
@@ -720,14 +720,14 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["78640"],
     faqs: [
       { q: "Do you move new-construction homes in Kyle?", a: "Yes — new-construction move-ins are one of the most common jobs we handle in Kyle, and we coordinate closing and builder walk-through timing to keep your move-in day on schedule." },
-      { q: "How much does it cost to hire movers in Kyle, TX?", a: "Kyle move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Kyle, TX?", a: "Kyle move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
       { q: "Do you move between Kyle and nearby Buda or San Marcos?", a: "Yes — these are short, common moves for us given how close the three I-35 communities are to each other." },
     ],
   },
   buda: {
     name: "Buda", state: "TX",
     metaTitle: "Buda Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Buda, TX. Local and long-distance moving in Buda and Hays County. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Buda, TX. Local and long-distance moving in Buda and Hays County. Free estimate — call (972) 884-4666.",
     headline: "Buda TX Moving Company — Hays County Movers",
     intro: "One World Van Lines serves Buda and all of Hays County. Just south of Austin on I-35, Buda has become one of the fastest-growing communities in Central Texas.",
     body: [
@@ -746,14 +746,14 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["78610"],
     faqs: [
       { q: "Do you move families relocating from DFW to Buda?", a: "Yes — the DFW-to-Buda route is a regular long-distance run for us, using dedicated trucks with guaranteed delivery windows." },
-      { q: "How much does it cost to hire movers in Buda, TX?", a: "Buda move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Buda, TX?", a: "Buda move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
       { q: "Do you handle move-ins at Sunfield or other Buda subdivisions?", a: "Yes — Sunfield and Buda's other master-planned communities are a regular part of our schedule, and we coordinate HOA move-in rules ahead of time." },
     ],
   },
   leander: {
     name: "Leander", state: "TX",
     metaTitle: "Leander Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Leander, TX. Local and long-distance moving throughout Leander and northwest Austin. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Leander, TX. Local and long-distance moving throughout Leander and northwest Austin. Free estimate — call (972) 884-4666.",
     headline: "Leander TX Moving Company — Northwest Austin Growth Corridor",
     intro: "One World Van Lines serves Leander and the northwest Austin growth corridor. One of the fastest-growing cities in Texas, Leander sees constant moving demand from new residents.",
     body: [
@@ -772,14 +772,14 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["78641", "78645"],
     faqs: [
       { q: "Do you move new-construction homes in Leander?", a: "Yes — Leander's rapid new-home growth means new-construction move-ins are a regular part of our schedule, and we coordinate around builder closing timelines." },
-      { q: "How much does it cost to hire movers in Leander, TX?", a: "Leander move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Leander, TX?", a: "Leander move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
       { q: "Do you move families near the Capital MetroRail stations?", a: "Yes — Old Town Leander and the areas around the MetroRail stations are a regular part of our schedule, and we plan around parking and access near the rail corridor." },
     ],
   },
   euless: {
     name: "Euless", state: "TX",
     metaTitle: "Euless Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Euless, TX. Serving Euless and the HEB area near DFW Airport. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Euless, TX. Serving Euless and the HEB area near DFW Airport. Free estimate — call (972) 884-4666.",
     headline: "Euless TX Moving Company — HEB & DFW Airport Area Movers",
     intro: "One World Van Lines serves Euless and the Hurst-Euless-Bedford (HEB) area, right next to DFW International Airport. We handle apartment, condo, and family moves throughout this busy mid-cities corridor.",
     body: [
@@ -795,7 +795,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Euless moves", "Apartment and condo moves", "DFW Airport area relocations", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["76039", "76040"],
     faqs: [
-      { q: "How much do movers cost in Euless?", a: "Euless move costs vary by crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Euless?", a: "Euless move costs vary by crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you handle moves for airline crews or DFW Airport employees?", a: "Yes — we regularly work with airport-area professionals and can accommodate irregular schedules and short-notice bookings when possible." },
       { q: "Do you move between Euless and other HEB cities?", a: "Yes — Euless-to-Hurst and Euless-to-Bedford moves are short trips within the Mid-Cities, and we can often accommodate same-week or same-day scheduling." },
     ],
@@ -803,7 +803,7 @@ export const cityData: Record<string, CityData> = {
   bedford: {
     name: "Bedford", state: "TX",
     metaTitle: "Bedford Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Bedford, TX. Serving Bedford and the HEB area with local and long-distance moves. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Bedford, TX. Serving Bedford and the HEB area with local and long-distance moves. Free estimate — call (972) 884-4666.",
     headline: "Bedford TX Moving Company — HEB Area Movers",
     intro: "One World Van Lines serves Bedford and the Hurst-Euless-Bedford area in the heart of the Mid-Cities. We handle family homes, apartments, and offices throughout this established Tarrant County community.",
     body: [
@@ -819,15 +819,15 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Bedford moves", "Apartment and condo moves", "Office and commercial relocation", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["76021", "76022"],
     faqs: [
-      { q: "How much does it cost to move in Bedford?", a: "Bedford move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
-      { q: "Can you move me between Bedford and other HEB cities same-day?", a: "Often, yes — Bedford-to-Hurst or Bedford-to-Euless moves are short trips, so same-day service is available depending on crew availability. Call (254) 435-5877 to check." },
+      { q: "How much does it cost to move in Bedford?", a: "Bedford move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
+      { q: "Can you move me between Bedford and other HEB cities same-day?", a: "Often, yes — Bedford-to-Hurst or Bedford-to-Euless moves are short trips, so same-day service is available depending on crew availability. Call (972) 884-4666 to check." },
       { q: "Do you move furniture and boxes for Bedford apartment residents?", a: "Yes — apartment moves along the Harwood Road corridor are a regular part of our schedule, and we coordinate parking and unit access ahead of time." },
     ],
   },
   mansfield: {
     name: "Mansfield", state: "TX",
     metaTitle: "Mansfield Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Mansfield, TX. Serving Mansfield and south Tarrant County. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Mansfield, TX. Serving Mansfield and south Tarrant County. Free estimate — call (972) 884-4666.",
     headline: "Mansfield TX Moving Company — South Metroplex Movers",
     intro: "One World Van Lines serves Mansfield and the fast-growing southern edge of the Metroplex. From new master-planned neighborhoods to established family homes, our crews handle every move with care.",
     body: [
@@ -843,7 +843,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Mansfield moves", "New construction and HOA move-ins", "Family and estate home moves", "Long-distance moves", "Full packing and unpacking", "Piano and specialty item moving"],
     zipCodes: ["76063"],
     faqs: [
-      { q: "How much do movers cost in Mansfield?", a: "Mansfield move costs vary by crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Mansfield?", a: "Mansfield move costs vary by crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you handle moves into Mansfield's newer master-planned communities?", a: "Yes — we coordinate HOA move-in rules and gate access for Mansfield's newer communities so your move-in day goes smoothly." },
       { q: "Do you move between Mansfield and Arlington or Grand Prairie?", a: "Yes — these are short, frequent moves for us given how close Mansfield sits to the rest of the southern Metroplex." },
     ],
@@ -851,7 +851,7 @@ export const cityData: Record<string, CityData> = {
   coppell: {
     name: "Coppell", state: "TX",
     metaTitle: "Coppell Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Coppell, TX. Serving Coppell near DFW Airport with local and long-distance moves. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Coppell, TX. Serving Coppell near DFW Airport with local and long-distance moves. Free estimate — call (972) 884-4666.",
     headline: "Coppell TX Moving Company — DFW Airport Area Movers",
     intro: "One World Van Lines serves Coppell, one of DFW's most desirable suburbs right beside DFW International Airport. From established family neighborhoods to executive homes, our crews handle high-value moves with white-glove care.",
     body: [
@@ -868,14 +868,14 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["75019"],
     faqs: [
       { q: "Do you serve executive relocations in Coppell?", a: "Yes. We handle corporate and executive relocations throughout Coppell with white-glove care, full packing services, and coordination of HOA and gated community access." },
-      { q: "How much does it cost to hire movers in Coppell, TX?", a: "Coppell move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "How much does it cost to hire movers in Coppell, TX?", a: "Coppell move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
       { q: "Do you move families arriving in Coppell from out of state?", a: "Yes — Coppell's DFW Airport proximity makes it a common landing spot for out-of-state relocations, and we coordinate delivery windows around closing and move-in dates." },
     ],
   },
   addison: {
     name: "Addison", state: "TX",
     metaTitle: "Addison Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Addison, TX. Serving Addison's apartments, condos and businesses in north Dallas. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Addison, TX. Serving Addison's apartments, condos and businesses in north Dallas. Free estimate — call (972) 884-4666.",
     headline: "Addison TX Moving Company — North Dallas Movers",
     intro: "One World Van Lines serves Addison, the dense, vibrant town in north Dallas known for its restaurants, apartments, and corporate offices. Just minutes from our Carrollton HQ, Addison is one of our fastest-response areas.",
     body: [
@@ -892,14 +892,14 @@ export const cityData: Record<string, CityData> = {
     zipCodes: ["75001"],
     faqs: [
       { q: "Do you move apartments and high-rises in Addison?", a: "Yes — apartment and high-rise condo moves are a specialty in Addison. We handle elevator reservations, COI paperwork, and tight parking coordination as part of every move." },
-      { q: "How fast can you move me in Addison?", a: "Addison is minutes from our Carrollton headquarters, so we offer some of our fastest response times — often same-day or next-day depending on availability. Call (254) 435-5877." },
+      { q: "How fast can you move me in Addison?", a: "Addison is minutes from our Carrollton headquarters, so we offer some of our fastest response times — often same-day or next-day depending on availability. Call (972) 884-4666." },
       { q: "Do you move offices near the Dallas North Tollway?", a: "Yes — Addison's office corridor along the Tollway is a regular part of our commercial moving schedule, and we work evenings and weekends to avoid business disruption." },
     ],
   },
   "farmers-branch": {
     name: "Farmers Branch", state: "TX",
     metaTitle: "Farmers Branch Movers, TX | One World Van Lines",
-    metaDesc: "Movers in Farmers Branch, TX — about 3 miles from our Carrollton HQ. Homes, apartments at Mercer Crossing, and offices. Licensed & insured. Call (254) 435-5877.",
+    metaDesc: "Movers in Farmers Branch, TX — about 3 miles from our Carrollton HQ. Homes, apartments at Mercer Crossing, and offices. Licensed & insured. Call (972) 884-4666.",
     headline: "Farmers Branch TX Movers — Right Next Door to Our Carrollton HQ",
     intro: "Farmers Branch borders Carrollton to the south, and our headquarters on Belt Line Road is about 3 miles from most of the city. That makes Farmers Branch one of the quickest places in DFW for us to get a crew and truck to your door.",
     body: [
@@ -916,7 +916,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Farmers Branch moves", "Apartment and townhome moves (elevator/COI coordination)", "Office and commercial relocation", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["75234", "75244"],
     faqs: [
-      { q: "How quickly can you get to Farmers Branch?", a: "Our Carrollton headquarters is about 3 miles from most of Farmers Branch, so travel time is short and same-day or next-day moves are often possible. Call (254) 435-5877 to check today's schedule." },
+      { q: "How quickly can you get to Farmers Branch?", a: "Our Carrollton headquarters is about 3 miles from most of Farmers Branch, so travel time is short and same-day or next-day moves are often possible. Call (972) 884-4666 to check today's schedule." },
       { q: "Do you move apartments at Mercer Crossing?", a: "Yes. We coordinate elevator reservations and send a certificate of insurance to your leasing office before move day." },
       { q: "How much do movers cost in Farmers Branch?", a: "Local moves are billed by crew size and hours with a 3-hour minimum, plus a 10% fuel/travel charge. Our moving calculator shows current rates and a price range for your home in about two minutes." },
     ],
@@ -924,7 +924,7 @@ export const cityData: Record<string, CityData> = {
   "the-colony": {
     name: "The Colony", state: "TX",
     metaTitle: "The Colony Movers, TX | One World Van Lines",
-    metaDesc: "Movers in The Colony, TX — lakefront homes, Austin Ranch apartments and Grandscape-area moves. About 12 miles from our Carrollton HQ. Call (254) 435-5877.",
+    metaDesc: "Movers in The Colony, TX — lakefront homes, Austin Ranch apartments and Grandscape-area moves. About 12 miles from our Carrollton HQ. Call (972) 884-4666.",
     headline: "The Colony TX Moving Company — Lewisville Lake to Grandscape",
     intro: "The Colony sits on the east shore of Lewisville Lake, about 12 miles north of our Carrollton headquarters via SH-121. We move families into its lakeside neighborhoods, renters in and out of the Austin Ranch apartments, and businesses around the fast-growing Grandscape district.",
     body: [
@@ -949,7 +949,7 @@ export const cityData: Record<string, CityData> = {
   "little-elm": {
     name: "Little Elm", state: "TX",
     metaTitle: "Little Elm Movers, TX | One World Van Lines",
-    metaDesc: "Movers in Little Elm, TX — Union Park, lakefront homes and new builds off US-380 and FM 423. Licensed & insured local and long-distance moves. Call (254) 435-5877.",
+    metaDesc: "Movers in Little Elm, TX — Union Park, lakefront homes and new builds off US-380 and FM 423. Licensed & insured local and long-distance moves. Call (972) 884-4666.",
     headline: "Little Elm TX Moving Company — Lakeside Homes and New Builds",
     intro: "Little Elm has grown from a small lake town into one of Denton County's busiest suburbs, with new master-planned communities going up along FM 423 and US-380. We move families into new construction, between lakeside homes, and out of the area when it's time to relocate.",
     body: [
@@ -974,7 +974,7 @@ export const cityData: Record<string, CityData> = {
   prosper: {
     name: "Prosper", state: "TX",
     metaTitle: "Prosper Movers, TX | One World Van Lines",
-    metaDesc: "Movers in Prosper, TX — new construction in Windsong Ranch, Star Trail and beyond. Large-home moves, packing and storage. Licensed & insured. Call (254) 435-5877.",
+    metaDesc: "Movers in Prosper, TX — new construction in Windsong Ranch, Star Trail and beyond. Large-home moves, packing and storage. Licensed & insured. Call (972) 884-4666.",
     headline: "Prosper TX Moving Company — Large Homes and New Construction",
     intro: "Prosper is one of the fastest-growing towns in North Texas, and most moves here are into large, newly built homes. We handle full-service moves into communities like Windsong Ranch and Star Trail, with the crew size, packing, and furniture protection that bigger homes need.",
     body: [
@@ -999,7 +999,7 @@ export const cityData: Record<string, CityData> = {
   rockwall: {
     name: "Rockwall", state: "TX",
     metaTitle: "Rockwall Movers, TX | One World Van Lines",
-    metaDesc: "Movers in Rockwall, TX — Lake Ray Hubbard homes, Chandlers Landing, The Harbor and new subdivisions. Local & long-distance. Licensed & insured. Call (254) 435-5877.",
+    metaDesc: "Movers in Rockwall, TX — Lake Ray Hubbard homes, Chandlers Landing, The Harbor and new subdivisions. Local & long-distance. Licensed & insured. Call (972) 884-4666.",
     headline: "Rockwall TX Moving Company — Lake Ray Hubbard and East DFW",
     intro: "Rockwall sits on the east shore of Lake Ray Hubbard, about 30 miles from our Carrollton headquarters via the President George Bush Turnpike and I-30. We move families into Rockwall's lakefront and newer subdivisions, and handle moves between Rockwall and the rest of the Metroplex.",
     body: [
@@ -1024,7 +1024,7 @@ export const cityData: Record<string, CityData> = {
   "san-marcos": {
     name: "San Marcos", state: "TX",
     metaTitle: "San Marcos Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in San Marcos, TX. Serving Texas State University and Hays County. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in San Marcos, TX. Serving Texas State University and Hays County. Free estimate — call (972) 884-4666.",
     headline: "San Marcos TX Moving Company — Hays County & University Movers",
     intro: "One World Van Lines serves San Marcos, the fast-growing Hays County city halfway between Austin and San Antonio. Home to Texas State University, San Marcos sees constant student, family, and apartment moving demand.",
     body: [
@@ -1040,14 +1040,14 @@ export const cityData: Record<string, CityData> = {
     services: ["Local San Marcos moves", "Student and apartment moves", "Family home moves", "DFW-to-San Marcos long-distance", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["78666"],
     faqs: [
-      { q: "Do you handle student moves near Texas State University?", a: "Yes. We regularly handle student apartment and dorm-area moves in San Marcos, including quick turnovers around the academic calendar. Call (254) 435-5877 to book your date." },
-      { q: "How much does it cost to hire movers in San Marcos, TX?", a: "San Marcos move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or request a quote online." },
+      { q: "Do you handle student moves near Texas State University?", a: "Yes. We regularly handle student apartment and dorm-area moves in San Marcos, including quick turnovers around the academic calendar. Call (972) 884-4666 to book your date." },
+      { q: "How much does it cost to hire movers in San Marcos, TX?", a: "San Marcos move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or request a quote online." },
     ],
   },
   "new-braunfels": {
     name: "New Braunfels", state: "TX",
     metaTitle: "New Braunfels Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in New Braunfels, TX. Serving New Braunfels and Comal County. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in New Braunfels, TX. Serving New Braunfels and Comal County. Free estimate — call (972) 884-4666.",
     headline: "New Braunfels TX Moving Company — Comal County Movers",
     intro: "One World Van Lines serves New Braunfels and Comal County, the historic, fast-growing city between Austin and San Antonio. From riverfront neighborhoods to new subdivisions, our crews handle every move with care.",
     body: [
@@ -1063,7 +1063,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local New Braunfels moves", "Family and retiree relocations", "New subdivision move-ins", "DFW-to-New Braunfels long-distance", "Full packing and unpacking", "Apartment moves"],
     zipCodes: ["78130", "78132"],
     faqs: [
-      { q: "How much do movers cost in New Braunfels?", a: "New Braunfels move costs depend on crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in New Braunfels?", a: "New Braunfels move costs depend on crew size, hours, and home size. We provide free itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you move riverfront or lake-area homes near New Braunfels?", a: "Yes — we regularly handle moves near the Guadalupe River and Canyon Lake, planning ahead for dock access and boat-related storage items." },
       { q: "Do you move between New Braunfels and San Marcos or San Antonio?", a: "Yes — this stretch of I-35 is one of the fastest-growing corridors in Texas, and we run moves between these cities on a regular basis." },
     ],
@@ -1071,7 +1071,7 @@ export const cityData: Record<string, CityData> = {
   colleyville: {
     name: "Colleyville", state: "TX",
     metaTitle: "Colleyville Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Colleyville, TX. Luxury home moving in Colleyville and all of Tarrant County. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Colleyville, TX. Luxury home moving in Colleyville and all of Tarrant County. Free estimate — call (972) 884-4666.",
     headline: "Colleyville TX Moving Company — Luxury Home Movers",
     intro: "One World Van Lines serves Colleyville with the white-glove moving service this upscale community demands. Large homes, high-value furnishings, and strict HOA requirements — we handle it all.",
     body: [
@@ -1088,7 +1088,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Luxury home moves in Colleyville", "Estate and white-glove moving", "Long-distance moves to/from Colleyville", "Full packing and unpacking", "HOA move-in coordination"],
     zipCodes: ["76034"],
     faqs: [
-      { q: "How much do movers cost in Colleyville?", a: "Colleyville luxury home moves are priced by crew size, hours, and estate size. White-glove service is available. We provide free, itemized estimates with no hidden fees — call (254) 435-5877." },
+      { q: "How much do movers cost in Colleyville?", a: "Colleyville luxury home moves are priced by crew size, hours, and estate size. White-glove service is available. We provide free, itemized estimates with no hidden fees — call (972) 884-4666." },
       { q: "Do you provide crating for art and antiques?", a: "Yes — we bring custom crating and extra padding for fine art, antiques, and high-value furniture as part of our white-glove Colleyville service." },
       { q: "Do you handle moves on acreage properties with long driveways?", a: "Yes — Colleyville's larger lots are common, and we plan truck placement and staging in advance so the move goes smoothly without damaging landscaping." },
     ],
@@ -1096,12 +1096,12 @@ export const cityData: Record<string, CityData> = {
   keller: {
     name: "Keller", state: "TX",
     metaTitle: "Keller Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Keller, TX. Local and long-distance moving throughout Keller and Tarrant County. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Keller, TX. Local and long-distance moving throughout Keller and Tarrant County. Free estimate — call (972) 884-4666.",
     headline: "Keller TX Moving Company — Tarrant County Movers",
     intro: "One World Van Lines serves Keller with reliable, professional moving services. One of the most desirable suburbs in Tarrant County, Keller deserves movers who match its quality.",
     body: [
       "Keller is consistently ranked among the best places to live in Texas, with highly regarded schools, parks, and a strong community feel. Our crews handle Keller moves with the same care we bring to every job.",
-      "From established neighborhoods to new developments near the Alliance area, we know Keller's streets and move requirements. Larger lots and two-story homes are common here, so we size crews accordingly to keep move day efficient. Call (254) 435-5877 for a free estimate.",
+      "From established neighborhoods to new developments near the Alliance area, we know Keller's streets and move requirements. Larger lots and two-story homes are common here, so we size crews accordingly to keep move day efficient. Call (972) 884-4666 for a free estimate.",
       "From Carrollton, Keller is roughly a 30-mile run via SH-121 and SH-114 through the airport corridor — about 40 minutes door to door outside peak traffic."
     ],
     neighborhoods: [
@@ -1112,7 +1112,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Keller moves", "New construction move-ins", "Family home moves", "Long-distance moves", "Full packing and unpacking"],
     zipCodes: ["76244", "76248", "76262"],
     faqs: [
-      { q: "How much does it cost to move in Keller?", a: "Keller move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much does it cost to move in Keller?", a: "Keller move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you handle new-construction move-ins in Keller?", a: "Yes — we coordinate with builders and HOAs on new-construction move-ins throughout Keller's growing neighborhoods." },
       { q: "Do you move between Keller and Southlake or Colleyville?", a: "Yes — these neighboring Tarrant County cities are close together, so moves between them are short, common jobs for our crews." },
       { q: "Do you move two-story homes on larger Keller lots?", a: "Yes — Keller's larger lots and two-story layouts are common, so we size crews and equipment for the extra stairs and yard access up front." },
@@ -1121,7 +1121,7 @@ export const cityData: Record<string, CityData> = {
   hurst: {
     name: "Hurst", state: "TX",
     metaTitle: "Hurst Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Hurst, TX. Serving the HEB area with local and long-distance moves. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Hurst, TX. Serving the HEB area with local and long-distance moves. Free estimate — call (972) 884-4666.",
     headline: "Hurst TX Moving Company — HEB Area Movers",
     intro: "One World Van Lines serves Hurst and the Hurst-Euless-Bedford (HEB) area in the heart of the Mid-Cities. We handle family homes, apartments, and offices throughout this established Tarrant County community.",
     body: [
@@ -1137,15 +1137,15 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Hurst moves", "Apartment and condo moves", "Office and commercial relocation", "Long-distance moves", "Full packing and unpacking", "Labor-only moving"],
     zipCodes: ["76053", "76054"],
     faqs: [
-      { q: "How much do movers cost in Hurst?", a: "Hurst move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Hurst?", a: "Hurst move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you move apartments near North East Mall?", a: "Yes — apartment moves near North East Mall are common for us, and we coordinate parking and elevator access ahead of time." },
-      { q: "Do you move between Hurst and other HEB cities same-day?", a: "Often, yes — Hurst-to-Euless or Hurst-to-Bedford moves are short trips, so same-day service is available depending on crew availability. Call (254) 435-5877 to check." },
+      { q: "Do you move between Hurst and other HEB cities same-day?", a: "Often, yes — Hurst-to-Euless or Hurst-to-Bedford moves are short trips, so same-day service is available depending on crew availability. Call (972) 884-4666 to check." },
     ],
   },
   desoto: {
     name: "DeSoto", state: "TX",
     metaTitle: "DeSoto Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in DeSoto, TX. Local and long-distance moving throughout DeSoto and southern Dallas. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in DeSoto, TX. Local and long-distance moving throughout DeSoto and southern Dallas. Free estimate — call (972) 884-4666.",
     headline: "DeSoto TX Moving Company — South Dallas County Movers",
     intro: "One World Van Lines serves DeSoto with professional, reliable moving services. South of Dallas, DeSoto is a growing community with diverse housing and strong family values.",
     body: [
@@ -1161,7 +1161,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local DeSoto moves", "Family home moves", "Apartment and condo moves", "Long-distance moves", "Full packing and unpacking", "Office relocation"],
     zipCodes: ["75115", "75123"],
     faqs: [
-      { q: "How much does it cost to move in DeSoto?", a: "DeSoto move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much does it cost to move in DeSoto?", a: "DeSoto move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you move new-construction homes in DeSoto?", a: "Yes — we handle new-construction move-ins throughout DeSoto's growing subdivisions, coordinating with builder closing schedules." },
       { q: "Do you move between DeSoto and nearby Cedar Hill or Duncanville?", a: "Yes — these southern Dallas County cities are close together, so moves between them are short, common jobs for our crews." },
       { q: "Do you move families relocating along the I-35E corridor?", a: "Yes — I-35E gives quick access between DeSoto and downtown Dallas, and we regularly handle moves along that corridor." },
@@ -1170,7 +1170,7 @@ export const cityData: Record<string, CityData> = {
   "cedar-hill": {
     name: "Cedar Hill", state: "TX",
     metaTitle: "Cedar Hill Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Cedar Hill, TX. Local and long-distance moving throughout Cedar Hill. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Cedar Hill, TX. Local and long-distance moving throughout Cedar Hill. Free estimate — call (972) 884-4666.",
     headline: "Cedar Hill TX Moving Company — South Dallas County Movers",
     intro: "One World Van Lines serves Cedar Hill with professional moving services. Known for its rolling hills, state park, and scenic views, Cedar Hill is a growing community south of Dallas.",
     body: [
@@ -1186,7 +1186,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Cedar Hill moves", "Family home moves", "Apartment moves", "Long-distance moves", "Full packing and unpacking", "Specialty item moving"],
     zipCodes: ["75104"],
     faqs: [
-      { q: "How much do movers cost in Cedar Hill?", a: "Cedar Hill move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Cedar Hill?", a: "Cedar Hill move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you handle homes on hilly or steep lots near Cedar Hill State Park?", a: "Yes — our crews are equipped for the hillier terrain in Cedar Hill, including steep driveways and multi-level properties." },
       { q: "Do you move between Cedar Hill and DeSoto or Duncanville?", a: "Yes — these southern Dallas County cities sit close together, so moves between them are short, frequent jobs for our crews." },
     ],
@@ -1194,7 +1194,7 @@ export const cityData: Record<string, CityData> = {
   duncanville: {
     name: "Duncanville", state: "TX",
     metaTitle: "Duncanville Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Duncanville, TX. Local and long-distance moving throughout Duncanville. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Duncanville, TX. Local and long-distance moving throughout Duncanville. Free estimate — call (972) 884-4666.",
     headline: "Duncanville TX Moving Company — South Dallas County Movers",
     intro: "One World Van Lines serves Duncanville with reliable, professional moving services. The 'City of Champions' is a well-established community with a strong sense of history and family.",
     body: [
@@ -1210,7 +1210,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Duncanville moves", "Family home moves", "Apartment moves", "Long-distance moves", "Full packing and unpacking", "Office relocation"],
     zipCodes: ["75116", "75137", "75138"],
     faqs: [
-      { q: "How much does it cost to move in Duncanville?", a: "Duncanville move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much does it cost to move in Duncanville?", a: "Duncanville move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you move between Duncanville and nearby DeSoto or Cedar Hill?", a: "Yes — these are short, common moves for us given how close the three cities are to each other." },
       { q: "Do you move historic homes near downtown Duncanville?", a: "Yes — we take extra care with the older homes near Duncanville's city center, including narrower doorways and mature landscaping." },
       { q: "Do you offer packing services for Duncanville moves?", a: "Yes — full and partial packing is available for any Duncanville move, and we bring our own boxes and padding materials." },
@@ -1219,7 +1219,7 @@ export const cityData: Record<string, CityData> = {
   manor: {
     name: "Manor", state: "TX",
     metaTitle: "Manor Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Manor, TX. Local and long-distance moving throughout Manor and Travis County. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Manor, TX. Local and long-distance moving throughout Manor and Travis County. Free estimate — call (972) 884-4666.",
     headline: "Manor TX Moving Company — Fast-Growing Austin Suburb",
     intro: "One World Van Lines serves Manor, one of the fastest-growing cities in Texas. Just east of Austin, Manor attracts families and young professionals with affordable homes and new developments.",
     body: [
@@ -1235,7 +1235,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Manor moves", "New construction move-ins", "Family home moves", "DFW-to-Manor long-distance", "Full packing and unpacking"],
     zipCodes: ["78653"],
     faqs: [
-      { q: "How much do movers cost in Manor?", a: "Manor move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Manor?", a: "Manor move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you handle new-construction move-ins in Manor?", a: "Yes — new-construction move-ins are common in Manor's rapidly growing subdivisions, and we coordinate around builder closing timelines." },
       { q: "Do you move families from DFW to Manor?", a: "Yes — we run DFW-to-Manor long-distance moves regularly as more families relocate to this growing Austin suburb, using dedicated trucks with guaranteed delivery windows." },
       { q: "Do you move families into Shadowglen or other Manor subdivisions?", a: "Yes — Shadowglen and Manor's other master-planned communities are a regular part of our schedule, with HOA move-in coordination handled in advance." },
@@ -1244,7 +1244,7 @@ export const cityData: Record<string, CityData> = {
   bastrop: {
     name: "Bastrop", state: "TX",
     metaTitle: "Bastrop Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Bastrop, TX. Local and long-distance moving throughout Bastrop County. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Bastrop, TX. Local and long-distance moving throughout Bastrop County. Free estimate — call (972) 884-4666.",
     headline: "Bastrop TX Moving Company — Historic City Movers",
     intro: "One World Van Lines serves Bastrop, the historic city along the Colorado River known for its charming downtown, state park, and growing community. We handle moves throughout Bastrop County with care.",
     body: [
@@ -1260,7 +1260,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Bastrop moves", "Historic home moves", "Family home moves", "DFW-to-Bastrop long-distance", "Full packing and unpacking"],
     zipCodes: ["78602"],
     faqs: [
-      { q: "How much do movers cost in Bastrop?", a: "Bastrop move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Bastrop?", a: "Bastrop move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you move historic homes in downtown Bastrop?", a: "Yes — we regularly move historic homes near downtown Bastrop, taking extra care with older structures, narrow doorways, and tight street access." },
       { q: "Do you move between Bastrop and Austin?", a: "Yes — Bastrop-to-Austin is a common route for us as Austin's growth continues to push east along SH-71 and SH-21." },
     ],
@@ -1268,7 +1268,7 @@ export const cityData: Record<string, CityData> = {
   lakeway: {
     name: "Lakeway", state: "TX",
     metaTitle: "Lakeway Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Lakeway, TX. Luxury home moving on Lake Travis and throughout Lakeway. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Lakeway, TX. Luxury home moving on Lake Travis and throughout Lakeway. Free estimate — call (972) 884-4666.",
     headline: "Lakeway TX Moving Company — Lake Travis Luxury Movers",
     intro: "One World Van Lines serves Lakeway with the white-glove moving service this upscale Lake Travis community demands. Waterfront homes, hillside properties, and gated communities — we handle it all.",
     body: [
@@ -1285,7 +1285,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Luxury home moves in Lakeway", "Lakefront property moving", "Hillside home moves", "Long-distance moves", "Full packing and unpacking", "White-glove furniture handling"],
     zipCodes: ["78734", "78738"],
     faqs: [
-      { q: "How much do movers cost in Lakeway?", a: "Lakeway luxury home moves are priced by crew size, hours, and estate size. White-glove service is available. We provide free, itemized estimates with no hidden fees — call (254) 435-5877." },
+      { q: "How much do movers cost in Lakeway?", a: "Lakeway luxury home moves are priced by crew size, hours, and estate size. White-glove service is available. We provide free, itemized estimates with no hidden fees — call (972) 884-4666." },
       { q: "Do you move Lake Travis waterfront homes with dock or boat equipment?", a: "Yes — we plan ahead for boat storage, dock equipment, and outdoor furniture common at Lakeway's waterfront properties." },
       { q: "Do you coordinate gate access for The Hills or other gated Lakeway communities?", a: "Yes — we confirm gate codes and HOA move-in paperwork ahead of time for The Hills and Lakeway's other gated neighborhoods." },
     ],
@@ -1293,7 +1293,7 @@ export const cityData: Record<string, CityData> = {
   "bee-cave": {
     name: "Bee Cave", state: "TX",
     metaTitle: "Bee Cave Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Bee Cave, TX. Local and long-distance moving throughout Bee Cave and Hill Country. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Bee Cave, TX. Local and long-distance moving throughout Bee Cave and Hill Country. Free estimate — call (972) 884-4666.",
     headline: "Bee Cave TX Moving Company — Hill Country Movers",
     intro: "One World Van Lines serves Bee Cave, the growing Hill Country community just west of Austin. From shopping centers to residential neighborhoods, our crews handle every move with professionalism.",
     body: [
@@ -1309,7 +1309,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Bee Cave moves", "Family home moves", "Apartment moves", "DFW-to-Bee Cave long-distance", "Full packing and unpacking"],
     zipCodes: ["78733", "78738"],
     faqs: [
-      { q: "How much do movers cost in Bee Cave?", a: "Bee Cave move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Bee Cave?", a: "Bee Cave move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you handle hillside or Hill Country properties in Bee Cave?", a: "Yes — our crews are experienced with the winding streets and steeper driveways common in Bee Cave's Hill Country neighborhoods." },
       { q: "Do you move between Bee Cave and Austin or Lakeway?", a: "Yes — these Hill Country communities are close together, so moves between them are short, common jobs for our crews." },
     ],
@@ -1317,7 +1317,7 @@ export const cityData: Record<string, CityData> = {
   "dripping-springs": {
     name: "Dripping Springs", state: "TX",
     metaTitle: "Dripping Springs Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Dripping Springs, TX. The 'Gateway to the Hill Country.' Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Dripping Springs, TX. The 'Gateway to the Hill Country.' Free estimate — call (972) 884-4666.",
     headline: "Dripping Springs TX Moving Company — Hill Country Gateway",
     intro: "One World Van Lines serves Dripping Springs, the 'Gateway to the Hill Country' and one of the fastest-growing communities in the Austin area. Known for wineries, rolling hills, and beautiful homes.",
     body: [
@@ -1333,7 +1333,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Dripping Springs moves", "Ranch and estate property moves", "Family home moves", "DFW-to-Dripping Springs long-distance", "Full packing and unpacking"],
     zipCodes: ["78620"],
     faqs: [
-      { q: "How much do movers cost in Dripping Springs?", a: "Dripping Springs move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Dripping Springs?", a: "Dripping Springs move costs vary by crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you move ranch or acreage properties near Dripping Springs?", a: "Yes — we regularly handle moves on larger acreage properties, planning ahead for long driveways, gravel roads, and gated access." },
       { q: "Do you move between Dripping Springs and Austin?", a: "Yes — the US-290 corridor between Dripping Springs and Austin is a route we run regularly as the area continues to grow." },
       { q: "Do you move families into Belterra or Headwaters?", a: "Yes — Belterra and Headwaters are common destinations for us, and we coordinate HOA move-in requirements ahead of time." },
@@ -1342,7 +1342,7 @@ export const cityData: Record<string, CityData> = {
   wimberley: {
     name: "Wimberley", state: "TX",
     metaTitle: "Wimberley Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Wimberley, TX. A Hill Country jewel — local and long-distance moves available. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Wimberley, TX. A Hill Country jewel — local and long-distance moves available. Free estimate — call (972) 884-4666.",
     headline: "Wimberley TX Moving Company — Hill Country Jewel Movers",
     intro: "One World Van Lines serves Wimberley, the charming Hill Country town known for its art galleries, natural springs, and scenic beauty. We handle moves throughout this unique community with care.",
     body: [
@@ -1358,7 +1358,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Wimberley moves", "Ranch and property moves", "Family home moves", "DFW-to-Wimberley long-distance", "Full packing and unpacking"],
     zipCodes: ["78676"],
     faqs: [
-      { q: "How much do movers cost in Wimberley?", a: "Wimberley move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (254) 435-5877 or get a quote online." },
+      { q: "How much do movers cost in Wimberley?", a: "Wimberley move costs depend on crew size, hours, and home size. We provide free, itemized estimates with no hidden fees — call (972) 884-4666 or get a quote online." },
       { q: "Do you move ranch or hillside properties near Wimberley?", a: "Yes — we regularly handle moves on rural and hillside properties around Wimberley, planning ahead for private roads and long driveways." },
       { q: "Do you move between Wimberley and San Marcos or Austin?", a: "Yes — these Hill Country routes are common for us, and we plan around the winding rural roads that connect them." },
       { q: "Do you offer packing help for Wimberley moves?", a: "Yes — full and partial packing services are available, and we bring our own boxes and padding for fragile items like art and pottery, common in this artist community." },
@@ -1367,7 +1367,7 @@ export const cityData: Record<string, CityData> = {
   houston: {
     name: "Houston", state: "TX",
     metaTitle: "Houston Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Houston, TX. Local, long-distance, apartment, and office moving across Houston. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Houston, TX. Local, long-distance, apartment, and office moving across Houston. Free estimate — call (972) 884-4666.",
     headline: "Houston's Trusted Moving Company — One World Van Lines",
     intro: "One World Van Lines serves the entire Houston Metroplex, from downtown high-rises to suburban homes in The Woodlands, Katy, Sugar Land, and beyond. Licensed, insured, and family-owned since 2012.",
     body: [
@@ -1387,14 +1387,14 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Houston moves", "Houston apartment and high-rise moves", "Houston office and commercial relocation", "Long-distance moves to/from Houston", "Full packing and unpacking", "Climate-controlled storage"],
     zipCodes: ["77002", "77004", "77005", "77006", "77007", "77008", "77019", "77024", "77027", "77030", "77042", "77046", "77054", "77056", "77057", "77063", "77077", "77079", "77080", "77081", "77082", "77084", "77090", "77094", "77095", "77096", "77098", "77099", "77201", "77339", "77345", "77346", "77377", "77379", "77380", "77381", "77382", "77386", "77388", "77389", "77396", "77401", "77429", "77433", "77449", "77450", "77459", "77469", "77477", "77478", "77479", "77489", "77493", "77494", "77498", "77502", "77503", "77504", "77505", "77506", "77520", "77530", "77532", "77536", "77546", "77547", "77571", "77573", "77581", "77584", "77586", "77587", "77598", "77601"],
     faqs: [
-      { q: "How much do movers cost in Houston?", a: "Houston move costs vary by crew size, hours, and home size. Long-distance moves to/from Houston are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (254) 435-5877." },
+      { q: "How much do movers cost in Houston?", a: "Houston move costs vary by crew size, hours, and home size. Long-distance moves to/from Houston are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (972) 884-4666." },
       { q: "Do you move apartments and high-rises in Houston?", a: "Yes. We handle Houston apartment and high-rise moves with freight elevator coordination, COI provision, and floor protection. We know the buildings in Downtown, Uptown, the Galleria, and the Medical Center." },
     ],
   },
   "the-woodlands": {
     name: "The Woodlands", state: "TX",
     metaTitle: "The Woodlands Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in The Woodlands, TX. Local and long-distance moving throughout The Woodlands. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in The Woodlands, TX. Local and long-distance moving throughout The Woodlands. Free estimate — call (972) 884-4666.",
     headline: "The Woodlands TX Moving Company — Master-Planned Community Movers",
     intro: "One World Van Lines serves The Woodlands, one of Texas's most celebrated master-planned communities. From the villages to Town Center, our crews handle every move with the care this community deserves.",
     body: [
@@ -1413,14 +1413,14 @@ export const cityData: Record<string, CityData> = {
     services: ["Local The Woodlands moves", "Village-to-village moves", "Town Center apartment moves", "Long-distance moves to/from The Woodlands", "Full packing and unpacking", "Corporate relocation"],
     zipCodes: ["77354", "77375", "77380", "77381", "77382", "77383", "77384", "77385", "77386", "77389", "77393"],
     faqs: [
-      { q: "How much do movers cost in The Woodlands?", a: "The Woodlands move costs depend on crew size, hours, and home size. Long-distance moves to/from The Woodlands are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (254) 435-5877." },
+      { q: "How much do movers cost in The Woodlands?", a: "The Woodlands move costs depend on crew size, hours, and home size. Long-distance moves to/from The Woodlands are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (972) 884-4666." },
       { q: "Do you handle corporate relocations to The Woodlands?", a: "Yes — corporate relocations are common here given the concentration of energy and healthcare employers, and we coordinate with relocation companies when needed." },
     ],
   },
   katy: {
     name: "Katy", state: "TX",
     metaTitle: "Katy Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Katy, TX. Local and long-distance moving throughout Katy, Cinco Ranch, and nearby. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Katy, TX. Local and long-distance moving throughout Katy, Cinco Ranch, and nearby. Free estimate — call (972) 884-4666.",
     headline: "Katy TX Moving Company — Cinco Ranch & Beyond",
     intro: "One World Van Lines serves Katy, one of Houston's fastest-growing suburbs. From Cinco Ranch to Seven Meadows, our crews handle every move with the care and efficiency Katy families expect.",
     body: [
@@ -1439,14 +1439,14 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Katy moves", "Cinco Ranch and master-planned community moves", "Family home moves", "Long-distance moves to/from Katy", "Full packing and unpacking", "New construction move-ins"],
     zipCodes: ["77449", "77450", "77491", "77492", "77493", "77494"],
     faqs: [
-      { q: "How much do movers cost in Katy?", a: "Katy move costs vary by crew size, hours, and home size. Long-distance moves to/from Katy are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (254) 435-5877." },
+      { q: "How much do movers cost in Katy?", a: "Katy move costs vary by crew size, hours, and home size. Long-distance moves to/from Katy are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (972) 884-4666." },
       { q: "Do you move between Katy and the Energy Corridor or downtown Houston?", a: "Yes — I-10 makes Katy-to-Energy Corridor and Katy-to-downtown moves a regular part of our schedule." },
     ],
   },
   "sugar-land": {
     name: "Sugar Land", state: "TX",
     metaTitle: "Sugar Land Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Sugar Land, TX. Local and long-distance moving throughout Sugar Land and First Colony. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Sugar Land, TX. Local and long-distance moving throughout Sugar Land and First Colony. Free estimate — call (972) 884-4666.",
     headline: "Sugar Land TX Moving Company — First Colony & Riverstone Movers",
     intro: "One World Van Lines serves Sugar Land, one of Houston's most desirable and diverse suburbs. From First Colony to Riverstone, our crews handle every move with professionalism and care.",
     body: [
@@ -1465,14 +1465,14 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Sugar Land moves", "First Colony and Riverstone community moves", "Family home moves", "Long-distance moves to/from Sugar Land", "Full packing and unpacking", "Town Center condo moves"],
     zipCodes: ["77478", "77479", "77487", "77496", "77498"],
     faqs: [
-      { q: "How much do movers cost in Sugar Land?", a: "Sugar Land move costs depend on crew size, hours, and home size. Long-distance moves to/from Sugar Land are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (254) 435-5877." },
+      { q: "How much do movers cost in Sugar Land?", a: "Sugar Land move costs depend on crew size, hours, and home size. Long-distance moves to/from Sugar Land are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (972) 884-4666." },
       { q: "Do you move condos and townhomes near Sugar Land Town Square?", a: "Yes — we regularly move residents in and out of Town Square condos and townhomes, coordinating loading dock and garage access ahead of time." },
     ],
   },
   pearland: {
     name: "Pearland", state: "TX",
     metaTitle: "Pearland Movers | One World Van Lines",
-    metaDesc: "Licensed, bonded & insured movers in Pearland, TX. Local and long-distance moving throughout Pearland, Shadow Creek. Free estimate — call (254) 435-5877.",
+    metaDesc: "Licensed, bonded & insured movers in Pearland, TX. Local and long-distance moving throughout Pearland, Shadow Creek. Free estimate — call (972) 884-4666.",
     headline: "Pearland TX Moving Company — Shadow Creek Ranch & Beyond",
     intro: "One World Van Lines serves Pearland, one of Houston's fastest-growing suburbs. From Shadow Creek Ranch to the Medical Center corridor, our crews handle every move with the care Pearland families expect.",
     body: [
@@ -1490,7 +1490,7 @@ export const cityData: Record<string, CityData> = {
     services: ["Local Pearland moves", "Shadow Creek Ranch community moves", "Family home moves", "Long-distance moves to/from Pearland", "Full packing and unpacking", "Medical Center corridor moves"],
     zipCodes: ["77581", "77583", "77584", "77588"],
     faqs: [
-      { q: "How much do movers cost in Pearland?", a: "Pearland move costs depend on crew size, hours, and home size. Long-distance moves to/from Pearland are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (254) 435-5877." },
+      { q: "How much do movers cost in Pearland?", a: "Pearland move costs depend on crew size, hours, and home size. Long-distance moves to/from Pearland are priced by volume and distance. We provide free, itemized estimates with no hidden fees — call (972) 884-4666." },
       { q: "Do you move medical professionals relocating to the Texas Medical Center area?", a: "Yes — Pearland's proximity to the Medical Center means we regularly help healthcare professionals relocate here, often on tight timelines tied to new job start dates." },
     ],
   },
@@ -1537,7 +1537,7 @@ export default function CityLanding() {
       },
     }, {
       onSuccess: () => { setSubmitted(true); toast({ title: "Request received!", description: "We'll call you within 1 hour." }); },
-      onError: () => toast({ title: "Error", description: "Please call us at (254) 435-5877.", variant: "destructive" }),
+      onError: () => toast({ title: "Error", description: "Please call us at (972) 884-4666.", variant: "destructive" }),
     });
   };
 
@@ -1548,7 +1548,7 @@ export default function CityLanding() {
     "@type": "MovingCompany",
     "name": "One World Van Lines",
     "url": `https://oneworldvanlines.net/locations/${citySlug}`,
-    "telephone": "+1-254-435-5877",
+    "telephone": "+1-972-884-4666",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "2305 Belt Line Rd Ste 120B",
@@ -1776,10 +1776,10 @@ export default function CityLanding() {
           <div>
             <div className="bg-secondary/30 rounded-xl p-6 mb-6">
               <h4 className="font-serif font-bold text-lg mb-4">Contact Us</h4>
-              <a href="tel:2544355877" className="flex items-center gap-2 text-foreground font-medium mb-3 hover:text-primary">
-                <Phone className="w-5 h-5 text-primary" /> (254) 435-5877
+              <a href="tel:9728844666" className="flex items-center gap-2 text-foreground font-medium mb-3 hover:text-primary">
+                <Phone className="w-5 h-5 text-primary" /> (972) 884-4666
               </a>
-              <a href="https://wa.me/12544355877" className="flex items-center gap-2 text-foreground font-medium mb-3 hover:text-primary">
+              <a href="https://wa.me/19728844666" className="flex items-center gap-2 text-foreground font-medium mb-3 hover:text-primary">
                 <Truck className="w-5 h-5 text-primary" /> WhatsApp Us
               </a>
               <Link href="/calculator">
@@ -1840,8 +1840,8 @@ export default function CityLanding() {
           <h2 className="text-2xl font-serif font-bold mb-2">Ready to move in {city.name}?</h2>
           <p className="text-muted-foreground mb-6">Call now or get a free estimate online. We respond within 1 hour.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:2544355877" className="inline-flex items-center justify-center gap-2 px-7 py-3 bg-primary text-primary-foreground rounded font-semibold hover:bg-primary/90 transition-colors">
-              <Phone className="w-4 h-4" /> (254) 435-5877
+            <a href="tel:9728844666" className="inline-flex items-center justify-center gap-2 px-7 py-3 bg-primary text-primary-foreground rounded font-semibold hover:bg-primary/90 transition-colors">
+              <Phone className="w-4 h-4" /> (972) 884-4666
             </a>
             <Link href="/calculator">
               <button className="inline-flex items-center justify-center gap-2 px-7 py-3 border-2 border-primary text-primary rounded font-semibold hover:bg-primary/5 transition-colors">

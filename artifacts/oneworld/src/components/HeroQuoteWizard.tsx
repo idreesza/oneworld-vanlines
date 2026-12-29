@@ -216,11 +216,11 @@ export default function HeroQuoteWizard() {
             {" "}· A coordinator will call you within 1 hour (Mon–Sat, 7am–9pm CST)
           </p>
           <div className="space-y-2.5">
-            <a href="tel:2544355877" className={`${goldBtnCls} w-full h-14 text-base`}>
-              <Phone className="w-4 h-4" /> Call Now to Book — (254) 435-5877
+            <a href="tel:9728844666" className={`${goldBtnCls} w-full h-14 text-base`}>
+              <Phone className="w-4 h-4" /> Call Now to Book — (972) 884-4666
             </a>
             <div className="grid grid-cols-2 gap-2.5">
-              <a href="https://wa.me/12544355877" className="inline-flex items-center justify-center h-11 rounded-full border border-input text-foreground text-sm font-semibold hover:bg-muted transition-colors">
+              <a href="https://wa.me/19728844666" className="inline-flex items-center justify-center h-11 rounded-full border border-input text-foreground text-sm font-semibold hover:bg-muted transition-colors">
                 WhatsApp Us
               </a>
               <Link href="/calculator" className="inline-flex items-center justify-center h-11 rounded-full border border-input text-foreground text-sm font-semibold hover:bg-muted transition-colors">
@@ -268,7 +268,7 @@ export default function HeroQuoteWizard() {
           )}
           <p className="text-xs text-white/85 [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
             No obligation · Takes under a minute · Or call{" "}
-            <a href="tel:2544355877" className="text-secondary font-semibold hover:underline">(254) 435-5877</a>
+            <a href="tel:9728844666" className="text-secondary font-semibold hover:underline">(972) 884-4666</a>
           </p>
         </div>
       </form>
@@ -388,7 +388,7 @@ export default function HeroQuoteWizard() {
               </div>
             </div>
             {submitError && (
-              <p className="text-xs text-red-500">Something went wrong — please try again, or call <a href="tel:2544355877" className="underline">(254) 435-5877</a>.</p>
+              <p className="text-xs text-red-500">Something went wrong — please try again, or call <a href="tel:9728844666" className="underline">(972) 884-4666</a>.</p>
             )}
             <div className="flex items-center gap-3">
               <button type="button" onClick={() => setStep(3)} className={backBtnCls}><ArrowLeft className="w-3.5 h-3.5" /> Back</button>

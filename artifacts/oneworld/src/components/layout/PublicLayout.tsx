@@ -54,15 +54,15 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           <span className="hidden sm:flex items-center gap-1.5">
             <Clock className="w-3.5 h-3.5" /> Open Mon–Sat 7am–9pm CST
           </span>
-          <a href="tel:2544355877" className="flex items-center gap-1.5 font-bold hover:underline">
-            <Phone className="w-3.5 h-3.5" /> Call now (254) 435-5877
+          <a href="tel:9728844666" className="flex items-center gap-1.5 font-bold hover:underline">
+            <Phone className="w-3.5 h-3.5" /> Call now (972) 884-4666
           </a>
         </div>
       ) : (
       <div className="bg-primary text-primary-foreground py-2 px-4 md:px-8 text-xs font-medium flex justify-between items-center gap-4">
         <div className="hidden md:flex items-center gap-6">
-          <a href="tel:2544355877" className="flex items-center gap-1.5 hover:text-secondary transition-colors">
-            <Phone className="w-3 h-3" /> (254) 435-5877
+          <a href="tel:9728844666" className="flex items-center gap-1.5 hover:text-secondary transition-colors">
+            <Phone className="w-3 h-3" /> (972) 884-4666
           </a>
           <span className="flex items-center gap-1.5 text-primary-foreground/60">
             <Clock className="w-3 h-3" /> Mon–Sat 7am–9pm CST
@@ -109,8 +109,8 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
               </div>
             </div>
 
-            <a href="tel:2544355877" className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${transparent ? "text-white hover:text-secondary" : "text-muted-foreground hover:text-primary"}`}>
-              <Phone className="w-4 h-4" /> (254) 435-5877
+            <a href="tel:9728844666" className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${transparent ? "text-white hover:text-secondary" : "text-muted-foreground hover:text-primary"}`}>
+              <Phone className="w-4 h-4" /> (972) 884-4666
             </a>
             <Button asChild className="font-semibold">
               <Link href="/calculator">Get a Quote <ArrowRight className="w-4 h-4 ml-1.5" /></Link>
@@ -120,8 +120,8 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
           {/* Mobile: call + quote CTA always visible, then hamburger */}
           <div className="lg:hidden flex items-center gap-2">
             <a
-              href="tel:2544355877"
-              aria-label="Call (254) 435-5877"
+              href="tel:9728844666"
+              aria-label="Call (972) 884-4666"
               className={`flex items-center justify-center h-10 w-10 rounded-full border transition-colors ${transparent ? "text-white border-white/40 hover:bg-white/15" : "text-primary border-border hover:bg-muted"}`}
             >
               <Phone className="w-4 h-4" />
@@ -144,8 +144,8 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
               </Link>
             ))}
             <div className="pt-4 mt-4 border-t border-border flex flex-col gap-3">
-              <a href="tel:2544355877" className="flex items-center gap-2 px-3 py-2.5 text-base font-medium text-foreground">
-                <Phone className="w-5 h-5" /> (254) 435-5877
+              <a href="tel:9728844666" className="flex items-center gap-2 px-3 py-2.5 text-base font-medium text-foreground">
+                <Phone className="w-5 h-5" /> (972) 884-4666
               </a>
               <Button asChild className="mx-3" onClick={() => setMobileMenuOpen(false)}>
                 <Link href="/calculator">Get a Free Quote <ArrowRight className="w-4 h-4 ml-2" /></Link>
@@ -179,11 +179,11 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             <div className="space-y-2 text-sm text-primary-foreground/70">
               <div className="flex items-start gap-2">
                 <Phone className="w-4 h-4 mt-0.5 shrink-0" />
-                <a href="tel:2544355877" className="hover:text-white">(254) 435-5877</a>
+                <a href="tel:9728844666" className="hover:text-white">(972) 884-4666</a>
               </div>
               <div className="flex items-start gap-2">
                 <MessageCircle className="w-4 h-4 mt-0.5 shrink-0" />
-                <a href="https://wa.me/12544355877" className="hover:text-white">WhatsApp Us</a>
+                <a href="https://wa.me/19728844666" className="hover:text-white">WhatsApp Us</a>
               </div>
               <div className="flex items-start gap-2">
                 <Facebook className="w-4 h-4 mt-0.5 shrink-0" />
@@ -272,7 +272,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
 
         <div className="max-w-7xl mx-auto pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-primary-foreground/40">
           <span>&copy; {new Date().getFullYear()} One World Van Lines. All rights reserved.</span>
-          <span className="text-center"><a href="https://www.google.com/maps/dir/?api=1&destination=2305%20Belt%20Line%20Rd%20Ste%20120B%2C%20Carrollton%2C%20TX%2075006" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">2305 Belt Line Rd Ste 120B, Carrollton, TX 75006</a> · <a href="tel:2544355877" className="hover:text-white transition-colors">(254) 435-5877</a> · <a href="mailto:Sales@oneworldvanlines.net" className="hover:text-white transition-colors">Sales@oneworldvanlines.net</a></span>
+          <span className="text-center"><a href="https://www.google.com/maps/dir/?api=1&destination=2305%20Belt%20Line%20Rd%20Ste%20120B%2C%20Carrollton%2C%20TX%2075006" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">2305 Belt Line Rd Ste 120B, Carrollton, TX 75006</a> · <a href="tel:9728844666" className="hover:text-white transition-colors">(972) 884-4666</a> · <a href="mailto:Sales@oneworldvanlines.net" className="hover:text-white transition-colors">Sales@oneworldvanlines.net</a></span>
           <span>Licensed, Bonded &amp; Insured in TX · USDOT 2388619 · MC 820945</span>
         </div>
 
@@ -290,7 +290,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       {/* WhatsApp — mounted lazily after the page is idle so it never competes
           with initial render, and fades in to avoid a layout pop. */}
       {showWhatsApp && (
-        <a href="https://wa.me/12544355877" target="_blank" rel="noopener noreferrer"
+        <a href="https://wa.me/19728844666" target="_blank" rel="noopener noreferrer"
           className="fixed bottom-5 right-4 md:bottom-6 md:right-6 w-12 h-12 md:w-14 md:h-14 bg-[#25D366] text-white rounded-full shadow-xl flex items-center justify-center hover:bg-[#20bd5a] hover:scale-110 transition-all z-40 group animate-in fade-in duration-300"
           aria-label="Chat on WhatsApp">
           <MessageCircle className="w-6 h-6" />
