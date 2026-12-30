@@ -72,6 +72,18 @@ const metroCards = [
   { name: "Houston", href: "/locations/houston", img: "/gallery-images/moving-truck-fleet-one-world-van-lines-texas.jpg", alt: "One World Van Lines truck fleet in Texas" },
 ];
 
+// Hero city names in each city's team colors (colors only, no logos or marks).
+// The white edge keeps navy and red readable on the navy hero.
+const CITY_COLORS = { dfw: "#003594", austin: "#BF5700", houston: "#A71930" };
+const CITY_EDGE = Array.from({ length: 16 }, (_, i) => {
+  const a = (i / 16) * 2 * Math.PI;
+  return `${(Math.cos(a) * 0.055).toFixed(3)}em ${(Math.sin(a) * 0.055).toFixed(3)}em 0 #fff`;
+}).join(", ");
+
+function CityName({ color, children }: { color: string; children: string }) {
+  return <span style={{ color, textShadow: CITY_EDGE }}>{children}</span>;
+}
+
 const HERO_PHOTOS = [
   "/gallery-images/moving-truck-fleet-one-world-van-lines-texas.jpg",
   "/gallery-images/oneworld-van-lines-blanket-plastic-wrap-fully-packed-truck-irving-tx-dfw-movers.jpg",
@@ -150,7 +162,10 @@ export default function Home() {
               Trusted movers in Carrollton, TX
             </span>
             <span className="block text-4xl sm:text-5xl lg:text-[clamp(3rem,8.5vh,5rem)] font-extrabold text-white">
-              Moving in DFW, Austin or Houston?
+              Moving in{" "}
+              <span className="whitespace-nowrap"><CityName color={CITY_COLORS.dfw}>DFW</CityName>,</span>{" "}
+              <CityName color={CITY_COLORS.austin}>Austin</CityName> or{" "}
+              <span className="whitespace-nowrap"><CityName color={CITY_COLORS.houston}>Houston</CityName>?</span>
             </span>
           </h1>
           <p className="mt-2 md:mt-3 text-base md:text-xl text-white/90 font-medium">
