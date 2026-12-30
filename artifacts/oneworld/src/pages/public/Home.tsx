@@ -165,7 +165,7 @@ export default function Home() {
               Moving in{" "}
               <span className="whitespace-nowrap"><CityName color={CITY_COLORS.dfw}>DFW</CityName>,</span>{" "}
               <CityName color={CITY_COLORS.austin}>Austin</CityName> or{" "}
-              <span className="whitespace-nowrap"><CityName color={CITY_COLORS.houston}>Houston</CityName>?</span>
+              <span className="whitespace-nowrap"><CityName color={CITY_COLORS.dfw}>Hou</CityName><CityName color={CITY_COLORS.houston}>ston</CityName>?</span>
             </span>
           </h1>
           <p className="mt-2 md:mt-3 text-base md:text-xl text-white/90 font-medium">
